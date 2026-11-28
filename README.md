@@ -79,3 +79,50 @@ pip install -r requirements.txt
 
 ## 🔒 มาตรฐานความปลอดภัย (Security & PDPA Shield)
 ระบบคุ้มกันภาพและข้อมูลตัวตนด้วย `.gitignore` แยกเก็บไฟล์มีเดียขนาดใหญ่ดิบ (>100MB) ไว้นอกกิต และคงไว้เฉพาะไฟล์พยานหลักฐานมัดตัว (Smoking Guns), แดชบอร์ด HTML และฐานข้อมูลวิเคราะห์ที่เป็น Single Source of Truth (SSOT)
+
+---
+
+## 🤖 OCR‑Pipeline (Single‑Pass JSON Output)
+
+### รายละเอียด
+- **ทำงานรอบเดียว**: ตรวจจับพื้นที่ที่ต้อง OCR ด้วย Openthai → ตัดภาพ → ส่งไป Google Cloud Vision OCR → สร้างไฟล์ JSON ที่มีข้อมูลโครงสร้างครบถ้วน
+- ผลลัพธ์ประกอบด้วย `sourceImage`, `timestamp`, และรายการ `detections[]` ที่บรรจุ `bbox`, `ocr.text`, `ocr.language`, `ocr.confidence` และรายละเอียดระดับคำ (`words[]`).
+- เหมาะสำหรับการ **index**, **search**, **RAG** หรือการตรวจสอบย้อนหลังโดยไม่ต้องเปิด UI.
+
+### วิธีใช้
+```bash
+# ติดตั้ง dependencies (ครั้งเดียว)
+npm i @google-cloud/vision sharp
+
+# รัน OCR‑pipeline บนไฟล์ HTML/ภาพใดก็ได้ในโฟลเดอร์ EDOK_NUI
+npm run ocr-pipeline EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html
+```
+ผลลัพธ์จะถูกบันทึกที่ `output/<ไฟล์>.json` เช่น `output/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.json`.
+
+### ตัวอย่าง JSON (ย่อ)
+```json
+{
+  "sourceImage": "AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html",
+  "timestamp": "2026-11-28T14:20:57+07:00",
+  "detections": [
+    {
+      "regionId": "r1",
+      "bbox": {"x":100,"y":80,"width":420,"height":180},
+      "ocr": {
+        "text": "ศาลรัฐธรรมนูญ",
+        "language": "th",
+        "confidence": 0.96,
+        "words": [{"text":"ศาล","bbox":{"x":100,"y":80,"width":60,"height":30},"confidence":0.99}]
+      }
+    }
+  ]
+}
+```
+
+### ทำไมเลือกใช้ OCR‑pipeline แทน No_Pay?
+- **ความเร็ว** – ไม่ต้องเปิด UI หรือกดปุ่มใด ๆ; สคริปต์ทำงานอัตโนมัติในครั้งเดียว.
+- **ข้อมูลโครงสร้าง** – JSON พร้อมตำแหน่งและ confidence ทำให้การวิเคราะห์ต่อไปเป็นเรื่องง่าย.
+- **ความยืดหยุ่น** – สามารถใช้ร่วมกับระบบอื่น ๆ (vector store, RAG, dashboards) ได้โดยตรง.
+
+**หมายเหตุ**: การใช้ No_Pay ยังคงมีประโยชน์เมื่อต้องการบังคับให้ผู้ใช้ทำ OCR ผ่าน UI เพื่อการตรวจสอบแบบมนุษย์. แต่สำหรับ workflow อัตโนมัติ OCR‑pipeline เป็นตัวเลือกที่ดีกว่า.
+

@@ -8,8 +8,11 @@
     "dev": "node server.js",
     "test:api": "node --test tests/api/active_case_sync.test.mjs",
     "testapi": "node --test tests/api/active_case_sync.test.mjs",
-    "test": "python -m unittest test_master_e2e_detect_to_task9.py"
-  },
+    "test": "python -m unittest test_master_e2e_detect_to_task9.py",
+    "setup-no-pay": "node scripts/setup-no-pay.js",
+    "ocr-ui": "node -e \"console.error('OCR must be run via the UI. Use the dashboard at http://localhost:3333/EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html'); process.exit(1);\"",
+    "ocr-pipeline": "node scripts/ocr-pipeline.js"
+  }
   "keywords": [
     "digital-evidence",
     "forensics",
