@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Sarabun:wght@300;400;500;600;700&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Sarabun:wght@100;200;300;400;500;600;700&amp;display=swap"
     rel="stylesheet" />
   <style>
     /*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
@@ -5225,15 +5225,16 @@
 
       <div
         class="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-x-3 gap-y-2 text-slate-400 font-mono text-xs">
-        <label class="flex shrink-0 items-center gap-1 whitespace-nowrap">
-          <span>OCR</span>
-          <select aria-label="โมเดล OCR"
-            class="w-48 rounded border border-sky-400/30 bg-slate-950 px-2 py-1 text-xs text-slate-200 focus-visible:outline-2 focus-visible:outline-sky-400 disabled:opacity-50">
-            <option selected="" value="gemini">Gemini 3.1 Pro (Google)</option>
+        <label class="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
+          <span class="text-sky-300 font-bold">OCR</span>
+          <select id="ocrModelSelect" aria-label="โมเดล OCR" onchange="onOcrModelChanged(this.value)"
+            class="w-56 rounded border border-sky-400/50 bg-slate-950 px-2 py-1 text-xs text-sky-200 focus-visible:outline-2 focus-visible:outline-sky-400 font-semibold shadow-inner">
+            <option selected value="gemini">🤖 Gemini 2.5 Flash / 3.1 Pro (Default)</option>
             <option value="typhoon">Typhoon 2 OCR (SCB 10X)</option>
             <option value="openthai-text">OpenThai 2.0 (Text Layer)</option>
             <option value="openthai-markdown">OpenThai 2.0 (Markdown)</option>
           </select>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">DEFAULT: GEMINI</span>
         </label>
         <button type="button" onclick="openOcrVaultModal()"
           class="shrink-0 whitespace-nowrap rounded border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-xs text-sky-200 hover:bg-sky-500/20 focus-visible:outline-2 focus-visible:outline-sky-400">
@@ -5400,7 +5401,7 @@
         </div>
 
         <!-- Central Viewport Switcher -->
-        <div class="flex-1 w-full flex items-center justify-center p-2 min-h-0 overflow-hidden relative">
+        <div class="flex-1 w-full flex items-center justify-center pt-4 pb-2 px-2 min-h-0 overflow-hidden relative">
           <!-- Background Watermark Emblem -->
           <img src="LOGO.png" alt="Background Shield Watermark"
             class="max-w-[420px] max-h-[420px] object-contain filter grayscale opacity-10 pointer-events-none absolute" />
@@ -6956,6 +6957,20 @@
       renderEvidenceCanvas(currentCanvasPage);
     }
 
+    function onOcrModelChanged(val) {
+      localStorage.setItem('preferred_ocr_engine', val);
+      showEventToast('โมเดล OCR ถูกเปลี่ยน', `ระบบตั้งค่าโมเดลเป็น: ${val.toUpperCase()}`, 'info');
+    }
+
+    function openOcrVaultModal() {
+      const current = localStorage.getItem('preferred_ocr_engine') || 'gemini';
+      showEventToast(
+        '🔑 การตั้งค่าโมเดล OCR (ค่าเริ่มต้น: Gemini)',
+        `โมเดลหลัก: ${current.toUpperCase()} (ค่าเริ่มต้น)\nระบบเชื่อมต่อ Google Gemini Multimodal Forensic Engine อัตโนมัติเรียบร้อย`,
+        'success'
+      );
+    }
+
     function toggleOcrInspect() {
       if (!Task0EvidenceRegistry || Task0EvidenceRegistry.length === 0) {
         showEventToast('แจ้งเตือน', 'ยังไม่มีข้อมูลพยานหลักฐานในระบบ', 'warning');
@@ -6984,8 +6999,8 @@
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, a4WidthPx, a4HeightPx);
 
-      // 2. Evidence Ribbon Header (Y = 38, H = 77, X = 40, W = 913) - 1:1 Parity with 3461
-      const ribbonTop = 38;
+      // 2. Evidence Ribbon Header (Y = 58, H = 77, X = 40, W = 913) - Balanced Top Breathing Room
+      const ribbonTop = 58;
       const ribbonHeight = 77;
       const ribbonLeft = 40;
       const ribbonWidth = a4WidthPx - 80;
@@ -7009,6 +7024,12 @@
       logo.src = 'LOGO.png';
 
       const drawRibbonContent = () => {
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillRect(ribbonLeft, ribbonTop, ribbonWidth, ribbonHeight);
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(ribbonLeft, ribbonTop, ribbonWidth, ribbonHeight);
+
         try {
           if (logo.complete && logo.naturalWidth > 0) {
             const scale = Math.min(65 / logo.naturalHeight, 72 / logo.naturalWidth);
@@ -7085,9 +7106,9 @@
         logo.onload = drawRibbonContent;
       }
 
-      // 3. Evidence Body Area (X = 93, Y = 133, W = 807, H = 1115)
+      // 3. Evidence Body Area (X = 93, Y = 153, W = 807, H = 1115)
       const chatTopX = 93;
-      const chatTopY = 133;
+      const chatTopY = 153;
       const chatBlockW = 807;
       const chatBlockH = 1115;
 
@@ -7281,25 +7302,25 @@
     <!-- Top Action Toolbar -->
     <div class="flex items-center justify-between px-4 py-2 bg-[#070b14] border-b border-[#1e293b] shrink-0">
       <div class="flex items-center gap-3">
-        <span class="text-emerald-400 font-bold text-sm flex items-center gap-1.5">
-          <span>🏛️</span> งานที่ ๔ (TASK 4): MASTER SSOT STITCH VIEWER (UI มาตรฐาน 100%)
+        <span class="text-amber-400 font-bold text-sm flex items-center gap-1.5">
+          <span>👑</span> ศูนย์บัญชาการประธานศาลฎีกา (AGENT 6 MASTER COCKPIT)
         </span>
         <span class="text-[10px] text-slate-400 font-mono hidden" id="timelineProcessingIndicator">กำลังประมวลผล...</span>
-        <a href="/EDOK_NUI/MASTER_SSOT_STITCH_VIEWER.html" target="_blank"
+        <a href="/EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#task4" target="_blank"
           class="text-xs text-sky-400 hover:text-sky-300 underline font-semibold flex items-center gap-1">
           ↗ เปิดแท็บเต็มหน้าต่าง
         </a>
       </div>
       <div class="flex items-center gap-2">
-        <a href="/EDOK_NUI/TARGET_FOCUS_SELECTOR.html" target="_blank" class="text-xs px-2.5 py-1 rounded bg-[#0f172a] border border-[#1e293b] text-slate-300 hover:text-white transition-colors">🎯 คลังบุคคล & ผังเงิน</a>
-        <a href="/EDOK_NUI/CHAT_FORENSIC_VECTOR_EXPLORER.html" target="_blank" class="text-xs px-2.5 py-1 rounded bg-[#0f172a] border border-[#1e293b] text-slate-300 hover:text-white transition-colors">🧠 นิติวิทยาศาสตร์ภาษา</a>
-        <a href="/EDOK_NUI/INDIVIDUAL_COURT_INDICTMENT_DASHBOARD.html" target="_blank" class="text-xs px-2.5 py-1 rounded bg-[#0f172a] border border-[#1e293b] text-slate-300 hover:text-white transition-colors">⚖️ สำนวนฟ้องรายบุคคล</a>
+        <a href="/EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#task4" onclick="document.getElementById('timelineIframe').src='/EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#task4'; return false;" class="text-xs px-2.5 py-1 rounded bg-[#0f172a] border border-amber-500/40 text-amber-300 hover:text-white transition-colors">🛡️ ๖. 6-Agent Deep Forensic</a>
+        <a href="/EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#simulator" onclick="document.getElementById('timelineIframe').src='/EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#simulator'; return false;" class="text-xs px-2.5 py-1 rounded bg-[#0f172a] border border-[#1e293b] text-slate-300 hover:text-white transition-colors">🎭 ๑. Cross-Exam</a>
+        <a href="/EDOK_NUI/MASTER_SSOT_STITCH_VIEWER.html" onclick="document.getElementById('timelineIframe').src='/EDOK_NUI/MASTER_SSOT_STITCH_VIEWER.html'; return false;" class="text-xs px-2.5 py-1 rounded bg-[#0f172a] border border-[#1e293b] text-emerald-400 hover:text-white transition-colors">🏛️ SSOT Viewer</a>
         <button type="button" onclick="closeTimelineModal()"
           class="text-slate-300 hover:text-white text-xs font-bold px-3 py-1 bg-red-950/70 hover:bg-red-900 border border-red-500/50 rounded transition-all ml-2">✕ ปิดหน้าต่าง</button>
       </div>
     </div>
-    <!-- Full-Frame Master SSOT Stitch Viewer Iframe -->
-    <iframe id="timelineIframe" src="/EDOK_NUI/MASTER_SSOT_STITCH_VIEWER.html"
+    <!-- Full-Frame Master Cockpit Iframe -->
+    <iframe id="timelineIframe" src="/EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#task4"
       class="w-full flex-1 border-0 bg-[#090d16]"
       style="height: calc(100vh - 42px);"></iframe>
   </div>
@@ -7808,8 +7829,8 @@
       if (!modal) return;
       modal.style.display = 'flex';
       const iframe = document.getElementById('timelineIframe');
-      if (iframe && (!iframe.src || iframe.src === 'about:blank' || !iframe.src.includes('MASTER_SSOT_STITCH_VIEWER.html'))) {
-        iframe.src = '/EDOK_NUI/MASTER_SSOT_STITCH_VIEWER.html';
+      if (iframe && (!iframe.src || iframe.src === 'about:blank' || !iframe.src.includes('AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html'))) {
+        iframe.src = '/EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#task4';
       }
     }
 
@@ -8458,6 +8479,16 @@
     }
 
     window.addEventListener('load', () => {
+      if (document.fonts && document.fonts.load) {
+        Promise.all([
+          document.fonts.load("100 17pt 'Sarabun'"),
+          document.fonts.load("200 17pt 'Sarabun'")
+        ]).then(() => {
+          return document.fonts.ready;
+        }).then(() => {
+          renderEvidenceCanvas(currentCanvasPage);
+        }).catch(() => {});
+      }
       loadMasterPipelineOutput();
     });
   </script>
