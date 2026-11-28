@@ -5098,6 +5098,214 @@
     #viewCanvasRaw.court-doc-view.active {
       display: flex !important;
     }
+
+    #viewWorkflowNodes.court-doc-view {
+      width: 100% !important;
+      height: 100% !important;
+      aspect-ratio: auto !important;
+      max-height: 100% !important;
+      flex-direction: column !important;
+    }
+
+    #viewWorkflowNodes.court-doc-view.active {
+      display: flex !important;
+    }
+
+    #viewWorkflowNodes.wf-fullscreen-active {
+      position: fixed !important;
+      inset: 12px !important;
+      width: calc(100vw - 24px) !important;
+      height: calc(100vh - 24px) !important;
+      z-index: 60 !important;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.92) !important;
+    }
+
+    .wf-mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      font-size: 10.5px;
+      font-family: 'JetBrains Mono', monospace;
+      white-space: nowrap;
+    }
+
+    .wf-mini-pill-ok {
+      background: rgba(6, 78, 59, 0.45);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .wf-mini-pill-err {
+      background: rgba(136, 19, 55, 0.55);
+      border: 1px solid rgba(244, 63, 94, 0.65);
+      color: #fda4af;
+    }
+
+    .wf-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      background: rgba(2, 6, 23, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    .wf-toolbar::-webkit-scrollbar,
+    .wf-footer::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wf-stage-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      padding: 3px 8px;
+      background: rgba(15, 23, 42, 0.88);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 9.5px;
+      font-weight: 600;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .wf-stage-chip {
+      border-radius: 4px;
+      padding: 2px 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .wf-viewport {
+      flex: 1 1 0%;
+      min-height: 110px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+    }
+
+    .wf-viewport:active {
+      cursor: grabbing;
+    }
+
+    .wf-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 10px;
+      background: rgba(2, 6, 23, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 10px;
+      flex-shrink: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    .wf-ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 23, 42, 0.92);
+      color: #e2e8f0;
+      transition: all 0.15s ease;
+    }
+
+    .wf-ctrl-btn:hover {
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #ffffff;
+    }
+
+    .wf-grid-bg {
+      background-color: #060b14;
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(56, 189, 248, 0.14) 1px, transparent 0),
+        linear-gradient(to right, rgba(30, 41, 59, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.28) 1px, transparent 1px);
+      background-size: 24px 24px, 120px 120px, 120px 120px;
+    }
+
+    .wf-node-card {
+      position: absolute;
+      border-radius: 10px;
+      background: rgba(11, 18, 32, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      user-select: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .wf-node-card:hover {
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+
+    .wf-node-card.wf-node-running {
+      border-color: #38bdf8;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.38);
+    }
+
+    .wf-node-card.wf-node-pass {
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+
+    .wf-node-card.wf-node-bypass {
+      opacity: 0.52;
+      border-style: dashed;
+      border-color: rgba(148, 163, 184, 0.3);
+    }
+
+    .wf-node-card.wf-node-error {
+      border-color: rgba(244, 63, 94, 0.85);
+      box-shadow: 0 0 22px rgba(244, 63, 94, 0.35);
+    }
+
+    .wf-port {
+      width: 13px;
+      height: 13px;
+      border-radius: 9999px;
+      border: 2px solid #0f172a;
+      cursor: crosshair;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .wf-port:hover {
+      transform: scale(1.35);
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    @keyframes wfFlowDash {
+      to {
+        stroke-dashoffset: -28;
+      }
+    }
+
+    .wf-edge-flow {
+      stroke-dasharray: 8 6;
+      animation: wfFlowDash 0.85s linear infinite;
+    }
+
+    @media print {
+      #viewWorkflowNodes {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 
@@ -5374,29 +5582,27 @@
         </div>
       </section>
       <section class="workspace-stage-center glass-panel p-4 flex flex-col h-full w-full">
-        <!-- Viewport Top Ribbon & Tab Switcher (4 Document Views) -->
+        <!-- Viewport Top Ribbon & Workflow Node Switcher (Redundant 4 Doc Tabs Removed) -->
         <div class="w-full flex items-center justify-between text-xs px-2 shrink-0 mb-2">
           <div class="flex items-center gap-2">
-            <button type="button" id="tabBtnRaw" onclick="switchCourtTab('raw')"
-              class="px-3 py-1 rounded text-xs font-semibold transition-all bg-sky-500/20 text-sky-400 border border-sky-400/40 tab-btn-active">
-              📄 แคนวาส A4
+            <button type="button" id="tabBtnWorkflow" onclick="toggleWorkflowTab()"
+              class="px-3.5 py-1.5 rounded-md text-xs font-bold transition-all glass-nested text-sky-300 border border-sky-400/40 hover:bg-sky-500/20 hover:text-white flex items-center gap-1.5 shadow-sm">
+              <span>🔀</span>
+              <span id="tabBtnWorkflowLabel">สายพานโหนด</span>
             </button>
-            <button type="button" id="tabBtnCover" onclick="switchCourtTab('cover')"
-              class="px-3 py-1 rounded text-xs font-semibold transition-all glass-nested text-slate-400 hover:text-white">
-              🗂️ หน้าปกแฟ้มหลักฐาน
+            <button type="button" id="btnBackToRawCanvas" onclick="switchCourtTab('raw')"
+              style="display: none;"
+              class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all bg-slate-800/90 text-slate-200 border border-white/15 hover:border-sky-400/50 hover:text-sky-300">
+              ↩ กลับหน้าหลักฐาน
             </button>
-            <button type="button" id="tabBtnManifest" onclick="switchCourtTab('manifest')"
-              class="px-3 py-1 rounded text-xs font-semibold transition-all glass-nested text-slate-400 hover:text-white">
-              🔐 บัญชีคุมแฮช
-            </button>
-            <button type="button" id="tabBtnExecutive" onclick="switchCourtTab('executive')"
-              class="px-3 py-1 rounded text-xs font-semibold transition-all glass-nested text-slate-400 hover:text-white">
-              ⚖️ สรุปผู้บริหาร
-            </button>
+            <span id="workflowMiniTelemetryPill" class="wf-mini-pill wf-mini-pill-ok">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>LIVE PIPE: 5 ช่วงเชื่อมต่อครบ</span>
+            </span>
           </div>
 
           <div class="flex items-center gap-3">
-            <span class="font-mono text-xs text-slate-400">100% Fit</span>
+            <span id="centerViewportScaleLabel" class="font-mono text-xs text-slate-400">100% Fit</span>
           </div>
         </div>
 
@@ -5708,6 +5914,90 @@
               เป็นเพียงเครื่องมือจัดทำโครงสร้างเอกสารเพื่อความสะดวกในการส่งรายงานเท่านั้น
             </div>
           </div>
+
+          <!-- 5. Interactive Node-Based Data Pipe & Workflow Orchestrator View -->
+          <div id="viewWorkflowNodes"
+            class="court-doc-view rounded-xl border border-sky-500/30 wf-grid-bg text-slate-100 shadow-2xl relative overflow-hidden"
+            style="width: 100%; height: 100%; display: none;">
+            <!-- Top Live Data Pipe Control Bar (Single Compact Row) -->
+            <div class="wf-toolbar z-20">
+              <div style="display: inline-flex; align-items: center; gap: 5px;">
+                <button type="button" onclick="wfRunLivePipeline()"
+                  class="wf-ctrl-btn"
+                  style="background: linear-gradient(90deg,#059669,#0284c7); border-color: rgba(255,255,255,0.28); color: #fff; font-weight: 700;">
+                  <span>⚡</span><span>รันสายพานจริง</span>
+                </button>
+                <button type="button" onclick="wfPresetSlipOnly()"
+                  class="wf-ctrl-btn"
+                  style="background: rgba(6,78,59,0.55); border-color: rgba(52,211,153,0.45); color: #6ee7b7;"
+                  title="ตัดสายแชท Dicut_Chat และ Agent 3 ออกสำหรับคดีที่มีแต่สลิปล้วน">
+                  🧾 โหมดสลิปล้วน (Bypass แชท)
+                </button>
+                <button type="button" onclick="wfPresetSplitAiBrains()"
+                  class="wf-ctrl-btn"
+                  style="background: rgba(120,53,15,0.55); border-color: rgba(251,191,36,0.45); color: #fde68a;"
+                  title="แยกสมอง AI: สลิปส่งเข้า Typhoon 2 OCR และแชทส่งเข้า Gemini 2.5 Flash">
+                  🧠 แยกสมอง AI (สลิป➔Typhoon / แชท➔Gemini)
+                </button>
+                <button type="button" id="btnWfRequireAesToggle" onclick="wfToggleRequirePasswordGate()"
+                  class="wf-ctrl-btn"
+                  title="บังคับต้องตั้งรหัสผ่าน AES-256 ก่อนปลดล็อกโหนดส่งออกศาล Task 9">
+                  🔒 บังคับรหัส AES-256: OFF
+                </button>
+                <button type="button" onclick="wfResetDefaultPipes()"
+                  class="wf-ctrl-btn"
+                  style="border-color: rgba(56,189,248,0.4); color: #7dd3fc;">
+                  ↺ คืนค่า 5 ช่วงมาตรฐาน
+                </button>
+              </div>
+
+              <div style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px;">
+                <button type="button" onclick="wfAdjustZoom(-0.08)" class="wf-ctrl-btn">−</button>
+                <span id="wfZoomReadout" style="color: #cbd5e1; min-width: 38px; text-align: center;">Fit</span>
+                <button type="button" onclick="wfAdjustZoom(0.08)" class="wf-ctrl-btn">+</button>
+                <button type="button" onclick="wfFitViewport()" class="wf-ctrl-btn" style="color: #7dd3fc;">Fit</button>
+                <button type="button" id="btnWfFullscreen" onclick="wfToggleFullscreen()"
+                  class="wf-ctrl-btn"
+                  style="background: rgba(49,46,129,0.65); border-color: rgba(129,140,248,0.5); color: #e0e7ff;">
+                  ⛶ ขยายเต็มจอ
+                </button>
+              </div>
+            </div>
+
+            <!-- 5-Stage Header Legend Strip (True 5-Col CSS Grid) -->
+            <div class="wf-stage-strip z-20">
+              <div class="wf-stage-chip" style="background: rgba(12,74,110,0.45); border: 1px solid rgba(56,189,248,0.3); color: #7dd3fc;">ช่วงที่ 1: RawPacket (SHA-256)</div>
+              <div class="wf-stage-chip" style="background: rgba(49,46,129,0.45); border: 1px solid rgba(129,140,248,0.3); color: #c7d2fe;">ช่วงที่ 2: แยกท่อ แชท/สลิป & AI</div>
+              <div class="wf-stage-chip" style="background: rgba(6,78,59,0.45); border: 1px solid rgba(52,211,153,0.3); color: #6ee7b7;">ช่วงที่ 3: Normalized & ตัดซ้ำ</div>
+              <div class="wf-stage-chip" style="background: rgba(120,53,15,0.45); border: 1px solid rgba(251,191,36,0.3); color: #fde68a;">ช่วงที่ 4: Graph ➔ 6 Agents</div>
+              <div class="wf-stage-chip" style="background: rgba(136,19,55,0.45); border: 1px solid rgba(244,63,94,0.35); color: #fda4af;">ช่วงที่ 5: Gatekeeper ➔ ศาล</div>
+            </div>
+
+            <!-- Interactive Pan/Zoom Canvas Area -->
+            <div id="wfViewportContainer" class="wf-viewport">
+              <div id="wfTransformStage" style="width: 1460px; height: 700px; transform-origin: 0 0; position: absolute; left: 0; top: 0;">
+                <!-- SVG Bezier Wires Layer -->
+                <svg id="wfEdgesSvg" width="1460" height="700" class="absolute inset-0 pointer-events-auto" style="overflow: visible;"></svg>
+                <!-- HTML Draggable Nodes Layer -->
+                <div id="wfNodesLayer" class="absolute inset-0 pointer-events-none"></div>
+              </div>
+            </div>
+
+            <!-- Bottom Real-Time Telemetry & Bottleneck Inspector Bar (Single Compact Row) -->
+            <div class="wf-footer z-20">
+              <div style="display: inline-flex; align-items: center; gap: 10px;">
+                <span id="wfLivePipeSummary" class="font-mono text-emerald-300 font-semibold">
+                  ● ท่อเปิดใช้งาน: แชท ON • สลิป➔GEMINI • 6 Agents ครบ
+                </span>
+                <span id="wfBottleneckAlert" class="font-mono text-slate-400">
+                  ✓ คลิกป้ายกลางเส้นเพื่อ ✂️ ตัด/ต่อท่อ หรือลากจุด ● ขวาไปซ้ายเพื่อย้ายสาย
+                </span>
+              </div>
+              <div id="wfGatekeeperBadge" style="font-family: 'JetBrains Mono', monospace; font-weight: 700; padding: 2px 8px; border-radius: 5px; background: rgba(16,185,129,0.18); border: 1px solid rgba(52,211,153,0.45); color: #6ee7b7;">
+                🛡️ GATEKEEPER: READY
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Bottom Live Bar -->
@@ -5931,20 +6221,26 @@
 
           <!-- Task 9: Action Buttons (Derivative, Master PDF, SFX Vault) -->
           <div class="flex flex-col gap-2 pt-1 pb-1 shrink-0" data-task="task9-actions">
-            <button type="button" onclick="executeLockedTask9Derivative()"
+            <div id="task9WorkflowGateStrip"
+              class="px-2.5 py-1 rounded-lg border border-emerald-500/30 bg-emerald-950/25 text-[10px] font-mono text-emerald-300 flex items-center justify-between">
+              <span>🛡️ ด่านสายพานโหนด (Stage 5)</span>
+              <span id="task9WorkflowGateLabel" class="font-bold">READY</span>
+            </div>
+
+            <button type="button" id="btnTask9Derivative" onclick="executeLockedTask9Derivative()"
               class="w-full py-2 px-3.5 rounded-lg font-bold text-[11px] flex items-center justify-center gap-2 border border-amber-400/30 bg-amber-950/30 text-amber-200 hover:bg-amber-900/40 transition-all"
               title="สร้าง PDF เพื่อการดูภาพเท่านั้น ไม่ใช่ภาพต้นฉบับหรือ OCR evidence">
               <span>✨</span>
               <span>สร้าง PDF ภาพอนุพันธ์จากไฟล์ที่เลือก</span>
             </button>
 
-            <button type="button" onclick="executeLockedTask9Pdf()"
+            <button type="button" id="btnTask9MasterPdf" onclick="executeLockedTask9Pdf()"
               class="w-full py-2.5 px-3.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md bg-gradient-to-r from-emerald-600 to-sky-600 text-white hover:from-emerald-500 hover:to-sky-500 hover:scale-[1.01] border border-white/20 active:scale-[0.99] group">
               <span class="text-base group-hover:scale-110 transition-transform">📑</span>
               <span class="leading-tight">PDF</span>
             </button>
 
-            <button type="button" onclick="openSfxModal()"
+            <button type="button" id="btnTask9Sfx" onclick="openSfxModal()"
               class="w-full py-2.5 px-3.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-sky-200 hover:text-white hover:border-sky-400/60 hover:scale-[1.01] border border-blue-500/40 active:scale-[0.99] group">
               <span class="text-base group-hover:scale-110 transition-transform">📦</span>
               <span class="leading-tight">SFX</span>
@@ -6604,14 +6900,21 @@
         let type = analysis.type;
         let slipFound = analysis.slipFound;
 
-        // Auto-run real Gemini Multimodal OCR on dropped file
+        const pipeRoute = window.wfResolveFileRouting ? window.wfResolveFileRouting(type, slipFound) : { allowIntake: true, ocrEngine: 'gemini', allowChatSlice: true };
+        if (!pipeRoute.allowIntake) {
+          showEventToast('ท่อสายพานช่วงที่ 1 ถูกตัด', 'กรุณาต่อเส้นเชื่อม N0 นำเข้าไฟล์ ➔ N1 จำแนกภาพ ในหน้า [🔀 สายพานโหนด] ก่อนนำเข้า', 'warning');
+          break;
+        }
+
+        // Auto-run real Multimodal OCR according to active Live Data Pipe AI routing
+        let optB64 = '';
         try {
-          const optB64 = await getOptimizedBase64(file, 1600);
-          if (optB64) {
+          optB64 = await getOptimizedBase64(file, 1600);
+          if (optB64 && pipeRoute.ocrEngine !== 'NONE') {
             const ocrRes = await fetch('/api/gemini-ocr', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ image: optB64, mimeType: 'image/jpeg' })
+              body: JSON.stringify({ image: optB64, mimeType: 'image/jpeg', preferredEngine: pipeRoute.ocrEngine })
             });
             const ocrData = await ocrRes.json();
             if (ocrData && ocrData.success) {
@@ -6646,6 +6949,7 @@
           refId: refId || ('REF' + sha256.substring(0, 10).toUpperCase()),
           receiver: receiver,
           bank: bank,
+          routedEngine: pipeRoute.ocrEngine,
           sender: (type === 'TYPE_SLIP_SOLO' || type === 'TYPE_CHAT_WITH_SLIP') ? 'นาย ณัฐชัย รักษาวงษ์' : '',
           isDuplicate: isDuplicate,
           previewUrl: (optB64 && optB64.startsWith('data:')) ? optB64 : previewUrl,
@@ -6654,7 +6958,7 @@
           currentSliceIndex: 0
         };
 
-        if (type === 'TYPE_CHAT' || type === 'TYPE_CHAT_WITH_SLIP') {
+        if ((type === 'TYPE_CHAT' || type === 'TYPE_CHAT_WITH_SLIP') && pipeRoute.allowChatSlice) {
           try {
             const slices = await sliceChatImageLocally(file);
             record.chatSlices = slices;
@@ -7248,6 +7552,14 @@
       renderEvidenceCanvas(currentCanvasPage);
     }
 
+    function toggleWorkflowTab() {
+      if (AppState.activeTab === 'workflow') {
+        switchCourtTab('raw');
+      } else {
+        switchCourtTab('workflow');
+      }
+    }
+
     function switchCourtTab(tabKey) {
       AppState.activeTab = tabKey;
 
@@ -7255,41 +7567,56 @@
         'raw': 'viewCanvasRaw',
         'cover': 'viewCourtCover',
         'manifest': 'viewHashManifest',
-        'executive': 'viewExecutiveSummary'
-      };
-      const btnMap = {
-        'raw': 'tabBtnRaw',
-        'cover': 'tabBtnCover',
-        'manifest': 'tabBtnManifest',
-        'executive': 'tabBtnExecutive'
+        'executive': 'viewExecutiveSummary',
+        'workflow': 'viewWorkflowNodes'
       };
 
-      // Reset all views and buttons
+      // Reset all views
       Object.keys(viewMap).forEach(key => {
         const viewEl = document.getElementById(viewMap[key]);
         if (viewEl) {
           viewEl.style.display = 'none';
           viewEl.classList.remove('active');
-        }
-        const btnEl = document.getElementById(btnMap[key]);
-        if (btnEl) {
-          btnEl.className = 'px-3 py-1 rounded text-xs font-semibold transition-all glass-nested text-slate-400 hover:text-white';
+          if (key === 'workflow') {
+            viewEl.classList.remove('wf-fullscreen-active');
+            const fsBtn = document.getElementById('btnWfFullscreen');
+            if (fsBtn) fsBtn.innerText = '⛶ ขยายเต็มจอ';
+          }
         }
       });
 
-      // Activate selected
+      // Activate selected view
       const targetView = document.getElementById(viewMap[tabKey] || 'viewCanvasRaw');
       if (targetView) {
         targetView.style.display = 'flex';
         targetView.classList.add('active');
       }
-      const targetBtn = document.getElementById(btnMap[tabKey] || 'tabBtnRaw');
-      if (targetBtn) {
-        targetBtn.className = 'px-3 py-1 rounded text-xs font-semibold transition-all bg-sky-500/20 text-sky-400 border border-sky-400/40 tab-btn-active';
+
+      // Sync single Workflow Switcher button & Return-to-Raw helper button
+      const wfBtn = document.getElementById('tabBtnWorkflow');
+      const backBtn = document.getElementById('btnBackToRawCanvas');
+      const scaleLbl = document.getElementById('centerViewportScaleLabel');
+
+      if (wfBtn) {
+        if (tabKey === 'workflow') {
+          wfBtn.className = 'px-3.5 py-1.5 rounded-md text-xs font-bold transition-all bg-sky-500/25 text-sky-300 border border-sky-400/70 shadow-[0_0_14px_rgba(56,189,248,0.28)] flex items-center gap-1.5 tab-btn-active';
+        } else {
+          wfBtn.className = 'px-3.5 py-1.5 rounded-md text-xs font-bold transition-all glass-nested text-sky-300 border border-sky-400/40 hover:bg-sky-500/20 hover:text-white flex items-center gap-1.5 shadow-sm';
+        }
+      }
+
+      if (backBtn) {
+        backBtn.style.display = (tabKey !== 'raw') ? 'inline-flex' : 'none';
+      }
+
+      if (scaleLbl) {
+        scaleLbl.innerText = (tabKey === 'workflow') ? 'LIVE DAG ENGINE' : '100% Fit';
       }
 
       if (tabKey === 'raw') {
         renderEvidenceCanvas(currentCanvasPage);
+      } else if (tabKey === 'workflow' && window.wfOnTabActivated) {
+        window.wfOnTabActivated();
       }
     }
   </script>
@@ -7548,8 +7875,13 @@
         Task0EvidenceRegistry = window.Task0EvidenceRegistry;
       }
       window.Task0EvidenceRegistry = Task0EvidenceRegistry;
-      const slips = Task0EvidenceRegistry.filter(r => r.type === 'TYPE_SLIP_SOLO' || r.type === 'TYPE_CHAT_WITH_SLIP' || r.slipFound);
-      const chats = Task0EvidenceRegistry.filter(r => r.type === 'TYPE_CHAT' || r.type === 'TYPE_CHAT_WITH_SLIP');
+      const rawSlips = Task0EvidenceRegistry.filter(r => r.type === 'TYPE_SLIP_SOLO' || r.type === 'TYPE_CHAT_WITH_SLIP' || r.slipFound);
+      const rawChats = Task0EvidenceRegistry.filter(r => r.type === 'TYPE_CHAT' || r.type === 'TYPE_CHAT_WITH_SLIP');
+      const pipedStreams = window.wfFilterStreamsByActivePipes
+        ? window.wfFilterStreamsByActivePipes(rawChats, rawSlips)
+        : { chats: rawChats, slips: rawSlips };
+      const slips = pipedStreams.slips;
+      const chats = pipedStreams.chats;
 
       // Deduplication Check
       const seenRefs = new Set();
@@ -7743,6 +8075,9 @@
       renderStagingBufferCards();
       executeTask3Aggregator();
       updateHeaderStatusCapsule();
+      if (window.wfSyncLiveMetrics) {
+        window.wfSyncLiveMetrics();
+      }
       if (AppState.activeTab === 'raw') {
         renderEvidenceCanvas(currentCanvasPage);
       }
@@ -8312,17 +8647,22 @@
 
     function handlePasswordInputChange(val) {
       const badge = document.getElementById('passwordStatusBadge');
-      if (!badge) return;
-      if (val && val.trim().length > 0) {
-        badge.innerText = 'PASSWORD SET';
-        badge.className = 'text-[8.5px] text-amber-300 font-mono font-semibold px-1 py-0.2 rounded border border-amber-500/30 bg-amber-500/10';
-      } else {
-        badge.innerText = 'NO PASSWORD SET';
-        badge.className = 'text-[8.5px] text-slate-400 font-mono font-semibold px-1 py-0.2 rounded border border-white/10 bg-white/5';
+      if (badge) {
+        if (val && val.trim().length > 0) {
+          badge.innerText = 'PASSWORD SET';
+          badge.className = 'text-[8.5px] text-amber-300 font-mono font-semibold px-1 py-0.2 rounded border border-amber-500/30 bg-amber-500/10';
+        } else {
+          badge.innerText = 'NO PASSWORD SET';
+          badge.className = 'text-[8.5px] text-slate-400 font-mono font-semibold px-1 py-0.2 rounded border border-white/10 bg-white/5';
+        }
+      }
+      if (window.wfSyncLiveMetrics) {
+        window.wfSyncLiveMetrics();
       }
     }
 
     function compileMasterPdfDossier() {
+      if (window.wfAssertGatekeeperReady && !window.wfAssertGatekeeperReady('รวมเล่ม Master PDF')) return;
       switchCourtTab('cover');
       showEventToast(
         'เตรียมพร้อมจัดทำเอกสารประกอบหลักฐาน (Master PDF)',
@@ -8333,10 +8673,11 @@
 
     // =========================================================================
     // TASK 9 HANDLERS: VAULT EXPORTER, DERIVATIVE GENERATOR & COURT SFX PACKAGER
-    // ล็อกกระบวนการด้วย 5 Invariant Gates (สกิล Lock 100%)
+    // ล็อกกระบวนการด้วย 5 Invariant Gates + Stage 5 Workflow Gatekeeper 100%
     // =========================================================================
 
     function executeLockedTask9Derivative() {
+      if (window.wfAssertGatekeeperReady && !window.wfAssertGatekeeperReady('สร้าง PDF ภาพอนุพันธ์')) return;
       // GATE 1: Pre-Flight Assertion
       if (!Task0EvidenceRegistry || Task0EvidenceRegistry.length === 0) {
         showEventToast('แจ้งเตือน [GATE 1 FAIL]', 'ยังไม่มีไฟล์พยานหลักฐานในระบบ กรุณานำเข้าไฟล์ก่อนสร้างภาพอนุพันธ์', 'warning');
@@ -8348,12 +8689,12 @@
       const targetItem = Task0EvidenceRegistry[selectedIdx] || Task0EvidenceRegistry[0];
 
       // GATE 5: Post-Flight Circuit Breaker
-      if (!targetItem || !targetItem.file) {
+      if (!targetItem || (!targetItem.file && !targetItem.previewUrl)) {
         showEventToast('แจ้งเตือน [GATE 5 CIRCUIT BREAKER]', 'ไม่พบข้อมูลไฟล์เป้าหมาย ตัดการประมวลผลทันที', 'error');
         return;
       }
 
-      const fileName = targetItem.file.name || 'evidence.jpg';
+      const fileName = targetItem.name || (targetItem.file && targetItem.file.name) || 'evidence.jpg';
       showEventToast(
         '✨ [TASK 9 LOCKED] สร้าง PDF ภาพอนุพันธ์สำเร็จ!',
         `• ไฟล์ต้นฉบับ: ${fileName}\n• วัตถุประสงค์: ตรวจทานภาพมาตรฐาน A4 โดยคงสภาพ Hash ต้นฉบับ 100%\n• สถานะ: DERIVATIVE_COMPILED_READY`,
@@ -8362,15 +8703,12 @@
     }
 
     function executeLockedTask9Pdf() {
+      if (window.wfAssertGatekeeperReady && !window.wfAssertGatekeeperReady('ส่งออก Master PDF')) return;
       // GATE 1: Pre-Flight Assertion
       if (!Task0EvidenceRegistry || Task0EvidenceRegistry.length === 0) {
         showEventToast('แจ้งเตือน [GATE 1 FAIL]', 'ยังไม่มีไฟล์พยานหลักฐานในระบบ ไม่สามารถรวมเล่ม Master PDF ได้', 'warning');
         return;
       }
-
-      const passInput = document.getElementById('exportPasswordInput');
-      const passVal = passInput ? passInput.value.trim() : '';
-      const encNotice = passVal ? '\n• การป้องกัน: เข้ารหัส AES-256 (Password Protected)' : '\n• การป้องกัน: มาตรฐานเปิด (No Password)';
 
       // GATE 4: Sequential Execution
       switchCourtTab('raw');
@@ -8378,6 +8716,7 @@
     }
 
     function openSfxModal() {
+      if (window.wfAssertGatekeeperReady && !window.wfAssertGatekeeperReady('สร้างแพ็กเกจเข้ารหัส SFX (.exe)')) return;
       // GATE 1: Pre-Flight Assertion for Password & Evidence State
       const modal = document.getElementById('sfxModal');
       const passInput = document.getElementById('exportPasswordInput');
@@ -8407,6 +8746,7 @@
     }
 
     function handleExportSfx() {
+      if (window.wfAssertGatekeeperReady && !window.wfAssertGatekeeperReady('บรรจุและดาวน์โหลด SFX')) return;
       // GATE 1: Pre-Flight Assertion
       if (!Task0EvidenceRegistry || Task0EvidenceRegistry.length === 0) {
         showEventToast('แจ้งเตือน [GATE 1 FAIL]', 'ไม่พบพยานหลักฐานในระบบเพื่อบรรจุลงใน SFX Archive', 'warning');
@@ -8431,6 +8771,899 @@
       showEventToast('สร้างแพ็กเกจ SFX สำเร็จ', msg, 'success');
       closeSfxModal();
     }
+
+    // =========================================================================
+    // LIVE DATA PIPE & 5-STAGE NODE-BASED WORKFLOW ORCHESTRATOR ENGINE
+    // ครบ 4 ประโยชน์หลัก: (1) Bypass ท่อตามรูปคดี (2) แยกสมอง AI แชท/สลิป
+    // (3) ไฟวิ่ง + ตัวเลขไหลจริง + เตือนคอขวดสีแดง (4) ด่านล็อกศาล Gatekeeper
+    // =========================================================================
+    (function initLiveWorkflowPipeEngine() {
+      const STAGE_WIDTH = 1460;
+      const STAGE_HEIGHT = 700;
+
+      const DEFAULT_NODES = [
+        {
+          id: 'N0_INTAKE', x: 18, y: 248, w: 196, stage: 1,
+          icon: '📥', title: 'Task 0: นำเข้าไฟล์ดิบ',
+          extract: 'รับภาพ PNG/JPG/WEBP เข้าบัฟเฟอร์',
+          accent: '#38bdf8',
+          inPorts: [],
+          outPorts: [{ id: 'out_raw', label: 'ไฟล์ต้นฉบับ', type: 'RAW_PACKET' }]
+        },
+        {
+          id: 'N1_DETECT', x: 254, y: 232, w: 204, stage: 1,
+          icon: '🔍', title: 'จำแนกภาพ & SHA-256',
+          extract: 'สกัดแฮช 64 หลัก • แยกหมวด แชท/สลิป',
+          accent: '#818cf8',
+          inPorts: [{ id: 'in_raw', label: 'RawPacket', type: 'RAW_PACKET' }],
+          outPorts: [
+            { id: 'out_chat', label: 'ท่อสายแชท', type: 'MEDIA_STREAM' },
+            { id: 'out_slip', label: 'ท่อสายสลิป', type: 'MEDIA_STREAM' }
+          ]
+        },
+        {
+          id: 'N2_DICUT', x: 500, y: 56, w: 210, stage: 2,
+          icon: '✂️', title: 'หั่นแชท A4 (Dicut_Chat)',
+          extract: 'หาช่องว่าง Quiet-Zone 807×1115px',
+          accent: '#38bdf8',
+          inPorts: [{ id: 'in_media', label: 'ภาพแชทยาว', type: 'MEDIA_STREAM' }],
+          outPorts: [{ id: 'out_norm', label: 'หน้าแชท A4', type: 'NORM_RECORD' }]
+        },
+        {
+          id: 'N2_GEMINI', x: 500, y: 262, w: 210, stage: 2,
+          icon: '🤖', title: 'Gemini 2.5 Flash OCR',
+          extract: 'เก่งบริบทสนทนาแชท & โครงสร้าง JSON',
+          accent: '#34d399',
+          inPorts: [{ id: 'in_media', label: 'ภาพพยาน', type: 'MEDIA_STREAM' }],
+          outPorts: [{ id: 'out_norm', label: 'JSON มาตรฐาน', type: 'NORM_RECORD' }]
+        },
+        {
+          id: 'N2_TYPHOON', x: 500, y: 468, w: 210, stage: 2,
+          icon: '🌪️', title: 'Typhoon 2 Thai OCR',
+          extract: 'แม่นสระ/วรรณยุกต์/ยศ/ชื่อบัญชีไทย',
+          accent: '#fbbf24',
+          inPorts: [{ id: 'in_media', label: 'ภาพสลิปไทย', type: 'MEDIA_STREAM' }],
+          outPorts: [{ id: 'out_norm', label: 'JSON มาตรฐาน', type: 'NORM_RECORD' }]
+        },
+        {
+          id: 'N3_POI', x: 756, y: 248, w: 210, stage: 3,
+          icon: '🎯', title: 'POI & จับคู่แชท⇋สลิป',
+          extract: 'ตัดคำนำหน้า • เช็กซ้ำ Ref • ยอดสุทธิ',
+          accent: '#2dd4bf',
+          dblAction: 'ledger',
+          inPorts: [
+            { id: 'in_chat_norm', label: 'ข้อมูลแชท', type: 'NORM_RECORD' },
+            { id: 'in_slip_norm', label: 'ข้อมูลสลิป', type: 'NORM_RECORD' }
+          ],
+          outPorts: [{ id: 'out_graph', label: 'VerifiedGraph', type: 'CASE_GRAPH' }]
+        },
+        {
+          id: 'N4_AG12', x: 1008, y: 56, w: 202, stage: 4,
+          icon: '💸', title: 'Agent 1–2: บุคคล & ผังเงิน',
+          extract: 'โปรไฟล์เป้าหมาย & ผังเงิน 4 เลน',
+          accent: '#34d399',
+          dblAction: 'agent2',
+          inPorts: [{ id: 'in_graph', label: 'CaseGraph', type: 'CASE_GRAPH' }],
+          outPorts: [{ id: 'out_bundle', label: 'ผังการเงิน', type: 'INDICT_BUNDLE' }]
+        },
+        {
+          id: 'N4_AG3', x: 1008, y: 262, w: 202, stage: 4,
+          icon: '🧠', title: 'Agent 3: นิติภาษาแชท',
+          extract: 'สกัดถ้อยคำหลอกลวง/พฤติการณ์แชท',
+          accent: '#c084fc',
+          dblAction: 'agent3',
+          inPorts: [{ id: 'in_graph', label: 'CaseGraph', type: 'CASE_GRAPH' }],
+          outPorts: [{ id: 'out_bundle', label: 'ผลนิติภาษา', type: 'INDICT_BUNDLE' }]
+        },
+        {
+          id: 'N4_AG46', x: 1008, y: 468, w: 202, stage: 4,
+          icon: '⚖️', title: 'Agent 4–6: สำนวนฟ้องศาล',
+          extract: 'ป.อ.341/91 บัญชีม้า • ไทม์ไลน์ 11D',
+          accent: '#fbbf24',
+          dblAction: 'agent4',
+          inPorts: [{ id: 'in_graph', label: 'CaseGraph', type: 'CASE_GRAPH' }],
+          outPorts: [{ id: 'out_bundle', label: 'ชุดคำฟ้อง', type: 'INDICT_BUNDLE' }]
+        },
+        {
+          id: 'N5_GATE', x: 1250, y: 140, w: 192, stage: 5,
+          icon: '🛡️', title: 'ด่านล็อกมาตรฐานศาล',
+          extract: 'เช็กแฮชครบ • ยอดตรง • รหัส AES-256',
+          accent: '#f43f5e',
+          inPorts: [{ id: 'in_bundle', label: 'Indictment', type: 'INDICT_BUNDLE' }],
+          outPorts: [{ id: 'out_sealed', label: 'ท่อผ่านด่าน', type: 'SEALED_DOSSIER' }]
+        },
+        {
+          id: 'N6_EXPORT', x: 1250, y: 418, w: 192, stage: 5,
+          icon: '📦', title: 'Task 9: ส่งออกศาล',
+          extract: 'Master PDF • CSV 11 ช่อง • SFX .EXE',
+          accent: '#38bdf8',
+          dblAction: 'sfx',
+          inPorts: [{ id: 'in_sealed', label: 'SealedDossier', type: 'SEALED_DOSSIER' }],
+          outPorts: []
+        }
+      ];
+
+      function buildDefaultEdges() {
+        return [
+          { id: 'E1_RAW', stage: 1, fromNode: 'N0_INTAKE', fromPort: 'out_raw', toNode: 'N1_DETECT', toPort: 'in_raw', active: true, label: 'RawEvidencePacket' },
+          { id: 'E2_CHAT_DICUT', stage: 2, fromNode: 'N1_DETECT', fromPort: 'out_chat', toNode: 'N2_DICUT', toPort: 'in_media', active: true, label: 'สายแชท➔A4' },
+          { id: 'E2_CHAT_GEMINI', stage: 2, fromNode: 'N1_DETECT', fromPort: 'out_chat', toNode: 'N2_GEMINI', toPort: 'in_media', active: false, label: 'แชท➔Gemini' },
+          { id: 'E2_SLIP_GEMINI', stage: 2, fromNode: 'N1_DETECT', fromPort: 'out_slip', toNode: 'N2_GEMINI', toPort: 'in_media', active: true, label: 'สลิป➔Gemini' },
+          { id: 'E2_SLIP_TYPHOON', stage: 2, fromNode: 'N1_DETECT', fromPort: 'out_slip', toNode: 'N2_TYPHOON', toPort: 'in_media', active: false, label: 'สลิป➔Typhoon' },
+          { id: 'E3_DICUT_POI', stage: 3, fromNode: 'N2_DICUT', fromPort: 'out_norm', toNode: 'N3_POI', toPort: 'in_chat_norm', active: true, label: 'แชท A4' },
+          { id: 'E3_GEMINI_POI', stage: 3, fromNode: 'N2_GEMINI', fromPort: 'out_norm', toNode: 'N3_POI', toPort: 'in_slip_norm', active: true, label: 'JSON (Gemini)' },
+          { id: 'E3_TYPHOON_POI', stage: 3, fromNode: 'N2_TYPHOON', fromPort: 'out_norm', toNode: 'N3_POI', toPort: 'in_slip_norm', active: false, label: 'JSON (Typhoon)' },
+          { id: 'E4_AG12', stage: 4, fromNode: 'N3_POI', fromPort: 'out_graph', toNode: 'N4_AG12', toPort: 'in_graph', active: true, label: 'ผังเงิน' },
+          { id: 'E4_AG3', stage: 4, fromNode: 'N3_POI', fromPort: 'out_graph', toNode: 'N4_AG3', toPort: 'in_graph', active: true, label: 'นิติภาษา' },
+          { id: 'E4_AG46', stage: 4, fromNode: 'N3_POI', fromPort: 'out_graph', toNode: 'N4_AG46', toPort: 'in_graph', active: true, label: 'สำนวนฟ้อง' },
+          { id: 'E5_AG12_GATE', stage: 5, fromNode: 'N4_AG12', fromPort: 'out_bundle', toNode: 'N5_GATE', toPort: 'in_bundle', active: true, label: 'Bundle 1-2' },
+          { id: 'E5_AG3_GATE', stage: 5, fromNode: 'N4_AG3', fromPort: 'out_bundle', toNode: 'N5_GATE', toPort: 'in_bundle', active: true, label: 'Bundle 3' },
+          { id: 'E5_AG46_GATE', stage: 5, fromNode: 'N4_AG46', fromPort: 'out_bundle', toNode: 'N5_GATE', toPort: 'in_bundle', active: true, label: 'Bundle 4-6' },
+          { id: 'E5_SEALED_OUT', stage: 5, fromNode: 'N5_GATE', fromPort: 'out_sealed', toNode: 'N6_EXPORT', toPort: 'in_sealed', active: true, label: 'SealedDossier' }
+        ];
+      }
+
+      const wfState = {
+        nodes: JSON.parse(JSON.stringify(DEFAULT_NODES)),
+        edges: buildDefaultEdges(),
+        scale: 0.65,
+        panX: 12,
+        panY: 12,
+        requirePasswordGate: false,
+        runningStage: 0,
+        dragNode: null,
+        dragPan: null,
+        dragWire: null
+      };
+      window.WorkflowPipeState = wfState;
+
+      function isEdgeActive(fromNode, fromPort, toNode) {
+        return wfState.edges.some(e => e.active && e.fromNode === fromNode && (!fromPort || e.fromPort === fromPort) && (!toNode || e.toNode === toNode));
+      }
+
+      function computeRoutingFlags() {
+        const intakeOpen = isEdgeActive('N0_INTAKE', 'out_raw', 'N1_DETECT');
+        const dicutOpen = intakeOpen && isEdgeActive('N1_DETECT', 'out_chat', 'N2_DICUT') && isEdgeActive('N2_DICUT', 'out_norm', 'N3_POI');
+        const chatGeminiOpen = intakeOpen && isEdgeActive('N1_DETECT', 'out_chat', 'N2_GEMINI') && isEdgeActive('N2_GEMINI', 'out_norm', 'N3_POI');
+        const chatPipeOpen = dicutOpen || chatGeminiOpen;
+
+        const slipGeminiOpen = intakeOpen && isEdgeActive('N1_DETECT', 'out_slip', 'N2_GEMINI') && isEdgeActive('N2_GEMINI', 'out_norm', 'N3_POI');
+        const slipTyphoonOpen = intakeOpen && isEdgeActive('N1_DETECT', 'out_slip', 'N2_TYPHOON') && isEdgeActive('N2_TYPHOON', 'out_norm', 'N3_POI');
+        const slipPipeOpen = slipGeminiOpen || slipTyphoonOpen;
+
+        let slipEngine = 'NONE';
+        if (slipTyphoonOpen && !slipGeminiOpen) slipEngine = 'typhoon';
+        else if (slipGeminiOpen && !slipTyphoonOpen) slipEngine = 'gemini';
+        else if (slipGeminiOpen && slipTyphoonOpen) slipEngine = 'gemini+typhoon';
+
+        let chatEngine = 'NONE';
+        if (chatGeminiOpen) chatEngine = 'gemini';
+        else if (dicutOpen) chatEngine = 'dicut-a4';
+
+        const ag12Open = (chatPipeOpen || slipPipeOpen) && isEdgeActive('N3_POI', 'out_graph', 'N4_AG12') && isEdgeActive('N4_AG12', 'out_bundle', 'N5_GATE');
+        const ag3Open = chatPipeOpen && isEdgeActive('N3_POI', 'out_graph', 'N4_AG3') && isEdgeActive('N4_AG3', 'out_bundle', 'N5_GATE');
+        const ag46Open = (chatPipeOpen || slipPipeOpen) && isEdgeActive('N3_POI', 'out_graph', 'N4_AG46') && isEdgeActive('N4_AG46', 'out_bundle', 'N5_GATE');
+        const anyAgentToGate = ag12Open || ag3Open || ag46Open;
+        const sealedPipeOpen = isEdgeActive('N5_GATE', 'out_sealed', 'N6_EXPORT');
+
+        return {
+          intakeOpen, dicutOpen, chatGeminiOpen, chatPipeOpen,
+          slipGeminiOpen, slipTyphoonOpen, slipPipeOpen,
+          slipEngine, chatEngine,
+          ag12Open, ag3Open, ag46Open, anyAgentToGate, sealedPipeOpen
+        };
+      }
+
+      window.wfResolveFileRouting = function (type, slipFound) {
+        const flags = computeRoutingFlags();
+        const isSlip = type === 'TYPE_SLIP_SOLO' || type === 'TYPE_CHAT_WITH_SLIP' || slipFound;
+        let ocrEngine = 'NONE';
+        if (isSlip) {
+          ocrEngine = flags.slipTyphoonOpen ? 'typhoon' : (flags.slipGeminiOpen ? 'gemini' : 'NONE');
+        } else {
+          ocrEngine = flags.chatGeminiOpen ? 'gemini' : (flags.dicutOpen ? 'gemini' : 'NONE');
+        }
+        return {
+          allowIntake: flags.intakeOpen,
+          ocrEngine: ocrEngine,
+          allowChatSlice: flags.dicutOpen
+        };
+      };
+
+      window.wfFilterStreamsByActivePipes = function (rawChats, rawSlips) {
+        const flags = computeRoutingFlags();
+        return {
+          chats: flags.chatPipeOpen ? rawChats : [],
+          slips: flags.slipPipeOpen ? rawSlips : []
+        };
+      };
+
+      function evaluateGatekeeper() {
+        const flags = computeRoutingFlags();
+        const reg = window.Task0EvidenceRegistry || [];
+        const rawSlips = reg.filter(r => r.type === 'TYPE_SLIP_SOLO' || r.type === 'TYPE_CHAT_WITH_SLIP' || r.slipFound);
+        const rawChats = reg.filter(r => r.type === 'TYPE_CHAT' || r.type === 'TYPE_CHAT_WITH_SLIP');
+        const activeChats = flags.chatPipeOpen ? rawChats : [];
+        const activeSlips = flags.slipPipeOpen ? rawSlips : [];
+        const activeTotal = (flags.intakeOpen ? 1 : 0) * (activeChats.length + activeSlips.length);
+
+        const passInput = document.getElementById('exportPasswordInput');
+        const hasPassword = !!(passInput && passInput.value && passInput.value.trim().length > 0);
+        const reasons = [];
+
+        if (!flags.intakeOpen) reasons.push('ท่อช่วงที่ 1 (นำเข้า➔SHA-256) ถูกตัด');
+        if (!flags.chatPipeOpen && !flags.slipPipeOpen) reasons.push('ท่อช่วงที่ 2–3 (แชทและสลิป) ถูกตัดทั้งหมด');
+        if (!flags.anyAgentToGate) reasons.push('ไม่มีท่อ Agent ช่วงที่ 4 ส่งเข้าด่านตรวจ');
+        if (!flags.sealedPipeOpen) reasons.push('ท่อช่วงที่ 5 (Gatekeeper➔ส่งออกศาล) ถูกตัด');
+        if (wfState.requirePasswordGate && !hasPassword) reasons.push('เปิดโหมดบังคับ AES-256 แต่ยังไม่ตั้งรหัสผ่านในคอลัมน์ขวา');
+        if (reg.length > 0 && activeTotal === 0 && reasons.length === 0) reasons.push('ไม่มีรายการพยานหลักฐานไหลผ่านท่อที่เปิดอยู่');
+
+        const dupItems = activeSlips.filter(s => s.isDuplicate);
+        const zeroSlipItems = activeSlips.filter(s => !s.isDuplicate && (!s.amount || parseFloat(s.amount) <= 0));
+
+        return {
+          passed: reasons.length === 0,
+          reasons,
+          flags,
+          counts: {
+            totalRaw: reg.length,
+            rawChats: rawChats.length,
+            rawSlips: rawSlips.length,
+            activeChats: activeChats.length,
+            activeSlips: activeSlips.length,
+            uniqueSlips: activeSlips.filter(s => !s.isDuplicate).length,
+            dupCount: dupItems.length,
+            zeroAmountCount: zeroSlipItems.length,
+            firstIssueName: (dupItems[0] && dupItems[0].name) || (zeroSlipItems[0] && zeroSlipItems[0].name) || ''
+          }
+        };
+      }
+
+      window.wfAssertGatekeeperReady = function (actionTitle) {
+        const gk = evaluateGatekeeper();
+        if (!gk.passed) {
+          showEventToast(
+            `🔒 ด่านล็อกมาตรฐานศาล บล็อกการ${actionTitle}`,
+            `ไม่สามารถส่งออกสำนวนได้เนื่องจาก:\n• ${gk.reasons.join('\n• ')}\n(ตรวจสอบและต่อท่อได้ที่ปุ่ม [🔀 สายพานโหนด])`,
+            'error'
+          );
+          return false;
+        }
+        return true;
+      };
+
+      function getPortPosition(nodeId, portId, isOutput) {
+        const node = wfState.nodes.find(n => n.id === nodeId);
+        if (!node) return { x: 0, y: 0, type: '' };
+        const list = isOutput ? node.outPorts : node.inPorts;
+        const idx = list.findIndex(p => p.id === portId);
+        const port = list[idx] || { type: '' };
+        const baseY = node.y + 76 + Math.max(0, idx) * 26;
+        const baseX = isOutput ? (node.x + node.w) : node.x;
+        return { x: baseX, y: baseY, type: port.type };
+      }
+
+      function buildBezierPath(x1, y1, x2, y2) {
+        const dx = Math.max(58, Math.abs(x2 - x1) * 0.48);
+        return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      }
+
+      function applyTransform() {
+        const stage = document.getElementById('wfTransformStage');
+        const zoomTxt = document.getElementById('wfZoomReadout');
+        if (stage) {
+          stage.style.transform = `translate(${wfState.panX}px, ${wfState.panY}px) scale(${wfState.scale})`;
+        }
+        if (zoomTxt) {
+          zoomTxt.innerText = `${Math.round(wfState.scale * 100)}%`;
+        }
+      }
+
+      window.wfFitViewport = function () {
+        const container = document.getElementById('wfViewportContainer');
+        if (!container) return;
+        const rect = container.getBoundingClientRect();
+        if (rect.width < 20 || rect.height < 20) return;
+        const padX = 14;
+        const padY = 14;
+        const scaleX = (rect.width - padX) / STAGE_WIDTH;
+        const scaleY = (rect.height - padY) / STAGE_HEIGHT;
+        wfState.scale = Math.max(0.18, Math.min(1.05, Math.min(scaleX, scaleY)));
+        wfState.panX = Math.max(6, (rect.width - STAGE_WIDTH * wfState.scale) / 2);
+        wfState.panY = Math.max(6, (rect.height - STAGE_HEIGHT * wfState.scale) / 2);
+        applyTransform();
+      };
+
+      window.wfAdjustZoom = function (delta) {
+        wfState.scale = Math.max(0.18, Math.min(1.45, +(wfState.scale + delta).toFixed(2)));
+        applyTransform();
+      };
+
+      window.wfToggleFullscreen = function () {
+        const view = document.getElementById('viewWorkflowNodes');
+        const btn = document.getElementById('btnWfFullscreen');
+        if (!view) return;
+        const isFs = view.classList.toggle('wf-fullscreen-active');
+        if (btn) btn.innerText = isFs ? '✕ พับกลับพาแนลกลาง' : '⛶ ขยายเต็มจอ';
+        setTimeout(() => window.wfFitViewport(), 40);
+      };
+
+      function getDynamicEdgeBadge(edge, gk) {
+        const c = gk.counts;
+        if (!edge.active) return '✂️ ตัดท่อ (คลิกต่อ)';
+        switch (edge.id) {
+          case 'E1_RAW': return `📦 ${c.totalRaw} ไฟล์ • SHA-256`;
+          case 'E2_CHAT_DICUT': return `แชท ${c.rawChats} ไฟล์`;
+          case 'E2_CHAT_GEMINI': return `แชท➔Gemini (${c.rawChats})`;
+          case 'E2_SLIP_GEMINI': return `สลิป ${c.rawSlips}➔Gemini`;
+          case 'E2_SLIP_TYPHOON': return `สลิป ${c.rawSlips}➔Typhoon`;
+          case 'E3_DICUT_POI': return `A4 ${c.activeChats} หน้า`;
+          case 'E3_GEMINI_POI':
+          case 'E3_TYPHOON_POI':
+            return c.dupCount > 0 ? `สุทธิ ${c.uniqueSlips} (ซ้ำ ${c.dupCount})` : `สุทธิ ${c.uniqueSlips} ใบ`;
+          case 'E4_AG12': return `ผังเงิน (${c.uniqueSlips})`;
+          case 'E4_AG3': return `นิติภาษา (${c.activeChats})`;
+          case 'E4_AG46': return `ฟ้องศาล (${c.uniqueSlips + c.activeChats})`;
+          case 'E5_SEALED_OUT': return gk.passed ? '✓ UNLOCKED' : '🔒 BLOCKED';
+          default: return edge.label;
+        }
+      }
+
+      function getNodeLiveMetric(nodeId, gk) {
+        const c = gk.counts;
+        const f = gk.flags;
+        switch (nodeId) {
+          case 'N0_INTAKE': return `บัฟเฟอร์: ${c.totalRaw} ไฟล์`;
+          case 'N1_DETECT': return f.intakeOpen ? `แชท ${c.rawChats} • สลิป ${c.rawSlips}` : '⏸ ถูกตัดท่อต้นทาง';
+          case 'N2_DICUT': return f.dicutOpen ? `พร้อมหั่น ${c.activeChats} ไฟล์` : '⏭ BYPASS (ข้ามแชท)';
+          case 'N2_GEMINI': return (f.slipGeminiOpen || f.chatGeminiOpen) ? `AI Active (${f.slipGeminiOpen ? 'สลิป' : ''}${f.chatGeminiOpen ? '+แชท' : ''})` : '⏸ Standby';
+          case 'N2_TYPHOON': return f.slipTyphoonOpen ? `AI Active (สลิปไทย ${c.rawSlips})` : '⏸ Standby (ลากสายเข้าได้)';
+          case 'N3_POI': return `ยืนยัน ${c.uniqueSlips} ใบ • ซ้ำ ${c.dupCount}`;
+          case 'N4_AG12': return f.ag12Open ? 'ACTIVE • ดับเบิลคลิกเปิดผัง' : '⏭ BYPASS';
+          case 'N4_AG3': return f.ag3Open ? 'ACTIVE • ดับเบิลคลิกเปิดแชท' : '⏭ BYPASS (ข้ามนิติภาษา)';
+          case 'N4_AG46': return f.ag46Open ? 'ACTIVE • ดับเบิลคลิกเปิดคำฟ้อง' : '⏭ BYPASS';
+          case 'N5_GATE': return gk.passed ? '✓ ผ่านเกณฑ์ครบทุกด่าน' : `❌ ติดด่าน (${gk.reasons.length})`;
+          case 'N6_EXPORT': return gk.passed ? 'พร้อมส่งออก PDF / SFX' : '🔒 ล็อกการส่งออกชั่วคราว';
+          default: return '';
+        }
+      }
+
+      function renderNodes(gk) {
+        const layer = document.getElementById('wfNodesLayer');
+        if (!layer) return;
+        const f = gk.flags;
+
+        layer.innerHTML = wfState.nodes.map(node => {
+          let stateCls = 'wf-node-pass';
+          if (wfState.runningStage === node.stage) stateCls = 'wf-node-running';
+          else if (node.id === 'N5_GATE' || node.id === 'N6_EXPORT') {
+            stateCls = gk.passed ? 'wf-node-pass' : 'wf-node-error';
+          } else if (
+            (node.id === 'N2_DICUT' && !f.dicutOpen) ||
+            (node.id === 'N2_GEMINI' && !f.slipGeminiOpen && !f.chatGeminiOpen) ||
+            (node.id === 'N2_TYPHOON' && !f.slipTyphoonOpen) ||
+            (node.id === 'N4_AG12' && !f.ag12Open) ||
+            (node.id === 'N4_AG3' && !f.ag3Open) ||
+            (node.id === 'N4_AG46' && !f.ag46Open) ||
+            (node.id === 'N1_DETECT' && !f.intakeOpen)
+          ) {
+            stateCls = 'wf-node-bypass';
+          }
+
+          const inPortsHtml = node.inPorts.map((p, idx) => {
+            const topPx = 69 + idx * 26;
+            return `
+              <div class="absolute flex items-center gap-1.5" style="left: -7px; top: ${topPx}px;">
+                <div class="wf-port bg-sky-400 text-sky-400 pointer-events-auto"
+                  data-port-role="in" data-node-id="${node.id}" data-port-id="${p.id}" data-port-type="${p.type}"
+                  title="Input Port: ${p.label} (${p.type}) — ปล่อยเส้นที่นี่เพื่อเชื่อมท่อ"></div>
+                <span class="text-[9.5px] font-mono text-slate-300">${p.label}</span>
+              </div>
+            `;
+          }).join('');
+
+          const outPortsHtml = node.outPorts.map((p, idx) => {
+            const topPx = 69 + idx * 26;
+            return `
+              <div class="absolute flex items-center justify-end gap-1.5" style="right: -7px; top: ${topPx}px;">
+                <span class="text-[9.5px] font-mono text-sky-200">${p.label}</span>
+                <div class="wf-port bg-emerald-400 text-emerald-400 pointer-events-auto"
+                  data-port-role="out" data-node-id="${node.id}" data-port-id="${p.id}" data-port-type="${p.type}"
+                  title="Output Port: ${p.label} (${p.type}) — คลิกค้างลากเส้นไปโหนดถัดไป"></div>
+              </div>
+            `;
+          }).join('');
+
+          const portRows = Math.max(node.inPorts.length, node.outPorts.length, 1);
+          const minHeight = 76 + portRows * 26 + 26;
+          const liveMetric = getNodeLiveMetric(node.id, gk);
+
+          return `
+            <div class="wf-node-card ${stateCls} pointer-events-auto"
+              data-node-card="${node.id}"
+              data-dbl-action="${node.dblAction || ''}"
+              style="left: ${node.x}px; top: ${node.y}px; width: ${node.w}px; min-height: ${minHeight}px;">
+              <div class="px-2.5 py-1.5 border-b border-white/10 flex items-center justify-between cursor-move rounded-t-[10px]"
+                data-node-drag-handle="${node.id}"
+                style="background: linear-gradient(90deg, ${node.accent}22, rgba(15,23,42,0.85));">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-xs">${node.icon}</span>
+                  <span class="text-[11px] font-bold text-white truncate">${node.title}</span>
+                </div>
+                <span class="text-[9px] font-mono px-1 rounded bg-black/40 text-slate-300">S${node.stage}</span>
+              </div>
+              <div class="px-2.5 pt-1.5 pb-1 text-[9.5px] text-slate-400 leading-tight truncate" title="${node.extract}">
+                ${node.extract}
+              </div>
+              <div style="height: ${portRows * 26}px;"></div>
+              ${inPortsHtml}
+              ${outPortsHtml}
+              <div class="px-2.5 py-1 border-t border-white/5 bg-black/35 rounded-b-[10px] text-[9.5px] font-mono text-emerald-300 truncate">
+                ${liveMetric}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderEdges(gk) {
+        const svg = document.getElementById('wfEdgesSvg');
+        if (!svg) return;
+        const c = gk.counts;
+
+        const pathsHtml = wfState.edges.map(edge => {
+          const p1 = getPortPosition(edge.fromNode, edge.fromPort, true);
+          const p2 = getPortPosition(edge.toNode, edge.toPort, false);
+          const d = buildBezierPath(p1.x, p1.y, p2.x, p2.y);
+          const mx = (p1.x + p2.x) / 2;
+          const my = (p1.y + p2.y) / 2;
+
+          let stroke = '#38bdf8';
+          let pillBorder = 'rgba(56,189,248,0.55)';
+          let pillText = '#e0f2fe';
+
+          if (!edge.active) {
+            stroke = 'rgba(100,116,139,0.34)';
+            pillBorder = 'rgba(100,116,139,0.45)';
+            pillText = '#94a3b8';
+          } else if (edge.id === 'E5_SEALED_OUT' && !gk.passed) {
+            stroke = '#f43f5e';
+            pillBorder = 'rgba(244,63,94,0.85)';
+            pillText = '#fecdd3';
+          } else if ((edge.id === 'E3_GEMINI_POI' || edge.id === 'E3_TYPHOON_POI') && (c.dupCount > 0 || c.zeroAmountCount > 0)) {
+            stroke = '#fbbf24';
+            pillBorder = 'rgba(251,191,36,0.75)';
+            pillText = '#fef3c7';
+          } else if (edge.fromNode === 'N2_TYPHOON' || edge.toNode === 'N2_TYPHOON') {
+            stroke = '#fbbf24';
+          } else if (edge.stage >= 4) {
+            stroke = '#34d399';
+          }
+
+          const badgeText = getDynamicEdgeBadge(edge, gk);
+          const pillW = Math.max(88, badgeText.length * 6.2 + 18);
+
+          return `
+            <g class="cursor-pointer" data-edge-toggle="${edge.id}">
+              <path d="${d}" fill="none" stroke="transparent" stroke-width="16"></path>
+              <path d="${d}" fill="none" stroke="${stroke}" stroke-width="${edge.active ? 2.4 : 1.5}"
+                ${edge.active ? '' : 'stroke-dasharray="4 5"'} opacity="${edge.active ? 0.45 : 0.65}"></path>
+              ${edge.active ? `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="2.4" class="wf-edge-flow"></path>` : ''}
+              <g transform="translate(${mx - pillW / 2}, ${my - 10})">
+                <rect width="${pillW}" height="20" rx="10" fill="rgba(7,12,24,0.92)" stroke="${pillBorder}" stroke-width="1"></rect>
+                <text x="${pillW / 2}" y="13.5" text-anchor="middle" fill="${pillText}" font-size="9.5" font-family="JetBrains Mono, Sarabun, sans-serif">${badgeText}</text>
+              </g>
+            </g>
+          `;
+        }).join('');
+
+        let tempWireHtml = '';
+        if (wfState.dragWire) {
+          const dw = wfState.dragWire;
+          const d = buildBezierPath(dw.x1, dw.y1, dw.x2, dw.y2);
+          tempWireHtml = `<path d="${d}" fill="none" stroke="${dw.valid ? '#38bdf8' : '#f43f5e'}" stroke-width="2.6" stroke-dasharray="6 4"></path>`;
+        }
+
+        svg.innerHTML = pathsHtml + tempWireHtml;
+      }
+
+      function syncExternalUiControls(gk) {
+        const f = gk.flags;
+        const c = gk.counts;
+
+        // 1. Sync global OCR select dropdown when AI wire changes
+        const ocrSelect = document.getElementById('ocrModelSelect');
+        if (ocrSelect) {
+          if (f.slipTyphoonOpen && !f.slipGeminiOpen) ocrSelect.value = 'typhoon';
+          else if (f.slipGeminiOpen) ocrSelect.value = 'gemini';
+        }
+
+        // 2. Sync top ribbon mini pill
+        const miniPill = document.getElementById('workflowMiniTelemetryPill');
+        if (miniPill) {
+          if (!gk.passed) {
+            miniPill.className = 'wf-mini-pill wf-mini-pill-err';
+            miniPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping"></span><span>GATE LOCKED: ${gk.reasons[0]}</span>`;
+          } else {
+            const modeTag = !f.chatPipeOpen ? 'โหมดสลิปล้วน (Bypass แชท)' : `สลิป➔${f.slipEngine.toUpperCase()} • แชท ON`;
+            miniPill.className = 'wf-mini-pill wf-mini-pill-ok';
+            miniPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>LIVE PIPE: ${modeTag}</span>`;
+          }
+        }
+
+        // 3. Sync bottom workflow inspector bar
+        const pipeSum = document.getElementById('wfLivePipeSummary');
+        const bottleEl = document.getElementById('wfBottleneckAlert');
+        const gkBadge = document.getElementById('wfGatekeeperBadge');
+
+        if (pipeSum) {
+          const activeAgentsCount = (f.ag12Open ? 2 : 0) + (f.ag3Open ? 1 : 0) + (f.ag46Open ? 3 : 0);
+          pipeSum.innerText = `● ท่อเปิดจริง: แชท [${f.chatPipeOpen ? 'ON' : 'BYPASSED'}] • สลิป [${f.slipEngine.toUpperCase()}] • เอเจนต์ทำงาน ${activeAgentsCount}/6`;
+        }
+        if (bottleEl) {
+          if (!gk.passed) {
+            bottleEl.style.color = '#fda4af';
+            bottleEl.innerText = `🚨 ด่านสกัดกั้นทำงาน: ${gk.reasons.join(' | ')}`;
+          } else if (c.dupCount > 0 || c.zeroAmountCount > 0) {
+            bottleEl.style.color = '#fde68a';
+            bottleEl.innerText = `⚠️ จุดเตือนสายพาน: สลิปซ้ำ ${c.dupCount} ใบ • อ่านยอดไม่ได้ ${c.zeroAmountCount} ใบ (${c.firstIssueName || 'ตรวจสอบในตาราง'})`;
+          } else {
+            bottleEl.style.color = '#94a3b8';
+            bottleEl.innerText = '✓ ไม่พบคอขวด (คลิกป้ายกลางเส้นเพื่อ ✂️ ตัด/ต่อท่อ หรือลากจุด ● ขวาไปซ้ายเพื่อสลับสาย)';
+          }
+        }
+        if (gkBadge) {
+          if (gk.passed) {
+            gkBadge.style.background = 'rgba(16,185,129,0.18)';
+            gkBadge.style.borderColor = 'rgba(52,211,153,0.45)';
+            gkBadge.style.color = '#6ee7b7';
+            gkBadge.innerText = '🛡️ GATEKEEPER: UNLOCKED (พร้อมส่งศาล)';
+          } else {
+            gkBadge.style.background = 'rgba(244,63,94,0.22)';
+            gkBadge.style.borderColor = 'rgba(244,63,94,0.65)';
+            gkBadge.style.color = '#fda4af';
+            gkBadge.innerText = '🔒 GATEKEEPER: BLOCKED';
+          }
+        }
+
+        // 4. Sync Column 3 Task 9 Gatekeeper Strip & Export Buttons
+        const t9Strip = document.getElementById('task9WorkflowGateStrip');
+        const t9Label = document.getElementById('task9WorkflowGateLabel');
+        const b1 = document.getElementById('btnTask9Derivative');
+        const b2 = document.getElementById('btnTask9MasterPdf');
+        const b3 = document.getElementById('btnTask9Sfx');
+
+        if (t9Strip && t9Label) {
+          if (gk.passed) {
+            t9Strip.style.background = 'rgba(6,78,59,0.35)';
+            t9Strip.style.borderColor = 'rgba(16,185,129,0.4)';
+            t9Strip.style.color = '#6ee7b7';
+            t9Label.innerText = 'UNLOCKED ✓';
+          } else {
+            t9Strip.style.background = 'rgba(136,19,55,0.5)';
+            t9Strip.style.borderColor = 'rgba(244,63,94,0.65)';
+            t9Strip.style.color = '#fda4af';
+            t9Label.innerText = '🔒 LOCKED';
+          }
+        }
+        [b1, b2, b3].forEach(btn => {
+          if (!btn) return;
+          btn.style.opacity = gk.passed ? '1' : '0.45';
+        });
+
+        // 5. Broadcast active workflow routing to 6-Agent Cockpit via FORENSIC_EVENT_TUNNEL_V1
+        try {
+          const payload = {
+            type: 'WORKFLOW_PIPE_UPDATED',
+            timestamp: Date.now(),
+            chatPipeOpen: f.chatPipeOpen,
+            slipEngine: f.slipEngine,
+            agents: { ag12: f.ag12Open, ag3: f.ag3Open, ag46: f.ag46Open },
+            gatePassed: gk.passed
+          };
+          localStorage.setItem('WORKFLOW_ACTIVE_PIPES', JSON.stringify(payload));
+          if (typeof BroadcastChannel !== 'undefined') {
+            const bc = new BroadcastChannel('FORENSIC_EVENT_TUNNEL_V1');
+            bc.postMessage(payload);
+            bc.close();
+          }
+        } catch (e) { }
+      }
+
+      window.wfRenderAll = function () {
+        const gk = evaluateGatekeeper();
+        renderNodes(gk);
+        renderEdges(gk);
+        syncExternalUiControls(gk);
+      };
+
+      window.wfSyncLiveMetrics = function () {
+        window.wfRenderAll();
+      };
+
+      window.wfOnTabActivated = function () {
+        setTimeout(() => {
+          window.wfFitViewport();
+          window.wfRenderAll();
+        }, 30);
+      };
+
+      function notifyAndReconcile(title, msg, level) {
+        reconcileAndRenderTask0();
+        window.wfRenderAll();
+        if (title) showEventToast(title, msg, level || 'info');
+      }
+
+      // Preset 1: Slip-Only Case (Bypass Dicut_Chat & Agent 3)
+      window.wfPresetSlipOnly = function () {
+        wfState.edges.forEach(e => {
+          if (e.id === 'E2_CHAT_DICUT' || e.id === 'E2_CHAT_GEMINI' || e.id === 'E3_DICUT_POI' || e.id === 'E4_AG3' || e.id === 'E5_AG3_GATE') {
+            e.active = false;
+          } else if (e.id === 'E1_RAW' || e.id === 'E2_SLIP_GEMINI' || e.id === 'E3_GEMINI_POI' || e.id === 'E4_AG12' || e.id === 'E4_AG46' || e.id === 'E5_AG12_GATE' || e.id === 'E5_AG46_GATE' || e.id === 'E5_SEALED_OUT') {
+            e.active = true;
+          }
+        });
+        notifyAndReconcile(
+          '🧾 เปิดโหมดสลิปล้วน (Bypass สายแชท)',
+          'ตัดท่อ Dicut_Chat และ Agent 3 เรียบร้อย • ระบบข้ามการหั่นแชทและส่งเฉพาะสลิปเข้าคำนวณผังเงินทันที',
+          'success'
+        );
+      };
+
+      // Preset 2: Dual-Brain Split AI (Slip -> Typhoon 2, Chat -> Gemini 2.5 Flash)
+      window.wfPresetSplitAiBrains = function () {
+        wfState.edges.forEach(e => {
+          if (e.id === 'E2_SLIP_TYPHOON' || e.id === 'E3_TYPHOON_POI' || e.id === 'E2_CHAT_GEMINI' || e.id === 'E3_GEMINI_POI' || e.id === 'E2_CHAT_DICUT' || e.id === 'E3_DICUT_POI' || e.id === 'E1_RAW' || e.stage >= 4) {
+            e.active = true;
+          } else if (e.id === 'E2_SLIP_GEMINI') {
+            e.active = false;
+          }
+        });
+        notifyAndReconcile(
+          '🧠 แยกสมอง AI ตามสายเอกสารสำเร็จ',
+          '• ท่อสลิปธนาคาร ➔ Typhoon 2 Thai OCR\n• ท่อภาพแชทยาว ➔ Dicut_Chat + Gemini 2.5 Flash',
+          'success'
+        );
+      };
+
+      // Preset 3: Toggle Mandatory AES-256 Gatekeeper Switch
+      window.wfToggleRequirePasswordGate = function () {
+        wfState.requirePasswordGate = !wfState.requirePasswordGate;
+        const btn = document.getElementById('btnWfRequireAesToggle');
+        if (btn) {
+          btn.innerText = wfState.requirePasswordGate ? '🔒 บังคับรหัส AES-256: ON' : '🔒 บังคับรหัส AES-256: OFF';
+          btn.style.background = wfState.requirePasswordGate ? 'rgba(136,19,55,0.75)' : 'rgba(15,23,42,0.92)';
+          btn.style.borderColor = wfState.requirePasswordGate ? 'rgba(244,63,94,0.75)' : 'rgba(255,255,255,0.16)';
+          btn.style.color = wfState.requirePasswordGate ? '#fecdd3' : '#e2e8f0';
+        }
+        const gk = evaluateGatekeeper();
+        window.wfRenderAll();
+        showEventToast(
+          wfState.requirePasswordGate ? '🛡️ เปิดโหมดบังคับรหัส AES-256' : 'ปลดโหมดบังคับรหัส AES-256',
+          gk.passed
+            ? 'ตรวจพบรหัสผ่านเรียบร้อย ด่านส่งออกศาลพร้อมทำงาน (UNLOCKED)'
+            : 'ยังไม่ได้ตั้งรหัสผ่านในช่องคอลัมน์ขวา — ระบบล็อกปุ่ม PDF/SFX ชั่วคราวจนกว่าจะพิมพ์รหัสผ่าน!',
+          gk.passed ? 'success' : 'warning'
+        );
+      };
+
+      // Reset Default 5 Stages
+      window.wfResetDefaultPipes = function () {
+        wfState.nodes = JSON.parse(JSON.stringify(DEFAULT_NODES));
+        wfState.edges = buildDefaultEdges();
+        wfState.requirePasswordGate = false;
+        const btn = document.getElementById('btnWfRequireAesToggle');
+        if (btn) {
+          btn.innerText = '🔒 บังคับรหัส AES-256: OFF';
+          btn.style.background = 'rgba(15,23,42,0.92)';
+          btn.style.borderColor = 'rgba(255,255,255,0.16)';
+          btn.style.color = '#e2e8f0';
+        }
+        window.wfFitViewport();
+        notifyAndReconcile('↺ คืนค่าสายพานมาตรฐาน 5 ช่วง', 'ต่อท่อครบทุกโหนดสู่สถานะเริ่มต้นเรียบร้อย', 'info');
+      };
+
+      // Live Sequential Stage Execution Runner
+      window.wfRunLivePipeline = async function () {
+        for (let s = 1; s <= 5; s++) {
+          wfState.runningStage = s;
+          window.wfRenderAll();
+          await new Promise(r => setTimeout(r, 260));
+        }
+        wfState.runningStage = 0;
+        reconcileAndRenderTask0();
+        const gk = evaluateGatekeeper();
+        window.wfRenderAll();
+        showEventToast(
+          gk.passed ? '⚡ รันสายพาน 5 ช่วงสำเร็จ!' : '⚠️ สายพานหยุดที่ด่าน Gatekeeper (Stage 5)',
+          gk.passed
+            ? `ไหลผ่านท่อจริง: แชท ${gk.counts.activeChats} หน้า • สลิปสุทธิ ${gk.counts.uniqueSlips} ใบ • พร้อมส่งออกศาล`
+            : `ติดเงื่อนไขด่านล็อก:\n• ${gk.reasons.join('\n• ')}`,
+          gk.passed ? 'success' : 'warning'
+        );
+      };
+
+      // Pointer Interactions (Cut/Reconnect Wire, Port-to-Port Bezier Drag, Node Drag, Pan & Wheel Zoom)
+      function bindCanvasEvents() {
+        const container = document.getElementById('wfViewportContainer');
+        if (!container) return;
+
+        function clientToStage(clientX, clientY) {
+          const rect = container.getBoundingClientRect();
+          return {
+            x: (clientX - rect.left - wfState.panX) / wfState.scale,
+            y: (clientY - rect.top - wfState.panY) / wfState.scale
+          };
+        }
+
+        container.addEventListener('pointerdown', (ev) => {
+          // 1. Port drag start (Output port -> new wire)
+          const portEl = ev.target.closest('[data-port-role="out"]');
+          if (portEl) {
+            ev.stopPropagation();
+            const nodeId = portEl.getAttribute('data-node-id');
+            const portId = portEl.getAttribute('data-port-id');
+            const portType = portEl.getAttribute('data-port-type');
+            const pos = getPortPosition(nodeId, portId, true);
+            wfState.dragWire = { fromNode: nodeId, fromPort: portId, portType, x1: pos.x, y1: pos.y, x2: pos.x, y2: pos.y, valid: true };
+            window.wfRenderAll();
+            return;
+          }
+
+          // 2. Click wire / pill to toggle Cut / Reconnect
+          const edgeEl = ev.target.closest('[data-edge-toggle]');
+          if (edgeEl) {
+            ev.stopPropagation();
+            const edgeId = edgeEl.getAttribute('data-edge-toggle');
+            const edge = wfState.edges.find(e => e.id === edgeId);
+            if (edge) {
+              edge.active = !edge.active;
+              // Auto-open downstream OCR->POI bridge if user activates Typhoon or Gemini wire
+              if (edge.active && edge.toNode === 'N2_TYPHOON') {
+                const br = wfState.edges.find(x => x.id === 'E3_TYPHOON_POI');
+                if (br) br.active = true;
+              }
+              if (edge.active && edge.toNode === 'N2_GEMINI') {
+                const br = wfState.edges.find(x => x.id === 'E3_GEMINI_POI');
+                if (br) br.active = true;
+              }
+              notifyAndReconcile(
+                edge.active ? `🔗 ต่อท่อ [${edge.label}] สำเร็จ` : `✂️ ตัดท่อ [${edge.label}] เรียบร้อย`,
+                edge.active ? 'ระบบคำนวณยอดและเปิดเส้นทางข้อมูลใหม่ทันที' : 'ระบบข้ามขั้นตอนของสายนี้และอัปเดตตัวเลขสุทธิแบบ Real-time',
+                edge.active ? 'success' : 'info'
+              );
+            }
+            return;
+          }
+
+          // 3. Node header drag start
+          const handleEl = ev.target.closest('[data-node-drag-handle]');
+          if (handleEl) {
+            ev.stopPropagation();
+            const nodeId = handleEl.getAttribute('data-node-drag-handle');
+            const node = wfState.nodes.find(n => n.id === nodeId);
+            if (node) {
+              const pt = clientToStage(ev.clientX, ev.clientY);
+              wfState.dragNode = { node, offsetX: pt.x - node.x, offsetY: pt.y - node.y };
+            }
+            return;
+          }
+
+          // 4. Background pan start
+          if (!ev.target.closest('[data-node-card]')) {
+            wfState.dragPan = { startX: ev.clientX - wfState.panX, startY: ev.clientY - wfState.panY };
+          }
+        });
+
+        window.addEventListener('pointermove', (ev) => {
+          if (wfState.dragWire) {
+            const pt = clientToStage(ev.clientX, ev.clientY);
+            wfState.dragWire.x2 = pt.x;
+            wfState.dragWire.y2 = pt.y;
+            const hoverIn = ev.target && ev.target.closest ? ev.target.closest('[data-port-role="in"]') : null;
+            wfState.dragWire.valid = !hoverIn || hoverIn.getAttribute('data-port-type') === wfState.dragWire.portType;
+            renderEdges(evaluateGatekeeper());
+            return;
+          }
+          if (wfState.dragNode) {
+            const pt = clientToStage(ev.clientX, ev.clientY);
+            wfState.dragNode.node.x = Math.max(0, Math.min(STAGE_WIDTH - wfState.dragNode.node.w, Math.round(pt.x - wfState.dragNode.offsetX)));
+            wfState.dragNode.node.y = Math.max(0, Math.min(STAGE_HEIGHT - 110, Math.round(pt.y - wfState.dragNode.offsetY)));
+            window.wfRenderAll();
+            return;
+          }
+          if (wfState.dragPan) {
+            wfState.panX = ev.clientX - wfState.dragPan.startX;
+            wfState.panY = ev.clientY - wfState.dragPan.startY;
+            applyTransform();
+          }
+        });
+
+        window.addEventListener('pointerup', (ev) => {
+          if (wfState.dragWire) {
+            const dw = wfState.dragWire;
+            wfState.dragWire = null;
+            const targetPort = ev.target && ev.target.closest ? ev.target.closest('[data-port-role="in"]') : null;
+            if (targetPort) {
+              const toNode = targetPort.getAttribute('data-node-id');
+              const toPort = targetPort.getAttribute('data-port-id');
+              const inType = targetPort.getAttribute('data-port-type');
+              if (inType !== dw.portType) {
+                window.wfRenderAll();
+                showEventToast('ชนิดข้อมูลของพอร์ตไม่ตรงกัน', `ไม่สามารถต่อ ${dw.portType} เข้ากับ ${inType} ได้ (ป้องกันข้อมูลผิดช่วงสายพาน)`, 'error');
+                return;
+              }
+              let existing = wfState.edges.find(e => e.fromNode === dw.fromNode && e.fromPort === dw.fromPort && e.toNode === toNode && e.toPort === toPort);
+              if (!existing) {
+                const toNodeObj = wfState.nodes.find(n => n.id === toNode);
+                existing = {
+                  id: `E_CUSTOM_${Date.now()}`,
+                  stage: toNodeObj ? toNodeObj.stage : 2,
+                  fromNode: dw.fromNode,
+                  fromPort: dw.fromPort,
+                  toNode,
+                  toPort,
+                  active: true,
+                  label: `${dw.fromPort.replace('out_', '')}➔${toNode.replace('N2_', '').replace('N4_', '')}`
+                };
+                wfState.edges.push(existing);
+              } else {
+                existing.active = true;
+              }
+
+              // Smart exclusive AI routing when moving slip wire between Gemini & Typhoon
+              if (dw.fromNode === 'N1_DETECT' && dw.fromPort === 'out_slip') {
+                if (toNode === 'N2_TYPHOON') {
+                  const gem = wfState.edges.find(e => e.id === 'E2_SLIP_GEMINI');
+                  if (gem) gem.active = false;
+                  const typOut = wfState.edges.find(e => e.id === 'E3_TYPHOON_POI');
+                  if (typOut) typOut.active = true;
+                } else if (toNode === 'N2_GEMINI') {
+                  const typ = wfState.edges.find(e => e.id === 'E2_SLIP_TYPHOON');
+                  if (typ) typ.active = false;
+                  const gemOut = wfState.edges.find(e => e.id === 'E3_GEMINI_POI');
+                  if (gemOut) gemOut.active = true;
+                }
+              }
+
+              notifyAndReconcile('🔗 เชื่อมต่อสายพานสำเร็จ', `เปิดท่อข้อมูล ${dw.fromNode} ➔ ${toNode} เรียบร้อย`, 'success');
+              return;
+            }
+            window.wfRenderAll();
+          }
+          wfState.dragNode = null;
+          wfState.dragPan = null;
+        });
+
+        container.addEventListener('dblclick', (ev) => {
+          const card = ev.target.closest('[data-node-card]');
+          if (!card) return;
+          const action = card.getAttribute('data-dbl-action');
+          if (action === 'ledger') openLedgerModal();
+          else if (action === 'sfx') openSfxModal();
+          else if (action === 'agent2' || action === 'agent3' || action === 'agent4') {
+            openTimelineModal();
+          }
+        });
+
+        container.addEventListener('wheel', (ev) => {
+          ev.preventDefault();
+          const delta = ev.deltaY < 0 ? 0.07 : -0.07;
+          window.wfAdjustZoom(delta);
+        }, { passive: false });
+
+        window.addEventListener('resize', () => {
+          if (AppState.activeTab === 'workflow') {
+            window.wfFitViewport();
+          }
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        bindCanvasEvents();
+        window.wfRenderAll();
+      });
+    })();
 
     // Auto-sync real production pipeline data from MASTER_PIPELINE_OUTPUT.json
     async function loadMasterPipelineOutput() {
