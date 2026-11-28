@@ -35,53 +35,60 @@
       padding-bottom: 80px;
     }
 
-    /* Master Crown Header */
-    .crown-header {
+    /* Master Crown Header & Sticky Shell (Tier 1 & Tier 2) */
+    .master-sticky-shell {
       background: linear-gradient(135deg, #090e1c 0%, #151d33 50%, #1a1505 100%);
       border-bottom: 2px solid var(--gold-dark);
-      padding: 20px 32px;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 1000;
       box-shadow: 0 6px 25px rgba(0,0,0,0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     .crown-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px;
+      padding: 14px 28px 10px;
     }
     .crown-title-group {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      flex: 1;
+      min-width: 260px;
     }
     .crown-icon {
-      font-size: 32px;
+      font-size: 28px;
       background: rgba(234, 179, 8, 0.15);
       border: 1px solid var(--gold);
-      padding: 6px 12px;
-      border-radius: 10px;
+      padding: 4px 10px;
+      border-radius: 8px;
       box-shadow: 0 0 15px rgba(234, 179, 8, 0.3);
+      flex-shrink: 0;
     }
     .crown-title {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
       color: #fff;
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
     .crown-sub {
-      font-size: 14px;
+      font-size: 13px;
       color: #cbd5e1;
-      margin-top: 3px;
+      margin-top: 2px;
+      line-height: 1.35;
     }
     .badge-gold {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
-      padding: 4px 12px;
+      padding: 3px 10px;
       background: rgba(234, 179, 8, 0.15);
       color: var(--gold);
       border: 1px solid var(--gold);
@@ -89,71 +96,198 @@
       font-weight: 700;
       letter-spacing: 0.5px;
     }
+    .badge-blue {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 3px 10px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+      border-radius: 6px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
 
-    /* Supreme Command Nav */
+    /* Supreme Command Nav (Tier 1.2: 7 Agent Buttons) */
     .agent-nav-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin-top: 16px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      padding: 0 28px 10px;
+      width: 100%;
+      box-sizing: border-box;
     }
     .agent-card-nav {
       background: rgba(16, 26, 48, 0.6);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px 14px;
+      padding: 8px 6px;
       text-decoration: none;
       color: #cbd5e1;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       gap: 2px;
+      cursor: pointer;
       transition: all 0.2s;
+      min-width: 0;
     }
     .agent-card-nav:hover {
       background: rgba(56, 189, 248, 0.15);
       border-color: var(--primary);
       color: #fff;
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
     .agent-card-nav.boss-active {
-      background: linear-gradient(135deg, rgba(234, 179, 8, 0.2) 0%, rgba(202, 138, 4, 0.3) 100%);
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.25) 0%, rgba(202, 138, 4, 0.35) 100%);
       border-color: var(--gold);
       color: var(--gold);
-      box-shadow: 0 0 12px rgba(234, 179, 8, 0.2);
+      box-shadow: 0 0 12px rgba(234, 179, 8, 0.25);
     }
-    .ac-title { font-weight: 700; font-size: 13.5px; }
-    .ac-desc { font-size: 11px; color: var(--text-muted); }
+    .ac-title { font-weight: 700; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .ac-desc { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+    /* Tier 2: Sticky Bar (Contextual Sub-tabs or KPI Row) */
+    .tier2-sticky-bar {
+      padding: 0 28px 12px;
+      width: 100%;
+      box-sizing: border-box;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 8px;
+    }
+    .contextual-tab-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .contextual-tab-row::-webkit-scrollbar { display: none; }
+    .ctx-tab-btn {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #334155;
+      color: #94a3b8;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .ctx-tab-btn:hover {
+      background: rgba(56, 189, 248, 0.15);
+      color: #e2e8f0;
+      border-color: #38bdf8;
+    }
+    .ctx-tab-btn.active {
+      background: #0284c7;
+      color: #fff;
+      border-color: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+    }
+
+    /* KPI Highlights (Tier 2 for Agent 6) */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 1400px;
+      box-sizing: border-box;
+    }
+    .kpi-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+    .kpi-box.kpi-gold {
+      border-left: 4px solid var(--gold);
+      border-color: rgba(234, 179, 8, 0.35);
+      background: rgba(234, 179, 8, 0.04);
+    }
+    .kpi-box.kpi-blue {
+      border-left: 4px solid var(--primary);
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.04);
+    }
+    .kpi-box.kpi-green {
+      border-left: 4px solid var(--success);
+      border-color: rgba(34, 197, 94, 0.35);
+      background: rgba(34, 197, 94, 0.04);
+    }
+    .kpi-box.kpi-red {
+      border-left: 4px solid var(--danger);
+      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.04);
+    }
+    .kpi-val { font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .kpi-lbl { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
 
     /* Container */
     .container {
       max-width: 1560px;
-      margin: 28px auto;
-      padding: 0 32px;
+      margin: 20px auto;
+      padding: 0 28px;
+      box-sizing: border-box;
     }
 
-    /* Tab Controls */
+    /* Tab Controls (Tier 3 Centered Across All Screens) */
     .boss-tabs {
       display: flex;
-      gap: 12px;
-      margin-bottom: 24px;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 0 auto 20px auto;
+      width: 100%;
+      max-width: 1250px;
+      text-align: center;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-      overflow-x: auto;
+      padding-bottom: 12px;
+      flex-wrap: wrap;
     }
     .btab-btn {
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 10px 20px;
+      padding: 8px 16px;
       border-radius: 8px;
-      font-size: 14.5px;
-      font-weight: 600;
       cursor: pointer;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
-      white-space: nowrap;
+      justify-content: center;
+      text-align: center;
       transition: all 0.2s;
+      min-width: 170px;
+    }
+    .btab-btn .btab-main {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .btab-btn .btab-sub {
+      font-size: 11px;
+      opacity: 0.8;
+      margin-top: 2px;
+      line-height: 1.2;
     }
     .btab-btn:hover { border-color: var(--gold); color: #fff; }
     .btab-btn.active {
@@ -162,12 +296,45 @@
       color: var(--gold);
       box-shadow: 0 0 15px rgba(234, 179, 8, 0.2);
     }
+    #btnTabTask4 {
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 42, 0.75) 100%);
+    }
+    #btnTabTask4 .btab-main {
+      color: #34d399;
+    }
+    #btnTabTask4:hover {
+      border-color: #10b981;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+    }
+    #btnTabTask4.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(5, 150, 105, 0.35) 100%) !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.4) !important;
+    }
+    #btnTabTask4.active .btab-main {
+      color: #fff !important;
+    }
 
-    /* KPI Highlights */
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
+    /* Responsive Frame Viewport */
+    .spa-viewport-frame {
+      width: 100%;
+      height: calc(100vh - 190px);
+      border: none;
+      border-radius: 10px;
+      background: #020617;
+      display: block;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    /* Table Responsive Wrapper */
+    .table-responsive-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
       margin-bottom: 28px;
     }
     .kpi-box {
@@ -361,114 +528,221 @@
       box-shadow: 0 0 15px rgba(234, 179, 8, 0.5);
       transform: translateY(-1px);
     }
+    .btn-dashboard {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 4px 15px rgba(2, 132, 199, 0.35);
+      white-space: nowrap;
+    }
+    .btn-dashboard:hover {
+      background: linear-gradient(135deg, #0369a1 0%, #1d4ed8 100%);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.65);
+      transform: translateY(-1px);
+    }
 
-    @media (max-width: 900px) {
+    /* RESPONSIVE DESIGN BREAKPOINTS */
+    @media (max-width: 1279px) {
+      .crown-title { font-size: 18px; }
+      .crown-sub { font-size: 12px; }
+      .kpi-row { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    }
+
+    @media (max-width: 991px) {
+      .crown-meta { padding: 12px 18px 8px; }
+      .agent-nav-grid {
+        display: flex;
+        overflow-x: auto;
+        padding: 0 18px 10px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .agent-nav-grid::-webkit-scrollbar { display: none; }
+      .agent-card-nav {
+        flex: 0 0 145px;
+        scroll-snap-align: start;
+      }
+      .tier2-sticky-bar { padding: 0 18px 8px; }
+      .container { padding: 0 18px; margin: 14px auto; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .boss-tabs { grid-template-columns: repeat(2, 1fr); gap: 6px; }
       .sim-steps { grid-template-columns: 1fr; }
       .flip-comparison { grid-template-columns: 1fr; }
+      .wave-grid { grid-template-columns: 1fr; }
+      .spa-viewport-frame { height: calc(100vh - 220px); }
+    }
+
+    @media (max-width: 767px) {
+      .crown-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 10px 14px 6px;
+      }
+      .crown-title-group { width: 100%; min-width: 0; }
+      .crown-title { font-size: 16px; }
+      .crown-icon { font-size: 22px; padding: 2px 6px; }
+      .crown-sub { font-size: 11.5px; }
+      .agent-nav-grid { padding: 0 14px 8px; }
+      .agent-card-nav { flex: 0 0 120px; padding: 6px 6px; }
+      .ac-title { font-size: 11px; }
+      .ac-desc { display: none; }
+      .tier2-sticky-bar { padding: 0 14px 6px; }
+      .kpi-row { grid-template-columns: 1fr; gap: 6px; }
+      .kpi-box { padding: 8px 10px; }
+      .kpi-val { font-size: 18px; }
+      .kpi-lbl { font-size: 11px; }
+      .boss-tabs {
+        display: flex;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+        gap: 6px;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+      }
+      .boss-tabs::-webkit-scrollbar { display: none; }
+      .btab-btn { flex: 0 0 auto; padding: 6px 12px; }
+      .btab-btn .btab-main { font-size: 12px; }
+      .btab-btn .btab-sub { display: none; }
+      .container { padding: 0 12px; margin: 10px auto; }
+      .dialogue-bubble { font-size: 13px; padding: 10px 12px; }
+      .exhibit-table th, .exhibit-table td { padding: 8px 6px; font-size: 12px; }
+      .spa-viewport-frame { height: calc(100vh - 230px); }
     }
   </style>
 </head>
 <body>
 
-  <!-- Crown Header -->
-  <header class="crown-header">
+  <!-- Master Crown Header (Sticky Tier 1 & Tier 2) -->
+  <header class="crown-header master-sticky-shell">
+    <!-- ชั้นที่ ๑: แถวย่อยที่ 1 Dynamic Crown Meta -->
     <div class="crown-meta">
       <div class="crown-title-group">
-        <div class="crown-icon">👑</div>
+        <div class="crown-icon" id="dynamicCrownIcon">👑</div>
         <div>
           <div class="crown-title">
-            <span>Agent 6: President of the Supreme Court</span>
-            <span class="badge-gold">จอมทัพประธานศาลฎีกา</span>
+            <span id="dynamicCrownTitleText">Agent 6: President of the Supreme Court</span>
+            <span class="badge-gold" id="dynamicCrownBadge">จอมทัพประธานศาลฎีกา</span>
           </div>
-          <div class="crown-sub">
+          <div class="crown-sub" id="dynamicCrownSub">
             ศูนย์บัญชาการสูงสุดคุม ๕ เอเจนต์ • ๕ ฟีเจอร์ Game-Changer • The Ultimate Blueprint & Genesis Prompt
           </div>
         </div>
       </div>
-      <div>
-        <a href="AGENT6_ULTIMATE_BLUEPRINT_AND_GENESIS.md" target="_blank" class="btn-gold">
+      <div id="dynamicCrownActionContainer" style="display: flex; align-items: center; gap: 10px;">
+        <a id="dynamicCrownAction" href="AGENT6_ULTIMATE_BLUEPRINT_AND_GENESIS.md" target="_blank" class="btn-gold">
           📜 เปิดอ่าน The Ultimate Blueprint (.md)
         </a>
+        <button id="dashboardReturnBtn" onclick="returnToDashboard()" class="btn-dashboard">
+          📊 DASHBOARD
+        </button>
       </div>
     </div>
 
-    <!-- Agent Nav Grid -->
-    <div class="agent-nav-grid" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
-      <a href="MASTER_SSOT_STITCH_VIEWER.html" class="agent-card-nav" target="_blank" data-target="MASTER_SSOT_STITCH_VIEWER.html">
+    <!-- ชั้นที่ ๑: แถวย่อยที่ 2 Agent Nav Grid (7 ปุ่มเรียงแถวเดียว) -->
+    <div class="agent-nav-grid">
+      <div class="agent-card-nav" data-agent="ssot" onclick="switchAgentView('ssot')">
         <span class="ac-title">🏛️ [1] SSOT Stream</span>
         <span class="ac-desc">แชท 577 ภาพ สู่แกนเวลาเดียว</span>
-      </a>
-      <a href="TARGET_FOCUS_SELECTOR.html" class="agent-card-nav" target="_blank" data-target="TARGET_FOCUS_SELECTOR.html">
-        <span class="ac-title">🎯 [2] Target Focus (หลัก)</span>
-        <span class="ac-desc">คลังสารบบ 59 รายชื่อบุคคล</span>
-      </a>
-      <a href="BENEFICIARY_NETWORK_DASHBOARD.html?targets=jinnipha%2Cpreeyachat%2C" class="agent-card-nav" target="_blank" data-target="BENEFICIARY_NETWORK_DASHBOARD.html">
-        <span class="ac-title">🕸️ [2.1] Money Network</span>
+      </div>
+      <div class="agent-card-nav" data-agent="agent1" onclick="switchAgentView('agent1')">
+        <span class="ac-title">🎯 Agent 1: คลังบุคคล</span>
+        <span class="ac-desc">คลังสารบบบุคคล & ไทม์ไลน์</span>
+      </div>
+      <div class="agent-card-nav" data-agent="agent2" onclick="switchAgentView('agent2')">
+        <span class="ac-title">🕸️ Agent 2: ผังเงิน 4 เลน</span>
         <span class="ac-desc">ผังเส้นทางเงิน 10 บัญชีผู้รับ</span>
-      </a>
-      <a href="CHAT_FORENSIC_VECTOR_EXPLORER.html" class="agent-card-nav" target="_blank" data-target="CHAT_FORENSIC_VECTOR_EXPLORER.html">
-        <span class="ac-title">🧠 [3] Forensic Vector</span>
+      </div>
+      <div class="agent-card-nav" data-agent="agent3" onclick="switchAgentView('agent3')">
+        <span class="ac-title">🧠 Agent 3: นิติภาษา</span>
         <span class="ac-desc">นิติภาษาศาสตร์ & สลิป 300 DPI</span>
-      </a>
-      <a href="INDIVIDUAL_COURT_INDICTMENT_DASHBOARD.html" class="agent-card-nav" target="_blank" data-target="INDIVIDUAL_COURT_INDICTMENT_DASHBOARD.html">
-        <span class="ac-title">⚖️ [4] Indictment Engine</span>
+      </div>
+      <div class="agent-card-nav" data-agent="agent4" onclick="switchAgentView('agent4')">
+        <span class="ac-title">⚖️ Agent 4: สำนวนฟ้อง</span>
         <span class="ac-desc">สำนวนฟ้อง 6 จำเลย 26+ กระทง</span>
-      </a>
-      <a href="VECTOR_EVIDENCE/VECTOR_EVIDENCE_DASHBOARD.html" class="agent-card-nav" target="_blank" data-target="VECTOR_EVIDENCE_DASHBOARD.html">
-        <span class="ac-title">📑 [5] Master Dossier (หลัก)</span>
-        <span class="ac-desc">สารบบเวกเตอร์แท้ 35 แผ่น</span>
-      </a>
-      <a href="TIMELINE_11D_DASHBOARD.html" class="agent-card-nav" target="_blank" data-target="TIMELINE_11D_DASHBOARD.html">
-        <span class="ac-title">⏱️ [5.1] Timeline 11D</span>
+      </div>
+      <div class="agent-card-nav" data-agent="agent5" onclick="switchAgentView('agent5')">
+        <span class="ac-title">⏱️ Agent 5: ไทม์ไลน์ 11 มิติ</span>
         <span class="ac-desc">ไทม์ไลน์ 11 มิติ & ซักค้าน Matrix</span>
-      </a>
-      <a href="AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html" class="agent-card-nav boss-active" data-target="AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html">
-        <span class="ac-title">👑 [6] Supreme President</span>
+      </div>
+      <div class="agent-card-nav boss-active" data-agent="agent6" onclick="switchAgentView('agent6')">
+        <span class="ac-title">👑 Agent 6: ประธานศาลฎีกา</span>
         <span class="ac-desc">ศูนย์บัญชาการสูงสุด ๖ เอเจนต์</span>
-      </a>
+      </div>
+    </div>
+
+    <!-- ชั้นที่ ๒: Dynamic Contextual Sub-Tabs & KPI Row (ตรึงบนสุด Sticky) -->
+    <div class="tier2-sticky-bar">
+      <!-- KPI Summary Row สำหรับ Agent 6 (4 กล่องเรียงหน้ากระดาษ สีทอง สีฟ้า สีเขียว สีแดง) -->
+      <div class="kpi-row" id="tier2KpiRow">
+        <div class="kpi-box kpi-gold">
+          <div class="kpi-val" style="color: var(--gold);">5 เอเจนต์</div>
+          <div class="kpi-lbl">สายพานความเชี่ยวชาญภายใต้การบังคับบัญชา</div>
+        </div>
+        <div class="kpi-box kpi-blue">
+          <div class="kpi-val" style="color: var(--primary);">30 กรรม</div>
+          <div class="kpi-lbl">จัดสารบบพยานเอกสารศาล (หมาย จ.๑ - จ.๓๐)</div>
+        </div>
+        <div class="kpi-box kpi-green">
+          <div class="kpi-val" style="color: var(--success);">100% Inception</div>
+          <div class="kpi-lbl">พิสูจน์เจตนาทุจริตแฝงเร้น พลิกแพ่งเป็นอาญา</div>
+        </div>
+        <div class="kpi-box kpi-red">
+          <div class="kpi-val" style="color: #f87171;">3 สเต็ป</div>
+          <div class="kpi-lbl">กลยุทธ์ต้อนจำเลยสารภาพในคอกพยาน (Simulator)</div>
+        </div>
+      </div>
+
+      <!-- Contextual Sub-tabs แถบแท็บย่อยสำหรับ Agent 1-5 & SSOT -->
+      <div class="contextual-tab-row" id="tier2ContextualRow" style="display:none;"></div>
     </div>
   </header>
 
   <div class="container">
 
-    <!-- KPI Summary Row -->
-    <div class="kpi-row">
-      <div class="kpi-box">
-        <div class="kpi-val">5 เอเจนต์</div>
-        <div class="kpi-lbl">สายพานความเชี่ยวชาญภายใต้การบังคับบัญชา</div>
+    <!-- NATIVE AGENT 6 MASTER CONTAINER -->
+    <div id="nativeAgent6Container">
+      <!-- ชั้นที่ ๓: แถบแท็บ ๕ อาวุธกลยุทธ์เผด็จศึก (Boss Tabs) -->
+      <div class="boss-tabs" id="tier3BossTabs">
+        <button class="btab-btn active" onclick="switchBossTab('simulator', this)">
+          <span class="btab-main">🎭 ๑. Cross-Exam Simulator</span>
+          <span class="btab-sub">ห้องจำลองซักค้านพยาน ๓ สเต็ป</span>
+        </button>
+        <button class="btab-btn" onclick="switchBossTab('flipengine', this)">
+          <span class="btab-main">🔄 ๒. Civil-to-Criminal Flip</span>
+          <span class="btab-sub">เอนจินพลิกคดีแพ่งเป็นอาญา</span>
+        </button>
+        <button class="btab-btn" onclick="switchBossTab('heatmap', this)">
+          <span class="btab-main">🌊 ๓. Urgency Heatmap</span>
+          <span class="btab-sub">คลื่นจิตวิทยาล่อลวง ๔ ระลอก</span>
+        </button>
+        <button class="btab-btn" onclick="switchBossTab('defensebuster', this)">
+          <span class="btab-main">🛡️ ๔. Defense-Buster Matrix</span>
+          <span class="btab-sub">ตารางทำลาย ๕ ข้อต่อสู้อมตะ</span>
+        </button>
+        <button class="btab-btn" onclick="switchBossTab('exhibitgen', this)">
+          <span class="btab-main">📑 ๕. Court Exhibit Gen</span>
+          <span class="btab-sub">สารบบพยานศาล จ.๑ - จ.๓๐</span>
+        </button>
+        <button class="btab-btn" onclick="switchBossTab('task4', this)" id="btnTabTask4">
+          <span class="btab-main">🛡️ ๖. 6-Agent Deep Forensic</span>
+          <span class="btab-sub">[WORKFLOW LOCKED] ๖ มิติ</span>
+        </button>
       </div>
-      <div class="kpi-box" style="border-color:rgba(56,189,248,0.4);">
-        <div class="kpi-val">30 กรรม</div>
-        <div class="kpi-lbl">จัดสารบบพยานเอกสารศาล (หมาย จ.๑ - จ.๓๐)</div>
-      </div>
-      <div class="kpi-box" style="border-color:rgba(34,197,94,0.4);">
-        <div class="kpi-val">100% Inception</div>
-        <div class="kpi-lbl">พิสูจน์เจตนาทุจริตแฝงเร้น พลิกแพ่งเป็นอาญา</div>
-      </div>
-      <div class="kpi-box" style="border-color:rgba(239,68,68,0.4);">
-        <div class="kpi-val">3 สเต็ป</div>
-        <div class="kpi-lbl">กลยุทธ์ต้อนจำเลยสารภาพในคอกพยาน (Simulator)</div>
-      </div>
-    </div>
 
-    <!-- Tabs -->
-    <div class="boss-tabs">
-      <button class="btab-btn active" onclick="switchBossTab('simulator', this)">
-        🎭 ๑. Killer Cross-Examination Simulator
-      </button>
-      <button class="btab-btn" onclick="switchBossTab('flipengine', this)">
-        🔄 ๒. Civil-to-Criminal Flip Engine
-      </button>
-      <button class="btab-btn" onclick="switchBossTab('heatmap', this)">
-        🌊 ๓. Psychological Urgency Heatmap (๔ ระลอก)
-      </button>
-      <button class="btab-btn" onclick="switchBossTab('defensebuster', this)">
-        🛡️ ๔. Defense-Buster Matrix 5/5
-      </button>
-      <button class="btab-btn" onclick="switchBossTab('exhibitgen', this)">
-        📑 ๕. 1-Click Court Exhibit Generator (จ.๑ - จ.๓๐)
-      </button>
-    </div>
+      <!-- ชั้นที่ ๔: พื้นที่แสดงผลเนื้อหาเจาะลึกรายแท็บ (Tab Content Viewport: แท็บ ๑ ถึง ๔) -->
+      <div id="tier4Viewport">
 
     <!-- TAB 1: SIMULATOR -->
     <div id="btab-simulator" class="boss-section">
@@ -751,8 +1025,41 @@
       </div>
     </div>
 
+    <!-- TAB 6: TASK 4: 6-AGENT DEEP FORENSIC SUITE -->
+    <div id="btab-task4" class="boss-section" style="display:none;">
+      <div class="sim-card" style="padding: 18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 14px;">
+          <div>
+            <h2 style="font-size:20px; font-weight:700; color:#fff; display:flex; align-items:center; gap:8px;">
+              <span>🛡️</span> TASK 4: 6-AGENT DEEP FORENSIC SUITE
+              <span class="badge-blue" style="font-size:11px; padding:3px 10px; border-radius:12px; background:rgba(16, 185, 129, 0.15); border:1px solid #10b981; color:#34d399;">🔒 WORKFLOW LOCKED</span>
+            </h2>
+            <p style="color:var(--text-muted); font-size:13.5px; margin-top:3px;">
+              การขยายงานเชิงลึก ๖ มิติ (รับงานต่อจากงานที่ ๒ เท่านั้น) ภายใต้ ๕ Invariant Gates • สายพานข้อมูลเชื่อมโยง ๖ เอเจนต์
+            </p>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <a href="/artifacts/task4_six_agents_dashboard.html" target="_blank" class="btn-gold" style="font-size:12.5px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+              ↗ เปิดหน้าต่างแยก Task 4
+            </a>
+          </div>
+        </div>
+
+        <!-- Embedded 6-Agent Deep Forensic Suite Viewport with Data Routing -->
+        <iframe
+          id="frame_task4_deep_suite"
+          src="/artifacts/task4_six_agents_dashboard.html"
+          style="width: 100%; height: 860px; border: 1px solid var(--border); border-radius: 10px; background: #070b14;"
+          title="Task 4: 6-Agent Deep Forensic Suite Viewport"
+        ></iframe>
+      </div>
+    </div>
+  </div> <!-- END TIER 4 VIEWPORT -->
+
+  <!-- ชั้นที่ ๕: COURT EXHIBIT DOSSIER VIEWPORT (แท็บที่ ๕) -->
+  <div id="tier5ExhibitViewport" style="display:none;">
     <!-- TAB 5: 1-CLICK COURT EXHIBIT GENERATOR -->
-    <div id="btab-exhibitgen" class="boss-section" style="display:none;">
+    <div id="btab-exhibitgen" class="boss-section" style="display:block;">
       <div class="sim-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <div>
@@ -770,7 +1077,8 @@
           </div>
         </div>
 
-        <table class="exhibit-table">
+        <div class="table-responsive-wrapper">
+          <table class="exhibit-table">
           <thead>
             <tr>
               <th style="width:90px; text-align:center;">หมายเอกสาร</th>
@@ -1354,52 +1662,636 @@
     
           </tbody>
         </table>
+        </div> <!-- End .table-responsive-wrapper -->
       </div>
     </div>
+  </div> <!-- END TIER 5 EXHIBIT VIEWPORT -->
 
+  </div> <!-- END NATIVE AGENT 6 CONTAINER -->
+
+  <!-- EXTERNAL AGENT VIEWPORT (FOR AGENTS 1-5 & SSOT STREAM) -->
+  <div id="externalViewportContainer" style="display:none;">
+    <!-- ชั้นที่ ๓: แถบแท็บเครื่องมือเฉพาะทาง Agent 5 จัดกึ่งกลางจอ -->
+    <div class="boss-tabs" id="tier3Agent5Tabs" style="display:none; justify-content:center; align-items:center; margin: 0 auto 16px auto; max-width: 950px;"></div>
+    
+    <!-- Seamless Responsive Frame Viewport Pool (Keep-Alive, Zero-Lag 0ms Switch) -->
+    <div id="framePoolContainer">
+      <iframe id="frame_ssot" class="spa-viewport-frame" src="about:blank" style="display:none;" title="SSOT Viewport"></iframe>
+      <iframe id="frame_agent1" class="spa-viewport-frame" src="about:blank" style="display:none;" title="Agent 1 Viewport"></iframe>
+      <iframe id="frame_agent2" class="spa-viewport-frame" src="about:blank" style="display:none;" title="Agent 2 Viewport"></iframe>
+      <iframe id="frame_agent3" class="spa-viewport-frame" src="about:blank" style="display:none;" title="Agent 3 Viewport"></iframe>
+      <iframe id="frame_agent4" class="spa-viewport-frame" src="about:blank" style="display:none;" title="Agent 4 Viewport"></iframe>
+      <iframe id="frame_agent5" class="spa-viewport-frame" src="about:blank" style="display:none;" title="Agent 5 Viewport"></iframe>
+      <iframe id="frame_agent5_evidence" class="spa-viewport-frame" src="about:blank" style="display:none;" title="Agent 5 Evidence Viewport"></iframe>
+      <iframe id="spaFrame" class="spa-viewport-frame" src="about:blank" style="display:none;" title="Fallback Viewport"></iframe>
+    </div>
   </div>
 
+  </div> <!-- END .container -->
+
   <script>
-    function switchBossTab(tabId, btn) {
-      document.querySelectorAll('.boss-section').forEach(el => el.style.display = 'none');
-      document.querySelectorAll('.btab-btn').forEach(b => b.classList.remove('active'));
-      
-      const target = document.getElementById('btab-' + tabId);
-      if (target) target.style.display = 'block';
-      if (btn) btn.classList.add('active');
+    // Master Configuration for 7 Agents & 5-Tier SPA Architecture
+    const AGENT_CONFIGS = {
+      'ssot': {
+        id: 'ssot',
+        key: '[1]',
+        icon: '🏛️',
+        title: '[1] SSOT Stream (Master Stitch Viewer)',
+        badge: 'ความสมบูรณ์ ๑๐๐% • ISO/IEC 27037',
+        badgeClass: 'badge-blue',
+        slogan: 'ร้อยเรียงภาพแชท ๕๗๗ ภาพ สู่แกนเวลาเดียว • ไร้รอยต่อ • คดีอาญาฉ้อโกง',
+        file: 'MASTER_SSOT_STITCH_VIEWER.html',
+        actionLabel: '🔍 เปิดโหมดขยายเต็มจอ',
+        actionHref: 'MASTER_SSOT_STITCH_VIEWER.html',
+        subtabs: [
+          { id: 'infinite', label: '⚡ แถบลื่นไหลพิเศษ', action: 'page1_page' },
+          { id: 'all', label: '📜 แถบแสดงทั้งหมด', action: 'page1_all' }
+        ]
+      },
+      'agent1': {
+        id: 'agent1',
+        key: 'agent1',
+        icon: '🎯',
+        title: 'Agent 1: Target Focus & Chrono-Story Weaver',
+        badge: 'คลังสารบบบุคคลแห่งคดี',
+        badgeClass: 'badge-blue',
+        slogan: 'คลังสารบบ ๕๙ รายชื่อบุคคลแห่งคดี • ไทม์ไลน์เรื่องราวจุดเกิดเหตุ • ปลอดข้อมูลหลอกตา',
+        file: 'TARGET_FOCUS_SELECTOR.html',
+        actionLabel: '🎯 เปิดหน้าต่างแยก Agent 1',
+        actionHref: 'TARGET_FOCUS_SELECTOR.html',
+        subtabs: [
+          { id: 'targets', label: '🎯 แถบคลังสารบบรายชื่อบุคคล', action: 'agent1_targets' }
+        ]
+      },
+      'agent2': {
+        id: 'agent2',
+        key: 'agent2',
+        icon: '🕸️',
+        title: 'Agent 2: Beneficiary Network & Forensic Flow',
+        badge: 'ผังเส้นทางการเงิน ๔ เลน',
+        badgeClass: 'badge-blue',
+        slogan: 'ผังเส้นทางเงิน ๔ เลน • ๑๐ บัญชีผู้รับโอน • สารบบสลิป ๖ ช่องข้อมูลเจาะลึกเฉพาะเป้าหมาย',
+        file: 'BENEFICIARY_NETWORK_DASHBOARD.html',
+        actionLabel: '🕸️ เปิดหน้าต่างแยก Agent 2',
+        actionHref: 'BENEFICIARY_NETWORK_DASHBOARD.html',
+        subtabs: [
+          { id: 'beneficiary', label: '🕸️ แถบสารบบบัญชีผู้รับโอนเงิน', action: 'agent2_beneficiary' }
+        ]
+      },
+      'agent3': {
+        id: 'agent3',
+        key: 'agent3',
+        icon: '🧠',
+        title: 'Agent 3: Forensic Linguistics & Vector RAG',
+        badge: 'นิติวิทยาศาสตร์ทางภาษา',
+        badgeClass: 'badge-blue',
+        slogan: 'ขุดค้นเวกเตอร์แชท ๖,๓๑๙ บรรทัด • ป.พ.พ. ๑๙๓/๑๔ • จุดตาย 1:1 คู่สลิป 300 DPI',
+        file: 'CHAT_FORENSIC_VECTOR_EXPLORER.html',
+        actionLabel: '🧠 เปิดหน้าต่างแยก Agent 3',
+        actionHref: 'CHAT_FORENSIC_VECTOR_EXPLORER.html',
+        subtabs: [
+          { id: 'matrix', label: '🧠 แถบผังความเชื่อมโยงบุคคลและความสัมพันธ์แห่งคดี', action: 'p3_matrix' },
+          { id: 'incidents', label: '📜 แถบแฟ้มชุดเหตุการณ์พยานหลักฐานแบบร้อยเรียงสมบูรณ์', action: 'p3_incidents' }
+        ]
+      },
+      'agent4': {
+        id: 'agent4',
+        key: 'agent4',
+        icon: '⚖️',
+        title: 'Agent 4: Individual Court Indictment Engine',
+        badge: 'สำนวนฟ้อง ป.อ.',
+        badgeClass: 'badge-blue',
+        slogan: 'แฟ้มสารบบคดีและสำนวนฟ้องร้องรายบุคคล ๖ ผู้ต้องหา ๒๖+ กระทง • ต่างกรรมต่างวาระ ป.อ. ๙๑',
+        file: 'INDIVIDUAL_COURT_INDICTMENT_DASHBOARD.html',
+        actionLabel: '⚖️ เปิดหน้าต่างแยก Agent 4',
+        actionHref: 'INDIVIDUAL_COURT_INDICTMENT_DASHBOARD.html',
+        subtabs: [
+          { id: 'defendants', label: '⚖️ แถบสํานวนฟ้องร้องแยกบุคคล', action: 'p4_defendants' },
+          { id: 'counts', label: '⚖️ แถบบัญชีกระทงความผิด (26 กระทง ป.อ. ม. ๙๑)', action: 'p4_counts' },
+          { id: 'subpoena', label: '📜 คําขอออกหมายเรียกพยานเอกสารธนาคาร (Statement)', action: 'p4_subpoena' },
+          { id: 'amlc', label: '🏛️ หนังสือคําร้องขออายัดทรัพย์ ปปง.', action: 'p4_amlc' }
+        ]
+      },
+      'agent5': {
+        id: 'agent5',
+        key: 'agent5',
+        icon: '⏱️',
+        title: 'Agent 5: Chronological 11-Dimension Timeline',
+        badge: 'ไทม์ไลน์ ๑๑ มิติ & ซักค้าน',
+        badgeClass: 'badge-blue',
+        slogan: 'ระบบวิเคราะห์พยานหลักฐานรายกระทง ๓๐ กรรม (๓๕ แผ่น) • ตรึงเวลาเป๊ะระดับนาที • ตารางคำถามซักค้าน',
+        file: 'VECTOR_EVIDENCE/VECTOR_EVIDENCE_DASHBOARD.html',
+        actionLabel: '⏱️ เปิดหน้าต่างแยก Agent 5',
+        actionHref: 'TIMELINE_11D_DASHBOARD.html',
+        subtabs: [
+          { id: 'evidence', label: '📑 แถบแฟ้มสารบบพยานหลักฐาน', action: 'p5_evidence' },
+          { id: 'timeline11d', label: '⏱️ แถบสารบบไทม์ไลน์ 11 มิติ', action: 'p5_timeline' }
+        ],
+        toolTabs: [
+          { id: 't11d', label: '⏱️ ไทม์ไลน์ ๑๑ มิติเรียงเวลา (30 กรรม)', action: 'p5_timeline' },
+          { id: 'killer', label: '⚔️ ตารางคําถามซักค้านเผด็จศึกพยาน (Killer Matrix)', action: 'p5_killer' },
+          { id: 'roles', label: '🏛️ บทบาทและข้อหา ๖ ผู้ต้องหา', action: 'p5_roles' }
+        ]
+      },
+      'agent6': {
+        id: 'agent6',
+        key: 'agent6',
+        icon: '👑',
+        title: 'Agent 6: President of the Supreme Court',
+        badge: 'จอมทัพประธานศาลฎีกา',
+        badgeClass: 'badge-gold',
+        slogan: 'ศูนย์บัญชาการสูงสุดคุม ๕ เอเจนต์ • ๕ ฟีเจอร์ Game-Changer • The Ultimate Blueprint & Genesis Prompt',
+        file: 'AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html',
+        actionLabel: '📜 เปิดอ่าน The Ultimate Blueprint (.md)',
+        actionHref: 'AGENT6_ULTIMATE_BLUEPRINT_AND_GENESIS.md',
+        isNative: true
+      }
+    };
+
+    // Return to Port 4444 Next.js Main Dashboard
+    function returnToDashboard() {
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'CLOSE_MODAL' }, '*');
+          window.parent.postMessage({ type: 'RETURN_TO_DASHBOARD' }, '*');
+        }
+      } catch (e) {
+        console.warn('PostMessage to parent failed:', e);
+      }
+      setTimeout(() => {
+        try {
+          if (window.top && window.top !== window && window.top.location && window.top.location.port === '4444') {
+            window.top.location.href = window.top.location.origin + '/';
+          } else {
+            window.location.href = 'http://localhost:4444/';
+          }
+        } catch(err) {
+          window.location.href = 'http://localhost:4444/';
+        }
+      }, 120);
     }
 
-    // Universal Smart Link Resolver for Agent Navigation & Exhibits
-    (function initSmartNav() {
-      const isSubdir = window.location.pathname.replace(/\\/g, '/').toLowerCase().includes('/vector_evidence/');
-      const linkMap = {
-        '[1]': 'MASTER_SSOT_STITCH_VIEWER.html',
-        '[2]': 'TARGET_FOCUS_SELECTOR.html',
-        '[2.1]': 'BENEFICIARY_NETWORK_DASHBOARD.html?targets=jinnipha%2Cpreeyachat%2C',
-        '[3]': 'CHAT_FORENSIC_VECTOR_EXPLORER.html',
-        '[4]': 'INDIVIDUAL_COURT_INDICTMENT_DASHBOARD.html',
-        '[5]': isSubdir ? 'VECTOR_EVIDENCE_DASHBOARD.html' : 'VECTOR_EVIDENCE/VECTOR_EVIDENCE_DASHBOARD.html',
-        '[5.1]': 'TIMELINE_11D_DASHBOARD.html',
-        '[6]': 'AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html'
-      };
+    // Switch Agent in Tier 1.2
+    function switchAgentView(agentKey) {
+      const cfg = AGENT_CONFIGS[agentKey];
+      if (!cfg) return;
 
+      // 1. Highlight Active Nav Card in Tier 1.2
       document.querySelectorAll('.agent-card-nav').forEach(el => {
-        const titleEl = el.querySelector('.ac-title');
-        if (!titleEl) return;
-        const text = titleEl.innerText;
-        for (const [key, target] of Object.entries(linkMap)) {
-          if (text.includes(key)) {
-            const resolved = isSubdir ? ((key === '[5]' || key === '[5.1]' || key === '[6]') ? target : '../' + target) : target;
-            el.href = resolved;
-            el.onclick = function() {
-              const curSub = window.location.pathname.replace(/\\/g, '/').toLowerCase().includes('/vector_evidence/');
-              this.href = curSub ? ((key === '[5]' || key === '[5.1]' || key === '[6]') ? target : '../' + target) : target;
-            };
-            break;
-          }
+        el.classList.remove('boss-active');
+        if (el.getAttribute('data-agent') === agentKey) {
+          el.classList.add('boss-active');
         }
       });
-    })();
+
+      // 2. Dynamically Update Crown Meta (Tier 1.1)
+      document.getElementById('dynamicCrownIcon').innerText = cfg.icon;
+      document.getElementById('dynamicCrownTitleText').innerText = cfg.title;
+      const badgeEl = document.getElementById('dynamicCrownBadge');
+      badgeEl.innerText = cfg.badge;
+      badgeEl.className = cfg.badgeClass || 'badge-gold';
+      document.getElementById('dynamicCrownSub').innerText = cfg.slogan;
+      
+      const actionEl = document.getElementById('dynamicCrownAction');
+      const dashBtn = document.getElementById('dashboardReturnBtn');
+      if (agentKey === 'agent6') {
+        // Page 6: show "เปิดอ่าน The Ultimate Blueprint" AND "DASHBOARD" beside it
+        if (actionEl) {
+          actionEl.style.display = 'inline-flex';
+          actionEl.innerText = '📜 เปิดอ่าน The Ultimate Blueprint (.md)';
+          actionEl.href = 'AGENT6_ULTIMATE_BLUEPRINT_AND_GENESIS.md';
+          actionEl.target = '_blank';
+          actionEl.className = 'btn-gold';
+        }
+        if (dashBtn) dashBtn.style.display = 'inline-flex';
+      } else {
+        // Pages 1-5 & SSOT: เปลี่ยนปุ่ม "เปิดหน้าแยกเอเจ่น" เป็น DASHBOARD เพื่อจะกลับไปสู่หน้า 4444
+        if (actionEl) actionEl.style.display = 'none';
+        if (dashBtn) dashBtn.style.display = 'inline-flex';
+      }
+
+      // 3. Update Tier 2 (Contextual Sub-tabs or KPI Row)
+      const tier2CtxRow = document.getElementById('tier2ContextualRow');
+      const tier2KpiRow = document.getElementById('tier2KpiRow');
+      const nativeContainer = document.getElementById('nativeAgent6Container');
+      const externalContainer = document.getElementById('externalViewportContainer');
+      const tier3Agent5Tabs = document.getElementById('tier3Agent5Tabs');
+
+      if (agentKey === 'agent6') {
+        // Show KPI row, hide contextual row
+        tier2KpiRow.style.display = 'grid';
+        tier2CtxRow.style.display = 'none';
+
+        // Show Native Agent 6 containers, hide external frame
+        nativeContainer.style.display = 'block';
+        externalContainer.style.display = 'none';
+        if (tier3Agent5Tabs) tier3Agent5Tabs.style.display = 'none';
+      } else {
+        // Hide KPI row, render Contextual Sub-tabs for this agent (Centered)
+        tier2KpiRow.style.display = 'none';
+        tier2CtxRow.style.display = 'flex';
+        tier2CtxRow.innerHTML = '';
+
+        if (cfg.subtabs && cfg.subtabs.length > 0) {
+          cfg.subtabs.forEach((st, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'ctx-tab-btn' + (idx === 0 ? ' active' : '');
+            btn.innerText = st.label;
+            btn.onclick = () => {
+              tier2CtxRow.querySelectorAll('.ctx-tab-btn').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              handleSubtabClick(agentKey, st);
+            };
+            tier2CtxRow.appendChild(btn);
+          });
+        }
+
+        // Show/hide Tier 3 Tool Tabs for Agent 5 (Centered Flex)
+        if (agentKey === 'agent5' && cfg.toolTabs && tier3Agent5Tabs) {
+          tier3Agent5Tabs.innerHTML = '';
+          cfg.toolTabs.forEach((tt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'btab-btn' + (idx === 0 ? ' active' : '');
+            btn.innerHTML = `<span class="btab-main">${tt.label}</span>`;
+            btn.onclick = () => {
+              tier3Agent5Tabs.querySelectorAll('.btab-btn').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              // Ensure Tier 2 timeline button is marked active
+              tier2CtxRow.querySelectorAll('.ctx-tab-btn').forEach((b, i) => {
+                b.classList.toggle('active', i === 1);
+              });
+              handleSubtabClick(agentKey, tt);
+            };
+            tier3Agent5Tabs.appendChild(btn);
+          });
+          // Hide Tier 3 if subtab 0 is evidence dossier; show if subtab is timeline
+          tier3Agent5Tabs.style.display = (cfg.subtabs && cfg.subtabs[0].action === 'p5_evidence') ? 'none' : 'flex';
+        } else if (tier3Agent5Tabs) {
+          tier3Agent5Tabs.style.display = 'none';
+        }
+
+        // Hide Native Agent 6, show External Frame Viewport
+        nativeContainer.style.display = 'none';
+        externalContainer.style.display = 'block';
+
+        // High-Performance Multi-Frame Pool (0ms Instant Switch)
+        // Automatically dispatch initial subtab to keep frame and tab in 100% sync
+        if (cfg.subtabs && cfg.subtabs.length > 0) {
+          handleSubtabClick(agentKey, cfg.subtabs[0]);
+        } else {
+          showFrameForAgent(agentKey, cfg.file);
+        }
+      }
+
+      // Update URL hash without reload
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', '#' + agentKey);
+      }
+
+      // Mandatory Universal Scroll Reset: Guarantee all views open at the very top (scrollTop = 0)
+      resetAllScrollTop();
+      setTimeout(resetAllScrollTop, 50);
+      setTimeout(resetAllScrollTop, 250);
+    }
+
+    // Switch Boss Tabs (Tier 3 -> Tier 4 / Tier 5 for Agent 6)
+    function switchBossTab(tabId, btn) {
+      document.querySelectorAll('#tier4Viewport .boss-section').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('#tier3BossTabs .btab-btn').forEach(b => b.classList.remove('active'));
+      
+      const tier4 = document.getElementById('tier4Viewport');
+      const tier5 = document.getElementById('tier5ExhibitViewport');
+
+      if (tabId === 'exhibitgen') {
+        tier4.style.display = 'none';
+        tier5.style.display = 'block';
+      } else {
+        tier4.style.display = 'block';
+        tier5.style.display = 'none';
+        const target = document.getElementById('btab-' + tabId);
+        if (target) target.style.display = 'block';
+      }
+
+      if (btn) btn.classList.add('active');
+      resetAllScrollTop();
+      setTimeout(resetAllScrollTop, 50);
+    }
+
+    // Universal Scroll Reset Function: Resets parent, containers, and all frames to top 0
+    function resetAllScrollTop() {
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        if (document.documentElement) document.documentElement.scrollTop = 0;
+        if (document.body) document.body.scrollTop = 0;
+
+        const mainContainer = document.querySelector('.container');
+        if (mainContainer) mainContainer.scrollTop = 0;
+        const externalContainer = document.getElementById('externalViewportContainer');
+        if (externalContainer) externalContainer.scrollTop = 0;
+        const framePool = document.getElementById('framePoolContainer');
+        if (framePool) framePool.scrollTop = 0;
+        const tier4 = document.getElementById('tier4Viewport');
+        if (tier4) tier4.scrollTop = 0;
+
+        if (framePool) {
+          framePool.querySelectorAll('iframe').forEach(f => {
+            try {
+              if (f.contentWindow) {
+                f.contentWindow.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+              }
+              if (f.contentDocument) {
+                if (f.contentDocument.documentElement) f.contentDocument.documentElement.scrollTop = 0;
+                if (f.contentDocument.body) f.contentDocument.body.scrollTop = 0;
+              }
+            } catch (e) {}
+          });
+        }
+
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'RESET_MODAL_SCROLL' }, '*');
+        }
+      } catch (err) {}
+    }
+
+    // Bulletproof Embedded Frame Styles (Eliminates Duplicate App Wrapping)
+    function applyEmbeddedFrameStyles(frame) {
+      try {
+        if (!frame) return;
+        const doc = frame.contentDocument || (frame.contentWindow ? frame.contentWindow.document : null);
+        if (!doc || !doc.head) return;
+
+        let style = doc.getElementById('anti-duplicate-embedded-style');
+        if (!style) {
+          style = doc.createElement('style');
+          style.id = 'anti-duplicate-embedded-style';
+          doc.head.appendChild(style);
+        }
+        style.textContent = `
+          /* HIDE DUPLICATE HEADERS, DUPLICATE 7-AGENT NAV GRIDS, AND DUPLICATE TABS */
+          .sticky-master-wrapper,
+          .master-header-frame,
+          .master-header,
+          .suite-nav,
+          .second-suite-nav,
+          .master-tool-row,
+          .nav-direction-row,
+          .sticky-titlebar,
+          .master-title-bar,
+          .top-meta,
+          .tab-bar,
+          .tabs-bar,
+          .tab-nav-row,
+          header.master-header,
+          .crown-header {
+            display: none !important;
+          }
+
+          body {
+            padding-top: 4px !important;
+            margin-top: 0 !important;
+            background: transparent !important;
+          }
+          .container, main.container {
+            margin-top: 4px !important;
+          }
+          ::-webkit-scrollbar { width: 6px; height: 6px; }
+          ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        `;
+
+        // Actively suppress any unclassed top navigation bars with suite links (including outer bar wrapper)
+        doc.querySelectorAll('a[href*="MASTER_SSOT_STITCH_VIEWER"], a[href*="AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD"]').forEach(anchor => {
+          const innerDiv = anchor.closest('div');
+          if (innerDiv) {
+            const outerDiv = innerDiv.parentElement;
+            if (outerDiv && outerDiv.tagName === 'DIV' && !outerDiv.classList.contains('container') && outerDiv.id !== 'nativeAgent6Container') {
+              outerDiv.style.setProperty('display', 'none', 'important');
+            } else {
+              innerDiv.style.setProperty('display', 'none', 'important');
+            }
+          }
+        });
+        const topNav = doc.querySelector('.second-suite-nav');
+        if (topNav) topNav.style.setProperty('display', 'none', 'important');
+      } catch (e) {
+        console.warn('Embedded frame styling applied safely');
+      }
+    }
+
+    // Frame Pool Manager (Keep-Alive Frames, 0ms Instant Switch, Zero Re-parsing)
+    let currentActiveFrame = null;
+
+    function getOrCreateFrame(frameId, src) {
+      let frame = document.getElementById(frameId);
+      const container = document.getElementById('framePoolContainer');
+      if (!frame && container) {
+        frame = document.createElement('iframe');
+        frame.id = frameId;
+        frame.className = 'spa-viewport-frame';
+        frame.style.display = 'none';
+        frame.title = frameId;
+        container.appendChild(frame);
+      }
+      if (frame && !frame._hasStyleHandler) {
+        frame._hasStyleHandler = true;
+        frame.addEventListener('load', function() {
+          applyEmbeddedFrameStyles(this);
+          resetAllScrollTop();
+          setTimeout(resetAllScrollTop, 50);
+          setTimeout(resetAllScrollTop, 250);
+        });
+      }
+      if (frame && src) {
+        const cleanTarget = src.split('?')[0].split('/').pop();
+        if (frame.src === 'about:blank' || !frame.src.includes(cleanTarget)) {
+          frame.src = src;
+        }
+      }
+      return frame;
+    }
+
+    function showFrameForAgent(agentKey, targetUrl) {
+      const container = document.getElementById('framePoolContainer');
+      if (!container) return null;
+
+      const frameId = 'frame_' + agentKey;
+      const allFrames = container.querySelectorAll('.spa-viewport-frame');
+      allFrames.forEach(f => f.style.display = 'none');
+
+      const activeFrame = getOrCreateFrame(frameId, targetUrl);
+      if (activeFrame) {
+        activeFrame.style.display = 'block';
+        currentActiveFrame = activeFrame;
+        applyEmbeddedFrameStyles(activeFrame);
+      }
+      return activeFrame;
+    }
+
+    // Handle Sub-tab clicks across frames with Auto-Queueing (Zero dropped clicks, never click twice)
+    function handleSubtabClick(agentKey, tabDef) {
+      const cfg = AGENT_CONFIGS[agentKey];
+      if (!cfg) return;
+
+      let activeFrameId = 'frame_' + agentKey;
+      let targetSrc = cfg.file;
+
+      // Special handling for Agent 5: Evidence Dossier vs 11D Timeline
+      if (agentKey === 'agent5') {
+        const isEvidence = (!tabDef || tabDef.action === 'p5_evidence');
+        activeFrameId = isEvidence ? 'frame_agent5_evidence' : 'frame_agent5';
+        targetSrc = isEvidence 
+          ? 'VECTOR_EVIDENCE/VECTOR_EVIDENCE_DASHBOARD.html' 
+          : 'TIMELINE_11D_DASHBOARD.html';
+
+        // Toggle Tier 3 visibility (Tier 3 belongs exclusively to 11D Timeline)
+        const tier3Agent5Tabs = document.getElementById('tier3Agent5Tabs');
+        if (tier3Agent5Tabs) {
+          tier3Agent5Tabs.style.display = isEvidence ? 'none' : 'flex';
+        }
+
+        // Keep Tier 2 contextual buttons synchronized
+        const tier2CtxRow = document.getElementById('tier2ContextualRow');
+        if (tier2CtxRow) {
+          const btns = tier2CtxRow.querySelectorAll('.ctx-tab-btn');
+          if (btns.length >= 2) {
+            btns[0].classList.toggle('active', isEvidence);
+            btns[1].classList.toggle('active', !isEvidence);
+          }
+        }
+      }
+
+      // 1. Hide all frames in pool
+      const container = document.getElementById('framePoolContainer');
+      if (container) {
+        container.querySelectorAll('.spa-viewport-frame').forEach(f => f.style.display = 'none');
+      }
+
+      // 2. Get or create target frame and GUARANTEE display: block for all agents
+      const frame = getOrCreateFrame(activeFrameId, targetSrc);
+      if (frame) {
+        frame.style.display = 'block';
+        currentActiveFrame = frame;
+        applyEmbeddedFrameStyles(frame);
+      }
+      if (!frame || !tabDef) return;
+
+      const runDispatch = () => {
+        try {
+          const win = frame.contentWindow;
+          const doc = frame.contentDocument || (win ? win.document : null);
+          if (!win || !doc) return;
+
+          // Agent SSOT Stream
+          if (agentKey === 'ssot') {
+            if (tabDef.action === 'page1_page' && win.switchPage1Tab) {
+              win.switchPage1Tab('PAGE');
+            } else if (tabDef.action === 'page1_all' && win.switchPage1Tab) {
+              win.switchPage1Tab('ALL');
+            }
+            return;
+          }
+
+          // Agent 1 Target Focus
+          if (agentKey === 'agent1') {
+            if (tabDef.action === 'agent1_timeline') {
+              switchAgentView('agent5');
+            } else {
+              if (win.scrollTo) win.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            return;
+          }
+
+          // Agent 3 Linguistics & Vector RAG
+          if (agentKey === 'agent3') {
+            if (tabDef.action === 'p3_matrix' && win.switchP3Tab) {
+              win.switchP3Tab('matrix');
+            } else if (tabDef.action === 'p3_incidents' && win.switchP3Tab) {
+              win.switchP3Tab('incidents');
+            }
+            return;
+          }
+
+          // Agent 4 Indictment
+          if (agentKey === 'agent4' && win.switchTab) {
+            if (tabDef.action === 'p4_defendants') {
+              win.switchTab('defendants', doc.getElementById('btnTabDefendants'));
+            } else if (tabDef.action === 'p4_counts') {
+              win.switchTab('counts', doc.getElementById('btnTabCharges'));
+            } else if (tabDef.action === 'p4_subpoena') {
+              win.switchTab('subpoena', doc.getElementById('btnTabSubpoena'));
+            } else if (tabDef.action === 'p4_amlc') {
+              win.switchTab('amlc', doc.getElementById('btnTabAmlc'));
+            }
+            return;
+          }
+
+          // Agent 5 Timeline & Cross-Exam
+          if (agentKey === 'agent5') {
+            if (win.switchTab) {
+              if (tabDef.action === 'p5_killer') {
+                win.switchTab('crossexam');
+              } else if (tabDef.action === 'p5_roles') {
+                win.switchTab('defendants');
+              } else {
+                win.switchTab('timeline');
+              }
+            }
+            return;
+          }
+        } catch (err) {
+          console.error('Subtab click error:', err);
+        }
+      };
+
+      // Auto-Queue if frame is still loading: executes IMMEDIATELY when ready!
+      try {
+        const win = frame.contentWindow;
+        const doc = frame.contentDocument;
+        const isNotReady = !doc || doc.readyState !== 'complete' || !win || 
+                           (agentKey === 'agent4' && !win.switchTab) || 
+                           (agentKey === 'agent5' && !win.switchTab && tabDef.action !== 'p5_evidence') ||
+                           (agentKey === 'agent3' && !win.switchP3Tab);
+        if (isNotReady) {
+          frame.addEventListener('load', function onReady() {
+            setTimeout(runDispatch, 60);
+          }, { once: true });
+          return;
+        }
+      } catch (e) {}
+
+      runDispatch();
+      resetAllScrollTop();
+      setTimeout(resetAllScrollTop, 50);
+      setTimeout(resetAllScrollTop, 250);
+    }
+
+    // Dynamic Hash Router (Supports #ssot, #agent1, #agent2, #agent3, #agent4, #agent5, #agent6, #task4)
+    function handleRouteFromHash() {
+      const rawHash = (window.location.hash || '').replace('#', '').toLowerCase();
+      if (!rawHash) {
+        switchAgentView('agent6');
+        resetAllScrollTop();
+        return;
+      }
+      if (rawHash === 'task4') {
+        switchAgentView('agent6');
+        const task4Btn = document.getElementById('btnTabTask4') || document.querySelector("#tier3BossTabs button[onclick*='task4']");
+        switchBossTab('task4', task4Btn);
+        resetAllScrollTop();
+        return;
+      }
+      if (AGENT_CONFIGS[rawHash]) {
+        switchAgentView(rawHash);
+      } else {
+        switchAgentView('agent6');
+      }
+      resetAllScrollTop();
+      setTimeout(resetAllScrollTop, 50);
+      setTimeout(resetAllScrollTop, 250);
+    }
+
+    window.addEventListener('DOMContentLoaded', handleRouteFromHash);
+    window.addEventListener('hashchange', handleRouteFromHash);
   </script>
+  <script src="agent_tunnel_client.js"></script>
 </body>
 </html>

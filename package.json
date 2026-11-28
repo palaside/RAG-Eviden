@@ -5,6 +5,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "dev": "node server.js",
+    "test:api": "node --test tests/api/active_case_sync.test.mjs",
+    "testapi": "node --test tests/api/active_case_sync.test.mjs",
     "test": "python -m unittest test_master_e2e_detect_to_task9.py"
   },
   "keywords": [

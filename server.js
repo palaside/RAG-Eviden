@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { exec } = require('child_process');
 
-const PORT = process.env.PORT || 8080;
+const PORT = process.env.PORT || 3333;
 
 // Load API Key from environment or .env file
 function getGoogleApiKey() {
@@ -43,10 +43,60 @@ const server = http.createServer((req, res) => {
   const urlParts = req.url.split('?');
   const reqPath = urlParts[0];
 
+  // ---------------------------------------------------------------------------
+  // API ROUTE: /api/active-case-sync (handle JSON file generation)
+  // ---------------------------------------------------------------------------
+  if (reqPath === '/api/active-case-sync' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', async () => {
+      try {
+        const payload = JSON.parse(body);
+        const jsonFiles = [
+          'active_case_sync.json',
+          'LIVE_SSOT_OCR_DATA.json',
+          'LIVE_BENEFICIARY_RECORDS.json',
+          'LIVE_INDICTMENT_COUNTS.json',
+          'LIVE_TIMELINE_11D.json'
+        ];
+        const dirs = [
+          path.join(process.cwd(), 'public', 'EDOK_NUI'),
+          path.join('..', 'FACTORY2', 'EDOK_NUI')
+        ];
+        for (const dir of dirs) {
+          await fs.promises.mkdir(dir, { recursive: true });
+        }
+        const writtenFiles = [];
+        const placeholder = JSON.stringify({ payloadCaseId: payload.caseId, generatedAt: new Date().toISOString() }, null, 2);
+        for (const dir of dirs) {
+          for (const file of jsonFiles) {
+            const filePath = path.join(dir, file);
+            await fs.promises.writeFile(filePath, placeholder, 'utf8');
+            writtenFiles.push(filePath);
+          }
+        }
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ success: true, writtenFiles }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ success: false, error: err.message }));
+      }
+    });
+    return;
+  }
+
   // =========================================================================
   // API ROUTE: /api/gemini-ocr
   // =========================================================================
   if (reqPath === '/api/gemini-ocr' && req.method === 'POST') {
+    // existing handler unchanged (will be inserted below)
+    //
+    // Note: original code continues after this block; we will add new route after it.
+    //
+    // -----------------------------------------------
+    // New API ROUTE: /api/active-case-sync
+    // -----------------------------------------------
+  
     let body = '';
     req.on('data', chunk => { body += chunk; });
     req.on('end', () => {

@@ -4,6 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>⏱️ แฟ้มสารบบไทม์ไลน์ ๑๑ มิติ & กลยุทธ์ทำลายข้อต่อสู้ในชั้นศาล (Agent 5 Supreme Edition)</title>
+  <script>
+    if (window.self !== window.top) {
+      document.documentElement.classList.add('is-embedded');
+    }
+  </script>
+  <style>
+    html.is-embedded .sticky-master-wrapper,
+    html.is-embedded .master-header-frame,
+    html.is-embedded .master-header,
+    html.is-embedded .suite-nav,
+    html.is-embedded .master-tool-row,
+    html.is-embedded .nav-direction-row,
+    html.is-embedded .sticky-titlebar,
+    html.is-embedded .master-title-bar,
+    html.is-embedded .top-meta,
+    html.is-embedded .tab-bar,
+    html.is-embedded .tabs-bar,
+    html.is-embedded .tab-nav-row,
+    html.is-embedded header.master-header,
+    html.is-embedded .crown-header {
+      display: none !important;
+    }
+    html.is-embedded body {
+      padding-top: 4px !important;
+      margin-top: 0 !important;
+    }
+  </style>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap');
 
@@ -4046,7 +4073,7 @@
     }
 
     function openModal(url, title) {
-      const isSubdir = window.location.pathname.replace(/\/g, '/').toLowerCase().includes('/vector_evidence/');
+      const isSubdir = window.location.pathname.replace(/\\/g, '/').toLowerCase().includes('/vector_evidence/');
       let finalUrl = url;
       if (!isSubdir && !url.startsWith('VECTOR_EVIDENCE/') && !url.startsWith('http')) {
         finalUrl = 'VECTOR_EVIDENCE/' + url;
@@ -4063,7 +4090,7 @@
 
     // Universal Smart Link Resolver for Suite Cross Navigation
     (function initSmartNav() {
-      const isSubdir = window.location.pathname.replace(/\/g, '/').toLowerCase().includes('/vector_evidence/');
+      const isSubdir = window.location.pathname.replace(/\\/g, '/').toLowerCase().includes('/vector_evidence/');
       const linkMap = {
         '[1]': 'MASTER_SSOT_STITCH_VIEWER.html',
         '[2]': 'TARGET_FOCUS_SELECTOR.html',
@@ -4082,7 +4109,7 @@
             const resolved = isSubdir ? ((key === '[5]' || key === '[5.1]' || key === '[6]') ? target : '../' + target) : target;
             el.href = resolved;
             el.onclick = function() {
-              const curSub = window.location.pathname.replace(/\/g, '/').toLowerCase().includes('/vector_evidence/');
+              const curSub = window.location.pathname.replace(/\\/g, '/').toLowerCase().includes('/vector_evidence/');
               this.href = curSub ? ((key === '[5]' || key === '[5.1]' || key === '[6]') ? target : '../' + target) : target;
             };
             break;

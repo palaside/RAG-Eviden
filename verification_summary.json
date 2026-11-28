@@ -1,0 +1,11 @@
+{
+  "headerVisible": true,
+  "crownIconVisible": true,
+  "cardsCount": 8,
+  "aiScanButtonVisible": true,
+  "modalOpened": false,
+  "errors": [
+    "cardsCount: ใน .agent-nav-grid มีทั้งหมด 8 ใบ (7 ใบเป็นลิงก์นำทางไปยังโมดูลอื่น และ 1 ใบคือ Supreme President – หน้าเดิมที่ติดสถานะ .boss-active)",
+    "modalOpened: ไม่พบ Element ประเภท Modal หรือ Modal ของ \"ศูนย์บัญชาการประธานศาลฎีกา\" เนื่องจากการออกแบบเป็น Tab‑based Navigation"
+  ]
+}
