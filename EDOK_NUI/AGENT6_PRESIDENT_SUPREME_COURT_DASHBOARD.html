@@ -646,7 +646,7 @@
         </a>
         <a id="dashboardReturnBtn" class="btn-dashboard" href="../index.html">
           📊 DASHBOARD
-        </button>
+        </a>
       </div>
     </div>
 
@@ -1039,7 +1039,7 @@
             </p>
           </div>
           <div style="display:flex; gap:10px; align-items:center;">
-            <a href="/artifacts/task4_six_agents_dashboard.html" target="_blank" class="btn-gold" style="font-size:12.5px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+            <a href="task4_six_agents_dashboard.html" target="_blank" class="btn-gold" style="font-size:12.5px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
               ↗ เปิดหน้าต่างแยก Task 4
             </a>
           </div>
@@ -1048,7 +1048,7 @@
         <!-- Embedded 6-Agent Deep Forensic Suite Viewport with Data Routing -->
         <iframe
           id="frame_task4_deep_suite"
-          src="/artifacts/task4_six_agents_dashboard.html"
+          src="task4_six_agents_dashboard.html"
           style="width: 100%; height: 860px; border: 1px solid var(--border); border-radius: 10px; background: #070b14;"
           title="Task 4: 6-Agent Deep Forensic Suite Viewport"
         ></iframe>
@@ -1845,20 +1845,20 @@
           actionEl.className = 'btn-gold';
         }
         if (dashBtn) {
-    dashBtn.style.display = 'inline-flex';
-    dashBtn.href = '../index.html';
-    dashBtn.innerText = '🏠 DASHBOARD';
-    dashBtn.className = 'ctx-tab-btn';
-}
+          dashBtn.style.display = 'inline-flex';
+          dashBtn.href = '../index.html';
+          dashBtn.innerText = '📊 DASHBOARD';
+          dashBtn.className = 'btn-dashboard';
+        }
       } else {
-        // Pages 1-5 & SSOT: เปลี่ยนปุ่ม "เปิดหน้าแยกเอเจ่น" เป็น DASHBOARD เพื่อจะกลับไปสู่หน้า 4444
+        // Pages 1-5 & SSOT: เปลี่ยนปุ่ม "เปิดหน้าแยกเอเจ่น" เป็น DASHBOARD เพื่อจะกลับไปสู่หน้า index
         if (actionEl) actionEl.style.display = 'none';
         if (dashBtn) {
-    dashBtn.style.display = 'inline-flex';
-    dashBtn.href = '../index.html';
-    dashBtn.innerText = '🏠 DASHBOARD';
-    dashBtn.className = 'ctx-tab-btn';
-}
+          dashBtn.style.display = 'inline-flex';
+          dashBtn.href = '../index.html';
+          dashBtn.innerText = '📊 DASHBOARD';
+          dashBtn.className = 'btn-dashboard';
+        }
       }
 
       // 3. Update Tier 2 (Contextual Sub-tabs or KPI Row)
@@ -1886,9 +1886,11 @@
         if (cfg.subtabs && cfg.subtabs.length > 0) {
           cfg.subtabs.forEach((st, idx) => {
             const btn = document.createElement('button');
+            btn.type = 'button';
             btn.className = 'ctx-tab-btn' + (idx === 0 ? ' active' : '');
             btn.innerText = st.label;
-            btn.onclick = () => {
+            btn.onclick = (e) => {
+              if (e) e.stopPropagation();
               tier2CtxRow.querySelectorAll('.ctx-tab-btn').forEach(b => b.classList.remove('active'));
               btn.classList.add('active');
               handleSubtabClick(agentKey, st);
@@ -1902,9 +1904,11 @@
           tier3Agent5Tabs.innerHTML = '';
           cfg.toolTabs.forEach((tt, idx) => {
             const btn = document.createElement('button');
+            btn.type = 'button';
             btn.className = 'btab-btn' + (idx === 0 ? ' active' : '');
             btn.innerHTML = `<span class="btab-main">${tt.label}</span>`;
-            btn.onclick = () => {
+            btn.onclick = (e) => {
+              if (e) e.stopPropagation();
               tier3Agent5Tabs.querySelectorAll('.btab-btn').forEach(b => b.classList.remove('active'));
               btn.classList.add('active');
               // Ensure Tier 2 timeline button is marked active
