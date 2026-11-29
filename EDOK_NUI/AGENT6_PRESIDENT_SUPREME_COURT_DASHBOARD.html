@@ -1809,27 +1809,8 @@
     };
 
     // Return to Port 4444 Next.js Main Dashboard
-    function returnToDashboard() {
-      try {
-        if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ type: 'CLOSE_MODAL' }, '*');
-          window.parent.postMessage({ type: 'RETURN_TO_DASHBOARD' }, '*');
-        }
-      } catch (e) {
-        console.warn('PostMessage to parent failed:', e);
-      }
-      setTimeout(() => {
-        try {
-          if (window.top && window.top !== window && window.top.location && window.top.location.port === '4444') {
-            window.top.location.href = window.top.location.origin + '/';
-          } else {
-            window.location.href = 'http://localhost:4444/';
-          }
-        } catch(err) {
-          window.location.href = 'http://localhost:4444/';
-        }
-      }, 120);
-    }
+    // function returnToDashboard() { /* removed – navigation handled by DASHBOARD button */ }
+
 
     // Switch Agent in Tier 1.2
     function switchAgentView(agentKey) {
@@ -1863,11 +1844,21 @@
           actionEl.target = '_blank';
           actionEl.className = 'btn-gold';
         }
-        if (dashBtn) dashBtn.style.display = 'inline-flex';
+        if (dashBtn) {
+    dashBtn.style.display = 'inline-flex';
+    dashBtn.href = '../index.html';
+    dashBtn.innerText = '🏠 DASHBOARD';
+    dashBtn.className = 'ctx-tab-btn';
+}
       } else {
         // Pages 1-5 & SSOT: เปลี่ยนปุ่ม "เปิดหน้าแยกเอเจ่น" เป็น DASHBOARD เพื่อจะกลับไปสู่หน้า 4444
         if (actionEl) actionEl.style.display = 'none';
-        if (dashBtn) dashBtn.style.display = 'inline-flex';
+        if (dashBtn) {
+    dashBtn.style.display = 'inline-flex';
+    dashBtn.href = '../index.html';
+    dashBtn.innerText = '🏠 DASHBOARD';
+    dashBtn.className = 'ctx-tab-btn';
+}
       }
 
       // 3. Update Tier 2 (Contextual Sub-tabs or KPI Row)
