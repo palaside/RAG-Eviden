@@ -2,7 +2,17 @@
 ### Digital Forensics, AI OCR, Vector RAG & Court Dossier Intelligence Platform
 > **Repository:** [https://github.com/palaside/RAG-Eviden](https://github.com/palaside/RAG-Eviden)  
 > **Standard:** Court Forensic Aligned (ISO/IEC 27037 & พ.ร.บ.ธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. ๒๕๔๔)  
-> **Status:** Production Ready (Immortal State)
+> **Status:** Production Ready (Immortal State)  
+> **Architecture Spec:** 🔒 [PROJECT_PIPELINE_AND_NAVIGATION_SPEC.md](PROJECT_PIPELINE_AND_NAVIGATION_SPEC.md) (กฎบัตรสถาปัตยกรรมสายพานนำทาง)
+
+---
+
+## 🔒 กฎบัตรสถาปัตยกรรมระบบนำทาง (Locked Navigation Pipeline)
+ระบบถูกล็อกสเปกการทำงานหลัก ๒ ทาง (Direct 2-Way Pipeline):
+1. **Entry Point:** หน้าหลักมีเพียงไฟล์เดียวคือ `index.html` (Production Court Dossier UI 9,720+ บรรทัด ห้ามลบหรือแทนที่ด้วย Stub)
+2. **Timeline Trigger:** กดปุ่ม Timeline บนหน้า `index.html` จะวิ่งตรงเข้าสู่ `EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#ssot` (SSOT เป็นหน้าแรก)
+3. **Return Dashboard:** กดปุ่ม `📊 DASHBOARD` บนหน้า 6 Agents จะเด้งกลับมาที่ `index.html` ทันที
+*อ่านข้อกำหนดฉบับเต็มได้ที่ [PROJECT_PIPELINE_AND_NAVIGATION_SPEC.md](PROJECT_PIPELINE_AND_NAVIGATION_SPEC.md)*
 
 ---
 
