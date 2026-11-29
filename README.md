@@ -126,3 +126,10 @@ npm run ocr-pipeline EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html
 
 **หมายเหตุ**: การใช้ No_Pay ยังคงมีประโยชน์เมื่อต้องการบังคับให้ผู้ใช้ทำ OCR ผ่าน UI เพื่อการตรวจสอบแบบมนุษย์. แต่สำหรับ workflow อัตโนมัติ OCR‑pipeline เป็นตัวเลือกที่ดีกว่า.
 
+
+## ข้อกำหนดไฟล์ `index.html`
+
+- โปรเจกต์นี้ **อนุญาตให้มีไฟล์ `index.html` เพียงไฟล์เดียว** ที่อยู่ในโฟลเดอร์ราก (`d:\Project\ชวกม.2\index.html`).
+- ไฟล์ `index.html` ใด ๆ ที่อยู่นอกโฟลเดอร์รากจะถูกบล็อกโดย Git pre‑commit hook.
+- การพยายามเพิ่มหรือแก้ไข `index.html` ที่ไม่ใช่ไฟล์หลักจะทำให้การ commit ล้มเหลวและแสดงข้อความ error จาก hook.
+
