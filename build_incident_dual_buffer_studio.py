@@ -501,8 +501,9 @@ template = """<!DOCTYPE html>
       <a class="t-btn" href="BENEFICIARY_NETWORK_DASHBOARD.html">🕸️ Agent 2 (ผังเงิน)</a>
       <a class="t-btn" href="CHAT_FORENSIC_VECTOR_EXPLORER.html">🧠 Agent 3 (แชท)</a>
       <a class="t-btn cyan" href="AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html">👑 Agent 6 (ศาลฎีกา)</a>
+      <a class="t-btn gold" href="TRIAL_BINDERS/TRIAL_BINDER_INDEX.html">📘 แฟ้มสำนวน A4 รายบุคคล</a>
       <a class="t-btn" href="../index.html">🗺️ แดชบอร์ดหลัก</a>
-      <button class="t-btn gold" onclick="window.print()">🖨️ พิมพ์รายงาน A4</button>
+      <button class="t-btn" onclick="window.print()">🖨️ พิมพ์หน้านี้</button>
     </div>
   </header>
 
