@@ -1,0 +1,257 @@
+/* ============================================================================
+   SHARED PIPELINE SPINE & 4 CORE FEATURES (GLOBAL LAYER)
+   1. Active Case Context Bar (Target + Count carry-over across all pages)
+   2. Global Quick-Search (Ctrl+K) across Counts, Slips, and Binders
+   3. Net Loss Reconciliation Pill (Raw vs Corroborated vs Mode-1)
+   4. SHA-256 & ISO/IEC 27037 Integrity Stamp
+   5. Courtroom Focus Mode (1-Click clean presentation for Judge/Court)
+   ============================================================================ */
+
+html:not(.is-embedded) .sticky-master-wrapper,
+html:not(.is-embedded) .studio-header {
+  position: relative !important;
+  top: auto !important;
+}
+
+.spine-bar {
+  background: linear-gradient(90deg, #0b1222 0%, #111c33 50%, #0b1222 100%);
+  border-top: 1px solid #1e293b;
+  border-bottom: 1.5px solid #0284c7;
+  padding: 6px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 13px;
+  color: #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+
+.spine-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.spine-stage-pill {
+  background: #0284c7;
+  color: #ffffff;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+.spine-select {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  max-width: 240px;
+  cursor: pointer;
+}
+
+.spine-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.spine-btn {
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+
+.spine-btn:hover {
+  background: #334155;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.spine-btn.search-btn {
+  border-color: #38bdf8;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.spine-btn.net-btn {
+  border-color: #10b981;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.spine-btn.hash-btn {
+  border-color: #a855f7;
+  color: #d8b4fe;
+  background: rgba(168, 85, 247, 0.1);
+}
+
+.spine-btn.court-btn {
+  border-color: #f59e0b;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.spine-btn.export-btn {
+  border-color: #e2e8f0;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+/* Global Modal Overlay */
+.spine-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 99999;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 60px;
+}
+
+.spine-modal-overlay.open {
+  display: flex;
+}
+
+.spine-modal-box {
+  background: #0f172a;
+  border: 1.5px solid #38bdf8;
+  border-radius: 12px;
+  width: 780px;
+  max-width: 94vw;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+  font-family: 'Sarabun', sans-serif;
+  color: #f1f5f9;
+}
+
+.spine-modal-head {
+  padding: 12px 18px;
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.spine-modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.spine-search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #38bdf8;
+  background: #020617;
+  color: #ffffff;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 15px;
+  outline: none;
+}
+
+.spine-res-group {
+  font-size: 12px;
+  font-weight: 800;
+  color: #38bdf8;
+  text-transform: uppercase;
+  margin-top: 4px;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 3px;
+}
+
+.spine-res-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #0b1326;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #e2e8f0;
+  font-size: 13.5px;
+  transition: border-color 0.15s;
+}
+
+.spine-res-item:hover {
+  border-color: #38bdf8;
+  background: #13203d;
+}
+
+/* Courtroom Focus Mode (Hides Dev Clutter, Leaves Core Evidence) */
+html.court-focus-mode .sticky-master-wrapper,
+html.court-focus-mode .master-header-frame,
+html.court-focus-mode .nav-direction-row,
+html.court-focus-mode .stats-bar,
+html.court-focus-mode .studio-header {
+  display: none !important;
+}
+
+.court-exit-float {
+  display: none;
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 99998;
+  background: #b45309;
+  color: #ffffff;
+  border: 2px solid #fbbf24;
+  border-radius: 99px;
+  padding: 8px 18px;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+}
+
+html.court-focus-mode .court-exit-float {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media print {
+  .spine-bar,
+  .spine-modal-overlay,
+  .court-exit-float {
+    display: none !important;
+  }
+}

@@ -172,6 +172,7 @@ template = """<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared/pipeline-spine.css" />
   <style>
     :root {
       --bg: #070b14;
@@ -859,6 +860,8 @@ template = """<!DOCTYPE html>
       initStudio();
     }
   </script>
+  <script src="shared/spine-data.js"></script>
+  <script src="shared/pipeline-spine.js"></script>
 </body>
 </html>
 """
