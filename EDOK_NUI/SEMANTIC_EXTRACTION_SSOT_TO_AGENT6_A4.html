@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>📑 Dynamic Semantic Data Extraction Report (A4 210×297mm) — SSOT ถึง Agent 6</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+      background: #0b1120;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Interactive Generator Toolbar (Hidden on Print) */
+    .gen-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1e293b;
+      padding: 10px 18px;
+      color: #f8fafc;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .gen-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .gen-title h1 { font-size: 15px; font-weight: 800; }
+    .gen-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      padding: 3px 8px; border-radius: 99px;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid #38bdf8; color: #bae6fd;
+    }
+    .gen-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .g-btn {
+      font-family: 'Sarabun', sans-serif; font-size: 12px; font-weight: 700;
+      padding: 5px 10px; border-radius: 6px;
+      border: 1px solid #334155; background: #1e293b; color: #e2e8f0;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .g-btn:hover { background: #334155; color: #fff; }
+    .g-btn.active { background: #0284c7; border-color: #7dd3fc; color: #fff; }
+    .g-btn.gold { background: #b45309; border-color: #f59e0b; color: #fff; }
+    .g-btn.gold:hover { background: #d97706; }
+
+    .filter-bar {
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      padding: 7px 18px;
+      display: flex; gap: 6px; overflow-x: auto;
+    }
+    .f-btn {
+      font-family: 'Sarabun', sans-serif; font-size: 12px; font-weight: 700;
+      padding: 5px 11px; border-radius: 6px;
+      border: 1px solid #1e293b; background: #111827; color: #94a3b8;
+      cursor: pointer; white-space: nowrap;
+    }
+    .f-btn:hover { border-color: #475569; color: #fff; }
+    .f-btn.active { background: #0284c7; border-color: #7dd3fc; color: #fff; }
+
+    /* Report Stage */
+    .report-stage {
+      padding: 22px 16px 48px;
+      display: flex; flex-direction: column; align-items: center; gap: 22px;
+    }
+
+    /* A4 Sheet: 210mm x 297mm (794px x 1123px at 96dpi) */
+    .a4-sheet {
+      position: relative;
+      width: 794px;
+      height: 1123px;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+      page-break-after: always;
+      break-after: page;
+    }
+    .a4-sheet:last-child { page-break-after: auto; break-after: auto; }
+
+    /* Crop Marks around exact 645x890 centered frame */
+    .cm { position: absolute; pointer-events: none; background: #94a3b8; }
+    .cm-tl-h { left: 48px; top: 116.5px; width: 20px; height: 1px; }
+    .cm-tl-v { left: 74.5px; top: 90px; width: 1px; height: 20px; }
+    .cm-tr-h { left: 726px; top: 116.5px; width: 20px; height: 1px; }
+    .cm-tr-v { left: 719.5px; top: 90px; width: 1px; height: 20px; }
+    .cm-bl-h { left: 48px; top: 1006.5px; width: 20px; height: 1px; }
+    .cm-bl-v { left: 74.5px; top: 1013px; width: 1px; height: 20px; }
+    .cm-br-h { left: 726px; top: 1006.5px; width: 20px; height: 1px; }
+    .cm-br-v { left: 719.5px; top: 1013px; width: 1px; height: 20px; }
+
+    .meta-top, .meta-bot {
+      position: absolute; left: 74.5px; width: 645px;
+      display: flex; justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #64748b;
+    }
+    .meta-top { top: 76px; }
+    .meta-bot { top: 1022px; }
+
+    /* Guide Overlay */
+    .guide-box {
+      position: absolute; left: 74.5px; top: 116.5px; width: 645px; height: 890px;
+      border: 2px dashed rgba(239, 68, 68, 0.78); pointer-events: none; display: none; z-index: 20;
+    }
+    .guide-cx { position: absolute; left: 397px; top: 0; bottom: 0; border-left: 1px dashed rgba(14,165,233,0.7); pointer-events: none; display: none; z-index: 20; }
+    .guide-cy { position: absolute; top: 561.5px; left: 0; right: 0; border-top: 1px dashed rgba(14,165,233,0.7); pointer-events: none; display: none; z-index: 20; }
+    body.show-guides .guide-box, body.show-guides .guide-cx, body.show-guides .guide-cy { display: block; }
+
+    /* EXACT CENTERED 645x890 SAFE AREA */
+    .safe-frame {
+      position: absolute;
+      left: 74.5px; top: 116.5px; width: 645px; height: 890px;
+      border: 1.5px solid #0f172a;
+      background: #ffffff;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+
+    .doc-head {
+      background: linear-gradient(135deg, #0b132b 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 10px 13px 9px;
+      border-bottom: 3px solid var(--accent, #0284c7);
+      flex-shrink: 0;
+    }
+    .doc-head-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.4px; font-weight: 700; color: var(--accent-light, #38bdf8);
+      letter-spacing: 0.5px; margin-bottom: 2px; text-transform: uppercase;
+    }
+    .doc-title { font-size: 13.5px; font-weight: 800; line-height: 1.2; color: #fff; }
+    .doc-sub { font-size: 8.8px; color: #cbd5e1; margin-top: 2px; line-height: 1.28; }
+    .tier-chip {
+      font-family: 'JetBrains Mono', monospace; font-size: 7.6px; font-weight: 700;
+      padding: 3px 7px; border-radius: 4px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); color: #fff; white-space: nowrap;
+    }
+
+    .doc-body {
+      flex: 1; padding: 8px 11px;
+      display: flex; flex-direction: column; gap: 7px;
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(148,163,184,0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148,163,184,0.07) 1px, transparent 1px);
+      background-size: 16px 16px;
+      overflow: hidden;
+    }
+
+    /* Data Flow Strip */
+    .flow-strip {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 3.5px solid var(--accent, #0284c7);
+      border-radius: 5px;
+      padding: 5px 7px;
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      flex-shrink: 0;
+    }
+    .f-step {
+      flex: 1; text-align: center;
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px;
+      padding: 3.5px 4px; font-size: 7.5px; font-weight: 700; color: #0f172a; line-height: 1.2;
+    }
+    .f-arr { font-size: 10px; font-weight: 800; color: var(--accent, #0284c7); flex-shrink: 0; }
+
+    /* 6-Dimension Semantic Explainer Card */
+    .sem-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid var(--accent, #0284c7);
+      border-radius: 6px;
+      padding: 7px 9px;
+      display: flex; flex-direction: column; gap: 4px;
+      flex: 1;
+    }
+    .sem-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      border-bottom: 1px solid #e2e8f0; padding-bottom: 3.5px;
+    }
+    .sem-name { font-size: 10px; font-weight: 800; color: #0f172a; }
+    .sem-code {
+      font-family: 'JetBrains Mono', monospace; font-size: 7.2px; font-weight: 700;
+      padding: 1.5px 6px; border-radius: 3px;
+      background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; white-space: nowrap;
+    }
+
+    .dim-grid {
+      display: flex; flex-direction: column; gap: 3.5px; flex: 1; justify-content: space-between;
+    }
+    .dim-row {
+      display: grid; grid-template-columns: 118px 1fr; gap: 6px;
+      padding: 3.5px 6px; border-radius: 4px;
+      background: #f8fafc; border-left: 2.5px solid #94a3b8;
+      font-size: 8px; line-height: 1.33;
+    }
+    .dim-row.d1 { border-left-color: #0284c7; background: #f0f9ff; }
+    .dim-row.d2 { border-left-color: #7c3aed; background: #f5f3ff; }
+    .dim-row.d3 { border-left-color: #d97706; background: #fffbeb; }
+    .dim-row.d4 { border-left-color: #0f172a; background: #f1f5f9; }
+    .dim-row.d5 { border-left-color: #059669; background: #ecfdf5; }
+    .dim-row.d6 { border-left-color: #dc2626; background: #fef2f2; }
+
+    .dim-k { font-weight: 800; color: #0f172a; }
+    .dim-v { color: #1e293b; }
+    .pending-tag {
+      display: inline-block; font-family: 'JetBrains Mono', monospace;
+      font-size: 7.5px; font-weight: 700;
+      background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
+      padding: 0.5px 4px; border-radius: 3px;
+    }
+
+    /* Overview Table */
+    table.ov-table { width: 100%; border-collapse: collapse; font-size: 7.9px; }
+    table.ov-table th {
+      background: #e2e8f0; color: #0f172a; font-weight: 800; text-align: left;
+      padding: 4px 5px; border: 1px solid #cbd5e1;
+    }
+    table.ov-table td {
+      padding: 3.5px 5px; border: 1px solid #e2e8f0; color: #1e293b; vertical-align: middle; line-height: 1.28;
+    }
+    table.ov-table tr:nth-child(even) td { background: #f8fafc; }
+
+    .doc-foot {
+      background: #0b132b; color: #cbd5e1;
+      padding: 5.5px 12px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 7.5px; flex-shrink: 0; border-top: 2px solid var(--accent, #0284c7);
+    }
+    .doc-foot strong { color: #fde68a; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    @media print {
+      body { background: #ffffff; }
+      .gen-bar, .filter-bar { display: none !important; }
+      .report-stage { padding: 0; gap: 0; }
+      .a4-sheet { box-shadow: none; margin: 0; }
+      .guide-box, .guide-cx, .guide-cy { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gen-bar">
+    <div class="gen-title">
+      <h1>📑 Dynamic Semantic Data Extraction Report Generator (SSOT ➔ Agent 6)</h1>
+      <span class="gen-pill">A4 210×297mm (794×1123px) • Safe Area 645×890px Centered • 6-Dim Schema • Zero-Assumption</span>
+    </div>
+    <div class="gen-controls">
+      <button class="g-btn" id="btnGuide" onclick="toggleGuides()">📐 เส้นไกด์ 645×890 &amp; แกนกลาง</button>
+      <button class="g-btn" onclick="exportSchemaJson()">📦 ส่งออก JSON Schema</button>
+      <button class="g-btn gold" onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF (A4)</button>
+      <a class="g-btn" href="AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html">👑 กลับหน้า Agent 6</a>
+    </div>
+  </div>
+
+  <div class="filter-bar" id="filterBar"></div>
+
+  <div class="report-stage" id="reportStage"></div>
+
+  <script>
+    // =========================================================================
+    // SEMANTIC DATA EXTRACTION SCHEMA (ZERO-ASSUMPTION • GROUNDED IN WORKSPACE)
+    // =========================================================================
+    const REPORT_SCHEMA = [
+      // -----------------------------------------------------------------------
+      // SHEET 01: HIERARCHICAL ARCHITECTURE OVERVIEW (TIER 1–5)
+      // -----------------------------------------------------------------------
+      {
+        id: "overview",
+        group: "overview",
+        groupLabel: "🏛️ 00 ภาพรวมระบบ",
+        accent: "#0284c7",
+        accentLight: "#38bdf8",
+        eyebrow: "SEMANTIC DATA EXTRACTION REPORT • ARCHITECTURE BLUEPRINT (TIER 1–5)",
+        title: "🏛️ แผนผังสถาปัตยกรรมระบบและสายพานข้อมูล (SSOT ➔ Agent 6)",
+        subtitle: "โครงสร้างลำดับชั้น Hierarchical Feature Breakdown ตาม Spec โครงการ ชวกม.2 (Zero-Assumption Audit)",
+        tierChip: "TIER 1–5 MASTER",
+        flow: ["index.html (Root)", "AGENT6 Hub (#ssot)", "SSOT + Agent 1–3 (สืบสวน)", "Agent 4–5 (สำนวน/ไทม์ไลน์)", "Agent 6 (บัญชาการ/Task 4–9)"],
+        isOverview: true,
+        overviewRows: [
+          ["[1] SSOT Stream", "Tier 2 (2 แถบย่อย + 5 ปุ่มลัด)", "MASTER_SSOT_STITCH_VIEWER.html", "คัดกรอง 771 ➔ 577 โหนดแชทแกนเวลาเดียว + 290 สลิป", "แผ่น 02"],
+          ["Agent 1: คลังบุคคล", "Tier 2 (1 แถบ + 6 ปุ่มควบคุม)", "TARGET_FOCUS_SELECTOR.html", "คัดแยก 59 รายชื่อบุคคล ➔ 6 ผู้ต้องหาหลัก/ร่วม", "แผ่น 03"],
+          ["Agent 2: ผังเงิน 4 เลน", "Tier 2 (1 แถบ + Slip Modal)", "BENEFICIARY_NETWORK_DASHBOARD.html", "ผังไหลเวียนเงิน 4 เลน • 10 บัญชี • สารบบสลิป 6 ช่อง", "แผ่น 04"],
+          ["Agent 3: นิติภาษา", "Tier 2 (2 แถบ + SVG 300 DPI)", "CHAT_FORENSIC_VECTOR_EXPLORER.html", "เวกเตอร์แชท 6,319 บรรทัด • ผังสัมพันธ์ • 24 เหตุการณ์", "แผ่น 05"],
+          ["Agent 4: สำนวนฟ้อง", "Tier 2 (4 แถบนิติกรรมศาล)", "INDIVIDUAL_COURT_INDICTMENT_DASHBOARD.html", "6 จำเลย • 26 กระทง ป.อ.๙๑ • หมายเรียก 6 ธนาคาร • ปปง.", "แผ่น 06–07"],
+          ["Agent 5: ไทม์ไลน์ 11 มิติ", "Tier 2 (2 แถบ) + Tier 3 (3 เครื่องมือ)", "VECTOR_EVIDENCE & TIMELINE_11D", "35 แผ่นเวกเตอร์ • 30 กรรม 11 มิติ • Killer Matrix", "แผ่น 08–09"],
+          ["Agent 6: ประธานศาลฎีกา", "Tier 2 KPI + Tier 3–5 (6 Boss Tabs)", "AGENT6 Native + task4_six_agents_dashboard.html", "Simulator, Flip, Heatmap, Defense-Buster, จ.๑-๓๐, Task 4", "แผ่น 10–12"]
+        ],
+        axioms: [
+          "1. Single Root Entry: index.html คือหน้าหลักตัวเต็มเพียงไฟล์เดียวที่ Root ห้ามแทนที่ด้วยไฟล์จำลอง",
+          "2. 2-Way Pipeline: index.html (Timeline) ➔ AGENT6...html#ssot และปุ่ม 📊 DASHBOARD ➔ ../index.html",
+          "3. Zero Leading-Slash: บังคับใช้ Relative Path 100% เพื่อเปิดทำงานออฟไลน์ file:/// มาตรฐานศาล",
+          "4. Zero-Assumption Audit: ข้อมูลใดที่ไม่ปรากฏในโค้ด/เอกสารของโปรเจกต์ให้ระบุ [รอข้อมูลเพิ่มเติม] เสมอ"
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SHEET 02: [1] SSOT STREAM
+      // -----------------------------------------------------------------------
+      {
+        id: "ssot",
+        group: "ssot",
+        groupLabel: "🏛️ SSOT",
+        accent: "#0284c7",
+        accentLight: "#38bdf8",
+        eyebrow: "MODULE 01/07 • TIER 2 EXPLAINER • MASTER_SSOT_STITCH_VIEWER.html",
+        title: "🏛️ [1] SSOT Stream — Single-Line Stream Audit (สกัดข้อมูล ๖ มิติ)",
+        subtitle: "ย่อยเครื่องมือย่อยในโหนด SSOT (แถบลื่นไหลพิเศษ + แถบแสดงทั้งหมด & ปุ่มลัด ๕ กรรม)",
+        tierChip: "HASH: #ssot",
+        flow: ["ไฟล์ภาพดิบ 771 ภาพ", "Dedup 4 ชั้น (-194)", "SSOT 577 โหนด", "สกัดสลิป 290 จุด", "ส่งต่อ Agent 1–6"],
+        cards: [
+          {
+            name: "เครื่องมือ ๑.๑: ⚡ แถบลื่นไหลพิเศษ (Paginated / Smooth Stream)",
+            code: "action: page1_page • switchPage1Tab('PAGE')",
+            d1: "จัดแสดงและตรวจสอบภาพแชทที่ผ่านการร้อยเรียงแกนเวลาเดียวแบบแบ่งหน้าลื่นไหล ลดภาระหน่วยความจำเครื่องขณะเปิดไฟล์ออฟไลน์ขนาดใหญ่",
+            d2: "ภาพแชทต้นฉบับ 771 ภาพ, โหนดสุทธิ 577 โหนด, ภาพซ้ำที่คัดกรองออก 194 ภาพ, จุดตรวจพบสลิป 290 จุด, โหนดเชื่อมโยง 124 จุด, หลักฐานเด่น 162 รายการ",
+            d3: "ชี้ให้เห็นความต่อเนื่องของบทสนทนาที่ไร้รอยต่อ (Zero-Gap Continuity) และพิสูจน์ว่าไม่มีการนับภาพซ้ำซ้อนเข้าสู่สำนวน",
+            d4: "แถบตัวชี้วัด KPI 6 ช่อง + มุมมองสตรีมภาพแชทแบ่งหน้าพร้อมปุ่มลัดข้ามไปยังจุดเกิดเหตุ 5 กรรมสำคัญ (กรรมที่ ๑–๕)",
+            d5: "ใช้เป็นหน้าแรกสำหรับพนักงานสอบสวน ทนายความ และศาลในการไล่ตรวจหลักฐานต้นน้ำอย่างรวดเร็วโดยไม่ค้างหรือหลุดบริบท",
+            d6: "รับทางเข้าตรงจาก index.html (ปุ่ม Timeline ➔ #ssot ตาม Axiom 3) และเป็นฐานข้อมูลกลาง (SSOT) ส่งต่อไปยัง Agent 1–6"
+          },
+          {
+            name: "เครื่องมือ ๑.๒: 📜 แถบแสดงทั้งหมด & ปุ่มลัด ๕ กรรม (Full Master Strip Audit)",
+            code: "action: page1_all • switchPage1Tab('ALL')",
+            d1: "แสดงโหนดภาพแชททั้งหมด 577 โหนดแบบต่อเนื่องม้วนเดียวเพื่อการตรวจทานภาพรวม (Full Audit) พร้อมปุ่มกระโดดไปยังจุดเกิดเหตุหลัก",
+            d2: "โหนดแชทครบ 577 โหนด, ปุ่มลัดกรรมที่ ๑ (ขอยืม 2,000), กรรมที่ ๒ (ขยายยอด 3,000), กรรมที่ ๓ (1,429 บ.), กรรมที่ ๔ (1,030 บ.), กรรมที่ ๕ (จุดเจรจา)",
+            d3: "ชี้ให้เห็นลำดับพัฒนาการของการหลอกลวงตั้งแต่จุดเริ่มต้นจนถึงจุดขยายวงเงินบนแกนเวลาเดียว (Y_cumulative)",
+            d4: "สตรีมภาพต่อเนื่องทั้งหมด 577 โหนด พร้อมปุ่ม Quick Jump 5 กรรม และป้ายสถานะความสมบูรณ์ 100% ตามมาตรฐาน ISO/IEC 27037",
+            d5: "ใช้ยืนยันความสมบูรณ์ของพยานหลักฐานดิจิทัลทั้งชุด (Chain of Custody) ต่อหน้าศาลเมื่อถูกฝ่ายจำเลยโต้แย้งว่าแชทถูกตัดต่อ",
+            d6: "ทำงานภายใน iframe #frame_ssot ของ AGENT6 Hub; แหล่งที่มาของชุดคำสั่งจัดเรียงภาพต้นทาง (Python Stitch Script): [รอข้อมูลเพิ่มเติม]"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SHEET 03: AGENT 1 — TARGET FOCUS
+      // -----------------------------------------------------------------------
+      {
+        id: "agent1",
+        group: "agent1",
+        groupLabel: "🎯 Agent 1",
+        accent: "#0369a1",
+        accentLight: "#38bdf8",
+        eyebrow: "MODULE 02/07 • TIER 2 EXPLAINER • TARGET_FOCUS_SELECTOR.html",
+        title: "🎯 Agent 1: Target Focus & Chrono-Story Weaver (สกัดข้อมูล ๖ มิติ)",
+        subtitle: "ย่อยเครื่องมือคัดกรองคลังสารบบ ๕๙ รายชื่อบุคคล และระบบยืนยันเป้าหมายสู่ผังเส้นทางการเงิน",
+        tierChip: "HASH: #agent1",
+        flow: ["ข้อมูลแชท/สลิป SSOT", "คลัง 59 รายชื่อบุคคล", "จัดเรียง/คัดกรองเป้าหมาย", "ล็อกตัวการ/บัญชีม้า", "ส่งต่อ Agent 2 & 5"],
+        cards: [
+          {
+            name: "เครื่องมือ ๒.๑: 🎯 คลังสารบบรายชื่อบุคคลแห่งคดี (Entity Discovery Gateway)",
+            code: "action: agent1_targets • frame_agent1",
+            d1: "รวบรวมและจำแนกรายชื่อบุคคลทั้งหมดที่ปรากฏในพยานหลักฐานแชทและสลิปโอนเงิน เพื่อให้เลือกโฟกัสเฉพาะเป้าหมายที่เกี่ยวข้องกับคดี",
+            d2: "รายชื่อบุคคลทั้งหมด 59 รายชื่อ, ยอดเงินที่เกี่ยวข้อง, จำนวนสลิปต่อบุคคล, ตัวการหลัก (น.ส. จิณห์นิภาฯ) และเครือข่ายรับโอน (ปรียาฉัตร / วันวิสาข์ / ทัศนีย์)",
+            d3: "ชี้ให้เห็นว่าใครคือผู้รับเงินหลัก (Whale Target) ใครคือเครือข่ายผู้ร่วมกระทำผิด และแยกบุคคลภายนอก/Proxy ออกจากกลุ่มผู้ต้องหา",
+            d4: "การ์ด/รายการคลังสารบบ 59 รายชื่อแบบติ๊กเลือกเป้าหมายได้ พร้อมตัวเลขยอดเงินและจำนวนสลิปกำกับแต่ละบุคคล",
+            d5: "ใช้กำหนดขอบเขตตัวบุคคล (Person of Interest) ก่อนสร้างผังเส้นทางเงินและร่างสำนวนฟ้อง เพื่อป้องกันการฟ้องผิดตัว",
+            d6: "อาศัยรายชื่อที่สกัดจากสลิปและแชทในขั้นตอน SSOT / OCR และส่งต่อชุดรายชื่อที่ยืนยันแล้วไปยัง Agent 2 และ Agent 5"
+          },
+          {
+            name: "เครื่องมือ ๒.๒: 🎛️ แถบจัดเรียง คัดเลือก และปุ่มส่งต่อเป้าหมาย (Sort & Handoff Controls)",
+            code: "UI Controls: ยอดเงิน / จำนวนสลิป / ก-ฮ / ยืนยันเป้าหมาย",
+            d1: "ควบคุมการจัดอันดับและเลือกกลุ่มบุคคลเป้าหมาย (เลือกทั้งหมด / ยกเลิกทั้งหมด) พร้อมส่งต่อบริบทเป้าหมายไปยังแดชบอร์ดถัดไป",
+            d2: "เกณฑ์จัดเรียง 3 แบบ: 💰 ยอดเงินสูงสุด, 🧾 จำนวนสลิป, 🔤 ชื่อ ก-ฮ และรายการเป้าหมายที่ผู้ใช้ติ๊กเลือก",
+            d3: "ชี้ให้เห็นลำดับความสำคัญของตัวละครตามมูลค่าความเสียหายและความถี่ในการทำธุรกรรม (สนับสนุนข้อหาปกติธุระ)",
+            d4: "แถบปุ่มควบคุมจัดเรียง + ปุ่ม 🕸️ เปิดแดชบอร์ดผังเงิน ➔ และปุ่ม 🚀 ยืนยันเป้าหมาย ➔ เปิดแดชบอร์ดขยายรายละเอียด (หน้าที่ ๒)",
+            d5: "ช่วยลดเวลาสืบค้นของนักวิเคราะห์/ทนายความในการคัดเลือกตัวการหลักเข้าสู่การแกะรอยเส้นทางการเงินในคลิกเดียว",
+            d6: "ทำงานหลังโหลดคลัง 59 รายชื่อใน #frame_agent1; กดส่งต่อเป้าหมายไปยัง Agent 2 (#agent2) หรือสลับดูไทม์ไลน์ที่ Agent 5 (#agent5)"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SHEET 04: AGENT 2 — BENEFICIARY NETWORK
+      // -----------------------------------------------------------------------
+      {
+        id: "agent2",
+        group: "agent2",
+        groupLabel: "🕸️ Agent 2",
+        accent: "#0d9488",
+        accentLight: "#2dd4bf",
+        eyebrow: "MODULE 03/07 • TIER 2 EXPLAINER • BENEFICIARY_NETWORK_DASHBOARD.html",
+        title: "🕸️ Agent 2: Beneficiary Network & Forensic Flow (สกัดข้อมูล ๖ มิติ)",
+        subtitle: "ย่อยเครื่องมือแผนผังเส้นทางเงิน ๔ เลน (๑๐ บัญชีผู้รับโอน) และสารบบสลิป ๖ ช่องข้อมูลเจาะลึก",
+        tierChip: "HASH: #agent2",
+        flow: ["เป้าหมายจาก Agent 1", "แผนผังเส้นทางเงิน 4 เลน", "10 บัญชีผู้รับโอน", "สารบบสลิป 6 ช่อง", "ส่งต่อ Agent 4 (หมายเรียก/ปปง.)"],
+        cards: [
+          {
+            name: "เครื่องมือ ๓.๑: 🕸️ แผนผังเส้นทางการเงิน ๔ เลน (4-Lane Beneficiary Network Graph)",
+            code: "action: agent2_beneficiary • frame_agent2",
+            d1: "จำลองและวิเคราะห์เครือข่ายการไหลเวียนของเงินจากผู้เสียหายผ่านตัวการหลักไปยังบัญชีผู้รับโอนปลายทางแบบแยก 4 เลน",
+            d2: "รายชื่อเป้าหมายที่คัดกรองจาก Agent 1, บัญชีผู้รับโอน 10 บัญชี, ช่องทางธนาคาร, ยอดเงินรวม และจำนวนสลิปของแต่ละบัญชี",
+            d3: "ชี้ให้เห็นโครงสร้างเครือข่ายการรับโอนเงิน ความสัมพันธ์ระหว่างตัวการหลักกับบัญชีม้า และการกระจายเงินผ่านหลายธนาคาร",
+            d4: "แดชบอร์ดตัวเลขสรุป (เป้าหมาย, ยอดเงินรวม, จำนวนสลิป, จำนวนช่องทาง) คู่กับแผนผังเส้นทางเงิน 4 เลนแบบโต้ตอบ",
+            d5: "ใช้ประกอบคำอธิบายต่อพนักงานสอบสวน ศาล และ ปปง. เพื่อแสดงเส้นทางการเงินและพิสูจน์การร่วมกันกระทำความผิด",
+            d6: "รับข้อมูลเป้าหมายที่ยืนยันจาก Agent 1 (Strict Target Focus) และส่งต่อข้อมูลเลขบัญชี 10 บัญชีไปยัง Agent 4 เพื่อขอออกหมายเรียกธนาคาร"
+          },
+          {
+            name: "เครื่องมือ ๓.๒: 🧾 สารบบสลิป ๖ ช่องข้อมูล & หน้าต่างตรวจรายละเอียดสลิป",
+            code: "Table 6-Cols + Modal 'รายละเอียดสลิปหลักฐาน'",
+            d1: "แจกแจงและตรวจสอบรายการโอนเงินรายใบแบบเจาะลึกเฉพาะเป้าหมายที่เลือก พร้อมหน้าต่างดูรายละเอียดสลิปหลักฐาน",
+            d2: "ข้อมูลสลิป 6 ช่อง: วันเวลา, ผู้โอน, ผู้รับโอน, ธนาคาร/เลขบัญชี, ยอดเงิน และบันทึกช่วยจำ/อ้างอิง (รายละเอียดรูปแบบสลิปบางธนาคารเพิ่มเติม: [รอข้อมูลเพิ่มเติม])",
+            d3: "ชี้ให้เห็นหลักฐานการโอนจริงรายครั้ง จุดเชื่อมโยงบันทึกช่วยจำ (เช่น 'ยืมปิดกสิกร') และความสอดคล้องของยอดความเสียหายสุทธิ",
+            d4: "ตารางสารบบสลิป 6 คอลัมน์เจาะลึกเฉพาะเป้าหมาย + Modal 'รายละเอียดสลิปหลักฐาน' สำหรับตรวจสอบรายใบ",
+            d5: "ใช้ตรวจสอบความถูกต้องของยอดเงินก่อนตั้งทุนทรัพย์ฟ้องและใช้ยืนยันรายการโอนต่อหน้าพยานในชั้นพิจารณาคดี",
+            d6: "ทำงานต่อเนื่องจากการเลือกบัญชีเป้าหมายในผังเงิน 4 เลน; เชื่อมโยงคู่ขนานกับข้อมูลสลิป 300 DPI ใน Agent 3 และยอดฟ้องใน Agent 4"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SHEET 05: AGENT 3 — FORENSIC LINGUISTICS & VECTOR RAG
+      // -----------------------------------------------------------------------
+      {
+        id: "agent3",
+        group: "agent3",
+        groupLabel: "🧠 Agent 3",
+        accent: "#7c3aed",
+        accentLight: "#c4b5fd",
+        eyebrow: "MODULE 04/07 • TIER 2 EXPLAINER • CHAT_FORENSIC_VECTOR_EXPLORER.html",
+        title: "🧠 Agent 3: Forensic Linguistics & Vector RAG (สกัดข้อมูล ๖ มิติ)",
+        subtitle: "ย่อย ๒ เครื่องมือหลัก: ผังความเชื่อมโยงบุคคล (Matrix) และแฟ้ม ๒๔ ชุดเหตุการณ์คู่สลิป 300 DPI",
+        tierChip: "HASH: #agent3",
+        flow: ["เวกเตอร์แชท 6,319 บรรทัด", "ผังความสัมพันธ์ (22 จุด)", "แฟ้ม 24 เหตุการณ์", "จับคู่สลิป 300 DPI SVG", "ส่งต่อ Agent 4 & 5"],
+        cards: [
+          {
+            name: "เครื่องมือ ๔.๑: 🧠 แถบผังความเชื่อมโยงบุคคลและความสัมพันธ์แห่งคดี",
+            code: "action: p3_matrix • switchP3Tab('matrix')",
+            d1: "ขุดค้นและวิเคราะห์ความสัมพันธ์ระหว่างบุคคลทั้งหมดที่ปรากฏในบทสนทนาแชท 6,319 บรรทัดด้วยหลักนิติวิทยาศาสตร์ทางภาษา",
+            d2: "ข้อความแชทเวกเตอร์ 6,319 บรรทัด, กลุ่มพฤติการณ์ 4 กลุ่ม, จุดเชื่อมโยงความสัมพันธ์ 22 จุด, คำรับรอง/หมวดหลักฐาน 8 รายการ",
+            d3: "ชี้ให้เห็นความเชื่อมโยงที่ซ่อนอยู่ในคำพูดระหว่างตัวการหลัก (น.ส. จิณห์นิภาฯ) กับผู้ร่วมกระทำผิด (ปรียาฉัตร / วันวิสาข์ / ทัศนีย์)",
+            d4: "KPI 5 ช่อง + เมทริกซ์ผังความเชื่อมโยงบุคคลและความสัมพันธ์แห่งคดี (Inter-Entity Forensic Relationship Matrix)",
+            d5: "ใช้หักล้างข้อต่อสู้ของผู้ร่วมกระทำผิดที่อ้างว่าไม่รู้จักกันหรือไม่มีส่วนรู้เห็นกับการหลอกลวง",
+            d6: "รับฐานข้อความแชทที่สกัดจาก SSOT (577 ภาพ) และส่งข้อมูลความเชื่อมโยงบุคคลไปยืนยันใน Agent 4 และตัวกรองผู้ร่วมกระทำผิดของ Agent 5"
+          },
+          {
+            name: "เครื่องมือ ๔.๒: 📜 แถบแฟ้มชุดเหตุการณ์สมบูรณ์ & ตัวตรวจหลักฐาน 300 DPI",
+            code: "action: p3_incidents • switchP3Tab('incidents')",
+            d1: "ร้อยเรียงบทสนทนาจุดตายคดี (Smoking Gun) คู่กับสลิปโอนเงินแบบ 1:1 พร้อมเครื่องมือซูมตรวจภาพเวกเตอร์ 300 DPI และภาพแชทต้นฉบับ",
+            d2: "ชุดเหตุการณ์พยานหลักฐาน 24 ชุด, คำพูดบับเบิ้ลจริง, สลิปโอนเงิน 300 DPI (Vector SVG), ภาพแชทเต็มต้นฉบับ และหลักกฎหมาย ป.พ.พ. ๑๙๓/๑๔",
+            d3: "ชี้ให้เห็นจังหวะเวลาที่จำเลยกล่าวคำลวงก่อนรับเงินโอนทันที และชี้หลักฐานการรับสภาพหนี้ทางอิเล็กทรอนิกส์ที่ทำให้อายุความสะดุดหยุดลง",
+            d4: "รายการแฟ้ม 24 ชุดเหตุการณ์ร้อยเรียงสมบูรณ์ + แถบสลับโหมด 300 DPI Vector SVG / ภาพแชทต้นฉบับ + ปุ่มซูมเข้า/ออก/รีเซ็ต/1:1",
+            d5: "ใช้เป็นพยานหลักฐานชิ้นเอกสำหรับนำสืบในห้องพิจารณาคดีและพิมพ์ประกอบสำนวนฟ้องด้วยความคมชัดระดับ 300 DPI",
+            d6: "รับข้อมูลแชทจาก SSOT และสลิปจาก Agent 2 เพื่อจับคู่ 1:1; ส่งต่อจุดตายแต่ละเหตุการณ์เข้าสู่การตั้งกระทงฟ้องใน Agent 4 และไทม์ไลน์ 11 มิติใน Agent 5"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SHEET 06: AGENT 4 (PART A) — DEFENDANTS & 26 COUNTS
+      // -----------------------------------------------------------------------
+      {
+        id: "agent4a",
+        group: "agent4",
+        groupLabel: "⚖️ Agent 4 (A–B)",
+        accent: "#b91c1c",
+        accentLight: "#fca5a5",
+        eyebrow: "MODULE 05/07 (PART A) • TIER 2 EXPLAINER • INDIVIDUAL_COURT_INDICTMENT_DASHBOARD.html",
+        title: "⚖️ Agent 4A: สำนวนฟ้องรายบุคคล & บัญชี ๒๖ กระทง (สกัดข้อมูล ๖ มิติ)",
+        subtitle: "ย่อยแถบย่อยที่ ๑–๒ ของ Agent 4: สำนวนฟ้องร้องแยก ๖ จำเลย และบัญชีกระทงความผิด ป.อ. ม.๙๑",
+        tierChip: "HASH: #agent4 (1/2)",
+        flow: ["บุคคล+เงิน+คำลวง (A1–A3)", "แยกความรับผิด 6 จำเลย", "จัดบัญชี 26 กระทง ป.อ.๙๑", "สรุปทุนทรัพย์ 539,239.25 บ.", "ส่งต่อคำร้องศาล & ปปง."],
+        cards: [
+          {
+            name: "เครื่องมือ ๕.๑: 📁 แถบสำนวนฟ้องร้องแยกบุคคล (6 Defendants Indictment)",
+            code: "action: p4_defendants • switchTab('defendants')",
+            d1: "จัดทำแฟ้มสารบบคดีและโครงร่างสำนวนฟ้องร้องแยกรายบุคคลตามบทบาทและพยานหลักฐานที่มัดตัวผู้ต้องหาแต่ละราย",
+            d2: "ผู้ต้องหา 6 ราย, ยอดทุนทรัพย์รวม 539,239.25 บาท, บทบาท (ตัวการหลัก/ตัวการร่วม/บัญชีม้า) และฐานความผิด ป.อ., พ.ร.บ.คอมฯ, พ.ร.ก.บัญชีม้า ๒๕๖๖",
+            d3: "ชี้ให้เห็นความรับผิดเฉพาะตัวของจำเลยแต่ละคน แยกชัดระหว่างผู้สั่งการหลักกับเจ้าของบัญชีรับโอนเพื่อไม่ให้หลุดคดี",
+            d4: "KPI สรุปคดี 5 ช่อง (6 ราย, 26 กระทง, 539,239.25 บ., 6 ธนาคาร, ปปง. ม.๔๘) + แฟ้มสำนวนแยกตามรายชื่อจำเลย 6 ราย",
+            d5: "ใช้เป็นแม่แบบให้ทนายความหรือพนักงานอัยการยกร่างคำฟ้องคดีอาญาและคำขอชดใช้ค่าสินไหมทดแทนตาม ป.วิ.อ. ม.๔๔/๑",
+            d6: "อาศัยรายชื่อเป้าหมายจาก Agent 1, เส้นทางเงินจาก Agent 2 และจุดตายคำลวงจาก Agent 3; เชื่อมโยงตรงกับบทบาท 6 ผู้ต้องหาใน Agent 5"
+          },
+          {
+            name: "เครื่องมือ ๕.๒: ⚖️ แถบบัญชีกระทงความผิด (26 กระทง ป.อ. ม.๙๑)",
+            code: "action: p4_counts • switchTab('counts')",
+            d1: "แยกแยะและจัดลำดับการกระทำความผิดแต่ละครั้งออกเป็นกระทงอิสระ (ต่างกรรมต่างวาระ) ตามประมวลกฎหมายอาญา มาตรา ๙๑",
+            d2: "รายการกระทงความผิด 26 กระทง, วันเวลา, พฤติการณ์ลวง, ยอดเงินแต่ละกระทง และมาตราฐานความผิดที่เกี่ยวข้อง",
+            d3: "ชี้ให้เห็นว่าจำเลยไม่ได้กระทำผิดเพียงครั้งเดียว แต่ทำซ้ำต่อเนื่องจนเข้าลักษณะฉ้อโกงเป็นปกติธุระ (ป.อ. ๓๔๓) และมีโทษจำคุกรวมสูงขึ้น",
+            d4: "ตารางบัญชีกระทงความผิด 26 กระทงเรียงลำดับชัดเจน พร้อมสรุปยอดความเสียหายและฐานความผิดรายกระทง",
+            d5: "ใช้แนบท้ายคำฟ้องเพื่อให้ศาลลงโทษเรียงกระทงตาม ป.อ. ๙๑ และใช้เป็นฐานพิสูจน์มูลฐานฟอกเงิน",
+            d6: "รับชุดเหตุการณ์ที่ผ่านการจับคู่ 1:1 จาก Agent 3 และยอดสุทธิจาก Agent 2; ส่งต่อเลขกระทงไปยังสารบบพยาน 30 กรรมใน Agent 5 และ Agent 6"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SHEET 07: AGENT 4 (PART B) — SUBPOENA & AMLC
+      // -----------------------------------------------------------------------
+      {
+        id: "agent4b",
+        group: "agent4",
+        groupLabel: "⚖️ Agent 4 (A–B)",
+        accent: "#991b1b",
+        accentLight: "#fca5a5",
+        eyebrow: "MODULE 05/07 (PART B) • TIER 2 EXPLAINER • INDIVIDUAL_COURT_INDICTMENT_DASHBOARD.html",
+        title: "⚖️ Agent 4B: คำขอหมายเรียกธนาคาร & อายัดทรัพย์ ปปง. (สกัดข้อมูล ๖ มิติ)",
+        subtitle: "ย่อยแถบย่อยที่ ๓–๔ ของ Agent 4: คำขอออกหมายเรียก Statement ๖ ธนาคาร และหนังสือคำร้อง ปปง. ม.๔๘",
+        tierChip: "HASH: #agent4 (2/2)",
+        flow: ["10 บัญชี / 6 ธนาคาร (A2)", "ร่างหมายเรียก Statement", "พิมพ์ยื่นต่อศาล", "ร่างคำร้อง ปปง. ม.๔๘", "อายัดทรัพย์คืนผู้เสียหาย"],
+        cards: [
+          {
+            name: "เครื่องมือ ๕.๓: 📜 คำขอออกหมายเรียกพยานเอกสารธนาคาร (Bank Statement Subpoena)",
+            code: "action: p4_subpoena • switchTab('subpoena')",
+            d1: "จัดทำร่างคำร้องขอให้ศาลออกหมายเรียกพยานเอกสารทางการเงินจากสถาบันการเงินเป้าหมายทั้ง 6 แห่ง",
+            d2: "รายชื่อธนาคารเป้าหมาย 6 แห่ง, เลขที่บัญชีผู้รับโอน (เช่น KBANK ของ ปรียาฉัตรฯ), ช่วงเวลาเกิดเหตุ และรายการเอกสารที่ขอ (Statement/KYC)",
+            d3: "ชี้ให้เห็นช่องทางพิสูจน์ข้อเท็จจริงจากบุคคลภายนอกที่เป็นกลาง (ธนาคาร) เพื่อทำลายข้ออ้างของจำเลยเรื่องทำธุรกิจจริงหรือไม่ได้รับเงิน",
+            d4: "เอกสารร่างคำร้องขอออกหมายเรียกพยานเอกสารธนาคารรูปแบบทางการ พร้อมปุ่ม 🖨️ พิมพ์คำร้องขอออกหมายเรียกต่อศาล",
+            d5: "ใช้พิมพ์ยื่นต่อศาลยุติธรรมหรือพนักงานสอบสวนเพื่อบังคับให้ธนาคารส่งรายการเดินบัญชีและข้อมูลผู้เปิดบัญชีมาประกอบสำนวน",
+            d6: "อาศัยข้อมูลบัญชีปลายทาง 10 บัญชีจาก Agent 2 และรายชื่อจำเลย 6 รายจาก Agent 4A; ผล Statement ที่ได้ใช้สนับสนุน Defense-Buster (XC_03) ใน Agent 6"
+          },
+          {
+            name: "เครื่องมือ ๕.๔: 🏛️ หนังสือคำร้องขออายัดทรัพย์ ปปง. (AMLC Asset Freezing Petition)",
+            code: "action: p4_amlc • switchTab('amlc')",
+            d1: "จัดทำร่างหนังสือคำร้องส่งสำนักงาน ปปง. เพื่อขอให้ตรวจสอบเส้นทางเงินและสั่งอายัดทรัพย์สินของเครือข่ายผู้ต้องหา",
+            d2: "ความผิดมูลฐานฉ้อโกงปกติธุระ, ยอดความเสียหายสุทธิ 539,239.25 บาท, บัญชีเครือข่าย 6 ธนาคาร และบทบัญญัติ ปปง. ม.๔๘ / พ.ร.ก.บัญชีม้า ๒๕๖๖",
+            d3: "ชี้ให้เห็นว่าคดีนี้เข้าข่ายความผิดมูลฐานตามกฎหมายฟอกเงิน สามารถใช้มาตรการยึดอายัดทรัพย์ทางแพ่งและอาญาควบคู่กันได้",
+            d4: "เอกสารร่างหนังสือคำร้อง ปปง. รูปแบบทางการ พร้อมปุ่ม 🖨️ พิมพ์หนังสือคำร้อง ปปง.",
+            d5: "ใช้ยื่นต่อสำนักงาน ปปง. เพื่อสกัดกั้นการยักย้ายถ่ายเททรัพย์สินและเพิ่มโอกาสในการเฉลี่ยทรัพย์คืนแก่ผู้เสียหาย",
+            d6: "อาศัยบัญชีกระทงปกติธุระจาก Agent 4A และผังเส้นทางเงิน 4 เลนจาก Agent 2; เป็นส่วนหนึ่งของยุทธศาสตร์ปิดเกมใน Agent 6 (Flip Engine)"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SHEET 08: AGENT 5 (PART A) — VECTOR EVIDENCE & 11D TIMELINE
+      // -----------------------------------------------------------------------
+      {
+        id: "agent5a",
+        group: "agent5",
+        groupLabel: "⏱️ Agent 5 (A–B)",
+        accent: "#4f46e5",
+        accentLight: "#a5b4fc",
+        eyebrow: "MODULE 06/07 (PART A) • TIER 2 + TIER 3 EXPLAINER • VECTOR_EVIDENCE & TIMELINE_11D",
+        title: "⏱️ Agent 5A: แฟ้มพยาน ๓๕ แผ่น & ไทม์ไลน์ ๑๑ มิติ (สกัดข้อมูล ๖ มิติ)",
+        subtitle: "ย่อย Tier 2.1 (VECTOR_EVIDENCE_DASHBOARD.html) และ Tier 3.1 (ไทม์ไลน์ ๑๑ มิติเรียงเวลา ๓๐ กรรม)",
+        tierChip: "HASH: #agent5 (1/2)",
+        flow: ["SSOT + A1–A4", "Tier 2.1: แฟ้ม 35 แผ่น", "Tier 2.2: 11D Timeline", "Tier 3.1: 30 กรรม 11 มิติ", "ส่งต่อ Agent 6 (จ.๑–จ.๓๐)"],
+        cards: [
+          {
+            name: "เครื่องมือ ๖.๑: 📑 แถบแฟ้มสารบบพยานหลักฐานเวกเตอร์ (35 แผ่น CODEX Certified)",
+            code: "Tier 2.1 • action: p5_evidence • frame_agent5_evidence",
+            d1: "จัดเก็บและคัดกรองแฟ้มพยานหลักฐานรายกระทงแบบเวกเตอร์แท้ 100% จำนวน 35 แผ่น แยกตามตัวการหลักและผู้ร่วมกระทำผิด",
+            d2: "แผ่นพยานเวกเตอร์ 35 แผ่น (ตัวการหลัก จิณห์นิภาฯ 26 กรรม + ผู้ร่วมกระทำผิด ปรียาฉัตร / วันวิสาข์ / ทัศนีย์), ไฟล์ COUNT_XX_RESPONSIVE.html",
+            d3: "ชี้ให้เห็นหลักฐานรายกระทงแบบแยกแผ่นชัดเจนพร้อมตราประทับเวลาและภาพประกอบ เพื่อความสะดวกในการอ้างส่งต่อศาล",
+            d4: "แดชบอร์ดสารบบพยาน 35 แผ่น พร้อมปุ่มตัวกรอง 3 โหมด: ตัวการหลัก (26 กรรม) / ผู้ร่วมกระทำผิด / แสดงสารบบทั้งหมด (35 แผ่น)",
+            d5: "ใช้เปิดตรวจแผ่นพยานศาลทีละแผ่นและใช้เป็นต้นทางเชื่อมลิงก์กับสารบบหมายเอกสาร จ.๑ ถึง จ.๓๐ ใน Agent 6",
+            d6: "สลับโหลดอัตโนมัติผ่าน #frame_agent5_evidence (ซ่อน Tier 3 เพื่อเพิ่มพื้นที่ดูแผ่นศาล); เชื่อมโยงข้อมูลบุคคลจาก Agent 3 และ Agent 4"
+          },
+          {
+            name: "เครื่องมือ ๖.๒: ⏱️ ไทม์ไลน์ ๑๑ มิติเรียงเวลา (30 กรรม — Tier 2.2 & Tier 3.1)",
+            code: "Tier 2.2 + Tier 3.1 • action: p5_timeline • switchTab('timeline')",
+            d1: "เรียงลำดับเหตุการณ์ทั้ง 30 กรรมตามเวลาจริงระดับนาที โดยบังคับแจกแจงองค์ประกอบทางนิติวิทยาศาสตร์ครบทั้ง 11 มิติต่อเหตุการณ์",
+            d2: "30 กรรม, 35 แผ่น, 11 มิติ (วันเวลา, ผู้สั่ง/ผู้รับ, ยอดเงิน, ข้ออ้างเท็จ, หลักฐาน, ข้อกฎหมาย, จุดซักค้าน), KPI 4 ช่อง (30 กรรม/35 แผ่น/11 มิติ/5 กับดัก)",
+            d3: "ชี้ให้เห็นแบบแผนการหลอกลวงซ้ำซ้อนที่เกิดขึ้นอย่างเป็นระบบตลอดช่วงเวลาเกิดเหตุ เพื่อพิสูจน์เจตนาทุจริตตั้งแต่แรกเริ่ม",
+            d4: "ไทม์ไลน์เรียงตามลำดับเวลา 30 กรรม แสดงรายละเอียดครบ 11 มิติในแต่ละเหตุการณ์ พร้อมแถบเครื่องมือ Tier 3 ด้านบน",
+            d5: "ใช้เตรียมการแถลงเปิดคดีและไล่เรียงข้อเท็จจริงต่อหน้าศาลอย่างแม่นยำระดับนาทีไม่ให้เกิดความสับสน",
+            d6: "เมื่อคลิก Tier 2.2 ระบบจะสลับไป #frame_agent5 (TIMELINE_11D_DASHBOARD.html) และปลดล็อกแถบ Tier 3 (#tier3Agent5Tabs) ทั้ง 3 ปุ่ม"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SHEET 09: AGENT 5 (PART B) — KILLER MATRIX & 6 DEFENDANTS ROLES
+      // -----------------------------------------------------------------------
+      {
+        id: "agent5b",
+        group: "agent5",
+        groupLabel: "⏱️ Agent 5 (A–B)",
+        accent: "#4338ca",
+        accentLight: "#a5b4fc",
+        eyebrow: "MODULE 06/07 (PART B) • TIER 3 EXPLAINER • TIMELINE_11D_DASHBOARD.html",
+        title: "⏱️ Agent 5B: ตารางซักค้าน Killer Matrix & บทบาท ๖ ผู้ต้องหา (สกัด ๖ มิติ)",
+        subtitle: "ย่อย Tier 3.2 (ตารางคำถามซักค้านเผด็จศึกพยาน) และ Tier 3.3 (สารบบจำแนกความรับผิด ๖ ผู้ต้องหา)",
+        tierChip: "HASH: #agent5 (2/2)",
+        flow: ["ไทม์ไลน์ 11 มิติ (30 กรรม)", "Tier 3.2: Killer Matrix", "5 กับดักซักค้านชี้นำ", "Tier 3.3: บทบาท 6 จำเลย", "ส่งต่อ Agent 6 Simulator"],
+        cards: [
+          {
+            name: "เครื่องมือ ๖.๓: ⚔️ ตารางคำถามซักค้านเผด็จศึกพยาน (Killer Cross-Examination Matrix)",
+            code: "Tier 3.2 • action: p5_killer • switchTab('crossexam')",
+            d1: "สร้างชุดคำถามซักค้านชี้นำ (Leading Questions) เพื่อต้อนพยานจำเลยในคอกพยานให้จนมุมต่อพยานหลักฐานแชทและสลิป",
+            d2: "5 กับดักข้อต่อสู้หลัก, บับเบิ้ลแชทต้นฉบับ, รายการโอนเงิน/สลิป และจุดอ่อนทางตรรกะของคำให้การฝ่ายจำเลย",
+            d3: "ชี้ให้เห็นช่องโหว่ในคำแก้ตัวของจำเลยและคำถามปิดประตูที่บังคับให้จำเลยต้องตอบรับข้อเท็จจริงที่เข้าองค์ประกอบความผิด",
+            d4: "ตารางเมทริกซ์คำถามซักค้านเผด็จศึกพยาน (Killer Matrix) แยกประเด็นกับดักและเอกสารอ้างอิงที่ต้องชูให้พยานดู",
+            d5: "ใช้เป็นสคริปต์ซักค้านจริงของทนายโจทก์และอัยการในชั้นสืบพยานศาล เพื่อพลิกคดีจากข้ออ้างทางแพ่งเป็นความผิดอาญา",
+            d6: "ทำงานใน #frame_agent5 ผ่านปุ่ม Tier 3.2; เป็นข้อมูลตั้งต้นที่นำไปยกระดับเป็นห้องจำลองซักค้าน 3 สเต็ปและ Defense-Buster ใน Agent 6"
+          },
+          {
+            name: "เครื่องมือ ๖.๔: 🏛️ สารบบจำแนกความรับผิด ๖ ผู้ต้องหา (6 Defendants Jurisdiction & Liability)",
+            code: "Tier 3.3 • action: p5_roles • switchTab('defendants')",
+            d1: "สรุปบทบาท ขอบเขตความรับผิด และข้อหาทางกฎหมายของผู้ต้องหาทั้ง 6 รายให้สอดคล้องกับลำดับเวลาในไทม์ไลน์ 11 มิติ",
+            d2: "รายชื่อผู้ต้องหา 6 ราย, บทบาทในเครือข่าย, ช่วงเวลา/กรรมที่เข้าไปเกี่ยวข้อง และข้อหาทางกฎหมาย (รายละเอียดเขตศาลเฉพาะพื้นที่: [รอข้อมูลเพิ่มเติม])",
+            d3: "ชี้ให้เห็นภาพรวมความเชื่อมโยงระหว่างบทบาทของจำเลยแต่ละรายกับเหตุการณ์ในไทม์ไลน์เพื่อยืนยันเจตนาร่วมกัน",
+            d4: "ตาราง/การ์ดจำแนกบทบาทและข้อหาของผู้ต้องหาทั้ง 6 รายภายในแท็บ Tier 3.3 ของ Agent 5",
+            d5: "ใช้เทียบเคียงความสอดคล้องระหว่างไทม์ไลน์เหตุการณ์กับสำนวนฟ้องรายบุคคลก่อนยื่นฟ้องต่อศาล",
+            d6: "ทำงานใน #frame_agent5 ผ่านปุ่ม Tier 3.3; สอดคล้องและอ้างอิงข้ามไปมากับสำนวนฟ้อง 6 จำเลยใน Agent 4A"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SHEET 10: AGENT 6 (PART A) — BOSS TABS 1 & 2
+      // -----------------------------------------------------------------------
+      {
+        id: "agent6a",
+        group: "agent6",
+        groupLabel: "👑 Agent 6 (A–C)",
+        accent: "#d97706",
+        accentLight: "#fde68a",
+        eyebrow: "MODULE 07/07 (PART A) • NATIVE BOSS TABS 1 & 2 • AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html",
+        title: "👑 Agent 6A: Cross-Exam Simulator & Civil-to-Criminal Flip (สกัด ๖ มิติ)",
+        subtitle: "ย่อย Boss Tab ๑ (ห้องจำลองซักค้าน ๓ สเต็ป) และ Boss Tab ๒ (เอนจินพลิกคดีแพ่งเป็นอาญา)",
+        tierChip: "HASH: #agent6 (1/3)",
+        flow: ["KPI 4 กล่อง (5 เอเจนต์)", "Boss Tab 1: Simulator 3 สเต็ป", "Leading Trap คอกพยาน", "Boss Tab 2: Flip Engine", "พลิกแพ่ง ➔ อาญา ป.อ.๓๔๓"],
+        cards: [
+          {
+            name: "เครื่องมือ ๗.๑: 🎭 ๑. Killer Cross-Examination Simulator (ห้องจำลองซักค้าน ๓ สเต็ป)",
+            code: "Tier 3–4 • #btab-simulator • switchBossTab('simulator')",
+            d1: "จำลองสถานการณ์การซักค้านชี้นำแบบเป็นลำดับขั้น 3 สเต็ปในคอกพยานศาลเพื่อต้อนจำเลยให้จำนนต่อหลักฐาน",
+            d2: "โครงสร้าง 3 สเต็ป (Premise Lock ➔ Representation Capture ➔ Checkmate & Vacuum) + ตัวอย่างแชทกรรมที่ ๔ ('ชนน้ำหอมแตก 2,000 บ. เรื่องถึง สนง.')",
+            d3: "ชี้ให้เห็นว่าเมื่อตรึงเจ้าของบัญชีแชทและเปิดโปงความไม่มีอยู่จริงของใบเสร็จ/เหตุการณ์ จำเลยจะไม่สามารถปฏิเสธเจตนาทุจริตได้",
+            d4: "การ์ด 3 สเต็ปกลยุทธ์ + กล่องบทสนทนาจำลองคอกพยาน (ทนายโจทก์ / จำเลย น.ส. จิณห์นิภาฯ / คำบันทึกคำเบิกความของศาล)",
+            d5: "ใช้ซักซ้อมและวางแผนการถามค้านจริงในห้องพิจารณาคดี เพื่อให้ศาลบันทึกคำรับสารภาพที่เข้าองค์ประกอบ ป.อ. ๓๔๑",
+            d6: "สังเคราะห์จากจุดตายแชทใน Agent 3 และ Killer Matrix ใน Agent 5; แสดงเป็นแท็บเริ่มต้นของ #nativeAgent6Container"
+          },
+          {
+            name: "เครื่องมือ ๗.๒: 🔄 ๒. Civil-to-Criminal Flip Engine (เอนจินพลิกคดีแพ่งเป็นอาญา)",
+            code: "Tier 3–4 • #btab-flipengine • switchBossTab('flipengine')",
+            d1: "เปรียบเทียบและวางยุทธศาสตร์หักล้างความพยายามของจำเลยที่จะเบี่ยงประเด็นคดีอาญาให้กลายเป็นเพียงการผิดสัญญาทางแพ่ง",
+            d2: "ข้ออ้างฝ่ายจำเลย 4 ประเด็น (ยืมตามคุ้นเคย/หมุนไม่ทัน/ไม่มีสัญญากู้ ป.พ.พ. ๖๕๓) เทียบกับยุทธศาสตร์อาญา (Inception Fraud, ป.อ. ๓๔๓, ป.อ. ๙๑, ฎีกา ๕๘๕/๒๕๖๑ & ๑๒๓๔/๒๕๕๐)",
+            d3: "ชี้ให้เห็นเส้นแบ่งทางกฎหมายที่ทำให้ศาลชี้ขาดเป็นคดีอาญา คือ 'การกุเรื่องเท็จก่อนได้รับเงิน' ทำให้สัญญากู้เป็นเพียงเครื่องมือก่ออาชญากรรม",
+            d4: "กล่องเปรียบเทียบ 2 คอลัมน์ซ้าย-ขวา (❌ ฝ่ายจำเลยดึงแพ่ง vs ⚡ ยุทธศาสตร์พลิกเป็นอาญาฉ้อโกงปกติธุระ)",
+            d5: "ใช้ประกอบคำแถลงปิดคดีและคำแก้อุทธรณ์/ฎีกาเพื่อป้องกันไม่ให้ศาลยกฟ้องคดีอาญาและใช้มาตรการ ปปง. ม.๔๘ ควบคู่ ป.วิ.อ. ๔๔/๑",
+            d6: "อาศัยข้อเท็จจริงการกุเรื่องเท็จจาก Agent 3 และบัญชี 26+ กระทงจาก Agent 4; เสริมพลังร่วมกับ Defense-Buster Matrix (XC_01)"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SHEET 11: AGENT 6 (PART B) — BOSS TABS 3 & 4
+      // -----------------------------------------------------------------------
+      {
+        id: "agent6b",
+        group: "agent6",
+        groupLabel: "👑 Agent 6 (A–C)",
+        accent: "#b45309",
+        accentLight: "#fde68a",
+        eyebrow: "MODULE 07/07 (PART B) • NATIVE BOSS TABS 3 & 4 • AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html",
+        title: "👑 Agent 6B: Urgency Heatmap & Defense-Buster Matrix 5/5 (สกัด ๖ มิติ)",
+        subtitle: "ย่อย Boss Tab ๓ (คลื่นจิตวิทยาล่อลวง ๔ ระลอก) และ Boss Tab ๔ (ตารางทำลาย ๕ ข้อต่อสู้อมตะ XC_01–XC_05)",
+        tierChip: "HASH: #agent6 (2/3)",
+        flow: ["แชท 8 เดือน (A3 & A5)", "Boss Tab 3: คลื่นจิตวิทยา 4 ระลอก", "จับรูปแบบ Escalation", "Boss Tab 4: Defense-Buster 5/5", "คำถามปิดเกม XC_01–XC_05"],
+        cards: [
+          {
+            name: "เครื่องมือ ๗.๓: 🌊 ๓. Psychological Manipulation & Urgency Heatmap (๔ ระลอก)",
+            code: "Tier 3–4 • #btab-heatmap • switchBossTab('heatmap')",
+            d1: "วิเคราะห์และจัดหมวดหมู่ลำดับคลื่นจิตวิทยาที่จำเลยใช้ครอบงำ เร่งเร้า และตอดเงินผู้เสียหายอย่างต่อเนื่องตลอด 8 เดือน",
+            d2: "4 ระลอกพฤติการณ์: ระลอก ๑ Foot-in-the-door (ก.๑), ระลอก ๒ Phantom Capital 50,000 บ. (ก.๒), ระลอก ๓ Crisis Extortion น้ำหอม/ดัดฟัน (ก.๔-๕), ระลอก ๔ สลิปปลอม 35,000 & Ponzi (ก.๑๙)",
+            d3: "ชี้ให้เห็นรูปแบบการไต่ระดับความรุนแรงของกลอุบายอย่างมีแบบแผน ไม่ใช่การขอยืมเงินฉุกเฉินโดยบังเอิญ",
+            d4: "กริดการ์ด 4 ระลอกแยกสีตามระดับความรุนแรง พร้อมคำอธิบายกลวิธีและตัวอย่างข้ออ้างจริงที่อ้างอิงเลขกรรม",
+            d5: "ใช้โน้มน้าวศาลให้เห็นพฤติการณ์เจตนาทุจริตที่เป็นระบบและต่อเนื่อง (ปกติธุระ) เพื่อขอให้ลงโทษสถานหนัก",
+            d6: "สกัดรูปแบบคำพูดจาก Agent 3 และลำดับเหตุการณ์ 8 เดือนจาก Agent 5; เชื่อมโยงเป็นหลักฐานประกอบข้อต่อสู้ XC_01, XC_04, XC_05"
+          },
+          {
+            name: "เครื่องมือ ๗.๔: 🛡️ ๔. Defense-Buster Matrix 5/5 (ตารางทำลาย ๕ ข้อต่อสู้อมตะ)",
+            code: "Tier 3–4 • #btab-defensebuster • XC_01 ถึง XC_05",
+            d1: "รวบรวมข้อต่อสู้ยอดนิยม 5 ประเด็นของฝ่ายจำเลย พร้อมจับคู่พยานหลักฐาน จุดตายทางกฎหมาย และสคริปต์คำถามชี้นำสำหรับทำลายข้อต่อสู้",
+            d2: "5 รหัสข้อต่อสู้: XC_01 (ดึงเป็นแพ่ง), XC_02 (อ้างบัญชีม้าไม่รู้เรื่อง ก.๒๗), XC_03 (อ้างธุรกิจเจ๊ง), XC_04 (อ้างส่งสลิป 35,000 ให้สบายใจ ก.๑๙), XC_05 (อ้างทยอยคืนบางส่วน)",
+            d3: "ชี้ให้เห็นว่าข้อต่อสู้ทั้ง 5 ข้อมีจุดตายทางกฎหมายรองรับทั้งหมด (ฎีกา ๕๘๕/๒๕๖๑, พ.ร.ก. ๒๕๖๖ ม.๙, พ.ร.บ.คอมฯ ม.๑๔, Ponzi Deception)",
+            d4: "ชุดการ์ด 5 รายการ (XC_01–XC_05) แต่ละการ์ดแบ่งชัด: ข้ออ้างจำเลย / หลักฐานมัดตัว / จุดตายกฎหมาย / สคริปต์คำถามชี้นำพร้อมคำตอบบังคับ (ใช่/ไม่มี)",
+            d5: "ใช้เป็นคู่มือรับมือการสืบพยานฝ่ายจำเลยแบบครบวงจร ทำให้ฝ่ายโจทก์เตรียมคำถามแก้เกมได้ล่วงหน้า 100%",
+            d6: "บูรณาการข้อมูลจาก Agent 2 (สลิป/บัญชี), Agent 3 (แชท), Agent 4 (มาตราความผิด) และ Agent 5 (Killer Matrix)"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SHEET 12: AGENT 6 (PART C) — TIER 5 EXHIBIT GEN & BOSS TAB 6 (TASK 4)
+      // -----------------------------------------------------------------------
+      {
+        id: "agent6c",
+        group: "agent6",
+        groupLabel: "👑 Agent 6 (A–C)",
+        accent: "#059669",
+        accentLight: "#6ee7b7",
+        eyebrow: "MODULE 07/07 (PART C) • TIER 5 EXHIBIT & BOSS TAB 6 • AGENT6 + TASK 4 LOCKED SUITE",
+        title: "👑 Agent 6C: Court Exhibit Gen (จ.๑–จ.๓๐) & Task 4 Locked Suite (สกัด ๖ มิติ)",
+        subtitle: "ย่อย Tier 5 (สารบบพยานเอกสารศาล) และ Boss Tab ๖ (Task 4: 6-Agent Deep Forensic Suite [WORKFLOW LOCKED])",
+        tierChip: "HASH: #agent6 / #task4",
+        flow: ["30 กรรม (A5)", "Tier 5: หมาย จ.๑–จ.๓๐", "พิมพ์ส่งศาล ป.วิ.อ. ๒๒๖", "Boss Tab 6: Task 4 Locked", "สายพานสู่ Task 5, 8, 9 Vault"],
+        cards: [
+          {
+            name: "เครื่องมือ ๗.๕: 📑 ๕. 1-Click Court Exhibit Generator (สารบบพยาน จ.๑ ถึง จ.๓๐)",
+            code: "Tier 5 Viewport • #tier5ExhibitViewport • window.print()",
+            d1: "จัดทำสารบบรันหมายเลขพยานเอกสารศาลอัตโนมัติ (หมาย จ.๑ ถึง จ.๓๐) เพื่อเตรียมยื่นบัญชีพยานและสั่งพิมพ์ส่งศาลในคลิกเดียว",
+            d2: "หมายเลขเอกสาร จ.1–จ.30, รายละเอียดกรรม, ไฟล์ภาพต้นฉบับ, เลขแผ่นศาล, ชื่อผู้ต้องหา, ยอดเงิน, เวลาตราประทับ และลิงก์ COUNT_XX_RESPONSIVE.html",
+            d3: "ชี้ให้เห็นความเป็นระบบและตรวจสอบย้อนกลับได้ 100% ระหว่างหมายเลขเอกสารศาลกับไฟล์ภาพพยานหลักฐานต้นฉบับทุกแผ่น",
+            d4: "ตารางสารบบพยาน 6 คอลัมน์เต็มหน้าจอ พร้อมปุ่ม 📄 เปิดตรวจแผ่นศาลรายกรรม และปุ่ม 🖨️ สั่งพิมพ์สารบบพยานเอกสาร (Print/PDF)",
+            d5: "ใช้ยื่นบัญชีพยานเอกสารต่อศาลยุติธรรมตาม ป.วิ.อ. มาตรา ๒๒๖ พร้อมพิมพ์แนบหน้าปกแฟ้มพยานเอกสารได้ทันที",
+            d6: "ดึงลิงก์แผ่นศาลเวกเตอร์จากโฟลเดอร์ VECTOR_EVIDENCE (Agent 5); เมื่อกดแท็บ ๕ ระบบจะซ่อน #tier4Viewport และเปิด #tier5ExhibitViewport แทน"
+          },
+          {
+            name: "เครื่องมือ ๗.๖: 🛡️ ๖. TASK 4: 6-Agent Deep Forensic Suite [WORKFLOW LOCKED]",
+            code: "Tier 4 • #btab-task4 • task4_six_agents_dashboard.html",
+            d1: "ศูนย์ขยายงานเชิงลึก 6 มิติภายใต้กลไกล็อก 5 Invariant Gates เพื่อควบคุมสายพานข้อมูลข้าม 6 เอเจนต์ให้เสถียรและไม่ผิดเพี้ยน",
+            d2: "ข้อมูลที่รับช่วงต่อจากงานที่ ๒ เท่านั้น, สายพานเชื่อมโยง 6 เอเจนต์, 5 Invariant Gates (รายละเอียดฟิลด์ภายใน task4_six_agents_dashboard.html: [รอข้อมูลเพิ่มเติม])",
+            d3: "ชี้ให้เห็นสถานะการควบคุมคุณภาพแบบ Deterministic (Workflow Locked) ป้องกันการลัดขั้นตอนหรือข้อมูลคลาดเคลื่อนก่อนออกสำนวนศาล",
+            d4: "หน้าต่างฝังตัว (#frame_task4_deep_suite สูง 860px) พร้อมป้าย 🔒 WORKFLOW LOCKED และปุ่มเปิดหน้าต่างแยก Task 4",
+            d5: "ใช้ตรวจติดตามและยืนยันความพร้อมของสายพานข้อมูล 6 เอเจนต์ก่อนส่งต่อสู่ขั้นตอนปลายน้ำ (Task 5 Pure Slip SOT ➔ Task 8 ➔ Task 9 AES-256 Vault)",
+            d6: "บังคับรับงานต่อจากงานที่ ๒ เท่านั้นตามสกิล Lock; เข้าถึงได้จากแท็บที่ ๖ ของ Agent 6 หรือ Hash Route #task4 โดยใช้ Relative Path 100%"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DYNAMIC REPORT LAYOUT GENERATOR ENGINE
+    // =========================================================================
+    let activeFilter = "all";
+    const GROUPS = [
+      { key: "all", label: "📚 ทั้งหมด (12 แผ่น A4)" },
+      { key: "overview", label: "🏛️ ภาพรวมระบบ" },
+      { key: "ssot", label: "🏛️ [1] SSOT" },
+      { key: "agent1", label: "🎯 Agent 1" },
+      { key: "agent2", label: "🕸️ Agent 2" },
+      { key: "agent3", label: "🧠 Agent 3" },
+      { key: "agent4", label: "⚖️ Agent 4 (2 แผ่น)" },
+      { key: "agent5", label: "⏱️ Agent 5 (2 แผ่น)" },
+      { key: "agent6", label: "👑 Agent 6 (3 แผ่น)" }
+    ];
+
+    function formatPending(text) {
+      return text.replace(/\[รอข้อมูลเพิ่มเติม\]/g, '<span class="pending-tag">[รอข้อมูลเพิ่มเติม]</span>');
+    }
+
+    function renderFilterBar() {
+      const bar = document.getElementById("filterBar");
+      bar.innerHTML = GROUPS.map(g =>
+        `<button class="f-btn ${activeFilter === g.key ? "active" : ""}" onclick="setFilter('${g.key}')">${g.label}</button>`
+      ).join("");
+    }
+
+    function buildFlowHtml(steps) {
+      return `<div class="flow-strip">` +
+        steps.map((s, i) => `<div class="f-step">${s}</div>` + (i < steps.length - 1 ? `<span class="f-arr">➔</span>` : "")).join("") +
+        `</div>`;
+    }
+
+    function buildCardHtml(card) {
+      return `
+        <div class="sem-card">
+          <div class="sem-head">
+            <div class="sem-name">${card.name}</div>
+            <span class="sem-code">${card.code}</span>
+          </div>
+          <div class="dim-grid">
+            <div class="dim-row d1"><div class="dim-k">1. หน้าที่หลัก (Core)</div><div class="dim-v">${formatPending(card.d1)}</div></div>
+            <div class="dim-row d2"><div class="dim-k">2. ประเด็นที่ดึงมา (Input)</div><div class="dim-v">${formatPending(card.d2)}</div></div>
+            <div class="dim-row d3"><div class="dim-k">3. สิ่งที่ต้องการสื่อ (Insight)</div><div class="dim-v">${formatPending(card.d3)}</div></div>
+            <div class="dim-row d4"><div class="dim-k">4. รูปแบบผลลัพธ์ (Output)</div><div class="dim-v">${formatPending(card.d4)}</div></div>
+            <div class="dim-row d5"><div class="dim-k">5. วัตถุประสงค์สูงสุด</div><div class="dim-v">${formatPending(card.d5)}</div></div>
+            <div class="dim-row d6"><div class="dim-k">6. เงื่อนไข/จุดเชื่อมโยง</div><div class="dim-v">${formatPending(card.d6)}</div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildOverviewBody(sheet) {
+      const rows = sheet.overviewRows.map(r => `
+        <tr>
+          <td style="font-weight:800; width:115px;">${r[0]}</td>
+          <td style="width:128px;">${r[1]}</td>
+          <td class="mono" style="font-size:7px; width:155px;">${r[2]}</td>
+          <td>${r[3]}</td>
+          <td class="mono" style="text-align:center; font-weight:700; width:50px;">${r[4]}</td>
+        </tr>
+      `).join("");
+
+      const axioms = sheet.axioms.map(a => `<div class="dim-row d5"><div class="dim-k">กฎเหล็ก Spec</div><div class="dim-v">${a}</div></div>`).join("");
+
+      return `
+        ${buildFlowHtml(sheet.flow)}
+        <div class="sem-card" style="flex: 1.35;">
+          <div class="sem-head">
+            <div class="sem-name">🗺️ Hierarchical Feature Breakdown — สารบัญโครงสร้าง SSOT ถึง Agent 6 (12 แผ่น A4)</div>
+            <span class="sem-code">7 MODULES • 20 TOOLS ANALYZED</span>
+          </div>
+          <table class="ov-table">
+            <thead>
+              <tr>
+                <th>โมดูล / เอเจนต์</th>
+                <th>ระดับชั้น (Tier)</th>
+                <th>ไฟล์เป้าหมาย (Relative)</th>
+                <th>สาระสำคัญที่สกัดในรายงาน 6 มิติ</th>
+                <th style="text-align:center;">แผ่นที่</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div class="sem-card" style="flex: 0.85;">
+          <div class="sem-head">
+            <div class="sem-name">🔒 กฎบัตรสถาปัตยกรรมและมาตรฐานการสกัดข้อมูล (Zero-Assumption &amp; Spec Lock)</div>
+            <span class="sem-code">ISO/IEC 27037</span>
+          </div>
+          <div class="dim-grid">${axioms}</div>
+        </div>
+      `;
+    }
+
+    function renderDynamicReport() {
+      const stage = document.getElementById("reportStage");
+      const filtered = activeFilter === "all"
+        ? REPORT_SCHEMA
+        : REPORT_SCHEMA.filter(s => s.group === activeFilter);
+
+      const total = filtered.length;
+      stage.innerHTML = filtered.map((sheet, i) => {
+        const pageNo = String(i + 1).padStart(2, "0");
+        const totalStr = String(total).padStart(2, "0");
+        const bodyContent = sheet.isOverview
+          ? buildOverviewBody(sheet)
+          : buildFlowHtml(sheet.flow) + sheet.cards.map(buildCardHtml).join("");
+
+        return `
+          <section class="a4-sheet" style="--accent:${sheet.accent}; --accent-light:${sheet.accentLight};">
+            <div class="cm cm-tl-h"></div><div class="cm cm-tl-v"></div>
+            <div class="cm cm-tr-h"></div><div class="cm cm-tr-v"></div>
+            <div class="cm cm-bl-h"></div><div class="cm cm-bl-v"></div>
+            <div class="cm cm-br-h"></div><div class="cm cm-br-v"></div>
+            <div class="guide-cx"></div><div class="guide-cy"></div><div class="guide-box"></div>
+
+            <div class="meta-top">
+              <span>SEMANTIC DATA EXTRACTION REPORT • A4 210×297mm (794×1123px) • SAFE AREA 645×890px CENTERED</span>
+              <span>SHEET ${pageNo}/${totalStr}</span>
+            </div>
+
+            <div class="safe-frame">
+              <header class="doc-head">
+                <div class="doc-head-top">
+                  <div>
+                    <div class="eyebrow">${sheet.eyebrow}</div>
+                    <div class="doc-title">${sheet.title}</div>
+                    <div class="doc-sub">${sheet.subtitle}</div>
+                  </div>
+                  <span class="tier-chip">${sheet.tierChip}</span>
+                </div>
+              </header>
+
+              <main class="doc-body">${bodyContent}</main>
+
+              <footer class="doc-foot">
+                <span><strong>ชวกม.2 • SEMANTIC EXTRACTION</strong> | 6-Dimension Schema &amp; Zero-Assumption Verified</span>
+                <span class="mono">645×890px CENTERED | PAGE ${pageNo}/${totalStr}</span>
+              </footer>
+            </div>
+
+            <div class="meta-bot">
+              <span>GENERATOR: SEMANTIC_EXTRACTION_SSOT_TO_AGENT6_A4.html</span>
+              <span>CENTER ORIGIN: (397.0, 561.5) px • PRINT-READY A4</span>
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function setFilter(key) {
+      activeFilter = key;
+      renderFilterBar();
+      renderDynamicReport();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleGuides() {
+      const on = document.body.classList.toggle("show-guides");
+      document.getElementById("btnGuide").classList.toggle("active", on);
+    }
+
+    function exportSchemaJson() {
+      const blob = new Blob([JSON.stringify(REPORT_SCHEMA, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "SEMANTIC_EXTRACTION_SSOT_TO_AGENT6_SCHEMA.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderFilterBar();
+    renderDynamicReport();
+  </script>
+</body>
+</html>

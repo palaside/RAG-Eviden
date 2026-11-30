@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>📑 Semantic Data Extraction Report (A4 210×297mm) — AGENT6 Dashboard</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+body {
+  font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+  background: #0b1120;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Interactive Control Bar (Hidden on Print & PNG Render) */
+.studio-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #1e293b;
+  padding: 10px 18px;
+  color: #f8fafc;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.studio-bar h1 { font-size: 15px; font-weight: 800; }
+.studio-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid #38bdf8;
+  color: #bae6fd;
+}
+.studio-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-btn {
+  font-family: 'Sarabun', sans-serif;
+  font-size: 12px; font-weight: 700;
+  padding: 5.5px 11px; border-radius: 6px;
+  border: 1px solid #334155; background: #1e293b; color: #e2e8f0;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+}
+.s-btn:hover { background: #334155; color: #fff; }
+.s-btn.active { background: #0284c7; border-color: #7dd3fc; color: #fff; }
+.s-btn.gold { background: #b45309; border-color: #f59e0b; color: #fff; }
+
+.sheets-stage {
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* A4 Sheet: 210mm x 297mm = 794px x 1123px at 96dpi */
+.a4-sheet {
+  position: relative;
+  width: 794px;
+  height: 1123px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+  page-break-after: always;
+  break-after: page;
+}
+.a4-sheet:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* Crop marks outside 645x890 centered frame */
+.cm { position: absolute; pointer-events: none; background: #94a3b8; }
+.cm-tl-h { left: 48px; top: 116.5px; width: 20px; height: 1px; }
+.cm-tl-v { left: 74.5px; top: 90px; width: 1px; height: 20px; }
+.cm-tr-h { left: 726px; top: 116.5px; width: 20px; height: 1px; }
+.cm-tr-v { left: 719.5px; top: 90px; width: 1px; height: 20px; }
+.cm-bl-h { left: 48px; top: 1006.5px; width: 20px; height: 1px; }
+.cm-bl-v { left: 74.5px; top: 1013px; width: 1px; height: 20px; }
+.cm-br-h { left: 726px; top: 1006.5px; width: 20px; height: 1px; }
+.cm-br-v { left: 719.5px; top: 1013px; width: 1px; height: 20px; }
+
+.meta-top, .meta-bot {
+  position: absolute; left: 74.5px; width: 645px;
+  display: flex; justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #64748b;
+}
+.meta-top { top: 76px; }
+.meta-bot { top: 1022px; }
+
+/* Optional Red Guide Overlay */
+.guide-box {
+  position: absolute;
+  left: 74.5px; top: 116.5px; width: 645px; height: 890px;
+  border: 2px dashed rgba(239, 68, 68, 0.75);
+  pointer-events: none;
+  display: none;
+  z-index: 20;
+}
+.guide-cx { position: absolute; left: 397px; top: 0; bottom: 0; border-left: 1px dashed rgba(14,165,233,0.7); pointer-events: none; display: none; z-index: 20; }
+.guide-cy { position: absolute; top: 561.5px; left: 0; right: 0; border-top: 1px dashed rgba(14,165,233,0.7); pointer-events: none; display: none; z-index: 20; }
+body.show-guides .guide-box, body.show-guides .guide-cx, body.show-guides .guide-cy { display: block; }
+
+/* EXACT CENTERED 645x890 SAFE AREA */
+.safe-frame {
+  position: absolute;
+  left: 74.5px;
+  top: 116.5px;
+  width: 645px;
+  height: 890px;
+  border: 1.5px solid #0f172a;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.doc-head {
+  background: linear-gradient(135deg, #0b132b 0%, #1e293b 100%);
+  color: #ffffff;
+  padding: 10px 13px 9px;
+  border-bottom: 3px solid var(--accent, #0284c7);
+  flex-shrink: 0;
+}
+.doc-head-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.4px; font-weight: 700; color: #38bdf8; letter-spacing: 0.5px; margin-bottom: 2px;
+}
+.doc-title { font-size: 13.5px; font-weight: 800; line-height: 1.2; color: #fff; }
+.doc-sub { font-size: 8.8px; color: #cbd5e1; margin-top: 2px; line-height: 1.28; }
+.tier-chip {
+  font-family: 'JetBrains Mono', monospace; font-size: 7.8px; font-weight: 700;
+  padding: 3px 7px; border-radius: 4px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); color: #fff; white-space: nowrap;
+}
+
+.doc-body {
+  flex: 1;
+  padding: 8px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(to right, rgba(148,163,184,0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148,163,184,0.07) 1px, transparent 1px);
+  background-size: 16px 16px;
+  overflow: hidden;
+}
+
+/* Flow Strip */
+.flow-strip {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-left: 3.5px solid var(--accent, #0284c7);
+  border-radius: 5px;
+  padding: 5px 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.f-step {
+  flex: 1; text-align: center;
+  background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px;
+  padding: 3.5px 4px; font-size: 7.5px; font-weight: 700; color: #0f172a; line-height: 1.2;
+}
+.f-arr { font-size: 10px; font-weight: 800; color: var(--accent, #0284c7); flex-shrink: 0; }
+
+/* 6-Dimension Semantic Explainer Card */
+.sem-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 3px solid var(--accent, #0284c7);
+  border-radius: 6px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.sem-head {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid #e2e8f0; padding-bottom: 3px;
+}
+.sem-title { font-size: 9.6px; font-weight: 800; color: #0f172a; }
+.sem-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 7px; font-weight: 700;
+  padding: 1.5px 5px; border-radius: 3px;
+  background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+}
+
+.dim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 6px;
+  flex: 1;
+}
+.dim-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 2.5px solid #64748b;
+  border-radius: 3px;
+  padding: 3px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.dim-box.d1 { border-left-color: #0284c7; background: #f0f9ff; }
+.dim-box.d2 { border-left-color: #6366f1; background: #eef2ff; }
+.dim-box.d3 { border-left-color: #d97706; background: #fffbeb; }
+.dim-box.d4 { border-left-color: #059669; background: #ecfdf5; }
+.dim-box.d5 { border-left-color: #dc2626; background: #fef2f2; }
+.dim-box.d6 { border-left-color: #0f172a; background: #f1f5f9; }
+
+.dim-lbl {
+  font-size: 7.2px; font-weight: 800; color: #334155; letter-spacing: 0.1px;
+}
+.dim-val {
+  font-size: 7.5px; color: #0f172a; line-height: 1.28;
+}
+.missing-pill {
+  background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;
+  padding: 0 3px; border-radius: 2px; font-weight: 700; font-size: 7px;
+}
+
+/* Audit Tables */
+table.audit-table { width: 100%; border-collapse: collapse; font-size: 7.8px; }
+table.audit-table th {
+  background: #e2e8f0; color: #0f172a; font-weight: 800;
+  text-align: left; padding: 4px 6px; border: 1px solid #cbd5e1;
+}
+table.audit-table td {
+  padding: 3.5px 6px; border: 1px solid #e2e8f0; color: #1e293b; line-height: 1.28;
+}
+table.audit-table tr:nth-child(even) td { background: #f8fafc; }
+
+.doc-foot {
+  background: #0b132b; color: #cbd5e1;
+  padding: 5.5px 12px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 7.4px; flex-shrink: 0; border-top: 2px solid var(--accent, #0284c7);
+}
+.doc-foot strong { color: #fde68a; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* JSON Schema Drawer */
+.json-drawer {
+  display: none;
+  width: 100%; max-width: 960px;
+  background: #0f172a; border: 1px solid #334155; border-radius: 8px;
+  padding: 16px; color: #e2e8f0; font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; white-space: pre-wrap; overflow-x: auto;
+}
+.json-drawer.visible { display: block; }
+
+/* Pure Print / Headless PNG Mode */
+body.render-single-png { background: #ffffff; }
+body.render-single-png .studio-bar { display: none !important; }
+body.render-single-png .sheets-stage { padding: 0; gap: 0; }
+body.render-single-png .a4-sheet { box-shadow: none; }
+
+@media print {
+  body { background: #ffffff !important; }
+  .studio-bar, .json-drawer, .guide-box, .guide-cx, .guide-cy { display: none !important; }
+  .sheets-stage { padding: 0 !important; gap: 0 !important; }
+  .a4-sheet { box-shadow: none !important; margin: 0 !important; }
+}
+</style>
+</head>
+<body>
+  <div class="studio-bar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <h1>📑 Dynamic Semantic Data Extraction Report (A4 210×297mm)</h1>
+      <span class="studio-pill">6-Dimension Schema • Zero-Assumption • 7 แผ่น A4 • Safe Area 645×890px</span>
+    </div>
+    <div class="studio-controls">
+      <button class="s-btn active" onclick="filterTier('ALL', this)">ทั้งหมด (7 แผ่น)</button>
+      <button class="s-btn" onclick="filterTier('TIER 1', this)">Tier 1</button>
+      <button class="s-btn" onclick="filterTier('TIER 2', this)">Tier 2–3 (Sub-Hubs)</button>
+      <button class="s-btn" onclick="filterTier('AGENT 6', this)">Agent 6 (Boss 1–6)</button>
+      <button class="s-btn" onclick="filterTier('AUDIT', this)">Audit &amp; Matrix</button>
+      <button class="s-btn" id="btnGuide" onclick="toggleGuides()">📐 เส้นไกด์ 645×890</button>
+      <button class="s-btn" id="btnJson" onclick="toggleJson()">🧾 ดู JSON Schema</button>
+      <button class="s-btn gold" onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF A4</button>
+      <a class="s-btn" href="PRINT_A4_PREVIEW_STUDIO.html">🖼️ กลับ PNG Studio</a>
+    </div>
+  </div>
+
+  <div class="sheets-stage" id="sheetsStage">
+    <pre class="json-drawer" id="jsonDrawer">{
+  "meta": {
+    "project": "ชวกม.2 — DIGITAL EVIDENCE REVISION 02",
+    "source_file": "EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html",
+    "standard": "ISO/IEC 27037 & พ.ร.บ.ธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. ๒๕๔๔",
+    "page_spec": "A4 (210mm × 297mm / 794×1123px) • Safe Area 645×890px Centered"
+  },
+  "sheets": [
+    {
+      "sheet_no": 1,
+      "tier_group": "TIER 1",
+      "accent": "#0284c7",
+      "title": "Hierarchical Architecture & Tier 1 Core Orchestrator",
+      "subtitle": "สถาปัตยกรรม 5-Tier SPA Shell และกลไกควบคุมส่วนหัว (Master Crown Header & 7-Agent Command Nav)",
+      "flow": [
+        "index.html (Timeline)",
+        "Hash Router (#ssot..#agent6)",
+        "Tier 1.1 Dynamic Meta",
+        "Tier 1.2 7-Agent Nav",
+        "Keep-Alive Frame Pool (0ms)"
+      ],
+      "modules": [
+        {
+          "id": "T1.1",
+          "tier": "TIER 1.1",
+          "name": "Master Crown Header & Dynamic Meta Bar",
+          "trigger_tag": "header.crown-header • #dynamicCrown*",
+          "d1_core_function": "ควบคุมการแสดงบริบทส่วนหัวแบบพลวัต (Dynamic Identity) และเป็นจุดนำทางกลับสู่หน้าแดชบอร์ดหลักหรือเปิดอ่าน Blueprint",
+          "d2_data_input": "ออบเจกต์ AGENT_CONFIGS (icon, title, badge, badgeClass, slogan, actionHref) และ URL Hash ปัจจุบัน",
+          "d3_core_message": "ผู้ใช้ต้องทราบสถานะตลอดเวลาว่ากำลังบัญชาการอยู่ในเอเจนต์ใด พร้อมปุ่มทางออกหลัก (📊 DASHBOARD) ที่ตรึงตำแหน่งคงที่ (Sticky)",
+          "d4_output_format": "แถบส่วนหัวตรึงบนสุด แสดงไอคอน ชื่อเอเจนต์ ป้ายสถานะ สโลแกน ปุ่มเปิดไฟล์ AGENT6_ULTIMATE_BLUEPRINT_AND_GENESIS.md (เฉพาะ Agent 6) และลิงก์กลับ ../index.html",
+          "d5_ultimate_purpose": "ป้องกันการหลงทางในระบบหลายเอเจนต์ และรับประกันการเดินทางไป-กลับ 2 ทางระหว่างหน้าหลัก index.html กับศูนย์บัญชาการ 6 เอเจนต์",
+          "d6_trigger_dependency": "ทริกเกอร์เมื่อเรียก switchAgentView(agentKey) หรือโหลดหน้าผ่าน DOMContentLoaded/hashchange • ส่งต่อการคลิก #dashboardReturnBtn กลับ ../index.html"
+        },
+        {
+          "id": "T1.2",
+          "tier": "TIER 1.2",
+          "name": "7-Agent Command Nav Grid & Keep-Alive Frame Pool",
+          "trigger_tag": ".agent-nav-grid • #framePoolContainer",
+          "d1_core_function": "สลับมุมมองระหว่าง 7 โมดูลหลัก (SSOT, Agent 1–5 ผ่าน iframe และ Agent 6 แบบ Native) ด้วยความเร็ว 0ms โดยไม่โหลดหน้าซ้ำ",
+          "d2_data_input": "คีย์เอเจนต์ทั้ง 7 ตัว (ssot, agent1..agent6), พาธไฟล์ HTML เป้าหมายใน AGENT_CONFIGS และสถานะ readyState ของแต่ละ iframe",
+          "d3_core_message": "รวมศูนย์ 6 เอเจนต์และ SSOT ไว้ในหน้าต่างเดียว ตัดส่วนหัวซ้ำซ้อนของหน้าย่อยออกอัตโนมัติ (Anti-Duplicate Embedded Styles) และรีเซ็ตสโครลขึ้นบนสุดทุกครั้ง",
+          "d4_output_format": "แถบการ์ด 7 ปุ่มเรียงแถวเดียวพร้อมไฮไลต์ active (boss-active) ควบคุมการซ่อน/แสดง iframe ใน #framePoolContainer หรือ #nativeAgent6Container",
+          "d5_ultimate_purpose": "ให้ทนายความหรือพนักงานสอบสวนเปิดตรวจพยานหลักฐานข้ามมิติ (แชท ➔ บุคคล ➔ เงิน ➔ นิติภาษา ➔ คำฟ้อง ➔ ซักค้าน) ได้ต่อเนื่องในห้องพิจารณา",
+          "d6_trigger_dependency": "รับคำสั่งจากคลิก .agent-card-nav หรือ URL Hash (#ssot..#task4) • ส่งต่อไปยัง handleSubtabClick(), applyEmbeddedFrameStyles() และ resetAllScrollTop()"
+        }
+      ]
+    },
+    {
+      "sheet_no": 2,
+      "tier_group": "TIER 2",
+      "accent": "#0369a1",
+      "title": "Tier 2 External Sub-Hubs — Part 1 (SSOT, Agent 1, Agent 2)",
+      "subtitle": "การวิเคราะห์ 6 มิติของโมดูลต้นน้ำที่ควบคุมผ่าน AGENT_CONFIGS และ Contextual Sub-Tabs (Zero-Assumption)",
+      "flow": [
+        "[1] SSOT (577 ภาพ)",
+        "Agent 1 (59 บุคคล)",
+        "Agent 2 (4 เลน 10 บัญชี)",
+        "Auto-Queue Dispatch",
+        "Embedded Frame Pool"
+      ],
+      "modules": [
+        {
+          "id": "M-SSOT",
+          "tier": "TIER 2 • SSOT",
+          "name": "[1] SSOT Stream (Master Stitch Viewer)",
+          "trigger_tag": "frame_ssot • MASTER_SSOT_STITCH_VIEWER.html",
+          "d1_core_function": "ร้อยเรียงและแสดงผลภาพแชททั้งหมดสู่แกนเวลาเดียวแบบไร้รอยต่อ พร้อมสลับโหมดการดูข้อมูลผ่านแถบย่อย Tier 2",
+          "d2_data_input": "ภาพแชทจำนวน 577 ภาพ, มาตรฐานความสมบูรณ์ 100% ISO/IEC 27037, คำสั่งสลับโหมด page1_page ('PAGE') และ page1_all ('ALL')",
+          "d3_core_message": "พิสูจน์ลำดับเหตุการณ์คดีอาญาฉ้อโกงบนแกนเวลาเดียวอย่างครบถ้วนสมบูรณ์โดยไม่มีช่องว่างหรือการตัดตอน",
+          "d4_output_format": "Viewport ฝังใน iframe พร้อมปุ่ม Tier 2 จำนวน 2 โหมด: '⚡ แถบลื่นไหลพิเศษ' และ '📜 แถบแสดงทั้งหมด' [รายละเอียดโครงสร้างภายในหน้าย่อย: รอข้อมูลเพิ่มเติม]",
+          "d5_ultimate_purpose": "ใช้ตรวจสอบพยานหลักฐานแชทต้นฉบับทั้งหมดเป็นแหล่งข้อมูลเดียว (Single Source of Truth) ก่อนลงลึกสู่การวิเคราะห์รายบุคคลและเส้นทางเงิน",
+          "d6_trigger_dependency": "เป็นหน้าแรกเมื่อเข้าผ่าน #ssot • เรียกฟังก์ชัน win.switchPage1Tab('PAGE'|'ALL') ใน frame_ssot ผ่านกลไก Auto-Queue เมื่อ iframe โหลดเสร็จ"
+        },
+        {
+          "id": "M-A1",
+          "tier": "TIER 2 • AGENT 1",
+          "name": "Agent 1: Target Focus & Chrono-Story Weaver",
+          "trigger_tag": "frame_agent1 • TARGET_FOCUS_SELECTOR.html",
+          "d1_core_function": "จัดทำคลังสารบบบุคคลและคัดกรองเป้าหมายแห่งคดี พร้อมเชื่อมโยงสู่ไทม์ไลน์เรื่องราวจุดเกิดเหตุ",
+          "d2_data_input": "คลังสารบบรายชื่อบุคคลแห่งคดีจำนวน 59 รายชื่อ (ระบุว่า 'ปลอดข้อมูลหลอกตา') [รายชื่อครบทั้ง 59 รายในไฟล์ Agent 6: รอข้อมูลเพิ่มเติม]",
+          "d3_core_message": "ชี้เป้าและจำแนกตัวบุคคลทั้งหมดที่เกี่ยวข้องในคดีได้อย่างเป็นระบบ เพื่อป้องกันความสับสนของตัวละครในสำนวน",
+          "d4_output_format": "Viewport ฝังใน iframe ควบคุมด้วยปุ่ม Tier 2 '🎯 แถบคลังสารบบรายชื่อบุคคล' [องค์ประกอบตาราง/การ์ดภายในหน้าย่อย: รอข้อมูลเพิ่มเติม]",
+          "d5_ultimate_purpose": "ใช้เลือกและยืนยันบุคคลเป้าหมายแห่งคดีเพื่อนำไปสืบค้นเส้นทางการเงินและไทม์ไลน์เหตุการณ์เฉพาะบุคคล",
+          "d6_trigger_dependency": "รับทริกเกอร์จาก #agent1 • กดปุ่ม Tier 2 จะเลื่อนหน้ากลับบนสุด (scrollTo 0) และรองรับ action 'agent1_timeline' เพื่อสลับตรงไปยัง switchAgentView('agent5')"
+        },
+        {
+          "id": "M-A2",
+          "tier": "TIER 2 • AGENT 2",
+          "name": "Agent 2: Beneficiary Network & Forensic Flow",
+          "trigger_tag": "frame_agent2 • BENEFICIARY_NETWORK_DASHBOARD.html",
+          "d1_core_function": "วิเคราะห์และแสดงผลแผนผังเครือข่ายบัญชีผู้รับโอนเงินและเส้นทางไหลเวียนเงิน 4 เลน",
+          "d2_data_input": "ข้อมูลบัญชีผู้รับโอน 10 บัญชี และสารบบสลิป 6 ช่องข้อมูลเจาะลึกเฉพาะเป้าหมาย [รายละเอียดเลขบัญชีทั้ง 10 บัญชีในไฟล์ Agent 6: รอข้อมูลเพิ่มเติม]",
+          "d3_core_message": "เปิดเผยความเชื่อมโยงของเส้นทางการเงิน 4 เลน จากต้นทางไปยังบัญชีผู้รับโอนและเครือข่ายผู้รับผลประโยชน์",
+          "d4_output_format": "Viewport ฝังใน iframe พร้อมปุ่ม Tier 2 '🕸️ แถบสารบบบัญชีผู้รับโอนเงิน' [หน้าตาแผนผังกราฟภายในหน้าย่อย: รอข้อมูลเพิ่มเติม]",
+          "d5_ultimate_purpose": "ใช้พิสูจน์การรับโอนเงินของเครือข่ายผู้ต้องหา และใช้เป็นฐานข้อมูลบัญชีปลายทางสำหรับงานสำนวนฟ้องและอายัดทรัพย์",
+          "d6_trigger_dependency": "รับทริกเกอร์จาก #agent2 • แสดงผลผ่าน frame_agent2 โดยรับส่งต่อแนวคิดเป้าหมายจาก Agent 1 และส่งต่อสู่การสืบค้นแชท/คำฟ้องใน Agent 3–4"
+        }
+      ]
+    },
+    {
+      "sheet_no": 3,
+      "tier_group": "TIER 2 + TIER 3",
+      "accent": "#4f46e5",
+      "title": "Tier 2–3 External Sub-Hubs — Part 2 (Agent 3, Agent 4, Agent 5)",
+      "subtitle": "การวิเคราะห์ 6 มิติของนิติภาษาศาสตร์ สำนวนฟ้อง 6 จำเลย และ Dual-Hub ไทม์ไลน์ 11 มิติ (Zero-Assumption)",
+      "flow": [
+        "Agent 3 (6,319 บรรทัด)",
+        "Agent 4 (6 จำเลย 26+ กระทง)",
+        "Agent 5 Dual-Hub (35 แผ่น / 11 มิติ)",
+        "Tier 3 Tool Tabs (3 ปุ่ม)"
+      ],
+      "modules": [
+        {
+          "id": "M-A3",
+          "tier": "TIER 2 • AGENT 3",
+          "name": "Agent 3: Forensic Linguistics & Vector RAG",
+          "trigger_tag": "frame_agent3 • CHAT_FORENSIC_VECTOR_EXPLORER.html",
+          "d1_core_function": "ขุดค้นเวกเตอร์บทสนทนาทางนิติวิทยาศาสตร์ภาษา และร้อยเรียงชุดเหตุการณ์พยานหลักฐานคู่สลิป 1:1",
+          "d2_data_input": "ข้อความเวกเตอร์แชท 6,319 บรรทัด, หลักกฎหมาย ป.พ.พ. ๑๙๓/๑๔, ภาพสลิปความละเอียด 300 DPI และโหมด p3_matrix / p3_incidents",
+          "d3_core_message": "เชื่อมโยงความสัมพันธ์ของบุคคลในคดีและชี้จุดตาย (Smoking Gun) 1:1 ระหว่างคำพูดในแชทกับสลิปโอนเงินจริง",
+          "d4_output_format": "Viewport ฝังใน iframe สลับได้ 2 แถบ Tier 2: '🧠 ผังความเชื่อมโยงบุคคลฯ' และ '📜 แฟ้มชุดเหตุการณ์พยานหลักฐานฯ' [รายละเอียด 24 เหตุการณ์ในไฟล์ Agent 6: รอข้อมูลเพิ่มเติม]",
+          "d5_ultimate_purpose": "ใช้เป็นพยานหลักฐานนิติภาษาประกอบการพิสูจน์เจตนาลวงและอายุความตาม ป.พ.พ. ๑๙๓/๑๔ ในชั้นสอบสวนและชั้นศาล",
+          "d6_trigger_dependency": "รับทริกเกอร์จาก #agent3 • เรียก win.switchP3Tab('matrix'|'incidents') ใน frame_agent3 พร้อม Auto-Queue รอจนฟังก์ชันพร้อมทำงาน"
+        },
+        {
+          "id": "M-A4",
+          "tier": "TIER 2 • AGENT 4",
+          "name": "Agent 4: Individual Court Indictment Engine",
+          "trigger_tag": "frame_agent4 • INDIVIDUAL_COURT_INDICTMENT_DASHBOARD.html",
+          "d1_core_function": "จัดทำแฟ้มสารบบคดี สำนวนฟ้องร้องรายบุคคล บัญชีกระทงความผิด คำขอหมายเรียกธนาคาร และคำร้องอายัดทรัพย์ ปปง.",
+          "d2_data_input": "ข้อมูล 6 ผู้ต้องหา, บัญชีความผิด 26+ กระทง (ต่างกรรมต่างวาระ ป.อ. ๙๑), รายการขอ Statement ธนาคาร และข้อมูลคำร้อง ปปง.",
+          "d3_core_message": "จำแนกความรับผิดทางอาญาและมาตรการติดตามทรัพย์ของจำเลยแต่ละรายอย่างครบถ้วนเป็นระบบตามกฎหมาย",
+          "d4_output_format": "Viewport ฝังใน iframe พร้อม 4 แถบย่อย Tier 2: สำนวนแยกบุคคล, บัญชี 26 กระทง, คำขอหมายเรียก Statement, หนังสือคำร้อง ปปง.",
+          "d5_ultimate_purpose": "ใช้ร่างสำนวนฟ้องคดีอาญา ยื่นคำร้องขอออกหมายเรียกพยานเอกสารธนาคารต่อศาล และยื่นเรื่องอายัดทรัพย์ต่อ ปปง.",
+          "d6_trigger_dependency": "รับทริกเกอร์จาก #agent4 • เรียก win.switchTab('defendants'|'counts'|'subpoena'|'amlc') ใน frame_agent4 โดยอ้างอิงปุ่มภายใน iframe"
+        },
+        {
+          "id": "M-A5",
+          "tier": "TIER 2+3 • AGENT 5",
+          "name": "Agent 5: Chronological 11D Timeline & Vector Evidence",
+          "trigger_tag": "Dual-Frame: frame_agent5_evidence | frame_agent5",
+          "d1_core_function": "ระบบวิเคราะห์พยานหลักฐานรายกระทง 30 กรรม (35 แผ่น) ตรึงเวลาเป๊ะระดับนาที ควบคู่ตารางคำถามซักค้านและบทบาทผู้ต้องหา",
+          "d2_data_input": "พยานหลักฐาน 30 กรรม (35 แผ่น) ใน VECTOR_EVIDENCE_DASHBOARD.html และข้อมูล 11 มิติ / Killer Matrix / 6 ผู้ต้องหา ใน TIMELINE_11D_DASHBOARD.html",
+          "d3_core_message": "แสดงลำดับเวลาเหตุการณ์ทั้ง 30 กรรมอย่างแม่นยำระดับนาที พร้อมชี้เป้าจุดซักค้านเผด็จศึกและบทบาทความผิดของ 6 ผู้ต้องหา",
+          "d4_output_format": "Dual-Hub สลับได้ 2 แถบ Tier 2 (แฟ้มพยานหลักฐาน / ไทม์ไลน์ 11 มิติ) โดยโหมดไทม์ไลน์จะปลดล็อก Tier 3 Tool Tabs 3 ปุ่ม (11 มิติ, Killer Matrix, 6 ผู้ต้องหา)",
+          "d5_ultimate_purpose": "ใช้ตรวจแผ่นศาลรายกระทงและเตรียมกลยุทธ์ซักค้านพยานเรียงตามลำดับเวลาในห้องพิจารณาคดี",
+          "d6_trigger_dependency": "รับทริกเกอร์จาก #agent5 หรือ agent1_timeline • สลับ 2 iframe อิสระ และซ่อน/แสดง #tier3Agent5Tabs อัตโนมัติพร้อมเรียก win.switchTab('timeline'|'crossexam'|'defendants')"
+        }
+      ]
+    },
+    {
+      "sheet_no": 4,
+      "tier_group": "AGENT 6 • T2–T4",
+      "accent": "#d97706",
+      "title": "Agent 6 Native — KPI Row & Boss Tabs 1–2 (Trial Strategy)",
+      "subtitle": "การวิเคราะห์ 6 มิติของ KPI 4 กล่อง, ห้องจำลองซักค้าน 3 สเต็ป และเอนจินพลิกคดีแพ่งเป็นอาญา",
+      "flow": [
+        "Tier 2 KPI (4 กล่อง)",
+        "Boss Tab 1: Simulator (3 สเต็ป)",
+        "Boss Tab 2: Civil-to-Criminal Flip",
+        "ฎีกา ๕๘๕/๒๕๖๑ & ป.อ. ๓๔๓"
+      ],
+      "modules": [
+        {
+          "id": "A6-KPI",
+          "tier": "TIER 2 • KPI",
+          "name": "Executive KPI Summary Row (4 กล่องตัวชี้วัดหลัก)",
+          "trigger_tag": "#tier2KpiRow (แสดงเฉพาะ #agent6)",
+          "d1_core_function": "สรุปภาพรวมยุทธศาสตร์สูงสุดของศูนย์บัญชาการ Agent 6 ไว้ด้านบนสุดแบบ Sticky แทนที่แถบ Contextual Sub-Tabs",
+          "d2_data_input": "ตัวชี้วัด 4 ค่าคงที่: '5 เอเจนต์' (สายพานใต้บังคับบัญชา), '30 กรรม' (หมาย จ.๑-จ.๓๐), '100% Inception' (พลิกแพ่งเป็นอาญา), '3 สเต็ป' (Simulator)",
+          "d3_core_message": "ยืนยันความพร้อมของสำนวนคดีครบทุกมิติ ทั้งจำนวนพยานเอกสาร 30 กรรม เจตนาทุจริต 100% และแผนต้อนจำเลยในคอกพยาน",
+          "d4_output_format": "การ์ด KPI 4 กล่องเรียงแนวนอน แยกสีขอบบน 4 สี (ทอง, ฟ้า, เขียว, แดง) พร้อมตัวเลขเด่นและคำอธิบายสั้น",
+          "d5_ultimate_purpose": "ใช้สื่อสารภาพรวมความแข็งแกร่งของคดีให้ผู้บริหารคดี ทนายความ หรือศาลเห็นทันทีใน 3 วินาทีแรก",
+          "d6_trigger_dependency": "แสดงผลอัตโนมัติเมื่อ switchAgentView('agent6') ทำงาน และถูกซ่อนเมื่อสลับไปยัง SSOT หรือ Agent 1–5"
+        },
+        {
+          "id": "A6-B1",
+          "tier": "TIER 3–4 • BOSS 1",
+          "name": "🎭 ๑. Killer Cross-Examination Simulator (ห้องจำลองซักค้าน ๓ สเต็ป)",
+          "trigger_tag": "#btab-simulator • switchBossTab('simulator')",
+          "d1_core_function": "จำลองลำดับการซักค้านชี้นำ (Leading Trap) 3 ขั้นตอนในคอกพยานศาล พร้อมบทสนทนาจำลองจริง",
+          "d2_data_input": "3 สเต็ป (Premise Lock, Representation Capture, Checkmate & Vacuum), บัญชี LINE 'JiN', ข้อความวันที่ ๑๕ ก.พ. 'เดินชนน้ำหอมแตก เรื่องถึงสำนักงาน' (2,000 บ.), ยอดต้น 50,000, ชื่อจำเลย น.ส. จิณห์นิภา ประสาทเขตต์การ",
+          "d3_core_message": "พิสูจน์ว่าจำเลยกุเรื่องเท็จตั้งแต่แรก (ไม่มีใบเสร็จ ไม่มีรายงานสำนักงาน) จนต้องรับสารภาพในคอกพยานและเข้าองค์ประกอบ ป.อ. ๓๔๑",
+          "d4_output_format": "การ์ดขั้นตอน 3 กล่องเรียงแนวนอน + กล่องบทสนทนาคอกพยาน (ทนายโจทก์/อัยการ ⇄ จำเลย ➔ ศาลบันทึกคำเบิกความ)",
+          "d5_ultimate_purpose": "ใช้ซักซ้อมและเป็นสคริปต์จริงสำหรับทนายโจทก์หรืออัยการในการต้อนจำเลยให้จำนนต่อหลักฐานแชท LINE ในวันสืบพยาน",
+          "d6_trigger_dependency": "เป็นแท็บเริ่มต้นของ #nativeAgent6Container • อาศัยบับเบิ้ลแชทและสลิปจาก SSOT/Agent 3/Agent 5 เป็นหลักฐานวางตรงหน้าพยาน"
+        },
+        {
+          "id": "A6-B2",
+          "tier": "TIER 3–4 • BOSS 2",
+          "name": "🔄 ๒. Civil-to-Criminal Flip Engine (เอนจินพลิกคดีแพ่งเป็นอาญา)",
+          "trigger_tag": "#btab-flipengine • switchBossTab('flipengine')",
+          "d1_core_function": "เปรียบเทียบหักล้างข้อต่อสู้ทางแพ่งของจำเลยกับยุทธศาสตร์คดีอาญาฉ้อโกงปกติธุระ",
+          "d2_data_input": "คำพิพากษาศาลฎีกาที่ ๕๘๕/๒๕๖๑ และ ๑๒๓๔/๒๕๕๐, ข้ออ้างจำเลย (ยืมธรรมดา, หมุนไม่ทัน, ไม่มีสัญญา ป.พ.พ. ๖๕๓) เทียบกับ Inception Fraud, ป.อ. ๓๔๓, ป.อ. ๙๑ (26+ กระทง), ฟอกเงิน ม.๔๘, ป.วิ.อ. ๔๔/๑",
+          "d3_core_message": "ชี้ให้เห็นว่าคดีนี้ไม่ใช่การผิดสัญญากู้ยืมทางแพ่ง แต่สัญญาเงินกู้ถูกใช้เป็นเพียงเครื่องมือก่ออาชญากรรม (Instrument of Crime) โทษสูงสุดรวม 20 ปี",
+          "d4_output_format": "ตารางการ์ดเปรียบเทียบ 2 คอลัมน์เคียงข้างกัน (ฝั่งซ้ายสีแดง: แผนจำเลยดึงแพ่ง vs ฝั่งขวาสีเขียว: ยุทธศาสตร์โจทก์พลิกอาญา)",
+          "d5_ultimate_purpose": "ใช้จัดทำคำแถลงการณ์เปิด-ปิดคดี และโต้แย้งข้อต่อสู้เรื่องคดีแพ่งในชั้นไต่สวนมูลฟ้องและชั้นพิจารณา",
+          "d6_trigger_dependency": "ทริกเกอร์จากปุ่ม Boss Tab 2 ใน #tier3BossTabs • เชื่อมโยงข้อเท็จจริงเหตุการณ์เท็จจาก Agent 3 และจำนวนกระทงจาก Agent 4"
+        }
+      ]
+    },
+    {
+      "sheet_no": 5,
+      "tier_group": "AGENT 6 • T3–T4",
+      "accent": "#dc2626",
+      "title": "Agent 6 Native — Boss Tabs 3–4 (Urgency & Defense-Buster)",
+      "subtitle": "การวิเคราะห์ 6 มิติของฮีทแมพคลื่นจิตวิทยาล่อลวง 4 ระลอก และตารางทำลาย 5 ข้อต่อสู้อมตะ (XC_01–XC_05)",
+      "flow": [
+        "Boss Tab 3: 4 คลื่นจิตวิทยา (8 เดือน)",
+        "พฤติการณ์ซ้ำซ้อนปกติธุระ",
+        "Boss Tab 4: Defense-Buster 5/5",
+        "คำถามชี้นำ (ใช่ / ไม่มี)"
+      ],
+      "modules": [
+        {
+          "id": "A6-B3",
+          "tier": "TIER 3–4 • BOSS 3",
+          "name": "🌊 ๓. Psychological Manipulation & Urgency Heatmap (คลื่นจิตวิทยา ๔ ระลอก)",
+          "trigger_tag": "#btab-heatmap • switchBossTab('heatmap')",
+          "d1_core_function": "วิเคราะห์และจำแนกลำดับคลื่นจิตวิทยาที่จำเลยใช้ครอบงำและตอดเงินผู้เสียหายต่อเนื่องตลอด 8 เดือน",
+          "d2_data_input": "พฤติการณ์ 4 ระลอก: (1) Foot-in-the-door ยอด 2–3 พัน ก.๑, (2) Phantom Capital อ้างต้น 50,000 ก.๒, (3) Crisis Extortion น้ำหอมแตก 2,000/ถอดเหล็ก 4,000 ก.๔-๕, (4) Fabricated Slips & Ponzi สลิปปลอม 35,000 ก.๑๙ คืน 1,000 เพื่อยืม 15–25k",
+          "d3_core_message": "ชี้ให้เห็นรูปแบบแผนประทุษกรรม (Modus Operandi) ที่ยกระดับความรุนแรงเป็นขั้นเป็นตอนอย่างเป็นระบบ ไม่ใช่การยืมเงินโดยบังเอิญ",
+          "d4_output_format": "การ์ด 4 กล่องเรียงตามลำดับระลอกที่ ๑ ถึง ๔ แยกป้ายสีตามระดับความรุนแรง พร้อมตัวอย่างข้ออ้างและเลขกรรมอ้างอิงในแต่ละกล่อง",
+          "d5_ultimate_purpose": "ใช้ประกอบคำเบิกความและคำแถลงการณ์เพื่อพิสูจน์พฤติการณ์ฉ้อโกงอันมีลักษณะเป็นปกติธุระและเจตนาทุจริตต่อเนื่อง",
+          "d6_trigger_dependency": "ทริกเกอร์จากปุ่ม Boss Tab 3 • ดึงข้ออ้างและเลขกรรม (ก.๑, ๒, ๔, ๕, ๑๙) ที่ผ่านการตรึงเวลาแล้วจาก Agent 3 และ Agent 5"
+        },
+        {
+          "id": "A6-B4",
+          "tier": "TIER 3–4 • BOSS 4",
+          "name": "🛡️ ๔. Defense-Buster Matrix 5/5 (ตารางทำลาย ๕ ข้อต่อสู้อมตะ)",
+          "trigger_tag": "#btab-defensebuster • XC_01 ถึง XC_05",
+          "d1_core_function": "จับคู่ข้อต่อสู้ยอดนิยม 5 ประเด็นของจำเลยเข้ากับพยานหลักฐานมัดตัว จุดตายทางกฎหมาย และสคริปต์คำถามซักค้านชี้นำ",
+          "d2_data_input": "5 รหัสข้อต่อสู้: XC_01 (อ้างแพ่ง — ก.๑,๒,๔,๕,๖), XC_02 (อ้างบัญชีม้า น.ส. ปรียาฉัตร 9,000 บ. KBANK XXX-X-XX458-1 'ยืมปิดกสิกร' — ก.๒๗), XC_03 (อ้างธุรกิจเจ๊ง — ก.๒,๑๙,๒๐), XC_04 (อ้างสลิป 35,000 ส่งผิด/ขัดข้อง — SCENE_079 ก.๑๙), XC_05 (อ้างทยอยคืน — ก.๓,๑๑,๑๖)",
+          "d3_core_message": "พิสูจน์ว่าทุกข้อต่อสู้มาตรฐานของฝ่ายจำเลยถูกปิดตายด้วยข้อกฎหมาย (ฎีกา ๕๘๕/๒๕๖๑, พ.ร.ก. ๒๕๖๖ ม.๙, พ.ร.บ.คอมฯ ม.๑๔(๑), ป.อ. ๒๖๕/๒๖๘) และพยานเอกสาร",
+          "d4_output_format": "การ์ดวิเคราะห์ 5 รายการ (XC_01–XC_05) แต่ละรายการแบ่ง 4 ส่วน: รหัส+หลักฐานมัดตัว, ข้ออ้างจำเลย, จุดตายทางกฎหมาย, และสคริปต์คำถามพร้อมคำตอบบังคับ ('ใช่' / 'ไม่มี')",
+          "d5_ultimate_purpose": "ใช้เป็นคู่มือแก้ต่างฉับพลัน (Rebuttal Playbook) ให้ทนายความและอัยการทำลายคำให้การจำเลยได้ทุกประเด็นในห้องพิจารณา",
+          "d6_trigger_dependency": "ทริกเกอร์จากปุ่ม Boss Tab 4 • พึ่งพาพยานเอกสารกรรมต่างๆ และ Statement ธนาคารที่ขอหมายเรียกผ่าน Agent 4"
+        }
+      ]
+    },
+    {
+      "sheet_no": 6,
+      "tier_group": "AGENT 6 • T4–T5",
+      "accent": "#059669",
+      "title": "Agent 6 Native — Tier 5 Exhibit Gen & Boss Tab 6 (Task 4)",
+      "subtitle": "การวิเคราะห์ 6 มิติของสารบบพยานเอกสารศาล (จ.1–จ.30) และ 6-Agent Deep Forensic Suite [WORKFLOW LOCKED]",
+      "flow": [
+        "Tier 5: Exhibit Gen (จ.1–จ.30)",
+        "COUNT_01..30_RESPONSIVE.html",
+        "Boss Tab 6: Task 4 Locked Suite",
+        "task4_six_agents_dashboard.html"
+      ],
+      "modules": [
+        {
+          "id": "A6-B5",
+          "tier": "TIER 5 • BOSS 5",
+          "name": "📑 ๕. 1-Click Court Exhibit Generator (สารบบพยานเอกสาร จ.๑ ถึง จ.๓๐)",
+          "trigger_tag": "#tier5ExhibitViewport • #btab-exhibitgen",
+          "d1_core_function": "รวบรวมและรันหมายเลขพยานเอกสารศาลอัตโนมัติ (จ.1 ถึง จ.30) พร้อมลิงก์เปิดตรวจแผ่นศาลและสั่งพิมพ์ในคลิกเดียว",
+          "d2_data_input": "รายการพยานเอกสารครบ 30 แถว (จ.1 กรรมที่ ๑ จิณห์นิภาฯ 2,000 บ. เวลา ๑๓:๔๖ น. จนถึง จ.30 กรรมที่ ๑ ทัศนีย์ 27 พ.ค. 68), ชื่อไฟล์ภาพอ้างอิง, เลขแผ่นศาล, ยอดเงิน, เวลาตราประทับ และหลัก ป.วิ.อ. ๒๒๖",
+          "d3_core_message": "จัดระเบียบพยานหลักฐานดิจิทัลทั้งหมดให้อยู่ในรูปบัญชีพยานเอกสารมาตรฐานศาลที่อ้างอิงตรวจสอบย้อนกลับถึงไฟล์ต้นฉบับได้ทุกแผ่น",
+          "d4_output_format": "ตารางสารบบ 6 คอลัมน์ (หมายเอกสาร, กรรมที่ & รายละเอียด, ผู้ต้องหาเป้าหมาย, ยอดเงิน, วันเวลาตราประทับ, ลิงก์เปิดแผ่นศาล) พร้อมปุ่ม '🖨️ สั่งพิมพ์สารบบพยานเอกสาร (Print/PDF)'",
+          "d5_ultimate_purpose": "ใช้พิมพ์แนบคำแถลงระบุพยานเอกสารยื่นต่อศาลตาม ป.วิ.อ. ๒๒๖ และใช้เปิดแสดงแผ่นพยานรายกรรม (COUNT_XX_RESPONSIVE.html) ระหว่างสืบพยาน",
+          "d6_trigger_dependency": "ทริกเกอร์จาก Boss Tab 5 (ซ่อน #tier4Viewport และเปิด #tier5ExhibitViewport) • เชื่อมลิงก์ตรงไปยังโฟลเดอร์ VECTOR_EVIDENCE/COUNT_*_RESPONSIVE.html และสั่งพิมพ์ด้วย window.print()"
+        },
+        {
+          "id": "A6-B6",
+          "tier": "TIER 4 • BOSS 6",
+          "name": "🛡️ ๖. TASK 4: 6-Agent Deep Forensic Suite [WORKFLOW LOCKED]",
+          "trigger_tag": "#btab-task4 • #frame_task4_deep_suite",
+          "d1_core_function": "ฝังและเปิดใช้งานระบบขยายงานเชิงลึก 6 มิติภายใต้กลไกล็อก 5 Invariant Gates และสายพานข้อมูลเชื่อมโยง 6 เอเจนต์",
+          "d2_data_input": "ระบุว่ารับงานต่อจาก 'งานที่ ๒ เท่านั้น' ภายใต้ 5 Invariant Gates และโหลดหน้า task4_six_agents_dashboard.html [รายละเอียดโครงสร้างข้อมูลภายใน iframe ของ Task 4: รอข้อมูลเพิ่มเติม]",
+          "d3_core_message": "ยืนยันความน่าเชื่อถือของกระบวนการวิเคราะห์เชิงลึก 6 มิติว่าถูกควบคุมลำดับขั้นตอนแบบล็อกถาวร (WORKFLOW LOCKED) ไม่มีการลัดขั้นตอน",
+          "d4_output_format": "กรอบ Viewport ฝัง iframe ความสูง 860px พร้อมป้ายสถานะ '🔒 WORKFLOW LOCKED' และปุ่ม '↗ เปิดหน้าต่างแยก Task 4'",
+          "d5_ultimate_purpose": "ใช้ตรวจสอบผลการขยายงานนิติวิทยาศาสตร์เชิงลึก 6 มิติจากสายพานประมวลผลอัตโนมัติของระบบก่อนส่งต่อไปยังขั้นตอนสรุปและแพ็กเกจส่งศาล",
+          "d6_trigger_dependency": "ทริกเกอร์จากปุ่ม #btnTabTask4 หรือ URL Hash #task4 • พึ่งพาผลลัพธ์จากงานที่ ๒ และโหลดไฟล์สัมพัทธ์ task4_six_agents_dashboard.html (Zero Leading-Slash)"
+        }
+      ]
+    },
+    {
+      "sheet_no": 7,
+      "tier_group": "AUDIT & MATRIX",
+      "accent": "#0f172a",
+      "title": "System Dependency Matrix & Zero-Assumption Audit",
+      "subtitle": "สรุปกลไกเชื่อมโยงทั้งระบบ (Routing / Auto-Queue / Tunnel) และรายการ [รอข้อมูลเพิ่มเติม] ตามกฎ Zero-Assumption",
+      "flow": [
+        "URL Hash / Click",
+        "switchAgentView()",
+        "Auto-Queue Ready Check",
+        "Cross-Frame Dispatch",
+        "agent_tunnel_client.js"
+      ],
+      "is_audit_sheet": true,
+      "dependencies": [
+        [
+          "Dynamic Hash Router",
+          "window.location.hash (#ssot, #agent1..6, #task4)",
+          "เปิดหน้าตรงตาม Hash ทันทีเมื่อโหลดหน้า หรือเด้งเข้า #agent6 หากไม่มี Hash"
+        ],
+        [
+          "Keep-Alive Frame Pool",
+          "getOrCreateFrame(frameId, src)",
+          "เก็บ iframe ของทุกเอเจนต์ไว้ใน DOM ทำให้สลับหน้า 0ms โดยไม่รีโหลดซ้ำ"
+        ],
+        [
+          "Anti-Duplicate Style",
+          "applyEmbeddedFrameStyles(frame)",
+          "ฉีด CSS ซ่อน Header/Nav ซ้ำซ้อนภายในหน้าย่อยทุกครั้งที่ iframe โหลดเสร็จ"
+        ],
+        [
+          "Auto-Queue Dispatch",
+          "handleSubtabClick(agentKey, tabDef)",
+          "ตรวจสอบ readyState และฟังก์ชันปลายทาง หากยังไม่พร้อมจะคิวรอ load event อัตโนมัติ"
+        ],
+        [
+          "Universal Scroll Reset",
+          "resetAllScrollTop()",
+          "รีเซ็ตตำแหน่งสโครลของ window, container, iframe และส่ง postMessage RESET_MODAL_SCROLL"
+        ],
+        [
+          "Agent Tunnel Client",
+          "&lt;script src='agent_tunnel_client.js'&gt;",
+          "สคริปต์เชื่อมต่อช่องทางสื่อสารระดับระบบ [รายละเอียดโปรโตคอลภายในไฟล์ .js: รอข้อมูลเพิ่มเติม]"
+        ]
+      ],
+      "missing_items": [
+        [
+          "SSOT Stream (frame_ssot)",
+          "รายละเอียดโครงสร้างตาราง/ตัวกรองภายใน MASTER_SSOT_STITCH_VIEWER.html ไม่อยู่ในไฟล์ Agent 6 ➔ [รอข้อมูลเพิ่มเติม]"
+        ],
+        [
+          "Agent 1 (frame_agent1)",
+          "รายชื่อบุคคลครบทั้ง 59 รายและกลไกภายใน TARGET_FOCUS_SELECTOR.html ไม่อยู่ในไฟล์ Agent 6 ➔ [รอข้อมูลเพิ่มเติม]"
+        ],
+        [
+          "Agent 2 (frame_agent2)",
+          "เลขบัญชีครบ 10 บัญชีและโครงสร้างกราฟภายใน BENEFICIARY_NETWORK_DASHBOARD.html ไม่อยู่ในไฟล์ Agent 6 ➔ [รอข้อมูลเพิ่มเติม]"
+        ],
+        [
+          "Agent 3 (frame_agent3)",
+          "รายละเอียดชุดเหตุการณ์ภายใน CHAT_FORENSIC_VECTOR_EXPLORER.html ไม่อยู่ในไฟล์ Agent 6 ➔ [รอข้อมูลเพิ่มเติม]"
+        ],
+        [
+          "Boss Tab 6 (Task 4)",
+          "รายละเอียด 6 มิติและผลลัพธ์ภายใน task4_six_agents_dashboard.html ไม่อยู่ในไฟล์ Agent 6 ➔ [รอข้อมูลเพิ่มเติม]"
+        ],
+        [
+          "agent_tunnel_client.js",
+          "ตรรกะการรับส่งข้อความภายในไฟล์ agent_tunnel_client.js ไม่ได้ฝังในไฟล์ HTML ➔ [รอข้อมูลเพิ่มเติม]"
+        ]
+      ]
+    }
+  ]
+}</pre>
+    
+    <article class="a4-sheet" data-tier="TIER 1" style="--accent:#0284c7;">
+      <div class="cm cm-tl-h"></div><div class="cm cm-tl-v"></div>
+      <div class="cm cm-tr-h"></div><div class="cm cm-tr-v"></div>
+      <div class="cm cm-bl-h"></div><div class="cm cm-bl-v"></div>
+      <div class="cm cm-br-h"></div><div class="cm cm-br-v"></div>
+      <div class="guide-cx"></div><div class="guide-cy"></div><div class="guide-box"></div>
+
+      <div class="meta-top">
+        <span>SEMANTIC DATA EXTRACTION REPORT • A4 (210×297mm) • SAFE AREA 645×890px CENTERED</span>
+        <span>SHEET 01/07</span>
+      </div>
+
+      <div class="safe-frame">
+        <header class="doc-head">
+          <div class="doc-head-top">
+            <div>
+              <div class="eyebrow">6-DIMENSION SEMANTIC EXTRACTION • ZERO-ASSUMPTION • TIER 1</div>
+              <div class="doc-title">Hierarchical Architecture & Tier 1 Core Orchestrator</div>
+              <div class="doc-sub">สถาปัตยกรรม 5-Tier SPA Shell และกลไกควบคุมส่วนหัว (Master Crown Header & 7-Agent Command Nav)</div>
+            </div>
+            <span class="tier-chip">TIER 1</span>
+          </div>
+        </header>
+
+        <main class="doc-body">
+          <div class="flow-strip"><div class="f-step">index.html (Timeline)</div><span class="f-arr">➔</span><div class="f-step">Hash Router (#ssot..#agent6)</div><span class="f-arr">➔</span><div class="f-step">Tier 1.1 Dynamic Meta</div><span class="f-arr">➔</span><div class="f-step">Tier 1.2 7-Agent Nav</div><span class="f-arr">➔</span><div class="f-step">Keep-Alive Frame Pool (0ms)</div></div>
+          
+            <section class="sem-card" style="--accent:#0284c7;">
+              <div class="sem-head">
+                <div class="sem-title">[T1.1] Master Crown Header & Dynamic Meta Bar</div>
+                <span class="sem-tag">header.crown-header • #dynamicCrown*</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">ควบคุมการแสดงบริบทส่วนหัวแบบพลวัต (Dynamic Identity) และเป็นจุดนำทางกลับสู่หน้าแดชบอร์ดหลักหรือเปิดอ่าน Blueprint</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">ออบเจกต์ AGENT_CONFIGS (icon, title, badge, badgeClass, slogan, actionHref) และ URL Hash ปัจจุบัน</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">ผู้ใช้ต้องทราบสถานะตลอดเวลาว่ากำลังบัญชาการอยู่ในเอเจนต์ใด พร้อมปุ่มทางออกหลัก (📊 DASHBOARD) ที่ตรึงตำแหน่งคงที่ (Sticky)</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">แถบส่วนหัวตรึงบนสุด แสดงไอคอน ชื่อเอเจนต์ ป้ายสถานะ สโลแกน ปุ่มเปิดไฟล์ AGENT6_ULTIMATE_BLUEPRINT_AND_GENESIS.md (เฉพาะ Agent 6) และลิงก์กลับ ../index.html</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ป้องกันการหลงทางในระบบหลายเอเจนต์ และรับประกันการเดินทางไป-กลับ 2 ทางระหว่างหน้าหลัก index.html กับศูนย์บัญชาการ 6 เอเจนต์</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">ทริกเกอร์เมื่อเรียก switchAgentView(agentKey) หรือโหลดหน้าผ่าน DOMContentLoaded/hashchange • ส่งต่อการคลิก #dashboardReturnBtn กลับ ../index.html</div>
+                </div>
+              </div>
+            </section>
+            
+
+            <section class="sem-card" style="--accent:#0284c7;">
+              <div class="sem-head">
+                <div class="sem-title">[T1.2] 7-Agent Command Nav Grid & Keep-Alive Frame Pool</div>
+                <span class="sem-tag">.agent-nav-grid • #framePoolContainer</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">สลับมุมมองระหว่าง 7 โมดูลหลัก (SSOT, Agent 1–5 ผ่าน iframe และ Agent 6 แบบ Native) ด้วยความเร็ว 0ms โดยไม่โหลดหน้าซ้ำ</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">คีย์เอเจนต์ทั้ง 7 ตัว (ssot, agent1..agent6), พาธไฟล์ HTML เป้าหมายใน AGENT_CONFIGS และสถานะ readyState ของแต่ละ iframe</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">รวมศูนย์ 6 เอเจนต์และ SSOT ไว้ในหน้าต่างเดียว ตัดส่วนหัวซ้ำซ้อนของหน้าย่อยออกอัตโนมัติ (Anti-Duplicate Embedded Styles) และรีเซ็ตสโครลขึ้นบนสุดทุกครั้ง</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">แถบการ์ด 7 ปุ่มเรียงแถวเดียวพร้อมไฮไลต์ active (boss-active) ควบคุมการซ่อน/แสดง iframe ใน #framePoolContainer หรือ #nativeAgent6Container</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ให้ทนายความหรือพนักงานสอบสวนเปิดตรวจพยานหลักฐานข้ามมิติ (แชท ➔ บุคคล ➔ เงิน ➔ นิติภาษา ➔ คำฟ้อง ➔ ซักค้าน) ได้ต่อเนื่องในห้องพิจารณา</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">รับคำสั่งจากคลิก .agent-card-nav หรือ URL Hash (#ssot..#task4) • ส่งต่อไปยัง handleSubtabClick(), applyEmbeddedFrameStyles() และ resetAllScrollTop()</div>
+                </div>
+              </div>
+            </section>
+            
+        </main>
+
+        <footer class="doc-foot">
+          <span><strong>ชวกม.2 — DIGITAL EVIDENCE REVISION 02</strong> • Source: AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html</span>
+          <span class="mono">A4 210×297mm | 645×890px | 01/07</span>
+        </footer>
+      </div>
+
+      <div class="meta-bot">
+        <span>SCHEMA: 6 MANDATORY DIMENSIONS • DECONSTRUCTED EXPLAINER SECTIONS</span>
+        <span>CENTER ORIGIN: (397.0, 561.5)px • ISO/IEC 27037</span>
+      </div>
+    </article>
+    
+    <article class="a4-sheet" data-tier="TIER 2" style="--accent:#0369a1;">
+      <div class="cm cm-tl-h"></div><div class="cm cm-tl-v"></div>
+      <div class="cm cm-tr-h"></div><div class="cm cm-tr-v"></div>
+      <div class="cm cm-bl-h"></div><div class="cm cm-bl-v"></div>
+      <div class="cm cm-br-h"></div><div class="cm cm-br-v"></div>
+      <div class="guide-cx"></div><div class="guide-cy"></div><div class="guide-box"></div>
+
+      <div class="meta-top">
+        <span>SEMANTIC DATA EXTRACTION REPORT • A4 (210×297mm) • SAFE AREA 645×890px CENTERED</span>
+        <span>SHEET 02/07</span>
+      </div>
+
+      <div class="safe-frame">
+        <header class="doc-head">
+          <div class="doc-head-top">
+            <div>
+              <div class="eyebrow">6-DIMENSION SEMANTIC EXTRACTION • ZERO-ASSUMPTION • TIER 2</div>
+              <div class="doc-title">Tier 2 External Sub-Hubs — Part 1 (SSOT, Agent 1, Agent 2)</div>
+              <div class="doc-sub">การวิเคราะห์ 6 มิติของโมดูลต้นน้ำที่ควบคุมผ่าน AGENT_CONFIGS และ Contextual Sub-Tabs (Zero-Assumption)</div>
+            </div>
+            <span class="tier-chip">TIER 2</span>
+          </div>
+        </header>
+
+        <main class="doc-body">
+          <div class="flow-strip"><div class="f-step">[1] SSOT (577 ภาพ)</div><span class="f-arr">➔</span><div class="f-step">Agent 1 (59 บุคคล)</div><span class="f-arr">➔</span><div class="f-step">Agent 2 (4 เลน 10 บัญชี)</div><span class="f-arr">➔</span><div class="f-step">Auto-Queue Dispatch</div><span class="f-arr">➔</span><div class="f-step">Embedded Frame Pool</div></div>
+          
+            <section class="sem-card" style="--accent:#0369a1;">
+              <div class="sem-head">
+                <div class="sem-title">[M-SSOT] [1] SSOT Stream (Master Stitch Viewer)</div>
+                <span class="sem-tag">frame_ssot • MASTER_SSOT_STITCH_VIEWER.html</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">ร้อยเรียงและแสดงผลภาพแชททั้งหมดสู่แกนเวลาเดียวแบบไร้รอยต่อ พร้อมสลับโหมดการดูข้อมูลผ่านแถบย่อย Tier 2</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">ภาพแชทจำนวน 577 ภาพ, มาตรฐานความสมบูรณ์ 100% ISO/IEC 27037, คำสั่งสลับโหมด page1_page ('PAGE') และ page1_all ('ALL')</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">พิสูจน์ลำดับเหตุการณ์คดีอาญาฉ้อโกงบนแกนเวลาเดียวอย่างครบถ้วนสมบูรณ์โดยไม่มีช่องว่างหรือการตัดตอน</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">Viewport ฝังใน iframe พร้อมปุ่ม Tier 2 จำนวน 2 โหมด: '⚡ แถบลื่นไหลพิเศษ' และ '📜 แถบแสดงทั้งหมด' [รายละเอียดโครงสร้างภายในหน้าย่อย: รอข้อมูลเพิ่มเติม]</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ใช้ตรวจสอบพยานหลักฐานแชทต้นฉบับทั้งหมดเป็นแหล่งข้อมูลเดียว (Single Source of Truth) ก่อนลงลึกสู่การวิเคราะห์รายบุคคลและเส้นทางเงิน</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">เป็นหน้าแรกเมื่อเข้าผ่าน #ssot • เรียกฟังก์ชัน win.switchPage1Tab('PAGE'|'ALL') ใน frame_ssot ผ่านกลไก Auto-Queue เมื่อ iframe โหลดเสร็จ</div>
+                </div>
+              </div>
+            </section>
+            
+
+            <section class="sem-card" style="--accent:#0369a1;">
+              <div class="sem-head">
+                <div class="sem-title">[M-A1] Agent 1: Target Focus & Chrono-Story Weaver</div>
+                <span class="sem-tag">frame_agent1 • TARGET_FOCUS_SELECTOR.html</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">จัดทำคลังสารบบบุคคลและคัดกรองเป้าหมายแห่งคดี พร้อมเชื่อมโยงสู่ไทม์ไลน์เรื่องราวจุดเกิดเหตุ</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">คลังสารบบรายชื่อบุคคลแห่งคดีจำนวน 59 รายชื่อ (ระบุว่า 'ปลอดข้อมูลหลอกตา') [รายชื่อครบทั้ง 59 รายในไฟล์ Agent 6: รอข้อมูลเพิ่มเติม]</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">ชี้เป้าและจำแนกตัวบุคคลทั้งหมดที่เกี่ยวข้องในคดีได้อย่างเป็นระบบ เพื่อป้องกันความสับสนของตัวละครในสำนวน</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">Viewport ฝังใน iframe ควบคุมด้วยปุ่ม Tier 2 '🎯 แถบคลังสารบบรายชื่อบุคคล' [องค์ประกอบตาราง/การ์ดภายในหน้าย่อย: รอข้อมูลเพิ่มเติม]</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ใช้เลือกและยืนยันบุคคลเป้าหมายแห่งคดีเพื่อนำไปสืบค้นเส้นทางการเงินและไทม์ไลน์เหตุการณ์เฉพาะบุคคล</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">รับทริกเกอร์จาก #agent1 • กดปุ่ม Tier 2 จะเลื่อนหน้ากลับบนสุด (scrollTo 0) และรองรับ action 'agent1_timeline' เพื่อสลับตรงไปยัง switchAgentView('agent5')</div>
+                </div>
+              </div>
+            </section>
+            
+
+            <section class="sem-card" style="--accent:#0369a1;">
+              <div class="sem-head">
+                <div class="sem-title">[M-A2] Agent 2: Beneficiary Network & Forensic Flow</div>
+                <span class="sem-tag">frame_agent2 • BENEFICIARY_NETWORK_DASHBOARD.html</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">วิเคราะห์และแสดงผลแผนผังเครือข่ายบัญชีผู้รับโอนเงินและเส้นทางไหลเวียนเงิน 4 เลน</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">ข้อมูลบัญชีผู้รับโอน 10 บัญชี และสารบบสลิป 6 ช่องข้อมูลเจาะลึกเฉพาะเป้าหมาย [รายละเอียดเลขบัญชีทั้ง 10 บัญชีในไฟล์ Agent 6: รอข้อมูลเพิ่มเติม]</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">เปิดเผยความเชื่อมโยงของเส้นทางการเงิน 4 เลน จากต้นทางไปยังบัญชีผู้รับโอนและเครือข่ายผู้รับผลประโยชน์</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">Viewport ฝังใน iframe พร้อมปุ่ม Tier 2 '🕸️ แถบสารบบบัญชีผู้รับโอนเงิน' [หน้าตาแผนผังกราฟภายในหน้าย่อย: รอข้อมูลเพิ่มเติม]</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ใช้พิสูจน์การรับโอนเงินของเครือข่ายผู้ต้องหา และใช้เป็นฐานข้อมูลบัญชีปลายทางสำหรับงานสำนวนฟ้องและอายัดทรัพย์</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">รับทริกเกอร์จาก #agent2 • แสดงผลผ่าน frame_agent2 โดยรับส่งต่อแนวคิดเป้าหมายจาก Agent 1 และส่งต่อสู่การสืบค้นแชท/คำฟ้องใน Agent 3–4</div>
+                </div>
+              </div>
+            </section>
+            
+        </main>
+
+        <footer class="doc-foot">
+          <span><strong>ชวกม.2 — DIGITAL EVIDENCE REVISION 02</strong> • Source: AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html</span>
+          <span class="mono">A4 210×297mm | 645×890px | 02/07</span>
+        </footer>
+      </div>
+
+      <div class="meta-bot">
+        <span>SCHEMA: 6 MANDATORY DIMENSIONS • DECONSTRUCTED EXPLAINER SECTIONS</span>
+        <span>CENTER ORIGIN: (397.0, 561.5)px • ISO/IEC 27037</span>
+      </div>
+    </article>
+    
+    <article class="a4-sheet" data-tier="TIER 2 + TIER 3" style="--accent:#4f46e5;">
+      <div class="cm cm-tl-h"></div><div class="cm cm-tl-v"></div>
+      <div class="cm cm-tr-h"></div><div class="cm cm-tr-v"></div>
+      <div class="cm cm-bl-h"></div><div class="cm cm-bl-v"></div>
+      <div class="cm cm-br-h"></div><div class="cm cm-br-v"></div>
+      <div class="guide-cx"></div><div class="guide-cy"></div><div class="guide-box"></div>
+
+      <div class="meta-top">
+        <span>SEMANTIC DATA EXTRACTION REPORT • A4 (210×297mm) • SAFE AREA 645×890px CENTERED</span>
+        <span>SHEET 03/07</span>
+      </div>
+
+      <div class="safe-frame">
+        <header class="doc-head">
+          <div class="doc-head-top">
+            <div>
+              <div class="eyebrow">6-DIMENSION SEMANTIC EXTRACTION • ZERO-ASSUMPTION • TIER 2 + TIER 3</div>
+              <div class="doc-title">Tier 2–3 External Sub-Hubs — Part 2 (Agent 3, Agent 4, Agent 5)</div>
+              <div class="doc-sub">การวิเคราะห์ 6 มิติของนิติภาษาศาสตร์ สำนวนฟ้อง 6 จำเลย และ Dual-Hub ไทม์ไลน์ 11 มิติ (Zero-Assumption)</div>
+            </div>
+            <span class="tier-chip">TIER 2 + TIER 3</span>
+          </div>
+        </header>
+
+        <main class="doc-body">
+          <div class="flow-strip"><div class="f-step">Agent 3 (6,319 บรรทัด)</div><span class="f-arr">➔</span><div class="f-step">Agent 4 (6 จำเลย 26+ กระทง)</div><span class="f-arr">➔</span><div class="f-step">Agent 5 Dual-Hub (35 แผ่น / 11 มิติ)</div><span class="f-arr">➔</span><div class="f-step">Tier 3 Tool Tabs (3 ปุ่ม)</div></div>
+          
+            <section class="sem-card" style="--accent:#4f46e5;">
+              <div class="sem-head">
+                <div class="sem-title">[M-A3] Agent 3: Forensic Linguistics & Vector RAG</div>
+                <span class="sem-tag">frame_agent3 • CHAT_FORENSIC_VECTOR_EXPLORER.html</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">ขุดค้นเวกเตอร์บทสนทนาทางนิติวิทยาศาสตร์ภาษา และร้อยเรียงชุดเหตุการณ์พยานหลักฐานคู่สลิป 1:1</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">ข้อความเวกเตอร์แชท 6,319 บรรทัด, หลักกฎหมาย ป.พ.พ. ๑๙๓/๑๔, ภาพสลิปความละเอียด 300 DPI และโหมด p3_matrix / p3_incidents</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">เชื่อมโยงความสัมพันธ์ของบุคคลในคดีและชี้จุดตาย (Smoking Gun) 1:1 ระหว่างคำพูดในแชทกับสลิปโอนเงินจริง</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">Viewport ฝังใน iframe สลับได้ 2 แถบ Tier 2: '🧠 ผังความเชื่อมโยงบุคคลฯ' และ '📜 แฟ้มชุดเหตุการณ์พยานหลักฐานฯ' [รายละเอียด 24 เหตุการณ์ในไฟล์ Agent 6: รอข้อมูลเพิ่มเติม]</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ใช้เป็นพยานหลักฐานนิติภาษาประกอบการพิสูจน์เจตนาลวงและอายุความตาม ป.พ.พ. ๑๙๓/๑๔ ในชั้นสอบสวนและชั้นศาล</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">รับทริกเกอร์จาก #agent3 • เรียก win.switchP3Tab('matrix'|'incidents') ใน frame_agent3 พร้อม Auto-Queue รอจนฟังก์ชันพร้อมทำงาน</div>
+                </div>
+              </div>
+            </section>
+            
+
+            <section class="sem-card" style="--accent:#4f46e5;">
+              <div class="sem-head">
+                <div class="sem-title">[M-A4] Agent 4: Individual Court Indictment Engine</div>
+                <span class="sem-tag">frame_agent4 • INDIVIDUAL_COURT_INDICTMENT_DASHBOARD.html</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">จัดทำแฟ้มสารบบคดี สำนวนฟ้องร้องรายบุคคล บัญชีกระทงความผิด คำขอหมายเรียกธนาคาร และคำร้องอายัดทรัพย์ ปปง.</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">ข้อมูล 6 ผู้ต้องหา, บัญชีความผิด 26+ กระทง (ต่างกรรมต่างวาระ ป.อ. ๙๑), รายการขอ Statement ธนาคาร และข้อมูลคำร้อง ปปง.</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">จำแนกความรับผิดทางอาญาและมาตรการติดตามทรัพย์ของจำเลยแต่ละรายอย่างครบถ้วนเป็นระบบตามกฎหมาย</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">Viewport ฝังใน iframe พร้อม 4 แถบย่อย Tier 2: สำนวนแยกบุคคล, บัญชี 26 กระทง, คำขอหมายเรียก Statement, หนังสือคำร้อง ปปง.</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ใช้ร่างสำนวนฟ้องคดีอาญา ยื่นคำร้องขอออกหมายเรียกพยานเอกสารธนาคารต่อศาล และยื่นเรื่องอายัดทรัพย์ต่อ ปปง.</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">รับทริกเกอร์จาก #agent4 • เรียก win.switchTab('defendants'|'counts'|'subpoena'|'amlc') ใน frame_agent4 โดยอ้างอิงปุ่มภายใน iframe</div>
+                </div>
+              </div>
+            </section>
+            
+
+            <section class="sem-card" style="--accent:#4f46e5;">
+              <div class="sem-head">
+                <div class="sem-title">[M-A5] Agent 5: Chronological 11D Timeline & Vector Evidence</div>
+                <span class="sem-tag">Dual-Frame: frame_agent5_evidence | frame_agent5</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">ระบบวิเคราะห์พยานหลักฐานรายกระทง 30 กรรม (35 แผ่น) ตรึงเวลาเป๊ะระดับนาที ควบคู่ตารางคำถามซักค้านและบทบาทผู้ต้องหา</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">พยานหลักฐาน 30 กรรม (35 แผ่น) ใน VECTOR_EVIDENCE_DASHBOARD.html และข้อมูล 11 มิติ / Killer Matrix / 6 ผู้ต้องหา ใน TIMELINE_11D_DASHBOARD.html</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">แสดงลำดับเวลาเหตุการณ์ทั้ง 30 กรรมอย่างแม่นยำระดับนาที พร้อมชี้เป้าจุดซักค้านเผด็จศึกและบทบาทความผิดของ 6 ผู้ต้องหา</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">Dual-Hub สลับได้ 2 แถบ Tier 2 (แฟ้มพยานหลักฐาน / ไทม์ไลน์ 11 มิติ) โดยโหมดไทม์ไลน์จะปลดล็อก Tier 3 Tool Tabs 3 ปุ่ม (11 มิติ, Killer Matrix, 6 ผู้ต้องหา)</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ใช้ตรวจแผ่นศาลรายกระทงและเตรียมกลยุทธ์ซักค้านพยานเรียงตามลำดับเวลาในห้องพิจารณาคดี</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">รับทริกเกอร์จาก #agent5 หรือ agent1_timeline • สลับ 2 iframe อิสระ และซ่อน/แสดง #tier3Agent5Tabs อัตโนมัติพร้อมเรียก win.switchTab('timeline'|'crossexam'|'defendants')</div>
+                </div>
+              </div>
+            </section>
+            
+        </main>
+
+        <footer class="doc-foot">
+          <span><strong>ชวกม.2 — DIGITAL EVIDENCE REVISION 02</strong> • Source: AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html</span>
+          <span class="mono">A4 210×297mm | 645×890px | 03/07</span>
+        </footer>
+      </div>
+
+      <div class="meta-bot">
+        <span>SCHEMA: 6 MANDATORY DIMENSIONS • DECONSTRUCTED EXPLAINER SECTIONS</span>
+        <span>CENTER ORIGIN: (397.0, 561.5)px • ISO/IEC 27037</span>
+      </div>
+    </article>
+    
+    <article class="a4-sheet" data-tier="AGENT 6 • T2–T4" style="--accent:#d97706;">
+      <div class="cm cm-tl-h"></div><div class="cm cm-tl-v"></div>
+      <div class="cm cm-tr-h"></div><div class="cm cm-tr-v"></div>
+      <div class="cm cm-bl-h"></div><div class="cm cm-bl-v"></div>
+      <div class="cm cm-br-h"></div><div class="cm cm-br-v"></div>
+      <div class="guide-cx"></div><div class="guide-cy"></div><div class="guide-box"></div>
+
+      <div class="meta-top">
+        <span>SEMANTIC DATA EXTRACTION REPORT • A4 (210×297mm) • SAFE AREA 645×890px CENTERED</span>
+        <span>SHEET 04/07</span>
+      </div>
+
+      <div class="safe-frame">
+        <header class="doc-head">
+          <div class="doc-head-top">
+            <div>
+              <div class="eyebrow">6-DIMENSION SEMANTIC EXTRACTION • ZERO-ASSUMPTION • AGENT 6 • T2–T4</div>
+              <div class="doc-title">Agent 6 Native — KPI Row & Boss Tabs 1–2 (Trial Strategy)</div>
+              <div class="doc-sub">การวิเคราะห์ 6 มิติของ KPI 4 กล่อง, ห้องจำลองซักค้าน 3 สเต็ป และเอนจินพลิกคดีแพ่งเป็นอาญา</div>
+            </div>
+            <span class="tier-chip">AGENT 6 • T2–T4</span>
+          </div>
+        </header>
+
+        <main class="doc-body">
+          <div class="flow-strip"><div class="f-step">Tier 2 KPI (4 กล่อง)</div><span class="f-arr">➔</span><div class="f-step">Boss Tab 1: Simulator (3 สเต็ป)</div><span class="f-arr">➔</span><div class="f-step">Boss Tab 2: Civil-to-Criminal Flip</div><span class="f-arr">➔</span><div class="f-step">ฎีกา ๕๘๕/๒๕๖๑ & ป.อ. ๓๔๓</div></div>
+          
+            <section class="sem-card" style="--accent:#d97706;">
+              <div class="sem-head">
+                <div class="sem-title">[A6-KPI] Executive KPI Summary Row (4 กล่องตัวชี้วัดหลัก)</div>
+                <span class="sem-tag">#tier2KpiRow (แสดงเฉพาะ #agent6)</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">สรุปภาพรวมยุทธศาสตร์สูงสุดของศูนย์บัญชาการ Agent 6 ไว้ด้านบนสุดแบบ Sticky แทนที่แถบ Contextual Sub-Tabs</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">ตัวชี้วัด 4 ค่าคงที่: '5 เอเจนต์' (สายพานใต้บังคับบัญชา), '30 กรรม' (หมาย จ.๑-จ.๓๐), '100% Inception' (พลิกแพ่งเป็นอาญา), '3 สเต็ป' (Simulator)</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">ยืนยันความพร้อมของสำนวนคดีครบทุกมิติ ทั้งจำนวนพยานเอกสาร 30 กรรม เจตนาทุจริต 100% และแผนต้อนจำเลยในคอกพยาน</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">การ์ด KPI 4 กล่องเรียงแนวนอน แยกสีขอบบน 4 สี (ทอง, ฟ้า, เขียว, แดง) พร้อมตัวเลขเด่นและคำอธิบายสั้น</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ใช้สื่อสารภาพรวมความแข็งแกร่งของคดีให้ผู้บริหารคดี ทนายความ หรือศาลเห็นทันทีใน 3 วินาทีแรก</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">แสดงผลอัตโนมัติเมื่อ switchAgentView('agent6') ทำงาน และถูกซ่อนเมื่อสลับไปยัง SSOT หรือ Agent 1–5</div>
+                </div>
+              </div>
+            </section>
+            
+
+            <section class="sem-card" style="--accent:#d97706;">
+              <div class="sem-head">
+                <div class="sem-title">[A6-B1] 🎭 ๑. Killer Cross-Examination Simulator (ห้องจำลองซักค้าน ๓ สเต็ป)</div>
+                <span class="sem-tag">#btab-simulator • switchBossTab('simulator')</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">จำลองลำดับการซักค้านชี้นำ (Leading Trap) 3 ขั้นตอนในคอกพยานศาล พร้อมบทสนทนาจำลองจริง</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">3 สเต็ป (Premise Lock, Representation Capture, Checkmate & Vacuum), บัญชี LINE 'JiN', ข้อความวันที่ ๑๕ ก.พ. 'เดินชนน้ำหอมแตก เรื่องถึงสำนักงาน' (2,000 บ.), ยอดต้น 50,000, ชื่อจำเลย น.ส. จิณห์นิภา ประสาทเขตต์การ</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">พิสูจน์ว่าจำเลยกุเรื่องเท็จตั้งแต่แรก (ไม่มีใบเสร็จ ไม่มีรายงานสำนักงาน) จนต้องรับสารภาพในคอกพยานและเข้าองค์ประกอบ ป.อ. ๓๔๑</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">การ์ดขั้นตอน 3 กล่องเรียงแนวนอน + กล่องบทสนทนาคอกพยาน (ทนายโจทก์/อัยการ ⇄ จำเลย ➔ ศาลบันทึกคำเบิกความ)</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ใช้ซักซ้อมและเป็นสคริปต์จริงสำหรับทนายโจทก์หรืออัยการในการต้อนจำเลยให้จำนนต่อหลักฐานแชท LINE ในวันสืบพยาน</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">เป็นแท็บเริ่มต้นของ #nativeAgent6Container • อาศัยบับเบิ้ลแชทและสลิปจาก SSOT/Agent 3/Agent 5 เป็นหลักฐานวางตรงหน้าพยาน</div>
+                </div>
+              </div>
+            </section>
+            
+
+            <section class="sem-card" style="--accent:#d97706;">
+              <div class="sem-head">
+                <div class="sem-title">[A6-B2] 🔄 ๒. Civil-to-Criminal Flip Engine (เอนจินพลิกคดีแพ่งเป็นอาญา)</div>
+                <span class="sem-tag">#btab-flipengine • switchBossTab('flipengine')</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">เปรียบเทียบหักล้างข้อต่อสู้ทางแพ่งของจำเลยกับยุทธศาสตร์คดีอาญาฉ้อโกงปกติธุระ</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">คำพิพากษาศาลฎีกาที่ ๕๘๕/๒๕๖๑ และ ๑๒๓๔/๒๕๕๐, ข้ออ้างจำเลย (ยืมธรรมดา, หมุนไม่ทัน, ไม่มีสัญญา ป.พ.พ. ๖๕๓) เทียบกับ Inception Fraud, ป.อ. ๓๔๓, ป.อ. ๙๑ (26+ กระทง), ฟอกเงิน ม.๔๘, ป.วิ.อ. ๔๔/๑</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">ชี้ให้เห็นว่าคดีนี้ไม่ใช่การผิดสัญญากู้ยืมทางแพ่ง แต่สัญญาเงินกู้ถูกใช้เป็นเพียงเครื่องมือก่ออาชญากรรม (Instrument of Crime) โทษสูงสุดรวม 20 ปี</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">ตารางการ์ดเปรียบเทียบ 2 คอลัมน์เคียงข้างกัน (ฝั่งซ้ายสีแดง: แผนจำเลยดึงแพ่ง vs ฝั่งขวาสีเขียว: ยุทธศาสตร์โจทก์พลิกอาญา)</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ใช้จัดทำคำแถลงการณ์เปิด-ปิดคดี และโต้แย้งข้อต่อสู้เรื่องคดีแพ่งในชั้นไต่สวนมูลฟ้องและชั้นพิจารณา</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">ทริกเกอร์จากปุ่ม Boss Tab 2 ใน #tier3BossTabs • เชื่อมโยงข้อเท็จจริงเหตุการณ์เท็จจาก Agent 3 และจำนวนกระทงจาก Agent 4</div>
+                </div>
+              </div>
+            </section>
+            
+        </main>
+
+        <footer class="doc-foot">
+          <span><strong>ชวกม.2 — DIGITAL EVIDENCE REVISION 02</strong> • Source: AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html</span>
+          <span class="mono">A4 210×297mm | 645×890px | 04/07</span>
+        </footer>
+      </div>
+
+      <div class="meta-bot">
+        <span>SCHEMA: 6 MANDATORY DIMENSIONS • DECONSTRUCTED EXPLAINER SECTIONS</span>
+        <span>CENTER ORIGIN: (397.0, 561.5)px • ISO/IEC 27037</span>
+      </div>
+    </article>
+    
+    <article class="a4-sheet" data-tier="AGENT 6 • T3–T4" style="--accent:#dc2626;">
+      <div class="cm cm-tl-h"></div><div class="cm cm-tl-v"></div>
+      <div class="cm cm-tr-h"></div><div class="cm cm-tr-v"></div>
+      <div class="cm cm-bl-h"></div><div class="cm cm-bl-v"></div>
+      <div class="cm cm-br-h"></div><div class="cm cm-br-v"></div>
+      <div class="guide-cx"></div><div class="guide-cy"></div><div class="guide-box"></div>
+
+      <div class="meta-top">
+        <span>SEMANTIC DATA EXTRACTION REPORT • A4 (210×297mm) • SAFE AREA 645×890px CENTERED</span>
+        <span>SHEET 05/07</span>
+      </div>
+
+      <div class="safe-frame">
+        <header class="doc-head">
+          <div class="doc-head-top">
+            <div>
+              <div class="eyebrow">6-DIMENSION SEMANTIC EXTRACTION • ZERO-ASSUMPTION • AGENT 6 • T3–T4</div>
+              <div class="doc-title">Agent 6 Native — Boss Tabs 3–4 (Urgency & Defense-Buster)</div>
+              <div class="doc-sub">การวิเคราะห์ 6 มิติของฮีทแมพคลื่นจิตวิทยาล่อลวง 4 ระลอก และตารางทำลาย 5 ข้อต่อสู้อมตะ (XC_01–XC_05)</div>
+            </div>
+            <span class="tier-chip">AGENT 6 • T3–T4</span>
+          </div>
+        </header>
+
+        <main class="doc-body">
+          <div class="flow-strip"><div class="f-step">Boss Tab 3: 4 คลื่นจิตวิทยา (8 เดือน)</div><span class="f-arr">➔</span><div class="f-step">พฤติการณ์ซ้ำซ้อนปกติธุระ</div><span class="f-arr">➔</span><div class="f-step">Boss Tab 4: Defense-Buster 5/5</div><span class="f-arr">➔</span><div class="f-step">คำถามชี้นำ (ใช่ / ไม่มี)</div></div>
+          
+            <section class="sem-card" style="--accent:#dc2626;">
+              <div class="sem-head">
+                <div class="sem-title">[A6-B3] 🌊 ๓. Psychological Manipulation & Urgency Heatmap (คลื่นจิตวิทยา ๔ ระลอก)</div>
+                <span class="sem-tag">#btab-heatmap • switchBossTab('heatmap')</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">วิเคราะห์และจำแนกลำดับคลื่นจิตวิทยาที่จำเลยใช้ครอบงำและตอดเงินผู้เสียหายต่อเนื่องตลอด 8 เดือน</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">พฤติการณ์ 4 ระลอก: (1) Foot-in-the-door ยอด 2–3 พัน ก.๑, (2) Phantom Capital อ้างต้น 50,000 ก.๒, (3) Crisis Extortion น้ำหอมแตก 2,000/ถอดเหล็ก 4,000 ก.๔-๕, (4) Fabricated Slips & Ponzi สลิปปลอม 35,000 ก.๑๙ คืน 1,000 เพื่อยืม 15–25k</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">ชี้ให้เห็นรูปแบบแผนประทุษกรรม (Modus Operandi) ที่ยกระดับความรุนแรงเป็นขั้นเป็นตอนอย่างเป็นระบบ ไม่ใช่การยืมเงินโดยบังเอิญ</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">การ์ด 4 กล่องเรียงตามลำดับระลอกที่ ๑ ถึง ๔ แยกป้ายสีตามระดับความรุนแรง พร้อมตัวอย่างข้ออ้างและเลขกรรมอ้างอิงในแต่ละกล่อง</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ใช้ประกอบคำเบิกความและคำแถลงการณ์เพื่อพิสูจน์พฤติการณ์ฉ้อโกงอันมีลักษณะเป็นปกติธุระและเจตนาทุจริตต่อเนื่อง</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">ทริกเกอร์จากปุ่ม Boss Tab 3 • ดึงข้ออ้างและเลขกรรม (ก.๑, ๒, ๔, ๕, ๑๙) ที่ผ่านการตรึงเวลาแล้วจาก Agent 3 และ Agent 5</div>
+                </div>
+              </div>
+            </section>
+            
+
+            <section class="sem-card" style="--accent:#dc2626;">
+              <div class="sem-head">
+                <div class="sem-title">[A6-B4] 🛡️ ๔. Defense-Buster Matrix 5/5 (ตารางทำลาย ๕ ข้อต่อสู้อมตะ)</div>
+                <span class="sem-tag">#btab-defensebuster • XC_01 ถึง XC_05</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">จับคู่ข้อต่อสู้ยอดนิยม 5 ประเด็นของจำเลยเข้ากับพยานหลักฐานมัดตัว จุดตายทางกฎหมาย และสคริปต์คำถามซักค้านชี้นำ</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">5 รหัสข้อต่อสู้: XC_01 (อ้างแพ่ง — ก.๑,๒,๔,๕,๖), XC_02 (อ้างบัญชีม้า น.ส. ปรียาฉัตร 9,000 บ. KBANK XXX-X-XX458-1 'ยืมปิดกสิกร' — ก.๒๗), XC_03 (อ้างธุรกิจเจ๊ง — ก.๒,๑๙,๒๐), XC_04 (อ้างสลิป 35,000 ส่งผิด/ขัดข้อง — SCENE_079 ก.๑๙), XC_05 (อ้างทยอยคืน — ก.๓,๑๑,๑๖)</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">พิสูจน์ว่าทุกข้อต่อสู้มาตรฐานของฝ่ายจำเลยถูกปิดตายด้วยข้อกฎหมาย (ฎีกา ๕๘๕/๒๕๖๑, พ.ร.ก. ๒๕๖๖ ม.๙, พ.ร.บ.คอมฯ ม.๑๔(๑), ป.อ. ๒๖๕/๒๖๘) และพยานเอกสาร</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">การ์ดวิเคราะห์ 5 รายการ (XC_01–XC_05) แต่ละรายการแบ่ง 4 ส่วน: รหัส+หลักฐานมัดตัว, ข้ออ้างจำเลย, จุดตายทางกฎหมาย, และสคริปต์คำถามพร้อมคำตอบบังคับ ('ใช่' / 'ไม่มี')</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ใช้เป็นคู่มือแก้ต่างฉับพลัน (Rebuttal Playbook) ให้ทนายความและอัยการทำลายคำให้การจำเลยได้ทุกประเด็นในห้องพิจารณา</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">ทริกเกอร์จากปุ่ม Boss Tab 4 • พึ่งพาพยานเอกสารกรรมต่างๆ และ Statement ธนาคารที่ขอหมายเรียกผ่าน Agent 4</div>
+                </div>
+              </div>
+            </section>
+            
+        </main>
+
+        <footer class="doc-foot">
+          <span><strong>ชวกม.2 — DIGITAL EVIDENCE REVISION 02</strong> • Source: AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html</span>
+          <span class="mono">A4 210×297mm | 645×890px | 05/07</span>
+        </footer>
+      </div>
+
+      <div class="meta-bot">
+        <span>SCHEMA: 6 MANDATORY DIMENSIONS • DECONSTRUCTED EXPLAINER SECTIONS</span>
+        <span>CENTER ORIGIN: (397.0, 561.5)px • ISO/IEC 27037</span>
+      </div>
+    </article>
+    
+    <article class="a4-sheet" data-tier="AGENT 6 • T4–T5" style="--accent:#059669;">
+      <div class="cm cm-tl-h"></div><div class="cm cm-tl-v"></div>
+      <div class="cm cm-tr-h"></div><div class="cm cm-tr-v"></div>
+      <div class="cm cm-bl-h"></div><div class="cm cm-bl-v"></div>
+      <div class="cm cm-br-h"></div><div class="cm cm-br-v"></div>
+      <div class="guide-cx"></div><div class="guide-cy"></div><div class="guide-box"></div>
+
+      <div class="meta-top">
+        <span>SEMANTIC DATA EXTRACTION REPORT • A4 (210×297mm) • SAFE AREA 645×890px CENTERED</span>
+        <span>SHEET 06/07</span>
+      </div>
+
+      <div class="safe-frame">
+        <header class="doc-head">
+          <div class="doc-head-top">
+            <div>
+              <div class="eyebrow">6-DIMENSION SEMANTIC EXTRACTION • ZERO-ASSUMPTION • AGENT 6 • T4–T5</div>
+              <div class="doc-title">Agent 6 Native — Tier 5 Exhibit Gen & Boss Tab 6 (Task 4)</div>
+              <div class="doc-sub">การวิเคราะห์ 6 มิติของสารบบพยานเอกสารศาล (จ.1–จ.30) และ 6-Agent Deep Forensic Suite [WORKFLOW LOCKED]</div>
+            </div>
+            <span class="tier-chip">AGENT 6 • T4–T5</span>
+          </div>
+        </header>
+
+        <main class="doc-body">
+          <div class="flow-strip"><div class="f-step">Tier 5: Exhibit Gen (จ.1–จ.30)</div><span class="f-arr">➔</span><div class="f-step">COUNT_01..30_RESPONSIVE.html</div><span class="f-arr">➔</span><div class="f-step">Boss Tab 6: Task 4 Locked Suite</div><span class="f-arr">➔</span><div class="f-step">task4_six_agents_dashboard.html</div></div>
+          
+            <section class="sem-card" style="--accent:#059669;">
+              <div class="sem-head">
+                <div class="sem-title">[A6-B5] 📑 ๕. 1-Click Court Exhibit Generator (สารบบพยานเอกสาร จ.๑ ถึง จ.๓๐)</div>
+                <span class="sem-tag">#tier5ExhibitViewport • #btab-exhibitgen</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">รวบรวมและรันหมายเลขพยานเอกสารศาลอัตโนมัติ (จ.1 ถึง จ.30) พร้อมลิงก์เปิดตรวจแผ่นศาลและสั่งพิมพ์ในคลิกเดียว</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">รายการพยานเอกสารครบ 30 แถว (จ.1 กรรมที่ ๑ จิณห์นิภาฯ 2,000 บ. เวลา ๑๓:๔๖ น. จนถึง จ.30 กรรมที่ ๑ ทัศนีย์ 27 พ.ค. 68), ชื่อไฟล์ภาพอ้างอิง, เลขแผ่นศาล, ยอดเงิน, เวลาตราประทับ และหลัก ป.วิ.อ. ๒๒๖</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">จัดระเบียบพยานหลักฐานดิจิทัลทั้งหมดให้อยู่ในรูปบัญชีพยานเอกสารมาตรฐานศาลที่อ้างอิงตรวจสอบย้อนกลับถึงไฟล์ต้นฉบับได้ทุกแผ่น</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">ตารางสารบบ 6 คอลัมน์ (หมายเอกสาร, กรรมที่ & รายละเอียด, ผู้ต้องหาเป้าหมาย, ยอดเงิน, วันเวลาตราประทับ, ลิงก์เปิดแผ่นศาล) พร้อมปุ่ม '🖨️ สั่งพิมพ์สารบบพยานเอกสาร (Print/PDF)'</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ใช้พิมพ์แนบคำแถลงระบุพยานเอกสารยื่นต่อศาลตาม ป.วิ.อ. ๒๒๖ และใช้เปิดแสดงแผ่นพยานรายกรรม (COUNT_XX_RESPONSIVE.html) ระหว่างสืบพยาน</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">ทริกเกอร์จาก Boss Tab 5 (ซ่อน #tier4Viewport และเปิด #tier5ExhibitViewport) • เชื่อมลิงก์ตรงไปยังโฟลเดอร์ VECTOR_EVIDENCE/COUNT_*_RESPONSIVE.html และสั่งพิมพ์ด้วย window.print()</div>
+                </div>
+              </div>
+            </section>
+            
+
+            <section class="sem-card" style="--accent:#059669;">
+              <div class="sem-head">
+                <div class="sem-title">[A6-B6] 🛡️ ๖. TASK 4: 6-Agent Deep Forensic Suite [WORKFLOW LOCKED]</div>
+                <span class="sem-tag">#btab-task4 • #frame_task4_deep_suite</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">ฝังและเปิดใช้งานระบบขยายงานเชิงลึก 6 มิติภายใต้กลไกล็อก 5 Invariant Gates และสายพานข้อมูลเชื่อมโยง 6 เอเจนต์</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">ระบุว่ารับงานต่อจาก 'งานที่ ๒ เท่านั้น' ภายใต้ 5 Invariant Gates และโหลดหน้า task4_six_agents_dashboard.html [รายละเอียดโครงสร้างข้อมูลภายใน iframe ของ Task 4: รอข้อมูลเพิ่มเติม]</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">ยืนยันความน่าเชื่อถือของกระบวนการวิเคราะห์เชิงลึก 6 มิติว่าถูกควบคุมลำดับขั้นตอนแบบล็อกถาวร (WORKFLOW LOCKED) ไม่มีการลัดขั้นตอน</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">กรอบ Viewport ฝัง iframe ความสูง 860px พร้อมป้ายสถานะ '🔒 WORKFLOW LOCKED' และปุ่ม '↗ เปิดหน้าต่างแยก Task 4'</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ใช้ตรวจสอบผลการขยายงานนิติวิทยาศาสตร์เชิงลึก 6 มิติจากสายพานประมวลผลอัตโนมัติของระบบก่อนส่งต่อไปยังขั้นตอนสรุปและแพ็กเกจส่งศาล</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">ทริกเกอร์จากปุ่ม #btnTabTask4 หรือ URL Hash #task4 • พึ่งพาผลลัพธ์จากงานที่ ๒ และโหลดไฟล์สัมพัทธ์ task4_six_agents_dashboard.html (Zero Leading-Slash)</div>
+                </div>
+              </div>
+            </section>
+            
+        </main>
+
+        <footer class="doc-foot">
+          <span><strong>ชวกม.2 — DIGITAL EVIDENCE REVISION 02</strong> • Source: AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html</span>
+          <span class="mono">A4 210×297mm | 645×890px | 06/07</span>
+        </footer>
+      </div>
+
+      <div class="meta-bot">
+        <span>SCHEMA: 6 MANDATORY DIMENSIONS • DECONSTRUCTED EXPLAINER SECTIONS</span>
+        <span>CENTER ORIGIN: (397.0, 561.5)px • ISO/IEC 27037</span>
+      </div>
+    </article>
+    
+    <article class="a4-sheet" data-tier="AUDIT & MATRIX" style="--accent:#0f172a;">
+      <div class="cm cm-tl-h"></div><div class="cm cm-tl-v"></div>
+      <div class="cm cm-tr-h"></div><div class="cm cm-tr-v"></div>
+      <div class="cm cm-bl-h"></div><div class="cm cm-bl-v"></div>
+      <div class="cm cm-br-h"></div><div class="cm cm-br-v"></div>
+      <div class="guide-cx"></div><div class="guide-cy"></div><div class="guide-box"></div>
+
+      <div class="meta-top">
+        <span>SEMANTIC DATA EXTRACTION REPORT • A4 (210×297mm) • SAFE AREA 645×890px CENTERED</span>
+        <span>SHEET 07/07</span>
+      </div>
+
+      <div class="safe-frame">
+        <header class="doc-head">
+          <div class="doc-head-top">
+            <div>
+              <div class="eyebrow">6-DIMENSION SEMANTIC EXTRACTION • ZERO-ASSUMPTION • AUDIT & MATRIX</div>
+              <div class="doc-title">System Dependency Matrix & Zero-Assumption Audit</div>
+              <div class="doc-sub">สรุปกลไกเชื่อมโยงทั้งระบบ (Routing / Auto-Queue / Tunnel) และรายการ [รอข้อมูลเพิ่มเติม] ตามกฎ Zero-Assumption</div>
+            </div>
+            <span class="tier-chip">AUDIT & MATRIX</span>
+          </div>
+        </header>
+
+        <main class="doc-body">
+          <div class="flow-strip"><div class="f-step">URL Hash / Click</div><span class="f-arr">➔</span><div class="f-step">switchAgentView()</div><span class="f-arr">➔</span><div class="f-step">Auto-Queue Ready Check</div><span class="f-arr">➔</span><div class="f-step">Cross-Frame Dispatch</div><span class="f-arr">➔</span><div class="f-step">agent_tunnel_client.js</div></div>
+          
+        <div class="sem-card" style="--accent:#0284c7;">
+          <div class="sem-head">
+            <div class="sem-title">🔗 ตารางสรุปกลไกเชื่อมโยงระดับระบบ (System Trigger &amp; Dependency Matrix)</div>
+            <span class="sem-tag">6 CORE MECHANISMS</span>
+          </div>
+          <table class="audit-table">
+            <thead><tr><th>กลไก (Engine)</th><th>ฟังก์ชัน / ตัวกระตุ้น</th><th>บทบาทและการส่งต่อข้อมูล</th></tr></thead>
+            <tbody><tr><td class="mono" style="font-weight:700;width:128px;">Dynamic Hash Router</td><td class="mono" style="width:185px;color:#0369a1;">window.location.hash (#ssot, #agent1..6, #task4)</td><td>เปิดหน้าตรงตาม Hash ทันทีเมื่อโหลดหน้า หรือเด้งเข้า #agent6 หากไม่มี Hash</td></tr><tr><td class="mono" style="font-weight:700;width:128px;">Keep-Alive Frame Pool</td><td class="mono" style="width:185px;color:#0369a1;">getOrCreateFrame(frameId, src)</td><td>เก็บ iframe ของทุกเอเจนต์ไว้ใน DOM ทำให้สลับหน้า 0ms โดยไม่รีโหลดซ้ำ</td></tr><tr><td class="mono" style="font-weight:700;width:128px;">Anti-Duplicate Style</td><td class="mono" style="width:185px;color:#0369a1;">applyEmbeddedFrameStyles(frame)</td><td>ฉีด CSS ซ่อน Header/Nav ซ้ำซ้อนภายในหน้าย่อยทุกครั้งที่ iframe โหลดเสร็จ</td></tr><tr><td class="mono" style="font-weight:700;width:128px;">Auto-Queue Dispatch</td><td class="mono" style="width:185px;color:#0369a1;">handleSubtabClick(agentKey, tabDef)</td><td>ตรวจสอบ readyState และฟังก์ชันปลายทาง หากยังไม่พร้อมจะคิวรอ load event อัตโนมัติ</td></tr><tr><td class="mono" style="font-weight:700;width:128px;">Universal Scroll Reset</td><td class="mono" style="width:185px;color:#0369a1;">resetAllScrollTop()</td><td>รีเซ็ตตำแหน่งสโครลของ window, container, iframe และส่ง postMessage RESET_MODAL_SCROLL</td></tr><tr><td class="mono" style="font-weight:700;width:128px;">Agent Tunnel Client</td><td class="mono" style="width:185px;color:#0369a1;">&lt;script src='agent_tunnel_client.js'&gt;</td><td>สคริปต์เชื่อมต่อช่องทางสื่อสารระดับระบบ [รายละเอียดโปรโตคอลภายในไฟล์ .js: รอข้อมูลเพิ่มเติม]</td></tr></tbody>
+          </table>
+        </div>
+        <div class="sem-card" style="--accent:#dc2626;">
+          <div class="sem-head">
+            <div class="sem-title">🛡️ รายการตรวจสอบตามกฎ Zero-Assumption (ข้อมูลที่อยู่นอกไฟล์ AGENT6 HTML)</div>
+            <span class="sem-tag" style="color:#b91c1c;border-color:#fecaca;background:#fef2f2;">ZERO-ASSUMPTION AUDIT</span>
+          </div>
+          <table class="audit-table">
+            <thead><tr><th>โมดูล / ไฟล์ภายนอก</th><th>สถานะการสกัดข้อมูลจาก AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html</th></tr></thead>
+            <tbody><tr><td style="font-weight:700;width:155px;">SSOT Stream (frame_ssot)</td><td>รายละเอียดโครงสร้างตาราง/ตัวกรองภายใน MASTER_SSOT_STITCH_VIEWER.html ไม่อยู่ในไฟล์ Agent 6 ➔ <span class="missing-pill">[รอข้อมูลเพิ่มเติม]</span></td></tr><tr><td style="font-weight:700;width:155px;">Agent 1 (frame_agent1)</td><td>รายชื่อบุคคลครบทั้ง 59 รายและกลไกภายใน TARGET_FOCUS_SELECTOR.html ไม่อยู่ในไฟล์ Agent 6 ➔ <span class="missing-pill">[รอข้อมูลเพิ่มเติม]</span></td></tr><tr><td style="font-weight:700;width:155px;">Agent 2 (frame_agent2)</td><td>เลขบัญชีครบ 10 บัญชีและโครงสร้างกราฟภายใน BENEFICIARY_NETWORK_DASHBOARD.html ไม่อยู่ในไฟล์ Agent 6 ➔ <span class="missing-pill">[รอข้อมูลเพิ่มเติม]</span></td></tr><tr><td style="font-weight:700;width:155px;">Agent 3 (frame_agent3)</td><td>รายละเอียดชุดเหตุการณ์ภายใน CHAT_FORENSIC_VECTOR_EXPLORER.html ไม่อยู่ในไฟล์ Agent 6 ➔ <span class="missing-pill">[รอข้อมูลเพิ่มเติม]</span></td></tr><tr><td style="font-weight:700;width:155px;">Boss Tab 6 (Task 4)</td><td>รายละเอียด 6 มิติและผลลัพธ์ภายใน task4_six_agents_dashboard.html ไม่อยู่ในไฟล์ Agent 6 ➔ <span class="missing-pill">[รอข้อมูลเพิ่มเติม]</span></td></tr><tr><td style="font-weight:700;width:155px;">agent_tunnel_client.js</td><td>ตรรกะการรับส่งข้อความภายในไฟล์ agent_tunnel_client.js ไม่ได้ฝังในไฟล์ HTML ➔ <span class="missing-pill">[รอข้อมูลเพิ่มเติม]</span></td></tr></tbody>
+          </table>
+        </div>
+        
+        </main>
+
+        <footer class="doc-foot">
+          <span><strong>ชวกม.2 — DIGITAL EVIDENCE REVISION 02</strong> • Source: AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html</span>
+          <span class="mono">A4 210×297mm | 645×890px | 07/07</span>
+        </footer>
+      </div>
+
+      <div class="meta-bot">
+        <span>SCHEMA: 6 MANDATORY DIMENSIONS • DECONSTRUCTED EXPLAINER SECTIONS</span>
+        <span>CENTER ORIGIN: (397.0, 561.5)px • ISO/IEC 27037</span>
+      </div>
+    </article>
+    
+  </div>
+
+  <script>
+    function filterTier(key, btn) {
+      document.querySelectorAll('.studio-controls .s-btn').forEach(b => {
+        if (!b.id && !b.classList.contains('gold')) b.classList.remove('active');
+      });
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.a4-sheet').forEach(el => {
+        const t = el.getAttribute('data-tier') || '';
+        const show = (key === 'ALL') || t.includes(key);
+        el.style.display = show ? 'block' : 'none';
+      });
+    }
+    function toggleGuides() {
+      document.body.classList.toggle('show-guides');
+      document.getElementById('btnGuide').classList.toggle('active');
+    }
+    function toggleJson() {
+      document.getElementById('jsonDrawer').classList.toggle('visible');
+      document.getElementById('btnJson').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>A4 Print-Ready — Agent 6: President of the Supreme Court</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 794px;
+  height: 1123px;
+  overflow: hidden;
+  background: #ffffff;
+  font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A4 Paper Surface */
+.a4-sheet {
+  position: relative;
+  width: 794px;
+  height: 1123px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* Subtle Print Registration & Crop Marks OUTSIDE 645x890 Safe Area */
+.crop-mark {
+  position: absolute;
+  pointer-events: none;
+}
+/* Top-Left corner of 645x890 at (74.5, 116.5) */
+.cm-tl-h { left: 48px; top: 116.5px; width: 20px; height: 1px; background: #cbd5e1; }
+.cm-tl-v { left: 74.5px; top: 90px; width: 1px; height: 20px; background: #cbd5e1; }
+/* Top-Right corner at (719.5, 116.5) */
+.cm-tr-h { left: 726px; top: 116.5px; width: 20px; height: 1px; background: #cbd5e1; }
+.cm-tr-v { left: 719.5px; top: 90px; width: 1px; height: 20px; background: #cbd5e1; }
+/* Bottom-Left corner at (74.5, 1006.5) */
+.cm-bl-h { left: 48px; top: 1006.5px; width: 20px; height: 1px; background: #cbd5e1; }
+.cm-bl-v { left: 74.5px; top: 1013px; width: 1px; height: 20px; background: #cbd5e1; }
+/* Bottom-Right corner at (719.5, 1006.5) */
+.cm-br-h { left: 726px; top: 1006.5px; width: 20px; height: 1px; background: #cbd5e1; }
+.cm-br-v { left: 719.5px; top: 1013px; width: 1px; height: 20px; background: #cbd5e1; }
+
+/* Subtle outer margin metadata (outside 645x890) */
+.margin-top-meta {
+  position: absolute;
+  top: 76px;
+  left: 74.5px;
+  width: 645px;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  color: #94a3b8;
+  letter-spacing: 0.4px;
+}
+.margin-bottom-meta {
+  position: absolute;
+  top: 1022px;
+  left: 74.5px;
+  width: 645px;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  color: #94a3b8;
+  letter-spacing: 0.4px;
+}
+
+/* EXACT CENTERED 645x890 PX DESIGN-TO-PRINT SAFE AREA */
+.safe-frame {
+  position: absolute;
+  left: 74.5px;   /* (794 - 645) / 2 */
+  top: 116.5px;   /* (1123 - 890) / 2 */
+  width: 645px;
+  height: 890px;
+  border: 1.5px solid #1e293b;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header Band */
+.doc-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  padding: 12px 14px 10px;
+  border-bottom: 3px solid #d97706;
+  flex-shrink: 0;
+}
+.doc-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.doc-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.doc-icon {
+  font-size: 20px;
+  line-height: 1;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+.doc-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+  line-height: 1.25;
+}
+.doc-sub {
+  font-size: 9.5px;
+  color: #cbd5e1;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+.doc-badge {
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 99px;
+  background: rgba(217, 119, 6, 0.22);
+  border: 1px solid #f59e0b;
+  color: #fde68a;
+  white-space: nowrap;
+}
+.doc-badge.blue {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #38bdf8;
+  color: #bae6fd;
+}
+
+/* 7-Agent Breadcrumb Bar */
+.agent-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin-top: 8px;
+}
+.agent-pill {
+  text-align: center;
+  font-size: 7.5px;
+  font-weight: 600;
+  padding: 3px 2px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+  color: #94a3b8;
+  border: 1px solid rgba(255,255,255,0.12);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.agent-pill.active {
+  background: #d97706;
+  color: #ffffff;
+  border-color: #fbbf24;
+  font-weight: 800;
+}
+
+/* Body Container inside 645x890 */
+.doc-body {
+  flex: 1;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  gap: 6px;
+}
+.kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.kpi-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+.kpi-grid.cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+.kpi-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 2.5px solid #1e293b;
+  border-radius: 5px;
+  padding: 5px 6px;
+  text-align: center;
+}
+.kpi-card.gold { border-top-color: #d97706; }
+.kpi-card.blue { border-top-color: #0284c7; }
+.kpi-card.green { border-top-color: #059669; }
+.kpi-card.red { border-top-color: #dc2626; }
+.kpi-card.purple { border-top-color: #7c3aed; }
+
+.kpi-num {
+  font-family: 'JetBrains Mono', 'Sarabun', monospace;
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+.kpi-card.gold .kpi-num { color: #b45309; }
+.kpi-card.blue .kpi-num { color: #0369a1; }
+.kpi-card.green .kpi-num { color: #047857; }
+.kpi-card.red .kpi-num { color: #b91c1c; }
+.kpi-card.purple .kpi-num { color: #6d28d9; }
+
+.kpi-lbl {
+  font-size: 7.8px;
+  color: #475569;
+  font-weight: 600;
+  margin-top: 1px;
+  line-height: 1.2;
+}
+
+/* Section Card */
+.sec-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+.sec-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.sec-tag {
+  font-size: 7.5px;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+.sec-tag.red { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.sec-tag.green { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.sec-tag.gold { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+.sec-tag.blue { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+
+/* Sub-tabs pills */
+.subtab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.subtab-pill {
+  font-size: 8px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+.subtab-pill.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+/* Tables */
+table.print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.3px;
+}
+table.print-table th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  text-align: left;
+  padding: 4px 5px;
+  border: 1px solid #cbd5e1;
+  line-height: 1.2;
+}
+table.print-table td {
+  padding: 3.5px 5px;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  vertical-align: middle;
+  line-height: 1.25;
+}
+table.print-table tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.bold { font-weight: 700; }
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+
+.mini-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 5px 7px;
+}
+.mini-box h4 {
+  font-size: 8.8px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+.mini-box p, .mini-box li {
+  font-size: 7.9px;
+  color: #334155;
+  line-height: 1.3;
+}
+.mini-box ul {
+  padding-left: 12px;
+}
+
+/* Callout / Quote */
+.quote-box {
+  background: #fffbeb;
+  border-left: 3px solid #d97706;
+  border-top: 1px solid #fde68a;
+  border-right: 1px solid #fde68a;
+  border-bottom: 1px solid #fde68a;
+  border-radius: 0 5px 5px 0;
+  padding: 5px 8px;
+  font-size: 8.2px;
+  color: #78350f;
+  line-height: 1.35;
+}
+.quote-box.red {
+  background: #fef2f2;
+  border-color: #fecaca;
+  border-left-color: #dc2626;
+  color: #7f1d1d;
+}
+.quote-box.green {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  border-left-color: #059669;
+  color: #064e3b;
+}
+
+/* Footer Band inside 645x890 */
+.doc-footer {
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7.8px;
+  flex-shrink: 0;
+  border-top: 2px solid #d97706;
+}
+.doc-footer strong { color: #fde68a; }
+</style>
+</head>
+<body>
+  <div class="a4-sheet">
+    <!-- Print Registration Marks around exact 645x890 centered frame -->
+    <div class="crop-mark cm-tl-h"></div><div class="crop-mark cm-tl-v"></div>
+    <div class="crop-mark cm-tr-h"></div><div class="crop-mark cm-tr-v"></div>
+    <div class="crop-mark cm-bl-h"></div><div class="crop-mark cm-bl-v"></div>
+    <div class="crop-mark cm-br-h"></div><div class="crop-mark cm-br-v"></div>
+
+    <div class="margin-top-meta">
+      <span>PRINT-READY A4 (794×1123 px) • SAFE AREA: 645×890 px CENTERED (X:74.5px, Y:116.5px)</span>
+      <span>SHEET 07/07</span>
+    </div>
+
+    <!-- EXACT 645x890 CONTENT FRAME -->
+    <div class="safe-frame">
+      <header class="doc-header">
+        <div class="doc-header-top">
+          <div class="doc-title-wrap">
+            <div class="doc-icon">👑</div>
+            <div>
+              <div class="doc-title">Agent 6: President of the Supreme Court</div>
+              <div class="doc-sub">ศูนย์บัญชาการสูงสุดคุม ๕ เอเจนต์ • ๖ อาวุธกลยุทธ์ Game-Changer • The Ultimate Blueprint &amp; Task 4 Locked Suite</div>
+            </div>
+          </div>
+          <span class="doc-badge ">จอมทัพประธานศาลฎีกา</span>
+        </div>
+        <div class="agent-strip"><div class="agent-pill ">1. SSOT</div><div class="agent-pill ">2. Agent 1</div><div class="agent-pill ">3. Agent 2</div><div class="agent-pill ">4. Agent 3</div><div class="agent-pill ">5. Agent 4</div><div class="agent-pill ">6. Agent 5</div><div class="agent-pill active">7. Agent 6</div></div>
+      </header>
+
+      <main class="doc-body">
+        
+        <div class="kpi-grid cols-4">
+          <div class="kpi-card gold"><div class="kpi-num">5 เอเจนต์</div><div class="kpi-lbl">สายพานใต้บังคับบัญชา</div></div>
+          <div class="kpi-card blue"><div class="kpi-num">30 กรรม</div><div class="kpi-lbl">สารบบพยานศาล จ.๑ - จ.๓๐</div></div>
+          <div class="kpi-card green"><div class="kpi-num">100%</div><div class="kpi-lbl">Inception Fraud พลิกอาญา</div></div>
+          <div class="kpi-card red"><div class="kpi-num">3 สเต็ป</div><div class="kpi-lbl">Simulator ต้อนจำเลยสารภาพ</div></div>
+        </div>
+
+        <!-- BOSS TAB 1 & 2 -->
+        <div class="grid-2">
+          <div class="sec-card">
+            <div class="sec-head">
+              <div class="sec-title">🎭 ๑. Cross-Exam Simulator</div>
+              <span class="sec-tag gold">3 สเต็ปเผด็จศึก</span>
+            </div>
+            <div style="font-size:7.8px; line-height:1.35; color:#1e293b;">
+              <p><strong>STEP 1 ตรึงฐานราก:</strong> บังคับรับว่าเป็นเจ้าของ LINE 'JiN' และรับโอนเงินจริง</p>
+              <p><strong>STEP 2 ดักจับคำรับรอง:</strong> วางบับเบิ้ลแชท "ชนน้ำหอมแตก / ต้น 50,000" ตรงหน้า</p>
+              <p><strong>STEP 3 เผด็จศึกสารภาพ:</strong> ไม่มีใบเสร็จ ไม่มีเหตุการณ์จริง ➔ ศาลบันทึกคำรับสารภาพ ป.อ. ๓๔๑</p>
+            </div>
+          </div>
+
+          <div class="sec-card">
+            <div class="sec-head">
+              <div class="sec-title">🔄 ๒. Civil-to-Criminal Flip</div>
+              <span class="sec-tag green">ฎีกา ๕๘๕/๒๕๖๑</span>
+            </div>
+            <div style="font-size:7.8px; line-height:1.35; color:#1e293b;">
+              <p><strong style="color:#b91c1c;">❌ จำเลยดึงแพ่ง:</strong> อ้างยืมกันธรรมดา หมุนเงินไม่ทัน ไม่มีสัญญากู้ ป.พ.พ. ๖๕๓</p>
+              <p><strong style="color:#047857;">⚡ พลิกอาญา ป.อ. ๓๔๓:</strong> กุเรื่องเท็จก่อนรับเงิน (Inception Fraud) + 26+ กระทง ป.อ. ๙๑ โทษสูงสุด ๒๐ ปี + ยึดทรัพย์ ปปง. ม.๔๘</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOSS TAB 3: URGENCY HEATMAP (4 WAVES) -->
+        <div class="sec-card">
+          <div class="sec-head">
+            <div class="sec-title">🌊 ๓. Psychological Manipulation &amp; Urgency Heatmap (คลื่นจิตวิทยาล่อลวง ๔ ระลอก — ๘ เดือน)</div>
+            <span class="sec-tag red">4 PSYCHOLOGICAL WAVES</span>
+          </div>
+          <div class="grid-4">
+            <div class="mini-box" style="border-top:2.5px solid #0284c7;">
+              <h4>ระลอก ๑: เปิดทาง</h4>
+              <p>Foot-in-the-door ยอดเล็ก 2-3 พัน (อ้างค่าครีม/อับสัญญาณ)</p>
+            </div>
+            <div class="mini-box" style="border-top:2.5px solid #7c3aed;">
+              <h4>ระลอก ๒: ล่อก้อนโต</h4>
+              <p>Phantom Capital อ้างมีต้น 50,000 คืนก่อน 1 ทุ่ม (กรรมที่ ๒)</p>
+            </div>
+            <div class="mini-box" style="border-top:2.5px solid #dc2626;">
+              <h4>ระลอก ๓: บีบวิกฤต</h4>
+              <p>Crisis Extortion ชนน้ำหอมแตกถึง สนง. / ถอดเหล็กฟัน (ก.๔-๕)</p>
+            </div>
+            <div class="mini-box" style="border-top:2.5px solid #e11d48;">
+              <h4>ระลอก ๔: สลิปปลอม</h4>
+              <p>ส่งสลิปเท็จ 35,000 บ. (ก.๑๙) คืนเศษ 1,000 เพื่อยืม 15-25k</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOSS TAB 4: DEFENSE-BUSTER MATRIX 5/5 -->
+        <div class="sec-card">
+          <div class="sec-head">
+            <div class="sec-title">🛡️ ๔. Defense-Buster Matrix 5/5 (ตารางทำลาย ๕ ข้อต่อสู้อมตะของจำเลย)</div>
+            <span class="sec-tag red">XC_01 — XC_05</span>
+          </div>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th style="width:46px;" class="text-center">รหัส</th>
+                <th style="width:175px;">ข้อต่อสู้ที่จำเลยอ้าง</th>
+                <th>จุดตายทางกฎหมาย &amp; พยานหลักฐานมัดตัว (คำตอบจำเลย: ใช่ / ไม่มี)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-center mono bold" style="color:#b91c1c;">XC_01</td>
+                <td>ผิดสัญญาทางแพ่ง ยืมกันธรรมดา</td>
+                <td>ฎีกา ๕๘๕/๒๕๖๑: กุเรื่องน้ำหอมแตก/อับสัญญาณ/ต้น 50,000 ตั้งแต่แรก (ก.๑, ๒, ๔, ๕, ๖)</td>
+              </tr>
+              <tr>
+                <td class="text-center mono bold" style="color:#b91c1c;">XC_02</td>
+                <td>เป็นแค่บัญชีม้า/คนกลางไม่รู้เรื่อง</td>
+                <td>พ.ร.ก. ๒๕๖๖ ม.๙ + สลิปโอน ปรียาฉัตร 9,000 บ. บันทึก "ยืมปิดกสิกร" (ก.๒๗)</td>
+              </tr>
+              <tr>
+                <td class="text-center mono bold" style="color:#b91c1c;">XC_03</td>
+                <td>ตั้งใจทำธุรกิจจริงแต่เจ๊งขาดทุน</td>
+                <td>ไม่มีทะเบียนพาณิชย์/ใบเสร็จ/สัญญาลูกหนี้ ตรวจ Statement ใช้ส่วนตัวทั้งหมด (ก.๒, ๑๙, ๒๐)</td>
+              </tr>
+              <tr>
+                <td class="text-center mono bold" style="color:#b91c1c;">XC_04</td>
+                <td>ส่งสลิป 35,000 แค่ให้ดูสบายใจ</td>
+                <td>พ.ร.บ.คอมฯ ม.๑๔ (๑) + ปลอมเอกสารสิทธิ ป.อ. ๒๖๕, ๒๖๘ (SCENE_079 ก.๑๙)</td>
+              </tr>
+              <tr>
+                <td class="text-center mono bold" style="color:#b91c1c;">XC_05</td>
+                <td>ทยอยคืนเงินบางส่วนแสดงว่าบริสุทธิ์ใจ</td>
+                <td>Ponzi Deception คืนเศษเล็กน้อยเพื่อหลอกยืมก้อนใหญ่กว่า ไม่ล้างผิดที่สำเร็จแล้ว (ก.๓, ๑๑, ๑๖)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- BOSS TAB 5 & 6 -->
+        <div class="grid-2" style="flex:1;">
+          <div class="sec-card">
+            <div class="sec-head">
+              <div class="sec-title">📑 ๕. Court Exhibit Gen</div>
+              <span class="sec-tag blue">หมาย จ.๑ - จ.๓๐</span>
+            </div>
+            <p style="font-size:7.8px; color:#334155; line-height:1.38;">
+              สารบบรันหมายเลขพยานเอกสารศาลอัตโนมัติ <strong>จ.๑ ถึง จ.๓๐</strong> (เช่น จ.1 กรรมที่ ๑ ยอด 2,000 บ. • จ.2 กรรมที่ ๒ ยอด 3,000 บ. • จ.4 น้ำหอมแตก 2,000 บ. • จ.5 ถอดเหล็ก 4,000 บ. จนถึง จ.30) พร้อมลิงก์แผ่นศาลเวกเตอร์และรับรอง ป.วิ.อ. ๒๒๖
+            </p>
+          </div>
+          <div class="sec-card">
+            <div class="sec-head">
+              <div class="sec-title">🔒 ๖. Task 4: 6-Agent Forensic</div>
+              <span class="sec-tag green">WORKFLOW LOCKED</span>
+            </div>
+            <p style="font-size:7.8px; color:#334155; line-height:1.38;">
+              การขยายงานเชิงลึก ๖ มิติ (รับงานต่อจากงานที่ ๒ เท่านั้น) ภายใต้ <strong>5 Invariant Gates</strong> เชื่อมสายพานข้อมูล 6 เอเจนต์สู่ Task 5 (Pure Slip SOT) ➔ Task 8 (Court Dossier) ➔ Task 9 (Encrypted AES-256 SFX Vault)
+            </p>
+          </div>
+        </div>
+        
+      </main>
+
+      <footer class="doc-footer">
+        <span><strong>DIGITAL EVIDENCE REV.02</strong> • มาตรฐานศาล ISO/IEC 27037 &amp; พ.ร.บ.ธุรกรรมฯ พ.ศ. ๒๕๔๔</span>
+        <span class="mono">FRAME 645×890px | PAGE 07/07</span>
+      </footer>
+    </div>
+
+    <div class="margin-bottom-meta">
+      <span>SOURCE: AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html</span>
+      <span>CENTER ORIGIN: (397.0, 561.5) px • 100% PRINT LOCKED</span>
+    </div>
+  </div>
+</body>
+</html>

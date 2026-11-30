@@ -16,6 +16,11 @@ __pycache__/
 *.edb-wal
 *.edb-shm
 *.sst
+*.zip
+*.7z
+clone_3333/
+clone_3333.zip
+clone_4444/
 
 # Heavy Raw Media Folders (> 100MB / thousands of unindexed images)
 EDOK_NUI/Done/
@@ -51,6 +56,8 @@ Desktop.ini
 
 # Environment
 .env
+*.env
+config/*.env
 .venv/
 env/
 

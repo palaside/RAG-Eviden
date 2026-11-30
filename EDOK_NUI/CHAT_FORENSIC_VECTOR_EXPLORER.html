@@ -816,6 +816,9 @@
   <div class="tabs-bar">
     <button class="tab-btn active" id="tabP3Matrix" onclick="switchP3Tab('matrix')">🕸️ แถบผังความเชื่อมโยงบุคคลและความสัมพันธ์แห่งคดี</button>
     <button class="tab-btn" id="tabP3Incidents" onclick="switchP3Tab('incidents')">📑 แถบแฟ้มชุดเหตุการณ์พยานหลักฐานแบบร้อยเรียงสมบูรณ์</button>
+    <a href="SLIP_INCIDENT_DUAL_BUFFER_STUDIO.html?count=4" class="tab-btn" style="border: 1.5px solid #38bdf8; color: #38bdf8; background: rgba(56, 189, 248, 0.15); box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);">
+      🌟 สปอตไลต์สลิปประเด็นเด่น (Incident Spotlight ๓๐ กรรม &amp; น้ำหอมแตก)
+    </a>
   </div>
 
 
@@ -1135,6 +1138,7 @@
                 <div style="font-size: 12.5px; color: #f87171; line-height:1.5;"><strong>⚖️ นัยสำคัญทางคดี:</strong> ${sg.legal_impact}</div>
                 <div style="margin-top: 10px; display:flex; gap:8px; flex-wrap:wrap;">
                   <button class="btn-ctrl" onclick="openLightbox('${sg.cropped_img}', '${sg.full_scroll}', '${sg.title}')" style="font-size:12px; padding:4px 10px;">🔍 ดูหลักฐาน 300 DPI Vector (Lossless)</button>
+                  <a href="SLIP_INCIDENT_DUAL_BUFFER_STUDIO.html?count=${sg.id === 'SG-05' ? 4 : (sg.id === 'SG-01' ? 29 : (sg.id === 'SG-02' ? 27 : 4))}" class="btn-ctrl" style="font-size:12px; padding:4px 10px; background:rgba(56,189,248,0.2); border-color:#38bdf8; color:#38bdf8; text-decoration:none;">🌟 สปอตไลต์สลิป &amp; ซักค้าน ➔</a>
                 </div>
               </div>
             `;

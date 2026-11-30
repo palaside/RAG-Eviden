@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🖨️ Live Print-Ready A4 Studio — Executive (7) vs Deep-Dive Explainer (9)</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1e293b;
+      padding: 10px 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand h1 { font-size: 15.5px; font-weight: 800; color: #fff; }
+    .spec-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+      padding: 3px 8px; border-radius: 99px;
+      background: rgba(2, 132, 199, 0.2); border: 1px solid #38bdf8; color: #bae6fd;
+    }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .ctrl-btn {
+      font-family: 'Sarabun', sans-serif; font-size: 12px; font-weight: 700;
+      padding: 5.5px 11px; border-radius: 7px;
+      border: 1px solid #334155; background: #1e293b; color: #e2e8f0;
+      cursor: pointer; transition: all 0.15s; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .ctrl-btn:hover { background: #334155; color: #fff; }
+    .ctrl-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .ctrl-btn.gold { background: #b45309; border-color: #f59e0b; color: #fff; }
+    .ctrl-btn.gold:hover { background: #d97706; }
+    .ctrl-btn.purple.active { background: #7c3aed; border-color: #a78bfa; color: #fff; }
+
+    /* Deck Switcher Bar */
+    .deck-bar {
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      padding: 8px 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .deck-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .deck-btn {
+      font-family: 'Sarabun', sans-serif; font-size: 13px; font-weight: 800;
+      padding: 7px 14px; border-radius: 8px;
+      border: 1px solid #334155; background: #111827; color: #94a3b8; cursor: pointer;
+    }
+    .deck-btn.active-exp {
+      background: linear-gradient(135deg, #0369a1, #0284c7); border-color: #7dd3fc; color: #fff;
+    }
+    .deck-btn.active-exec {
+      background: linear-gradient(135deg, #b45309, #d97706); border-color: #fde68a; color: #fff;
+    }
+    .deck-btn.active-cmp {
+      background: linear-gradient(135deg, #6d28d9, #7c3aed); border-color: #c4b5fd; color: #fff;
+    }
+
+    .page-nav {
+      background: #111827;
+      border-bottom: 1px solid #1e293b;
+      padding: 8px 18px;
+      display: flex; gap: 6px; overflow-x: auto;
+    }
+    .nav-btn {
+      font-family: 'Sarabun', sans-serif; font-size: 12px; font-weight: 600;
+      padding: 5.5px 11px; border-radius: 6px;
+      border: 1px solid #1e293b; background: #0f172a; color: #94a3b8;
+      cursor: pointer; white-space: nowrap;
+    }
+    .nav-btn:hover { border-color: #475569; color: #fff; }
+    .nav-btn.active {
+      background: #0284c7; border-color: #7dd3fc; color: #fff; font-weight: 800;
+    }
+    .nav-btn.active.gold-mode {
+      background: #d97706; border-color: #fde68a;
+    }
+
+    .stage {
+      flex: 1; padding: 18px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .info-strip {
+      width: 100%; max-width: 1120px;
+      background: #111827; border: 1px solid #1e293b; border-radius: 8px;
+      padding: 8px 14px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12.5px; color: #cbd5e1;
+    }
+    .info-strip code {
+      font-family: 'JetBrains Mono', monospace; background: #1e293b;
+      color: #38bdf8; padding: 2px 6px; border-radius: 4px; font-size: 11px;
+    }
+
+    /* Single Preview */
+    .preview-canvas-wrap {
+      position: relative; background: #fff;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+      border-radius: 3px; overflow: hidden; transition: width 0.2s ease;
+    }
+    .preview-canvas-wrap img { display: block; width: 100%; height: auto; }
+
+    /* Side-by-Side Compare */
+    .compare-grid {
+      display: none; width: 100%; max-width: 1360px;
+      grid-template-columns: 1fr 1fr; gap: 18px;
+    }
+    .compare-grid.active { display: grid; }
+    .cmp-col {
+      background: #111827; border: 1px solid #1e293b; border-radius: 10px;
+      padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .cmp-head {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; font-weight: 800; color: #f8fafc;
+    }
+    .cmp-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+      padding: 2px 8px; border-radius: 99px;
+    }
+    .cmp-badge.exec { background: rgba(217,119,6,0.2); border: 1px solid #f59e0b; color: #fde68a; }
+    .cmp-badge.exp { background: rgba(2,132,199,0.2); border: 1px solid #38bdf8; color: #bae6fd; }
+    .cmp-frame { position: relative; width: 100%; max-width: 580px; background: #fff; border-radius: 3px; overflow: hidden; }
+    .cmp-frame img { width: 100%; display: block; }
+
+    /* Guide Overlay */
+    .guide-overlay { position: absolute; inset: 0; pointer-events: none; display: none; }
+    .guide-overlay.visible { display: block; }
+    .guide-safe-box {
+      position: absolute;
+      left: 9.38287%; top: 10.37399%;
+      width: 81.23426%; height: 79.25200%;
+      border: 2px dashed #ef4444; background: rgba(239, 68, 68, 0.03);
+    }
+    .guide-center-x { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; border-left: 1px dashed rgba(14, 165, 233, 0.85); }
+    .guide-center-y { position: absolute; top: 50%; left: 0; right: 0; height: 1px; border-top: 1px dashed rgba(14, 165, 233, 0.85); }
+    .guide-label {
+      position: absolute; left: 9.38287%; top: 6.2%;
+      background: #ef4444; color: #fff; font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: none; width: 100%; max-width: 1420px;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px;
+    }
+    .gallery-grid.active { display: grid; }
+    .gallery-card {
+      background: #111827; border: 1px solid #1e293b; border-radius: 10px;
+      overflow: hidden; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    }
+    .gallery-card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+    .g-thumb-wrap { position: relative; background: #fff; aspect-ratio: 794 / 1123; overflow: hidden; }
+    .g-thumb-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .safe-overlay-mini {
+      position: absolute; left: 9.38287%; top: 10.37399%;
+      width: 81.23426%; height: 79.25200%;
+      border: 1px dashed rgba(239, 68, 68, 0.55); pointer-events: none;
+    }
+    .g-meta { padding: 9px 11px; }
+    .g-title { font-size: 13px; font-weight: 700; color: #f8fafc; }
+    .g-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #94a3b8; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <h1>🖨️ Print-Ready A4 PNG Studio (ชวกม.2)</h1>
+      <span class="spec-pill">A4: 794×1123px • Safe Area: 645×890px (Center X/Y) • 2x Retina PNG</span>
+    </div>
+    <div class="controls">
+      <button class="ctrl-btn active" id="btnViewSingle" onclick="setViewMode('single')">📄 ดูทีละแผ่น</button>
+      <button class="ctrl-btn" id="btnViewGallery" onclick="setViewMode('gallery')">🗂️ ดูทั้งหมด</button>
+      <button class="ctrl-btn active" id="btnToggleGuides" onclick="toggleGuides()">📐 เส้นไกด์ 645×890 &amp; แกนกลาง X/Y</button>
+      <button class="ctrl-btn" onclick="setZoom(580)">พอดีจอ</button>
+      <button class="ctrl-btn" onclick="setZoom(794)">100% (794px)</button>
+      <a class="ctrl-btn gold" id="btnDownloadPng" href="#" download>⬇️ ดาวน์โหลด PNG</a>
+      <a class="ctrl-btn" href="AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html">👑 กลับหน้า Agent 6</a>
+    </div>
+  </div>
+
+  <div class="deck-bar">
+    <div class="deck-tabs">
+      <button class="deck-btn active-exp" id="deckExpBtn" onclick="switchDeck('explainer')">🧩 ชุดที่ ๒: Deep-Dive Explainer Blueprint (9 แผ่น — ย่อย Tier 2 &amp; Tier 3)</button>
+      <button class="deck-btn" id="deckExecBtn" onclick="switchDeck('executive')">📄 ชุดที่ ๑: Executive Summary (7 แผ่น — ภาพรวม SSOT–Agent 6)</button>
+      <button class="deck-btn" id="deckCmpBtn" onclick="switchDeck('compare')">⚖️ โหมดเทียบเคียงข้างกัน (ชุดที่ ๑ vs ชุดที่ ๒)</button>
+    </div>
+  </div>
+
+  <div class="page-nav" id="pageNavBar"></div>
+
+  <div class="stage">
+    <div class="info-strip" id="infoStrip">
+      <span id="infoTitle"></span>
+      <span>ไฟล์ PNG จริง: <code id="infoFile"></code> • ขอบซ้าย/ขวา <code>74.5px</code> • ขอบบน/ล่าง <code>116.5px</code> • กรอบ <code>645×890px</code></span>
+    </div>
+
+    <!-- Single View -->
+    <div class="preview-canvas-wrap" id="singleViewWrap" style="width: 620px;">
+      <img id="mainPreviewImg" src="" alt="A4 Print Preview" />
+      <div class="guide-overlay visible" id="guideOverlay">
+        <div class="guide-center-x"></div>
+        <div class="guide-center-y"></div>
+        <div class="guide-safe-box"></div>
+        <div class="guide-label">SAFE AREA: 645×890 px (CENTER X=397, Y=561.5)</div>
+      </div>
+    </div>
+
+    <!-- Side-by-Side Compare View -->
+    <div class="compare-grid" id="compareGrid">
+      <div class="cmp-col">
+        <div class="cmp-head">
+          <span id="cmpLeftTitle">ชุดที่ ๑: Executive Summary</span>
+          <span class="cmp-badge exec">EXECUTIVE (7 แผ่น)</span>
+        </div>
+        <div class="cmp-frame">
+          <img id="cmpLeftImg" src="" alt="Executive Sheet" />
+          <div class="guide-overlay visible cmp-guide">
+            <div class="guide-center-x"></div><div class="guide-center-y"></div><div class="guide-safe-box"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-head">
+          <span id="cmpRightTitle">ชุดที่ ๒: Deep-Dive Explainer Blueprint</span>
+          <span class="cmp-badge exp">DEEP-DIVE EXPLAINER (9 แผ่น)</span>
+        </div>
+        <div class="cmp-frame">
+          <img id="cmpRightImg" src="" alt="Explainer Sheet" />
+          <div class="guide-overlay visible cmp-guide">
+            <div class="guide-center-x"></div><div class="guide-center-y"></div><div class="guide-safe-box"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery View -->
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+
+  <script>
+    const EXEC_PAGES = [{"filename": "PAGE_01_SSOT_STREAM.png", "label": "[1] SSOT Stream", "title": "[1] SSOT Stream — Master Stitch Viewer", "icon": "🏛️", "folder": "PRINT_A4_PNG", "kb": 410.1484375}, {"filename": "PAGE_02_AGENT1_TARGET_FOCUS.png", "label": "Agent 1: คลังบุคคล", "title": "Agent 1: Target Focus & Chrono-Story Weaver", "icon": "🎯", "folder": "PRINT_A4_PNG", "kb": 410.9609375}, {"filename": "PAGE_03_AGENT2_MONEY_TRAIL.png", "label": "Agent 2: ผังเงิน 4 เลน", "title": "Agent 2: Beneficiary Network & Forensic Flow", "icon": "🕸️", "folder": "PRINT_A4_PNG", "kb": 312.2421875}, {"filename": "PAGE_04_AGENT3_FORENSIC_LINGUISTICS.png", "label": "Agent 3: นิติภาษา", "title": "Agent 3: Forensic Linguistics & Vector RAG", "icon": "🧠", "folder": "PRINT_A4_PNG", "kb": 301.0478515625}, {"filename": "PAGE_05_AGENT4_COURT_INDICTMENT.png", "label": "Agent 4: สำนวนฟ้อง", "title": "Agent 4: Individual Court Indictment Engine", "icon": "⚖️", "folder": "PRINT_A4_PNG", "kb": 359.4111328125}, {"filename": "PAGE_06_AGENT5_TIMELINE_11D.png", "label": "Agent 5: ไทม์ไลน์ 11 มิติ", "title": "Agent 5: Chronological 11-Dimension Timeline", "icon": "⏱️", "folder": "PRINT_A4_PNG", "kb": 304.98828125}, {"filename": "PAGE_07_AGENT6_SUPREME_COURT.png", "label": "Agent 6: ประธานศาลฎีกา", "title": "Agent 6: President of the Supreme Court", "icon": "👑", "folder": "PRINT_A4_PNG", "kb": 309.166015625}];
+    const EXP_PAGES = [{"filename": "EXP_01_SSOT_BLUEPRINT.png", "label": "[1] SSOT Blueprint", "title": "[1] SSOT Stream — Single-Line Stream Audit Blueprint", "icon": "🏛️", "kb": 331.7666015625, "folder": "PRINT_A4_EXPLAINER_PNG"}, {"filename": "EXP_02_AGENT1_BLUEPRINT.png", "label": "Agent 1 Blueprint", "title": "Agent 1: Target Focus & Chrono-Story Weaver Blueprint", "icon": "🎯", "kb": 426.169921875, "folder": "PRINT_A4_EXPLAINER_PNG"}, {"filename": "EXP_03_AGENT2_BLUEPRINT.png", "label": "Agent 2 Blueprint", "title": "Agent 2: Beneficiary Network & 4-Lane Money Trail Blueprint", "icon": "🕸️", "kb": 382.1796875, "folder": "PRINT_A4_EXPLAINER_PNG"}, {"filename": "EXP_04_AGENT3_BLUEPRINT.png", "label": "Agent 3 Blueprint", "title": "Agent 3: Forensic Linguistics & Vector RAG Blueprint", "icon": "🧠", "kb": 418.4375, "folder": "PRINT_A4_EXPLAINER_PNG"}, {"filename": "EXP_05_AGENT4_BLUEPRINT.png", "label": "Agent 4 Blueprint", "title": "Agent 4: Individual Court Indictment Engine Blueprint", "icon": "⚖️", "kb": 400.361328125, "folder": "PRINT_A4_EXPLAINER_PNG"}, {"filename": "EXP_06_AGENT5_BLUEPRINT.png", "label": "Agent 5 Blueprint", "title": "Agent 5: Chronological 11-Dimension Timeline Blueprint", "icon": "⏱️", "kb": 419.3271484375, "folder": "PRINT_A4_EXPLAINER_PNG"}, {"filename": "EXP_07_AGENT6A_TRIAL_STRATEGY.png", "label": "Agent 6A: Trial Strategy", "title": "Agent 6A: Cross-Exam Simulator & Civil-to-Criminal Flip", "icon": "👑", "kb": 384.345703125, "folder": "PRINT_A4_EXPLAINER_PNG"}, {"filename": "EXP_08_AGENT6B_DEFENSE_BUSTER.png", "label": "Agent 6B: Defense Buster", "title": "Agent 6B: Urgency Heatmap & Defense-Buster Matrix 5/5", "icon": "🛡️", "kb": 399.8935546875, "folder": "PRINT_A4_EXPLAINER_PNG"}, {"filename": "EXP_09_AGENT6C_EXHIBITS_PIPELINE.png", "label": "Agent 6C: Exhibits & Task4", "title": "Agent 6C: Court Exhibit Gen & 6-Agent Locked Pipeline", "icon": "📑", "kb": 334.4384765625, "folder": "PRINT_A4_EXPLAINER_PNG"}];
+    // Mapping compare pairs (9 slots; Agent 6 maps to 6A, 6B, 6C)
+    const CMP_PAIRS = [
+      { label: "01. SSOT Stream", left: 0, right: 0 },
+      { label: "02. Agent 1: คลังบุคคล", left: 1, right: 1 },
+      { label: "03. Agent 2: ผังเงิน 4 เลน", left: 2, right: 2 },
+      { label: "04. Agent 3: นิติภาษา", left: 3, right: 3 },
+      { label: "05. Agent 4: สำนวนฟ้อง", left: 4, right: 4 },
+      { label: "06. Agent 5: ไทม์ไลน์ 11 มิติ", left: 5, right: 5 },
+      { label: "07. Agent 6 vs 6A (Simulator & Flip)", left: 6, right: 6 },
+      { label: "08. Agent 6 vs 6B (Heatmap & Defense-Buster)", left: 6, right: 7 },
+      { label: "09. Agent 6 vs 6C (Exhibits & Task 4–9)", left: 6, right: 8 }
+    ];
+
+    let activeDeck = 'explainer'; // 'explainer' | 'executive' | 'compare'
+    let viewMode = 'single';      // 'single' | 'gallery'
+    let currentIdx = 0;
+    let guidesOn = true;
+
+    function getDeckPages() {
+      return activeDeck === 'executive' ? EXEC_PAGES : EXP_PAGES;
+    }
+
+    function renderNavBar() {
+      const bar = document.getElementById('pageNavBar');
+      bar.innerHTML = '';
+      if (activeDeck === 'compare') {
+        CMP_PAIRS.forEach((p, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'nav-btn' + (idx === currentIdx ? ' active' : '');
+          btn.innerText = p.label;
+          btn.onclick = () => selectPage(idx);
+          bar.appendChild(btn);
+        });
+      } else {
+        const list = getDeckPages();
+        list.forEach((p, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'nav-btn' + (idx === currentIdx ? ' active' + (activeDeck === 'executive' ? ' gold-mode' : '') : '');
+          btn.innerText = `${String(idx+1).padStart(2,'0')}. ${p.icon} ${p.label}`;
+          btn.onclick = () => selectPage(idx);
+          bar.appendChild(btn);
+        });
+      }
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = '';
+      const list = getDeckPages();
+      list.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'gallery-card';
+        card.onclick = () => { selectPage(idx); setViewMode('single'); };
+        card.innerHTML = `
+          <div class="g-thumb-wrap">
+            <img src="${p.folder}/${p.filename}" alt="${p.title}" />
+            <div class="safe-overlay-mini"></div>
+          </div>
+          <div class="g-meta">
+            <div class="g-title">${String(idx+1).padStart(2,'0')}. ${p.icon} ${p.label}</div>
+            <div class="g-sub">${p.filename} • ${p.kb.toFixed(0)} KB</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function selectPage(idx) {
+      currentIdx = idx;
+      renderNavBar();
+      if (activeDeck === 'compare') {
+        const pair = CMP_PAIRS[idx] || CMP_PAIRS[0];
+        const L = EXEC_PAGES[pair.left];
+        const R = EXP_PAGES[pair.right];
+        document.getElementById('cmpLeftTitle').innerText = `${L.icon} ${L.label} (${L.filename})`;
+        document.getElementById('cmpRightTitle').innerText = `${R.icon} ${R.label} (${R.filename})`;
+        document.getElementById('cmpLeftImg').src = `${L.folder}/${L.filename}`;
+        document.getElementById('cmpRightImg').src = `${R.folder}/${R.filename}`;
+        document.getElementById('infoTitle').innerHTML = `<strong>⚖️ เทียบเคียง: ${pair.label}</strong>`;
+        document.getElementById('infoFile').innerText = `${L.filename}  vs  ${R.filename}`;
+        document.getElementById('btnDownloadPng').href = `${R.folder}/${R.filename}`;
+        document.getElementById('btnDownloadPng').setAttribute('download', R.filename);
+      } else {
+        const list = getDeckPages();
+        const p = list[idx] || list[0];
+        document.getElementById('mainPreviewImg').src = `${p.folder}/${p.filename}`;
+        document.getElementById('infoTitle').innerHTML = `<strong>${String(idx+1).padStart(2,'0')}. ${p.icon} ${p.title}</strong>`;
+        document.getElementById('infoFile').innerText = `${p.filename} (${p.kb.toFixed(0)} KB)`;
+        document.getElementById('btnDownloadPng').href = `${p.folder}/${p.filename}`;
+        document.getElementById('btnDownloadPng').setAttribute('download', p.filename);
+      }
+    }
+
+    function updateStageVisibility() {
+      const isCmp = (activeDeck === 'compare');
+      const isGal = (!isCmp && viewMode === 'gallery');
+      document.getElementById('singleViewWrap').style.display = (!isCmp && !isGal) ? 'block' : 'none';
+      document.getElementById('compareGrid').classList.toggle('active', isCmp);
+      document.getElementById('galleryGrid').classList.toggle('active', isGal);
+      document.getElementById('infoStrip').style.display = isGal ? 'none' : 'flex';
+
+      document.getElementById('btnViewSingle').classList.toggle('active', !isGal);
+      document.getElementById('btnViewGallery').classList.toggle('active', isGal);
+    }
+
+    function switchDeck(deck) {
+      activeDeck = deck;
+      currentIdx = 0;
+      document.getElementById('deckExpBtn').className = 'deck-btn' + (deck === 'explainer' ? ' active-exp' : '');
+      document.getElementById('deckExecBtn').className = 'deck-btn' + (deck === 'executive' ? ' active-exec' : '');
+      document.getElementById('deckCmpBtn').className = 'deck-btn' + (deck === 'compare' ? ' active-cmp' : '');
+      if (deck !== 'compare') renderGallery();
+      selectPage(0);
+      updateStageVisibility();
+    }
+
+    function setViewMode(mode) {
+      if (activeDeck === 'compare') {
+        switchDeck('explainer');
+      }
+      viewMode = mode;
+      updateStageVisibility();
+    }
+
+    function toggleGuides() {
+      guidesOn = !guidesOn;
+      document.getElementById('guideOverlay').classList.toggle('visible', guidesOn);
+      document.querySelectorAll('.cmp-guide').forEach(el => el.classList.toggle('visible', guidesOn));
+      document.getElementById('btnToggleGuides').classList.toggle('active', guidesOn);
+    }
+
+    function setZoom(pxWidth) {
+      if (activeDeck === 'compare') switchDeck('explainer');
+      viewMode = 'single';
+      updateStageVisibility();
+      document.getElementById('singleViewWrap').style.width = pxWidth + 'px';
+    }
+
+    // Init on Deep-Dive Explainer Deck
+    switchDeck('explainer');
+  </script>
+</body>
+</html>

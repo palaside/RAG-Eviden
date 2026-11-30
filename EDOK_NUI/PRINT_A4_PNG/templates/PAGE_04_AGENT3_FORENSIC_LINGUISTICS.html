@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>A4 Print-Ready — Agent 3: Forensic Linguistics & Vector RAG</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 794px;
+  height: 1123px;
+  overflow: hidden;
+  background: #ffffff;
+  font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A4 Paper Surface */
+.a4-sheet {
+  position: relative;
+  width: 794px;
+  height: 1123px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* Subtle Print Registration & Crop Marks OUTSIDE 645x890 Safe Area */
+.crop-mark {
+  position: absolute;
+  pointer-events: none;
+}
+/* Top-Left corner of 645x890 at (74.5, 116.5) */
+.cm-tl-h { left: 48px; top: 116.5px; width: 20px; height: 1px; background: #cbd5e1; }
+.cm-tl-v { left: 74.5px; top: 90px; width: 1px; height: 20px; background: #cbd5e1; }
+/* Top-Right corner at (719.5, 116.5) */
+.cm-tr-h { left: 726px; top: 116.5px; width: 20px; height: 1px; background: #cbd5e1; }
+.cm-tr-v { left: 719.5px; top: 90px; width: 1px; height: 20px; background: #cbd5e1; }
+/* Bottom-Left corner at (74.5, 1006.5) */
+.cm-bl-h { left: 48px; top: 1006.5px; width: 20px; height: 1px; background: #cbd5e1; }
+.cm-bl-v { left: 74.5px; top: 1013px; width: 1px; height: 20px; background: #cbd5e1; }
+/* Bottom-Right corner at (719.5, 1006.5) */
+.cm-br-h { left: 726px; top: 1006.5px; width: 20px; height: 1px; background: #cbd5e1; }
+.cm-br-v { left: 719.5px; top: 1013px; width: 1px; height: 20px; background: #cbd5e1; }
+
+/* Subtle outer margin metadata (outside 645x890) */
+.margin-top-meta {
+  position: absolute;
+  top: 76px;
+  left: 74.5px;
+  width: 645px;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  color: #94a3b8;
+  letter-spacing: 0.4px;
+}
+.margin-bottom-meta {
+  position: absolute;
+  top: 1022px;
+  left: 74.5px;
+  width: 645px;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  color: #94a3b8;
+  letter-spacing: 0.4px;
+}
+
+/* EXACT CENTERED 645x890 PX DESIGN-TO-PRINT SAFE AREA */
+.safe-frame {
+  position: absolute;
+  left: 74.5px;   /* (794 - 645) / 2 */
+  top: 116.5px;   /* (1123 - 890) / 2 */
+  width: 645px;
+  height: 890px;
+  border: 1.5px solid #1e293b;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header Band */
+.doc-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  padding: 12px 14px 10px;
+  border-bottom: 3px solid #d97706;
+  flex-shrink: 0;
+}
+.doc-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.doc-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.doc-icon {
+  font-size: 20px;
+  line-height: 1;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+.doc-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+  line-height: 1.25;
+}
+.doc-sub {
+  font-size: 9.5px;
+  color: #cbd5e1;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+.doc-badge {
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 99px;
+  background: rgba(217, 119, 6, 0.22);
+  border: 1px solid #f59e0b;
+  color: #fde68a;
+  white-space: nowrap;
+}
+.doc-badge.blue {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #38bdf8;
+  color: #bae6fd;
+}
+
+/* 7-Agent Breadcrumb Bar */
+.agent-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin-top: 8px;
+}
+.agent-pill {
+  text-align: center;
+  font-size: 7.5px;
+  font-weight: 600;
+  padding: 3px 2px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+  color: #94a3b8;
+  border: 1px solid rgba(255,255,255,0.12);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.agent-pill.active {
+  background: #d97706;
+  color: #ffffff;
+  border-color: #fbbf24;
+  font-weight: 800;
+}
+
+/* Body Container inside 645x890 */
+.doc-body {
+  flex: 1;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  gap: 6px;
+}
+.kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.kpi-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+.kpi-grid.cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+.kpi-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 2.5px solid #1e293b;
+  border-radius: 5px;
+  padding: 5px 6px;
+  text-align: center;
+}
+.kpi-card.gold { border-top-color: #d97706; }
+.kpi-card.blue { border-top-color: #0284c7; }
+.kpi-card.green { border-top-color: #059669; }
+.kpi-card.red { border-top-color: #dc2626; }
+.kpi-card.purple { border-top-color: #7c3aed; }
+
+.kpi-num {
+  font-family: 'JetBrains Mono', 'Sarabun', monospace;
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+.kpi-card.gold .kpi-num { color: #b45309; }
+.kpi-card.blue .kpi-num { color: #0369a1; }
+.kpi-card.green .kpi-num { color: #047857; }
+.kpi-card.red .kpi-num { color: #b91c1c; }
+.kpi-card.purple .kpi-num { color: #6d28d9; }
+
+.kpi-lbl {
+  font-size: 7.8px;
+  color: #475569;
+  font-weight: 600;
+  margin-top: 1px;
+  line-height: 1.2;
+}
+
+/* Section Card */
+.sec-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+.sec-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.sec-tag {
+  font-size: 7.5px;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+.sec-tag.red { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.sec-tag.green { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.sec-tag.gold { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+.sec-tag.blue { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+
+/* Sub-tabs pills */
+.subtab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.subtab-pill {
+  font-size: 8px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+.subtab-pill.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+/* Tables */
+table.print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.3px;
+}
+table.print-table th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  text-align: left;
+  padding: 4px 5px;
+  border: 1px solid #cbd5e1;
+  line-height: 1.2;
+}
+table.print-table td {
+  padding: 3.5px 5px;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  vertical-align: middle;
+  line-height: 1.25;
+}
+table.print-table tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.bold { font-weight: 700; }
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+
+.mini-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 5px 7px;
+}
+.mini-box h4 {
+  font-size: 8.8px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+.mini-box p, .mini-box li {
+  font-size: 7.9px;
+  color: #334155;
+  line-height: 1.3;
+}
+.mini-box ul {
+  padding-left: 12px;
+}
+
+/* Callout / Quote */
+.quote-box {
+  background: #fffbeb;
+  border-left: 3px solid #d97706;
+  border-top: 1px solid #fde68a;
+  border-right: 1px solid #fde68a;
+  border-bottom: 1px solid #fde68a;
+  border-radius: 0 5px 5px 0;
+  padding: 5px 8px;
+  font-size: 8.2px;
+  color: #78350f;
+  line-height: 1.35;
+}
+.quote-box.red {
+  background: #fef2f2;
+  border-color: #fecaca;
+  border-left-color: #dc2626;
+  color: #7f1d1d;
+}
+.quote-box.green {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  border-left-color: #059669;
+  color: #064e3b;
+}
+
+/* Footer Band inside 645x890 */
+.doc-footer {
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7.8px;
+  flex-shrink: 0;
+  border-top: 2px solid #d97706;
+}
+.doc-footer strong { color: #fde68a; }
+</style>
+</head>
+<body>
+  <div class="a4-sheet">
+    <!-- Print Registration Marks around exact 645x890 centered frame -->
+    <div class="crop-mark cm-tl-h"></div><div class="crop-mark cm-tl-v"></div>
+    <div class="crop-mark cm-tr-h"></div><div class="crop-mark cm-tr-v"></div>
+    <div class="crop-mark cm-bl-h"></div><div class="crop-mark cm-bl-v"></div>
+    <div class="crop-mark cm-br-h"></div><div class="crop-mark cm-br-v"></div>
+
+    <div class="margin-top-meta">
+      <span>PRINT-READY A4 (794×1123 px) • SAFE AREA: 645×890 px CENTERED (X:74.5px, Y:116.5px)</span>
+      <span>SHEET 04/07</span>
+    </div>
+
+    <!-- EXACT 645x890 CONTENT FRAME -->
+    <div class="safe-frame">
+      <header class="doc-header">
+        <div class="doc-header-top">
+          <div class="doc-title-wrap">
+            <div class="doc-icon">🧠</div>
+            <div>
+              <div class="doc-title">Agent 3: Forensic Linguistics & Vector RAG</div>
+              <div class="doc-sub">ขุดค้นเวกเตอร์แชท ๖,๓๑๙ บรรทัด • ป.พ.พ. ๑๙๓/๑๔ • จุดตาย 1:1 คู่สลิป 300 DPI (Vector SVG)</div>
+            </div>
+          </div>
+          <span class="doc-badge blue">นิติวิทยาศาสตร์ทางภาษา</span>
+        </div>
+        <div class="agent-strip"><div class="agent-pill ">1. SSOT</div><div class="agent-pill ">2. Agent 1</div><div class="agent-pill ">3. Agent 2</div><div class="agent-pill active">4. Agent 3</div><div class="agent-pill ">5. Agent 4</div><div class="agent-pill ">6. Agent 5</div><div class="agent-pill ">7. Agent 6</div></div>
+      </header>
+
+      <main class="doc-body">
+        
+        <div class="kpi-grid cols-5">
+          <div class="kpi-card blue"><div class="kpi-num">6,319</div><div class="kpi-lbl">บรรทัดแชทเวกเตอร์</div></div>
+          <div class="kpi-card gold"><div class="kpi-num">24</div><div class="kpi-lbl">ชุดเหตุการณ์ร้อยเรียง</div></div>
+          <div class="kpi-card purple"><div class="kpi-num">22</div><div class="kpi-lbl">จุดเชื่อมโยงบุคคล</div></div>
+          <div class="kpi-card red"><div class="kpi-num">8</div><div class="kpi-lbl">คำรับรองจุดตายคดี</div></div>
+          <div class="kpi-card green"><div class="kpi-num">300 DPI</div><div class="kpi-lbl">Vector SVG คู่สลิป</div></div>
+        </div>
+
+        <div class="sec-card">
+          <div class="sec-head">
+            <div class="sec-title">🧠 โครงสร้างแถบวิเคราะห์นิติภาษาศาสตร์ (Agent 3 Sub-Tabs &amp; Forensic Viewer Tools)</div>
+            <span class="sec-tag blue">2 SUB-TABS • VECTOR RAG</span>
+          </div>
+          <div class="subtab-bar">
+            <span class="subtab-pill active">🕸️ ๑. แถบผังความเชื่อมโยงบุคคลและความสัมพันธ์แห่งคดี (Relationship Matrix)</span>
+            <span class="subtab-pill">📑 ๒. แถบแฟ้มชุดเหตุการณ์พยานหลักฐานแบบร้อยเรียงสมบูรณ์ (24 Incidents)</span>
+            <span class="subtab-pill">🎯 หลักฐานคมชัด 300 DPI (Vector SVG)</span>
+            <span class="subtab-pill">📜 ภาพแชทเต็มต้นฉบับ (ซูม 1:1)</span>
+          </div>
+        </div>
+
+        <div class="sec-card">
+          <div class="sec-head">
+            <div class="sec-title">🕸️ ผังความเชื่อมโยงบุคคลและความสัมพันธ์แห่งคดี (Inter-Entity Forensic Relationship Matrix)</div>
+            <span class="sec-tag purple">VECTOR EMBEDDINGS</span>
+          </div>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th style="width:120px;">กลุ่มพฤติการณ์ / คำสำคัญ</th>
+                <th style="width:130px;">บุคคลที่เชื่อมโยง</th>
+                <th>บับเบิ้ลคำพูดจริงที่สกัดได้ (Smoking Gun Utterances)</th>
+                <th style="width:92px;">ผลทางกฎหมาย</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="bold">๑. สร้างวิกฤตเท็จเร่งด่วน</td>
+                <td>จิณห์นิภา (LINE 'JiN')</td>
+                <td>"ไปเดินชนน้ำหอมเค้าแตก เรื่องถึงสำนักงาน ขอยืม 2,000 ด่วน"</td>
+                <td><span class="sec-tag red">ป.อ. ๓๔๑ (ฉ้อโกง)</span></td>
+              </tr>
+              <tr>
+                <td class="bold">๒. อ้างทุนลวงก้อนโต</td>
+                <td>จิณห์นิภา (LINE 'JiN')</td>
+                <td>"ยืม 3,000 มีต้น 50,000 บาท เกิน 1 ทุ่มโอนคืนให้หมด"</td>
+                <td><span class="sec-tag red">Inception Fraud</span></td>
+              </tr>
+              <tr>
+                <td class="bold">๓. รับสภาพหนี้/ยืดอายุความ</td>
+                <td>จิณห์นิภา &amp; เครือข่าย</td>
+                <td>ข้อความยอมรับยอดหนี้และการทยอยคืนเศษเงินเพื่อยืดเวลา</td>
+                <td><span class="sec-tag blue">ป.พ.พ. ๑๙๓/๑๔</span></td>
+              </tr>
+              <tr>
+                <td class="bold">๔. เชื่อมโยงบัญชีม้าร่วม</td>
+                <td>ปรียาฉัตร / วันวิสาข์ / ทัศนีย์</td>
+                <td>แจ้งเลขบัญชีบุคคลที่สาม + บันทึกช่วยจำ "ยืมปิดกสิกร" 9,000 บ.</td>
+                <td><span class="sec-tag gold">ป.อ. ๘๓ / พ.ร.ก.ม.๙</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sec-card" style="flex:1; display:flex; flex-direction:column;">
+          <div class="sec-head">
+            <div class="sec-title">📑 แฟ้มชุดเหตุการณ์พยานหลักฐานแบบร้อยเรียงสมบูรณ์ (24 Consolidated Incidents — 1:1 Chat + Slip)</div>
+            <span class="sec-tag green">SMOKING GUN PAIRING</span>
+          </div>
+          <div class="grid-2" style="flex:1;">
+            <div class="mini-box" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <h4>💬 ฝั่งซ้าย: บับเบิ้ลแชทจริง + เวลาตราประทับ</h4>
+                <ul style="margin-top:4px;">
+                  <li>สกัดคำพูดบับเบิ้ลจริงทุกคำโดยไม่ตัดทอน (Strict Grounding)</li>
+                  <li>ระบุรหัสภาพต้นฉบับ (LINE_capture_*.jpg) และตำแหน่งบรรทัดในคลัง 6,319 บรรทัด</li>
+                  <li>เน้นสีคำลวง (Urgency / Phantom Capital / Crisis Extortion)</li>
+                </ul>
+              </div>
+              <div class="quote-box" style="margin-top:6px;">
+                <strong>ตัวอย่างจุดตาย (กรรมที่ ๔):</strong> พิมพ์ 15:31 น. อ้างชนน้ำหอมแตก ➔ รับโอน 15:33 น. ห่างกันเพียง 2 นาที พิสูจน์เจตนาลวงทันที
+              </div>
+            </div>
+            <div class="mini-box" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <h4>🧾 ฝั่งขวา: สลิปโอนเงินคู่ขนาน 300 DPI (Vector SVG)</h4>
+                <ul style="margin-top:4px;">
+                  <li>จับคู่สลิปธนาคาร 1:1 เคียงข้างบทสนทนาที่สั่งโอน (Corroborated Pair)</li>
+                  <li>รองรับโหมดซูม 1:1 / ซูมเข้า-ออก เพื่อตรวจตัวเลขและบันทึกช่วยจำในห้องพิจารณา</li>
+                  <li>ชี้เป้าสลิปปลอม 35,000 บาท (กรรมที่ ๑๙) แยกออกจากสลิปจริงชัดเจน</li>
+                </ul>
+              </div>
+              <div class="quote-box green" style="margin-top:6px;">
+                <strong>รับรองผล ป.พ.พ. ๑๙๓/๑๔:</strong> ข้อความรับสภาพหนี้ในแชท LINE ถือเป็นหลักฐานการสื่อสารอิเล็กทรอนิกส์ที่ทำให้อายุความสะดุดหยุดลง
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </main>
+
+      <footer class="doc-footer">
+        <span><strong>DIGITAL EVIDENCE REV.02</strong> • มาตรฐานศาล ISO/IEC 27037 &amp; พ.ร.บ.ธุรกรรมฯ พ.ศ. ๒๕๔๔</span>
+        <span class="mono">FRAME 645×890px | PAGE 04/07</span>
+      </footer>
+    </div>
+
+    <div class="margin-bottom-meta">
+      <span>SOURCE: AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html</span>
+      <span>CENTER ORIGIN: (397.0, 561.5) px • 100% PRINT LOCKED</span>
+    </div>
+  </div>
+</body>
+</html>

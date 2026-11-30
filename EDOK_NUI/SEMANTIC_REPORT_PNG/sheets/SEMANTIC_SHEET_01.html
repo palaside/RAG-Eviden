@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8" /><style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+body {
+  font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+  background: #0b1120;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Interactive Control Bar (Hidden on Print & PNG Render) */
+.studio-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #1e293b;
+  padding: 10px 18px;
+  color: #f8fafc;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.studio-bar h1 { font-size: 15px; font-weight: 800; }
+.studio-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid #38bdf8;
+  color: #bae6fd;
+}
+.studio-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.s-btn {
+  font-family: 'Sarabun', sans-serif;
+  font-size: 12px; font-weight: 700;
+  padding: 5.5px 11px; border-radius: 6px;
+  border: 1px solid #334155; background: #1e293b; color: #e2e8f0;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+}
+.s-btn:hover { background: #334155; color: #fff; }
+.s-btn.active { background: #0284c7; border-color: #7dd3fc; color: #fff; }
+.s-btn.gold { background: #b45309; border-color: #f59e0b; color: #fff; }
+
+.sheets-stage {
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* A4 Sheet: 210mm x 297mm = 794px x 1123px at 96dpi */
+.a4-sheet {
+  position: relative;
+  width: 794px;
+  height: 1123px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+  page-break-after: always;
+  break-after: page;
+}
+.a4-sheet:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* Crop marks outside 645x890 centered frame */
+.cm { position: absolute; pointer-events: none; background: #94a3b8; }
+.cm-tl-h { left: 48px; top: 116.5px; width: 20px; height: 1px; }
+.cm-tl-v { left: 74.5px; top: 90px; width: 1px; height: 20px; }
+.cm-tr-h { left: 726px; top: 116.5px; width: 20px; height: 1px; }
+.cm-tr-v { left: 719.5px; top: 90px; width: 1px; height: 20px; }
+.cm-bl-h { left: 48px; top: 1006.5px; width: 20px; height: 1px; }
+.cm-bl-v { left: 74.5px; top: 1013px; width: 1px; height: 20px; }
+.cm-br-h { left: 726px; top: 1006.5px; width: 20px; height: 1px; }
+.cm-br-v { left: 719.5px; top: 1013px; width: 1px; height: 20px; }
+
+.meta-top, .meta-bot {
+  position: absolute; left: 74.5px; width: 645px;
+  display: flex; justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #64748b;
+}
+.meta-top { top: 76px; }
+.meta-bot { top: 1022px; }
+
+/* Optional Red Guide Overlay */
+.guide-box {
+  position: absolute;
+  left: 74.5px; top: 116.5px; width: 645px; height: 890px;
+  border: 2px dashed rgba(239, 68, 68, 0.75);
+  pointer-events: none;
+  display: none;
+  z-index: 20;
+}
+.guide-cx { position: absolute; left: 397px; top: 0; bottom: 0; border-left: 1px dashed rgba(14,165,233,0.7); pointer-events: none; display: none; z-index: 20; }
+.guide-cy { position: absolute; top: 561.5px; left: 0; right: 0; border-top: 1px dashed rgba(14,165,233,0.7); pointer-events: none; display: none; z-index: 20; }
+body.show-guides .guide-box, body.show-guides .guide-cx, body.show-guides .guide-cy { display: block; }
+
+/* EXACT CENTERED 645x890 SAFE AREA */
+.safe-frame {
+  position: absolute;
+  left: 74.5px;
+  top: 116.5px;
+  width: 645px;
+  height: 890px;
+  border: 1.5px solid #0f172a;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.doc-head {
+  background: linear-gradient(135deg, #0b132b 0%, #1e293b 100%);
+  color: #ffffff;
+  padding: 10px 13px 9px;
+  border-bottom: 3px solid var(--accent, #0284c7);
+  flex-shrink: 0;
+}
+.doc-head-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.4px; font-weight: 700; color: #38bdf8; letter-spacing: 0.5px; margin-bottom: 2px;
+}
+.doc-title { font-size: 13.5px; font-weight: 800; line-height: 1.2; color: #fff; }
+.doc-sub { font-size: 8.8px; color: #cbd5e1; margin-top: 2px; line-height: 1.28; }
+.tier-chip {
+  font-family: 'JetBrains Mono', monospace; font-size: 7.8px; font-weight: 700;
+  padding: 3px 7px; border-radius: 4px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); color: #fff; white-space: nowrap;
+}
+
+.doc-body {
+  flex: 1;
+  padding: 8px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(to right, rgba(148,163,184,0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148,163,184,0.07) 1px, transparent 1px);
+  background-size: 16px 16px;
+  overflow: hidden;
+}
+
+/* Flow Strip */
+.flow-strip {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-left: 3.5px solid var(--accent, #0284c7);
+  border-radius: 5px;
+  padding: 5px 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.f-step {
+  flex: 1; text-align: center;
+  background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px;
+  padding: 3.5px 4px; font-size: 7.5px; font-weight: 700; color: #0f172a; line-height: 1.2;
+}
+.f-arr { font-size: 10px; font-weight: 800; color: var(--accent, #0284c7); flex-shrink: 0; }
+
+/* 6-Dimension Semantic Explainer Card */
+.sem-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 3px solid var(--accent, #0284c7);
+  border-radius: 6px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.sem-head {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid #e2e8f0; padding-bottom: 3px;
+}
+.sem-title { font-size: 9.6px; font-weight: 800; color: #0f172a; }
+.sem-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 7px; font-weight: 700;
+  padding: 1.5px 5px; border-radius: 3px;
+  background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+}
+
+.dim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 6px;
+  flex: 1;
+}
+.dim-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 2.5px solid #64748b;
+  border-radius: 3px;
+  padding: 3px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.dim-box.d1 { border-left-color: #0284c7; background: #f0f9ff; }
+.dim-box.d2 { border-left-color: #6366f1; background: #eef2ff; }
+.dim-box.d3 { border-left-color: #d97706; background: #fffbeb; }
+.dim-box.d4 { border-left-color: #059669; background: #ecfdf5; }
+.dim-box.d5 { border-left-color: #dc2626; background: #fef2f2; }
+.dim-box.d6 { border-left-color: #0f172a; background: #f1f5f9; }
+
+.dim-lbl {
+  font-size: 7.2px; font-weight: 800; color: #334155; letter-spacing: 0.1px;
+}
+.dim-val {
+  font-size: 7.5px; color: #0f172a; line-height: 1.28;
+}
+.missing-pill {
+  background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;
+  padding: 0 3px; border-radius: 2px; font-weight: 700; font-size: 7px;
+}
+
+/* Audit Tables */
+table.audit-table { width: 100%; border-collapse: collapse; font-size: 7.8px; }
+table.audit-table th {
+  background: #e2e8f0; color: #0f172a; font-weight: 800;
+  text-align: left; padding: 4px 6px; border: 1px solid #cbd5e1;
+}
+table.audit-table td {
+  padding: 3.5px 6px; border: 1px solid #e2e8f0; color: #1e293b; line-height: 1.28;
+}
+table.audit-table tr:nth-child(even) td { background: #f8fafc; }
+
+.doc-foot {
+  background: #0b132b; color: #cbd5e1;
+  padding: 5.5px 12px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 7.4px; flex-shrink: 0; border-top: 2px solid var(--accent, #0284c7);
+}
+.doc-foot strong { color: #fde68a; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* JSON Schema Drawer */
+.json-drawer {
+  display: none;
+  width: 100%; max-width: 960px;
+  background: #0f172a; border: 1px solid #334155; border-radius: 8px;
+  padding: 16px; color: #e2e8f0; font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; white-space: pre-wrap; overflow-x: auto;
+}
+.json-drawer.visible { display: block; }
+
+/* Pure Print / Headless PNG Mode */
+body.render-single-png { background: #ffffff; }
+body.render-single-png .studio-bar { display: none !important; }
+body.render-single-png .sheets-stage { padding: 0; gap: 0; }
+body.render-single-png .a4-sheet { box-shadow: none; }
+
+@media print {
+  body { background: #ffffff !important; }
+  .studio-bar, .json-drawer, .guide-box, .guide-cx, .guide-cy { display: none !important; }
+  .sheets-stage { padding: 0 !important; gap: 0 !important; }
+  .a4-sheet { box-shadow: none !important; margin: 0 !important; }
+}
+</style></head>
+<body class="render-single-png"><div class="sheets-stage">
+    <article class="a4-sheet" data-tier="TIER 1" style="--accent:#0284c7;">
+      <div class="cm cm-tl-h"></div><div class="cm cm-tl-v"></div>
+      <div class="cm cm-tr-h"></div><div class="cm cm-tr-v"></div>
+      <div class="cm cm-bl-h"></div><div class="cm cm-bl-v"></div>
+      <div class="cm cm-br-h"></div><div class="cm cm-br-v"></div>
+      <div class="guide-cx"></div><div class="guide-cy"></div><div class="guide-box"></div>
+
+      <div class="meta-top">
+        <span>SEMANTIC DATA EXTRACTION REPORT • A4 (210×297mm) • SAFE AREA 645×890px CENTERED</span>
+        <span>SHEET 01/07</span>
+      </div>
+
+      <div class="safe-frame">
+        <header class="doc-head">
+          <div class="doc-head-top">
+            <div>
+              <div class="eyebrow">6-DIMENSION SEMANTIC EXTRACTION • ZERO-ASSUMPTION • TIER 1</div>
+              <div class="doc-title">Hierarchical Architecture & Tier 1 Core Orchestrator</div>
+              <div class="doc-sub">สถาปัตยกรรม 5-Tier SPA Shell และกลไกควบคุมส่วนหัว (Master Crown Header & 7-Agent Command Nav)</div>
+            </div>
+            <span class="tier-chip">TIER 1</span>
+          </div>
+        </header>
+
+        <main class="doc-body">
+          <div class="flow-strip"><div class="f-step">index.html (Timeline)</div><span class="f-arr">➔</span><div class="f-step">Hash Router (#ssot..#agent6)</div><span class="f-arr">➔</span><div class="f-step">Tier 1.1 Dynamic Meta</div><span class="f-arr">➔</span><div class="f-step">Tier 1.2 7-Agent Nav</div><span class="f-arr">➔</span><div class="f-step">Keep-Alive Frame Pool (0ms)</div></div>
+          
+            <section class="sem-card" style="--accent:#0284c7;">
+              <div class="sem-head">
+                <div class="sem-title">[T1.1] Master Crown Header & Dynamic Meta Bar</div>
+                <span class="sem-tag">header.crown-header • #dynamicCrown*</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">ควบคุมการแสดงบริบทส่วนหัวแบบพลวัต (Dynamic Identity) และเป็นจุดนำทางกลับสู่หน้าแดชบอร์ดหลักหรือเปิดอ่าน Blueprint</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">ออบเจกต์ AGENT_CONFIGS (icon, title, badge, badgeClass, slogan, actionHref) และ URL Hash ปัจจุบัน</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">ผู้ใช้ต้องทราบสถานะตลอดเวลาว่ากำลังบัญชาการอยู่ในเอเจนต์ใด พร้อมปุ่มทางออกหลัก (📊 DASHBOARD) ที่ตรึงตำแหน่งคงที่ (Sticky)</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">แถบส่วนหัวตรึงบนสุด แสดงไอคอน ชื่อเอเจนต์ ป้ายสถานะ สโลแกน ปุ่มเปิดไฟล์ AGENT6_ULTIMATE_BLUEPRINT_AND_GENESIS.md (เฉพาะ Agent 6) และลิงก์กลับ ../index.html</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ป้องกันการหลงทางในระบบหลายเอเจนต์ และรับประกันการเดินทางไป-กลับ 2 ทางระหว่างหน้าหลัก index.html กับศูนย์บัญชาการ 6 เอเจนต์</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">ทริกเกอร์เมื่อเรียก switchAgentView(agentKey) หรือโหลดหน้าผ่าน DOMContentLoaded/hashchange • ส่งต่อการคลิก #dashboardReturnBtn กลับ ../index.html</div>
+                </div>
+              </div>
+            </section>
+            
+
+            <section class="sem-card" style="--accent:#0284c7;">
+              <div class="sem-head">
+                <div class="sem-title">[T1.2] 7-Agent Command Nav Grid & Keep-Alive Frame Pool</div>
+                <span class="sem-tag">.agent-nav-grid • #framePoolContainer</span>
+              </div>
+              <div class="dim-grid">
+                <div class="dim-box d1">
+                  <div class="dim-lbl">๑. หน้าที่หลัก (Core Function)</div>
+                  <div class="dim-val">สลับมุมมองระหว่าง 7 โมดูลหลัก (SSOT, Agent 1–5 ผ่าน iframe และ Agent 6 แบบ Native) ด้วยความเร็ว 0ms โดยไม่โหลดหน้าซ้ำ</div>
+                </div>
+                <div class="dim-box d2">
+                  <div class="dim-lbl">๒. ประเด็นที่ดึงมา (Data Input / Key Points)</div>
+                  <div class="dim-val">คีย์เอเจนต์ทั้ง 7 ตัว (ssot, agent1..agent6), พาธไฟล์ HTML เป้าหมายใน AGENT_CONFIGS และสถานะ readyState ของแต่ละ iframe</div>
+                </div>
+                <div class="dim-box d3">
+                  <div class="dim-lbl">๓. สิ่งที่ต้องการสื่อ (Core Message / Insight)</div>
+                  <div class="dim-val">รวมศูนย์ 6 เอเจนต์และ SSOT ไว้ในหน้าต่างเดียว ตัดส่วนหัวซ้ำซ้อนของหน้าย่อยออกอัตโนมัติ (Anti-Duplicate Embedded Styles) และรีเซ็ตสโครลขึ้นบนสุดทุกครั้ง</div>
+                </div>
+                <div class="dim-box d4">
+                  <div class="dim-lbl">๔. รูปแบบผลลัพธ์ (Output Format)</div>
+                  <div class="dim-val">แถบการ์ด 7 ปุ่มเรียงแถวเดียวพร้อมไฮไลต์ active (boss-active) ควบคุมการซ่อน/แสดง iframe ใน #framePoolContainer หรือ #nativeAgent6Container</div>
+                </div>
+                <div class="dim-box d5">
+                  <div class="dim-lbl">๕. วัตถุประสงค์สูงสุด (Ultimate Purpose)</div>
+                  <div class="dim-val">ให้ทนายความหรือพนักงานสอบสวนเปิดตรวจพยานหลักฐานข้ามมิติ (แชท ➔ บุคคล ➔ เงิน ➔ นิติภาษา ➔ คำฟ้อง ➔ ซักค้าน) ได้ต่อเนื่องในห้องพิจารณา</div>
+                </div>
+                <div class="dim-box d6">
+                  <div class="dim-lbl">๖. เงื่อนไขหรือจุดเชื่อมโยง (Trigger &amp; Dependency)</div>
+                  <div class="dim-val">รับคำสั่งจากคลิก .agent-card-nav หรือ URL Hash (#ssot..#task4) • ส่งต่อไปยัง handleSubtabClick(), applyEmbeddedFrameStyles() และ resetAllScrollTop()</div>
+                </div>
+              </div>
+            </section>
+            
+        </main>
+
+        <footer class="doc-foot">
+          <span><strong>ชวกม.2 — DIGITAL EVIDENCE REVISION 02</strong> • Source: AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html</span>
+          <span class="mono">A4 210×297mm | 645×890px | 01/07</span>
+        </footer>
+      </div>
+
+      <div class="meta-bot">
+        <span>SCHEMA: 6 MANDATORY DIMENSIONS • DECONSTRUCTED EXPLAINER SECTIONS</span>
+        <span>CENTER ORIGIN: (397.0, 561.5)px • ISO/IEC 27037</span>
+      </div>
+    </article>
+    </div></body></html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>Deep-Dive Explainer Blueprint — Agent 6C: Court Exhibit Gen & 6-Agent Locked Pipeline</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 794px;
+  height: 1123px;
+  overflow: hidden;
+  background: #ffffff;
+  font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.a4-sheet {
+  position: relative;
+  width: 794px;
+  height: 1123px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* Registration & Crop Marks around exact 645x890 centered frame */
+.crop-mark { position: absolute; pointer-events: none; }
+.cm-tl-h { left: 48px; top: 116.5px; width: 20px; height: 1px; background: #94a3b8; }
+.cm-tl-v { left: 74.5px; top: 90px; width: 1px; height: 20px; background: #94a3b8; }
+.cm-tr-h { left: 726px; top: 116.5px; width: 20px; height: 1px; background: #94a3b8; }
+.cm-tr-v { left: 719.5px; top: 90px; width: 1px; height: 20px; background: #94a3b8; }
+.cm-bl-h { left: 48px; top: 1006.5px; width: 20px; height: 1px; background: #94a3b8; }
+.cm-bl-v { left: 74.5px; top: 1013px; width: 1px; height: 20px; background: #94a3b8; }
+.cm-br-h { left: 726px; top: 1006.5px; width: 20px; height: 1px; background: #94a3b8; }
+.cm-br-v { left: 719.5px; top: 1013px; width: 1px; height: 20px; background: #94a3b8; }
+
+.margin-top-meta {
+  position: absolute; top: 76px; left: 74.5px; width: 645px;
+  display: flex; justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace; font-size: 8.2px; color: #64748b;
+}
+.margin-bottom-meta {
+  position: absolute; top: 1022px; left: 74.5px; width: 645px;
+  display: flex; justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace; font-size: 8.2px; color: #64748b;
+}
+
+/* EXACT CENTERED 645x890 SAFE AREA */
+.safe-frame {
+  position: absolute;
+  left: 74.5px;
+  top: 116.5px;
+  width: 645px;
+  height: 890px;
+  border: 1.5px solid #0f172a;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ZONE A: Header (Architecture Blueprint Style) */
+.bp-header {
+  background: linear-gradient(135deg, #0b132b 0%, #1e293b 100%);
+  color: #ffffff;
+  padding: 11px 14px 9px;
+  border-bottom: 3px solid #0284c7;
+  flex-shrink: 0;
+}
+.bp-header.gold-accent { border-bottom-color: #d97706; }
+
+.bp-header-top {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+}
+.bp-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.5px;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.bp-header.gold-accent .bp-eyebrow { color: #fbbf24; }
+.bp-title {
+  font-size: 14px; font-weight: 800; color: #ffffff; line-height: 1.22;
+}
+.bp-sub {
+  font-size: 9.2px; color: #cbd5e1; margin-top: 2px; line-height: 1.3;
+}
+.bp-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px; font-weight: 700;
+  padding: 3px 8px; border-radius: 4px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid #38bdf8;
+  color: #e0f2fe;
+  white-space: nowrap;
+}
+.bp-header.gold-accent .bp-badge {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: #f59e0b;
+  color: #fef3c7;
+}
+
+/* Pipeline Breadcrumb */
+.pipe-strip {
+  display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; margin-top: 7px;
+}
+.pipe-node {
+  text-align: center; font-size: 7px; font-weight: 700; padding: 2.5px 2px;
+  border-radius: 3px; background: rgba(255,255,255,0.08); color: #94a3b8;
+  border: 1px solid rgba(255,255,255,0.12); white-space: nowrap;
+}
+.pipe-node.active {
+  background: #0284c7; color: #fff; border-color: #7dd3fc;
+}
+.bp-header.gold-accent .pipe-node.active {
+  background: #d97706; color: #fff; border-color: #fde68a;
+}
+
+/* Body with subtle Blueprint Grid */
+.bp-body {
+  flex: 1;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow: hidden;
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(to right, rgba(148,163,184,0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148,163,184,0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Data Flow Ribbon */
+.flow-ribbon {
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  border-left: 4px solid #0284c7;
+  border-radius: 5px;
+  padding: 6px 8px;
+}
+.flow-ribbon.gold { border-color: #fde68a; border-left-color: #d97706; }
+.flow-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.5px; font-weight: 700; color: #0369a1;
+  text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px;
+}
+.flow-ribbon.gold .flow-title { color: #b45309; }
+.flow-steps {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px;
+}
+.flow-box {
+  flex: 1;
+  background: #f0f9ff;
+  border: 1px solid #7dd3fc;
+  border-radius: 4px;
+  padding: 4px 5px;
+  text-align: center;
+}
+.flow-ribbon.gold .flow-box { background: #fffbeb; border-color: #fcd34d; }
+.flow-box strong {
+  display: block; font-size: 8.2px; color: #0f172a; line-height: 1.2;
+}
+.flow-box span {
+  display: block; font-size: 7.2px; color: #475569; line-height: 1.2; margin-top: 1px;
+}
+.flow-arrow {
+  font-size: 11px; font-weight: 800; color: #0284c7; flex-shrink: 0;
+}
+.flow-ribbon.gold .flow-arrow { color: #d97706; }
+
+/* Tier Label Divider */
+.tier-banner {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #0f172a; color: #ffffff;
+  padding: 3.5px 8px; border-radius: 4px;
+  font-size: 8.5px; font-weight: 800;
+}
+.tier-banner span.code {
+  font-family: 'JetBrains Mono', monospace; font-size: 7.5px; color: #38bdf8;
+}
+.tier-banner.gold span.code { color: #fde68a; }
+
+/* Explainer Card (Deconstructed UI Module) */
+.exp-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 3px solid #0284c7;
+  border-radius: 6px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.exp-card.red { border-top-color: #dc2626; }
+.exp-card.green { border-top-color: #059669; }
+.exp-card.gold { border-top-color: #d97706; }
+.exp-card.purple { border-top-color: #7c3aed; }
+
+.exp-head {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid #e2e8f0; padding-bottom: 3.5px;
+}
+.exp-name {
+  font-size: 9.8px; font-weight: 800; color: #0f172a;
+}
+.exp-trigger {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.2px; font-weight: 700;
+  padding: 1.5px 5px; border-radius: 3px;
+  background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+}
+.exp-row {
+  font-size: 8px; line-height: 1.35; color: #1e293b;
+}
+.exp-row strong { color: #0f172a; }
+.exp-kv {
+  display: grid; grid-template-columns: 78px 1fr; gap: 4px;
+  font-size: 7.8px; line-height: 1.32;
+  padding: 2.5px 5px; background: #f8fafc; border-radius: 3px;
+  border-left: 2px solid #94a3b8;
+}
+.exp-kv.blue { border-left-color: #0284c7; background: #f0f9ff; }
+.exp-kv.green { border-left-color: #059669; background: #ecfdf5; }
+.exp-kv.red { border-left-color: #dc2626; background: #fef2f2; }
+.exp-kv.gold { border-left-color: #d97706; background: #fffbeb; }
+.exp-kv .k { font-weight: 800; color: #334155; }
+.exp-kv .v { color: #0f172a; }
+
+/* Grid Helpers */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+
+/* Compact Tables */
+table.bp-table {
+  width: 100%; border-collapse: collapse; font-size: 7.8px;
+}
+table.bp-table th {
+  background: #e2e8f0; color: #0f172a; font-weight: 800;
+  text-align: left; padding: 3.5px 5px; border: 1px solid #cbd5e1;
+}
+table.bp-table td {
+  padding: 3px 5px; border: 1px solid #e2e8f0; color: #1e293b;
+  vertical-align: middle; line-height: 1.25;
+}
+table.bp-table tr:nth-child(even) td { background: #f8fafc; }
+
+.tag {
+  display: inline-block; font-size: 7px; font-weight: 700;
+  padding: 1px 5px; border-radius: 3px;
+  background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+}
+.tag.red { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.tag.green { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.tag.gold { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+.tag.blue { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.bold { font-weight: 700; }
+.text-center { text-align: center; }
+
+/* Footer */
+.bp-footer {
+  background: #0b132b; color: #cbd5e1;
+  padding: 6px 12px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 7.6px; flex-shrink: 0; border-top: 2px solid #0284c7;
+}
+.bp-footer.gold-accent { border-top-color: #d97706; }
+.bp-footer strong { color: #fde68a; }
+</style>
+</head>
+<body>
+  <div class="a4-sheet">
+    <div class="crop-mark cm-tl-h"></div><div class="crop-mark cm-tl-v"></div>
+    <div class="crop-mark cm-tr-h"></div><div class="crop-mark cm-tr-v"></div>
+    <div class="crop-mark cm-bl-h"></div><div class="crop-mark cm-bl-v"></div>
+    <div class="crop-mark cm-br-h"></div><div class="crop-mark cm-br-v"></div>
+
+    <div class="margin-top-meta">
+      <span>DEEP-DIVE EXPLAINER BLUEPRINT • A4 (794×1123px) • SAFE AREA 645×890px CENTERED (X:74.5, Y:116.5)</span>
+      <span>BLUEPRINT 09/09</span>
+    </div>
+
+    <div class="safe-frame">
+      <header class="bp-header gold-accent">
+        <div class="bp-header-top">
+          <div>
+            <div class="bp-eyebrow">BLUEPRINT 09/09 • AGENT 6 DEEP-DIVE (PART C) • TIER 5 EXHIBIT + BOSS TAB 6 (TASK 4 ➔ 9)</div>
+            <div class="bp-title">📑 Agent 6C: Court Exhibit Gen & 6-Agent Locked Pipeline</div>
+            <div class="bp-sub">เจาะลึก Tier 5 (สารบบพยานศาล จ.๑–จ.๓๐) และ Boss Tab 6 (Task 4 Workflow Locked เชื่อมสู่ Task 5, 8, 9 Vault)</div>
+          </div>
+          <span class="bp-badge">BOSS TABS 5–6 / 6</span>
+        </div>
+        <div class="pipe-strip"><div class="pipe-node ">01 SSOT</div><div class="pipe-node ">02 A1</div><div class="pipe-node ">03 A2</div><div class="pipe-node ">04 A3</div><div class="pipe-node ">05 A4</div><div class="pipe-node ">06 A5</div><div class="pipe-node ">07 A6-A</div><div class="pipe-node ">08 A6-B</div><div class="pipe-node active">09 A6-C</div></div>
+      </header>
+
+      <main class="bp-body">
+        
+        <div class="tier-banner gold">
+          <span>📑 TIER 5 VIEWPORT — BOSS TAB 5 DECONSTRUCTION: 1-CLICK COURT EXHIBIT GENERATOR</span>
+          <span class="code">tier5ExhibitViewport • btab-exhibitgen • ป.วิ.อ. ๒๒๖</span>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-head">
+            <div class="exp-name">📑 ระบบรันหมายเลขพยานเอกสารศาลอัตโนมัติ (หมาย จ.๑ ถึง จ.๓๐ — Print/PDF Ready)</div>
+            <span class="exp-trigger">🖨️ window.print()</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:4px;">
+            <div class="exp-kv blue"><span class="k">หน้าที่หลัก</span><span class="v">สร้างตารางสารบบพยานเอกสาร 6 คอลัมน์ (หมายเอกสาร, รายละเอียดกรรม, ผู้ต้องหา, ยอดเงิน, เวลาตราประทับ, ลิงก์แผ่นศาล)</span></div>
+            <div class="exp-kv green"><span class="k">ผลทางกฎหมาย</span><span class="v">พร้อมยื่นบัญชีพยานเอกสารตาม <strong>ป.วิ.อ. มาตรา ๒๒๖</strong> และเปิดตรวจไฟล์ <code>COUNT_XX_RESPONSIVE.html</code> ทีละแผ่น</span></div>
+          </div>
+          <table class="bp-table">
+            <thead>
+              <tr>
+                <th style="width:46px;" class="text-center">หมาย</th>
+                <th>กรรมที่ &amp; รายละเอียดพยานหลักฐาน</th>
+                <th style="width:128px;">ไฟล์อ้างอิง &amp; แผ่นศาล</th>
+                <th style="width:68px;" class="text-center">ยอดเงิน (บ.)</th>
+                <th style="width:74px;" class="text-center">เวลาตราประทับ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-center bold"><span class="tag gold">จ.1</span></td>
+                <td>กรรมที่ ๑ — ขอยืมค่าครีมและอ้างแฟนอับสัญญาณ</td>
+                <td class="mono">COUNT_01 (แผ่น 1)</td>
+                <td class="text-center mono bold">2,000.00</td>
+                <td class="text-center mono">13:46 น.</td>
+              </tr>
+              <tr>
+                <td class="text-center bold"><span class="tag gold">จ.2</span></td>
+                <td>กรรมที่ ๒ — อ้างยอดต้น 50,000 คืนก่อน 1 ทุ่ม</td>
+                <td class="mono">COUNT_02 (แผ่น 2)</td>
+                <td class="text-center mono bold">3,000.00</td>
+                <td class="text-center mono">09:21–11:00</td>
+              </tr>
+              <tr>
+                <td class="text-center bold"><span class="tag gold">จ.4</span></td>
+                <td>กรรมที่ ๔ — อ้างเดินชนน้ำหอมแตกเรื่องถึงสำนักงาน</td>
+                <td class="mono">COUNT_04_P1 (แผ่น 4)</td>
+                <td class="text-center mono bold">2,000.00</td>
+                <td class="text-center mono">15:31–15:33</td>
+              </tr>
+              <tr>
+                <td class="text-center bold"><span class="tag gold">จ.5</span></td>
+                <td>กรรมที่ ๕ — อ้างไปถอดเหล็กดัดฟันมาเมื่อวาน</td>
+                <td class="mono">COUNT_05 (แผ่น 5)</td>
+                <td class="text-center mono bold">4,000.00</td>
+                <td class="text-center mono">17:06 น.</td>
+              </tr>
+              <tr>
+                <td class="text-center bold"><span class="tag gold">จ.6–จ.30</span></td>
+                <td>ต่อเนื่องจนครบ 30 กรรม (35 แผ่น) รวมคดีเครือข่ายและสลิปเท็จ</td>
+                <td class="mono">COUNT_06 – COUNT_30</td>
+                <td class="text-center mono bold">539,239.25</td>
+                <td class="text-center mono">ครบทุกกรรม</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tier-banner gold">
+          <span>🔒 TIER 4 VIEWPORT — BOSS TAB 6 DECONSTRUCTION: TASK 4 ➔ TASK 9 MASTER LOCKED PIPELINE</span>
+          <span class="code">btab-task4 • task4_six_agents_dashboard.html</span>
+        </div>
+
+        <div class="flow-ribbon gold">
+          <div class="flow-title">🔒 END-TO-END INVARIANT LOCKED PIPELINE (ควบคุมด้วยสกิล Lock 5 Invariant Gates 100%)</div>
+          <div class="flow-steps">
+            <div class="flow-box"><strong>TASK 1–3</strong><span>Normalize &amp; POI</span></div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-box"><strong>TASK 4 (Boss 6)</strong><span>6-Agent Deep Suite</span></div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-box"><strong>TASK 5 &amp; 7</strong><span>Pure Slip SOT &amp; Table</span></div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-box"><strong>TASK 8</strong><span>Court Dossier PDF</span></div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-box"><strong>TASK 9 (Vault)</strong><span>AES-256 SFX .exe</span></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="flex:1;">
+          <div class="exp-card green">
+            <div class="exp-head">
+              <div class="exp-name">🛡️ 5 Invariant Gates (สกิล Lock)</div>
+              <span class="exp-trigger">ZERO DRIFT</span>
+            </div>
+            <div class="exp-kv green"><span class="k">Gate 1–2</span><span class="v"><strong>Pre-Flight Assertion</strong> ตรวจความพร้อมข้อมูล + <strong>Stateless Isolation</strong> กำจัด Memory Leak</span></div>
+            <div class="exp-kv blue"><span class="k">Gate 3–4</span><span class="v"><strong>Immutable Config</strong> แช่แข็งพารามิเตอร์ + <strong>Sequential Enforcement</strong> ห้ามลัดขั้นตอนเด็ดขาด</span></div>
+            <div class="exp-kv gold"><span class="k">Gate 5</span><span class="v"><strong>Post-Flight Circuit Breaker</strong> ตรวจขนาดไบต์และแฮช SHA-256 (64 ตัวอักษร) ก่อนส่งมอบศาล</span></div>
+          </div>
+
+          <div class="exp-card purple">
+            <div class="exp-head">
+              <div class="exp-name">🔐 ปลายทาง Task 9: Encrypted Vault</div>
+              <span class="exp-trigger">task9_vault_exporter.py</span>
+            </div>
+            <div class="exp-kv blue"><span class="k">Derivative PDF</span><span class="v">สร้างแผ่นตรวจพยานอนุพันธ์โดยไม่แตะต้องพิกเซลต้นฉบับ</span></div>
+            <div class="exp-kv gold"><span class="k">Master PDF</span><span class="v">รวมเล่มสำนวนคดีจาก Task 8 พร้อมตัวเลือกล็อกรหัสผ่าน AES-256</span></div>
+            <div class="exp-kv green"><span class="k">SFX Vault (.exe)</span><span class="v">แพ็กเกจคลังนิรภัยบรรจุ Master PDF + <code>manifest.json</code> + <code>README.txt</code> + <code>raw_evidence/</code> ครบมาตรฐานศาล</span></div>
+          </div>
+        </div>
+        
+      </main>
+
+      <footer class="bp-footer gold-accent">
+        <span><strong>ชวกม.2 • ARCHITECTURE EXPLAINER</strong> | Deconstructed Tier 2 &amp; Tier 3 Specification</span>
+        <span class="mono">645×890px CENTERED | SHEET 09/09</span>
+      </footer>
+    </div>
+
+    <div class="margin-bottom-meta">
+      <span>SPEC: PROJECT_PIPELINE_AND_NAVIGATION_SPEC.md • ZERO LEADING-SLASH</span>
+      <span>CENTER ORIGIN: (397.0, 561.5) px • 2x RETINA PRINT PNG</span>
+    </div>
+  </div>
+</body>
+</html>

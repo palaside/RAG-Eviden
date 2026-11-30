@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>A4 Print-Ready — [1] SSOT Stream — Master Stitch Viewer</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 794px;
+  height: 1123px;
+  overflow: hidden;
+  background: #ffffff;
+  font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A4 Paper Surface */
+.a4-sheet {
+  position: relative;
+  width: 794px;
+  height: 1123px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* Subtle Print Registration & Crop Marks OUTSIDE 645x890 Safe Area */
+.crop-mark {
+  position: absolute;
+  pointer-events: none;
+}
+/* Top-Left corner of 645x890 at (74.5, 116.5) */
+.cm-tl-h { left: 48px; top: 116.5px; width: 20px; height: 1px; background: #cbd5e1; }
+.cm-tl-v { left: 74.5px; top: 90px; width: 1px; height: 20px; background: #cbd5e1; }
+/* Top-Right corner at (719.5, 116.5) */
+.cm-tr-h { left: 726px; top: 116.5px; width: 20px; height: 1px; background: #cbd5e1; }
+.cm-tr-v { left: 719.5px; top: 90px; width: 1px; height: 20px; background: #cbd5e1; }
+/* Bottom-Left corner at (74.5, 1006.5) */
+.cm-bl-h { left: 48px; top: 1006.5px; width: 20px; height: 1px; background: #cbd5e1; }
+.cm-bl-v { left: 74.5px; top: 1013px; width: 1px; height: 20px; background: #cbd5e1; }
+/* Bottom-Right corner at (719.5, 1006.5) */
+.cm-br-h { left: 726px; top: 1006.5px; width: 20px; height: 1px; background: #cbd5e1; }
+.cm-br-v { left: 719.5px; top: 1013px; width: 1px; height: 20px; background: #cbd5e1; }
+
+/* Subtle outer margin metadata (outside 645x890) */
+.margin-top-meta {
+  position: absolute;
+  top: 76px;
+  left: 74.5px;
+  width: 645px;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  color: #94a3b8;
+  letter-spacing: 0.4px;
+}
+.margin-bottom-meta {
+  position: absolute;
+  top: 1022px;
+  left: 74.5px;
+  width: 645px;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  color: #94a3b8;
+  letter-spacing: 0.4px;
+}
+
+/* EXACT CENTERED 645x890 PX DESIGN-TO-PRINT SAFE AREA */
+.safe-frame {
+  position: absolute;
+  left: 74.5px;   /* (794 - 645) / 2 */
+  top: 116.5px;   /* (1123 - 890) / 2 */
+  width: 645px;
+  height: 890px;
+  border: 1.5px solid #1e293b;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header Band */
+.doc-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  padding: 12px 14px 10px;
+  border-bottom: 3px solid #d97706;
+  flex-shrink: 0;
+}
+.doc-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.doc-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.doc-icon {
+  font-size: 20px;
+  line-height: 1;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+.doc-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+  line-height: 1.25;
+}
+.doc-sub {
+  font-size: 9.5px;
+  color: #cbd5e1;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+.doc-badge {
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 99px;
+  background: rgba(217, 119, 6, 0.22);
+  border: 1px solid #f59e0b;
+  color: #fde68a;
+  white-space: nowrap;
+}
+.doc-badge.blue {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #38bdf8;
+  color: #bae6fd;
+}
+
+/* 7-Agent Breadcrumb Bar */
+.agent-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin-top: 8px;
+}
+.agent-pill {
+  text-align: center;
+  font-size: 7.5px;
+  font-weight: 600;
+  padding: 3px 2px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+  color: #94a3b8;
+  border: 1px solid rgba(255,255,255,0.12);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.agent-pill.active {
+  background: #d97706;
+  color: #ffffff;
+  border-color: #fbbf24;
+  font-weight: 800;
+}
+
+/* Body Container inside 645x890 */
+.doc-body {
+  flex: 1;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  gap: 6px;
+}
+.kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.kpi-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+.kpi-grid.cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+.kpi-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 2.5px solid #1e293b;
+  border-radius: 5px;
+  padding: 5px 6px;
+  text-align: center;
+}
+.kpi-card.gold { border-top-color: #d97706; }
+.kpi-card.blue { border-top-color: #0284c7; }
+.kpi-card.green { border-top-color: #059669; }
+.kpi-card.red { border-top-color: #dc2626; }
+.kpi-card.purple { border-top-color: #7c3aed; }
+
+.kpi-num {
+  font-family: 'JetBrains Mono', 'Sarabun', monospace;
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+.kpi-card.gold .kpi-num { color: #b45309; }
+.kpi-card.blue .kpi-num { color: #0369a1; }
+.kpi-card.green .kpi-num { color: #047857; }
+.kpi-card.red .kpi-num { color: #b91c1c; }
+.kpi-card.purple .kpi-num { color: #6d28d9; }
+
+.kpi-lbl {
+  font-size: 7.8px;
+  color: #475569;
+  font-weight: 600;
+  margin-top: 1px;
+  line-height: 1.2;
+}
+
+/* Section Card */
+.sec-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+.sec-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.sec-tag {
+  font-size: 7.5px;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+.sec-tag.red { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.sec-tag.green { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.sec-tag.gold { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+.sec-tag.blue { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+
+/* Sub-tabs pills */
+.subtab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.subtab-pill {
+  font-size: 8px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+.subtab-pill.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+/* Tables */
+table.print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.3px;
+}
+table.print-table th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  text-align: left;
+  padding: 4px 5px;
+  border: 1px solid #cbd5e1;
+  line-height: 1.2;
+}
+table.print-table td {
+  padding: 3.5px 5px;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  vertical-align: middle;
+  line-height: 1.25;
+}
+table.print-table tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.bold { font-weight: 700; }
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+
+.mini-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 5px 7px;
+}
+.mini-box h4 {
+  font-size: 8.8px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+.mini-box p, .mini-box li {
+  font-size: 7.9px;
+  color: #334155;
+  line-height: 1.3;
+}
+.mini-box ul {
+  padding-left: 12px;
+}
+
+/* Callout / Quote */
+.quote-box {
+  background: #fffbeb;
+  border-left: 3px solid #d97706;
+  border-top: 1px solid #fde68a;
+  border-right: 1px solid #fde68a;
+  border-bottom: 1px solid #fde68a;
+  border-radius: 0 5px 5px 0;
+  padding: 5px 8px;
+  font-size: 8.2px;
+  color: #78350f;
+  line-height: 1.35;
+}
+.quote-box.red {
+  background: #fef2f2;
+  border-color: #fecaca;
+  border-left-color: #dc2626;
+  color: #7f1d1d;
+}
+.quote-box.green {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  border-left-color: #059669;
+  color: #064e3b;
+}
+
+/* Footer Band inside 645x890 */
+.doc-footer {
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7.8px;
+  flex-shrink: 0;
+  border-top: 2px solid #d97706;
+}
+.doc-footer strong { color: #fde68a; }
+</style>
+</head>
+<body>
+  <div class="a4-sheet">
+    <!-- Print Registration Marks around exact 645x890 centered frame -->
+    <div class="crop-mark cm-tl-h"></div><div class="crop-mark cm-tl-v"></div>
+    <div class="crop-mark cm-tr-h"></div><div class="crop-mark cm-tr-v"></div>
+    <div class="crop-mark cm-bl-h"></div><div class="crop-mark cm-bl-v"></div>
+    <div class="crop-mark cm-br-h"></div><div class="crop-mark cm-br-v"></div>
+
+    <div class="margin-top-meta">
+      <span>PRINT-READY A4 (794×1123 px) • SAFE AREA: 645×890 px CENTERED (X:74.5px, Y:116.5px)</span>
+      <span>SHEET 01/07</span>
+    </div>
+
+    <!-- EXACT 645x890 CONTENT FRAME -->
+    <div class="safe-frame">
+      <header class="doc-header">
+        <div class="doc-header-top">
+          <div class="doc-title-wrap">
+            <div class="doc-icon">🏛️</div>
+            <div>
+              <div class="doc-title">[1] SSOT Stream — Master Stitch Viewer</div>
+              <div class="doc-sub">ร้อยเรียงภาพแชท ๕๗๗ ภาพ สู่แกนเวลาเดียว • ไร้รอยต่อ • แดชบอร์ดตรวจสอบ Single Line Stream Audit</div>
+            </div>
+          </div>
+          <span class="doc-badge blue">ความสมบูรณ์ ๑๐๐% • ISO/IEC 27037</span>
+        </div>
+        <div class="agent-strip"><div class="agent-pill active">1. SSOT</div><div class="agent-pill ">2. Agent 1</div><div class="agent-pill ">3. Agent 2</div><div class="agent-pill ">4. Agent 3</div><div class="agent-pill ">5. Agent 4</div><div class="agent-pill ">6. Agent 5</div><div class="agent-pill ">7. Agent 6</div></div>
+      </header>
+
+      <main class="doc-body">
+        
+        <div class="kpi-grid cols-6">
+          <div class="kpi-card blue"><div class="kpi-num">771</div><div class="kpi-lbl">ไฟล์ภาพตั้งต้นทั้งหมด</div></div>
+          <div class="kpi-card green"><div class="kpi-num">577</div><div class="kpi-lbl">โหนดแชท SSOT สุทธิ</div></div>
+          <div class="kpi-card red"><div class="kpi-num">194</div><div class="kpi-lbl">คัดกรองซ้ำ/ซ้อนทับ</div></div>
+          <div class="kpi-card gold"><div class="kpi-num">290</div><div class="kpi-lbl">จุดตรวจพบสลิป/โอน</div></div>
+          <div class="kpi-card purple"><div class="kpi-num">124</div><div class="kpi-lbl">โหนดเชื่อมโยงคดี</div></div>
+          <div class="kpi-card"><div class="kpi-num">162</div><div class="kpi-lbl">พยานหลักฐานเด่น</div></div>
+        </div>
+
+        <div class="sec-card">
+          <div class="sec-head">
+            <div class="sec-title">🧭 โครงสร้างแถบมุมมองและการควบคุมแกนเวลา (Contextual Sub-Tabs &amp; Quick Jumps)</div>
+            <span class="sec-tag blue">2 SUB-TABS • 5 QUICK JUMPS</span>
+          </div>
+          <div class="subtab-bar" style="margin-bottom:6px;">
+            <span class="subtab-pill active">⚡ แถบลื่นไหลพิเศษ (Infinite Stream Mode)</span>
+            <span class="subtab-pill">📜 แถบแสดงทั้งหมด (All 577 Nodes View)</span>
+            <span class="subtab-pill">🔍 ค้นหาข้อความ OCR / SHA-256</span>
+          </div>
+          <div class="subtab-bar">
+            <span class="subtab-pill" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">กรรมที่ ๑ (ขอยืม 2,000)</span>
+            <span class="subtab-pill" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">กรรมที่ ๒ (ขยายยอด 3,000)</span>
+            <span class="subtab-pill" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">กรรมที่ ๓ (1,429 บาท)</span>
+            <span class="subtab-pill" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">กรรมที่ ๔ (1,030 บาท)</span>
+            <span class="subtab-pill" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">กรรมที่ ๕ (จุดเจรจา)</span>
+          </div>
+        </div>
+
+        <div class="sec-card" style="flex:1; display:flex; flex-direction:column;">
+          <div class="sec-head">
+            <div class="sec-title">📜 สารบบแกนเวลาเดียว (Single-Line Stream Audit — Y_cumulative &amp; Quiet Zone Slicing)</div>
+            <span class="sec-tag green">ZERO-GAP CONTINUITY</span>
+          </div>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th style="width:46px;" class="text-center">โหนด</th>
+                <th style="width:130px;">ไฟล์ต้นฉบับ (Raw Source)</th>
+                <th style="width:74px;" class="text-center">ประเภทภาพ</th>
+                <th>สาระสำคัญที่ถอดรหัสจากแกนเวลา (OCR &amp; Forensic Context)</th>
+                <th style="width:68px;" class="text-center">สถานะ SSOT</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-center mono bold">#001</td>
+                <td class="mono">LINE_800252756.jpg</td>
+                <td class="text-center"><span class="sec-tag blue">CHAT+SLIP</span></td>
+                <td>จุดเริ่มต้นกรรมที่ ๑ — ข้อความขอยืมเงิน 2,000 บาท อ้างค่าครีมและแฟนอยู่ในพื้นที่อับสัญญาณ</td>
+                <td class="text-center"><span class="sec-tag green">VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="text-center mono bold">#014</td>
+                <td class="mono">LINE_800252921.jpg</td>
+                <td class="text-center"><span class="sec-tag blue">CHAT+SLIP</span></td>
+                <td>กรรมที่ ๒ — ขยายยอดขอยืม 3,000 บาท อ้างยอดต้น 50,000 บาท สัญญาโอนคืนก่อน 1 ทุ่ม</td>
+                <td class="text-center"><span class="sec-tag green">VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="text-center mono bold">#032</td>
+                <td class="mono">LINE_800253185.jpg</td>
+                <td class="text-center"><span class="sec-tag red">SMOKING GUN</span></td>
+                <td>กรรมที่ ๔-๕ — อ้างเดินชนน้ำหอมแตกเรื่องถึงสำนักงาน (2,000 บ.) และถอดเหล็กดัดฟัน (4,000 บ.)</td>
+                <td class="text-center"><span class="sec-tag green">VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="text-center mono bold">#188</td>
+                <td class="mono">LINE_800254102.jpg</td>
+                <td class="text-center"><span class="sec-tag gold">SLIP SOLO</span></td>
+                <td>หลักฐานโอนเงินผ่านบัญชีบุคคลที่สาม (บัญชีม้า/ผู้ร่วมกระทำผิด) พร้อมบันทึกช่วยจำ</td>
+                <td class="text-center"><span class="sec-tag green">VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="text-center mono bold">#342</td>
+                <td class="mono">SCENE_079_FAKE.jpg</td>
+                <td class="text-center"><span class="sec-tag red">FAKE SLIP</span></td>
+                <td>กรรมที่ ๑๙ — ตรวจพบภาพสลิปเท็จยอด 35,000 บาท ไม่มีเงินเข้าบัญชีจริง (พ.ร.บ.คอมฯ ม.๑๔)</td>
+                <td class="text-center"><span class="sec-tag red">FLAGGED</span></td>
+              </tr>
+              <tr>
+                <td class="text-center mono bold">#577</td>
+                <td class="mono">LINE_800259991.jpg</td>
+                <td class="text-center"><span class="sec-tag blue">CHAT END</span></td>
+                <td>สิ้นสุดแกนเวลาแชท — สรุปยอดความเสียหายสุทธิ 539,239.25 บาท ส่งต่อ Agent 1–6</td>
+                <td class="text-center"><span class="sec-tag green">SEALED</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="grid-3" style="margin-top:8px;">
+            <div class="mini-box">
+              <h4>1. Dual-Layer WebP/SVG</h4>
+              <p>คงสภาพพิกเซลต้นฉบับ 100% ควบคู่เลเยอร์ข้อความ OCR ที่ค้นหาได้ทันทีภายใน 5ms</p>
+            </div>
+            <div class="mini-box">
+              <h4>2. Dedup 4 ชั้น &amp; SHA-256</h4>
+              <p>คัดกรองภาพซ้ำ 194 รายการ ป้องกันการนับยอดความเสียหายซ้ำซ้อน (Double-Counting)</p>
+            </div>
+            <div class="mini-box">
+              <h4>3. Quiet Zone A4 Slicing</h4>
+              <p>หั่นภาพตามช่องว่างพื้นหลัง ห้ามผ่ากลางบับเบิ้ลแชทหรือสลิปเด็ดขาด พร้อมส่งศาล</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-box green">
+          <strong>การรับรองความสมบูรณ์ (Chain of Custody):</strong> ทุกโหนดใน SSOT Stream ถูกคำนวณค่าแฮช SHA-256 และจัดเรียงลำดับเวลาแบบเส้นเดียว (Y_cumulative) เพื่อใช้เป็นฐานข้อมูลกลาง (Single Source of Truth) ให้กับ Agent 1 ถึง Agent 6 โดยไม่มีข้อมูลหลอกตา
+        </div>
+        
+      </main>
+
+      <footer class="doc-footer">
+        <span><strong>DIGITAL EVIDENCE REV.02</strong> • มาตรฐานศาล ISO/IEC 27037 &amp; พ.ร.บ.ธุรกรรมฯ พ.ศ. ๒๕๔๔</span>
+        <span class="mono">FRAME 645×890px | PAGE 01/07</span>
+      </footer>
+    </div>
+
+    <div class="margin-bottom-meta">
+      <span>SOURCE: AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html</span>
+      <span>CENTER ORIGIN: (397.0, 561.5) px • 100% PRINT LOCKED</span>
+    </div>
+  </div>
+</body>
+</html>
