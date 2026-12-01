@@ -57,9 +57,12 @@ def resolve_images(tc):
         return bool(fname) and os.path.exists(os.path.join("EDOK_NUI/A4_EVIDENCE_ASSETS", fname))
 
     imgs = []
+    slip_img = ref.get("slip_img", "")
     if exists_rel(p1):
         imgs.append(("หลักฐานแชท / คำพูดลวง (หน้า ๑)", f"../A4_EVIDENCE_ASSETS/{p1}"))
-    if exists_rel(p2) and p2 != p1:
+    if exists_rel(slip_img) and slip_img != p1:
+        imgs.append(("หลักฐานสลิปโอนเงินจริง (ตรงยอด)", f"../A4_EVIDENCE_ASSETS/{slip_img}"))
+    elif exists_rel(p2) and p2 != p1:
         imgs.append(("หลักฐานสลิปโอนเงิน / ต่อเนื่อง (หน้า ๒)", f"../A4_EVIDENCE_ASSETS/{p2}"))
     if not imgs and exists_rel(dossier):
         imgs.append(("แผ่นสำนวนภาพหลักฐานต้นฉบับ", f"../A4_EVIDENCE_ASSETS/{dossier}"))
@@ -293,13 +296,14 @@ def render_binder(def_cfg, all_counts, exhibit_by_idx, all_slips):
         ex = exhibit_by_idx.get(idx, {})
         ex_no = ex.get("exhibit_no", f"จ.{idx}")
         page_num = content_start_page + (i * 2)
+        st_icon = "✅" if tc.get("slip_proof_status") == "verified_in_chat" else ("🟢" if tc.get("slip_proof_status") == "verified_mode1_slip" else "⚠️")
         toc_rows.append(f"""
         <tr>
           <td class="check-box-cell">☐</td>
           <td class="num-col"><a class="toc-link" href="#count-{idx}">{esc(tc.get("count_no"))}</a></td>
           <td class="num-col"><span class="tag-pill">{esc(ex_no)}</span></td>
           <td><a class="toc-link" href="#count-{idx}">{esc(tc.get("category") or tc.get("count_title"))}</a></td>
-          <td class="amt-col">{esc(tc.get("dim_6_amount"))}</td>
+          <td class="amt-col">{st_icon} {esc(tc.get("dim_6_amount"))}</td>
           <td style="font-size:12pt;">{esc(tc.get("dim_9_smoking_gun"))}</td>
           <td class="num-col">หน้า {page_num}–{page_num+1}</td>
         </tr>
@@ -407,6 +411,15 @@ def render_binder(def_cfg, all_counts, exhibit_by_idx, all_slips):
             </div>
             """
 
+        slip_status = tc.get("slip_proof_status", "verified_in_chat")
+        slip_label = tc.get("slip_proof_label", "✅ มีสลิปในแชท/หลักฐานตรงยอด")
+        slip_note = tc.get("slip_proof_note", "")
+        slip_alert_html = ""
+        if slip_status == "pending_slip_statement":
+            slip_alert_html = f'<div class="smoking-box" style="font-size:12px; padding:5px 9px;"><span class="smoking-tag">⚠️ หมายเหตุหลักฐานสลิป:</span> {esc(slip_note)}</div>'
+        elif slip_status == "verified_mode1_slip":
+            slip_alert_html = f'<div class="meta-strip" style="background:#f0fdf4; border-color:#16a34a; color:#14532d; font-size:12px;"><span><strong>{esc(slip_label)}:</strong> {esc(slip_note)}</span></div>'
+
         pages_html.append(f"""
         <section class="a4-page" id="count-{idx}">
           <div class="page-header">
@@ -416,9 +429,10 @@ def render_binder(def_cfg, all_counts, exhibit_by_idx, all_slips):
           <div class="page-body">
             <div class="meta-strip">
               <span><strong>จำเลย:</strong> {esc(tc.get("person"))}</span>
-              <span><strong>สถานะสลิป:</strong> 🟢 โหมด ๒ (สลิปผูกแชทในสำนวน)</span>
+              <span><strong>สถานะสลิป:</strong> {esc(slip_label)}</span>
               <span><strong>อ้างอิง SSOT:</strong> {esc(ref.get("node_id", "-"))} | {esc(ref.get("transcript_lines", "-"))}</span>
             </div>
+            {slip_alert_html}
             {img_stage_html}
             <div class="meta-strip" style="font-size:11.5pt;">
               <span><strong>ไฟล์ต้นฉบับ:</strong> {esc(ref.get("evidence_ref", dossier_fallback))}</span>

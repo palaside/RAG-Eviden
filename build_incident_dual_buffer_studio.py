@@ -46,7 +46,15 @@ for tc in timeline_counts:
     elif idx == 30:
         dossier = 'tatsanee_01.JPG'
 
-    img_slip = f'A4_EVIDENCE_ASSETS/{p2}' if p2 and os.path.exists(f'EDOK_NUI/A4_EVIDENCE_ASSETS/{p2}') else (f'A4_EVIDENCE_ASSETS/{p1}' if p1 else f'A4_EVIDENCE_ASSETS/{dossier}')
+    slip_img_ref = ref.get('slip_img', '')
+    if slip_img_ref and os.path.exists(f'EDOK_NUI/A4_EVIDENCE_ASSETS/{slip_img_ref}'):
+        img_slip = f'A4_EVIDENCE_ASSETS/{slip_img_ref}'
+    elif p2 and os.path.exists(f'EDOK_NUI/A4_EVIDENCE_ASSETS/{p2}'):
+        img_slip = f'A4_EVIDENCE_ASSETS/{p2}'
+    elif p1:
+        img_slip = f'A4_EVIDENCE_ASSETS/{p1}'
+    else:
+        img_slip = f'A4_EVIDENCE_ASSETS/{dossier}'
     img_chat = f'A4_EVIDENCE_ASSETS/{p1}' if p1 else f'A4_EVIDENCE_ASSETS/{dossier}'
     img_dossier = f'A4_EVIDENCE_ASSETS/{dossier}'
     
@@ -81,7 +89,18 @@ for tc in timeline_counts:
             f"เงินที่ได้รับโอนตามสลิปหลักฐานนี้ พยานไม่ได้นำไปใช้ตามวัตถุประสงค์ที่อ้าง แต่ใช้สอยส่วนตัวทันที ใช่หรือไม่?"
         ]
 
-    tx_desc = f"ยอดเงิน: <strong style='color:#34d399; font-size:16px;'>{amt}</strong> | วันเวลา: <strong>{dt}</strong><br>ผู้รับโอน/เป้าหมาย: <strong>{person}</strong> | ข้อมูลสลิป: {slip_acc}"
+    slip_status = tc.get('slip_proof_status', 'verified_in_chat')
+    slip_label = tc.get('slip_proof_label', '✅ มีสลิปในแชท/หลักฐานตรงยอด')
+    slip_note = tc.get('slip_proof_note', '')
+    status_color = '#34d399' if slip_status == 'verified_in_chat' else ('#38bdf8' if slip_status == 'verified_mode1_slip' else '#fbbf24')
+    tx_desc = (
+        f"ยอดเงิน: <strong style='color:#34d399; font-size:16px;'>{amt}</strong> | วันเวลา: <strong>{dt}</strong><br>"
+        f"ผู้รับโอน/เป้าหมาย: <strong>{person}</strong> | ข้อมูลสลิป: {slip_acc}<br>"
+        f"<div style='margin-top:6px; padding:6px 10px; border-radius:6px; background:rgba(15,23,42,0.85); border:1px solid {status_color};'>"
+        f"<strong style='color:{status_color};'>{slip_label}</strong>"
+        + (f"<br><span style='font-size:12px; color:#cbd5e1;'>{slip_note}</span>" if slip_note else "")
+        + "</div>"
+    )
     smoking_desc = f"⚠️ <strong>พฤติการณ์นิติวิทยาศาสตร์ ({tc.get('typology', 'ฉ้อโกง')}):</strong><br>{psy}<br><strong style='color:#f87171;'>จุดตาย Smoking Gun:</strong> {smoking_gun}"
 
     incident_details[idx] = {
@@ -576,7 +595,7 @@ template = """<!DOCTYPE html>
             <button class="v-tab" id="tabImgDossier" onclick="switchSpotImg('dossier')">📑 แผ่นสำนวนศาลเต็ม</button>
           </div>
           <div class="slip-img-stage" onclick="openLightbox()">
-            <img id="spotImgEl" src="A4_EVIDENCE_ASSETS/ctx_count_04_p2.png" alt="Evidence Visual" onerror="this.src='A4_EVIDENCE_ASSETS/count_04.jpg'" />
+            <img id="spotImgEl" src="A4_EVIDENCE_ASSETS/ctx_count_04_p2.png" alt="Evidence Visual" onerror="this.onerror=null; this.src='A4_EVIDENCE_ASSETS/count_04.jpg'" />
             <div class="zoom-hint">🔍 คลิกเพื่อดูภาพขนาดเต็ม</div>
           </div>
           <div style="font-size:11.5px; color:#94a3b8; text-align:center;">
@@ -761,7 +780,7 @@ template = """<!DOCTYPE html>
 
         let cardHtml = '<div class="slip-card ' + (isFeat ? 'featured' : '') + '" onclick="onCardClick(' + JSON.stringify(s.id) + ')">';
         cardHtml += '<div class="card-thumb-wrap">';
-        cardHtml += '<img src="' + s.thumb + '" alt="Slip Thumb" onerror="this.src=&quot;SLIP_THUMBS/IMG_0457.webp&quot;" />';
+        cardHtml += '<img src="' + s.thumb + '" alt="Slip Thumb" onerror="this.onerror=null; this.src=&quot;SLIP_THUMBS/IMG_0457.webp&quot;" />';
         cardHtml += '<span class="card-badge ' + badgeClass + '">' + badgeText + '</span>';
         cardHtml += '</div>';
         cardHtml += '<div class="card-info">';
@@ -800,7 +819,7 @@ template = """<!DOCTYPE html>
       content.innerHTML = 
         '<div style="display:grid; grid-template-columns: 240px 1fr; gap:18px;">' +
           '<div style="background:#050811; padding:12px; border-radius:8px; text-align:center;">' +
-            '<img src="' + slip.thumb + '" style="max-width:100%; border-radius:6px;" onerror="this.src=&quot;SLIP_THUMBS/IMG_0457.webp&quot;" />' +
+            '<img src="' + slip.thumb + '" style="max-width:100%; border-radius:6px;" onerror="this.onerror=null; this.src=&quot;SLIP_THUMBS/IMG_0457.webp&quot;" />' +
             '<div style="font-size:16px; font-weight:800; color:#34d399; margin-top:8px;">฿' + slip.amount + '</div>' +
             '<div style="font-size:11px; color:#94a3b8;">' + slip.date_time + '</div>' +
           '</div>' +
