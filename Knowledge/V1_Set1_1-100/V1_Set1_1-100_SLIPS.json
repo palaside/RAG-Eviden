@@ -1,0 +1,1261 @@
+{
+  "date_window": "2568-01-19 .. 2568-02-20 (ตามเนื้อหาจริงของ Conversation_evidence1-100.pdf)",
+  "inchat_slips_count": 24,
+  "inchat_slips": [
+    {
+      "pages": [
+        53
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0053.png",
+      "refs": [
+        "A8bf6eddda8fb4300"
+      ],
+      "accounts": [
+        "XXX-X-XX452-9",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 2000.0,
+      "norm_date": "2568-01-23",
+      "in_set1_window": true,
+      "time": "14:42",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "ซ์ | -   & Krungthai | ต         1 X23) กรุงไทย | WA โอนเงินสําเร็จ                  Rca | รหัสอ้างอิง A8bf6eddda8fb4300        สร | [al pees | ๑: | nigsa s*** | กรุงไทย | XXX-X-XX452-9 | ๑  ไปฮัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                           2,000.00 บาท | ค่าธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                   23 ม.ค. 2568 - 14:42 | บันทึกช่วยจํา                "
+    },
+    {
+      "pages": [
+        88
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0088.png",
+      "refs": [
+        "A7a4105b22b2340df"
+      ],
+      "accounts": [
+        "XXX-X-XX452-9",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 4000.0,
+      "norm_date": "2568-01-24",
+      "in_set1_window": true,
+      "time": null,
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "1:58 ้-- | ซ์ | i                      แน? | 2          Krungthai | แว             ‘:     กรุงไทย | WA โอนเงินสําเรือ                  [สรไข | รหัสอ้างอิง A7a4105b22b2340df         ต6 | ๑: | nigsa s*** | กรุงไทย | XXX-X-XX452-9 | @  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                               4,000.00 บาท | ค่าธรรมเนียม                                      0.00 บาท | วันที่ทํารายการ                    "
+    },
+    {
+      "pages": [
+        161
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0161.png",
+      "refs": [
+        "AaOch2ff3d3584863"
+      ],
+      "accounts": [
+        "XXX-X-XX526-6"
+      ],
+      "amount": 2000.0,
+      "norm_date": "2568-01-29",
+      "in_set1_window": true,
+      "time": "12:51",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "12:39 ชล»ภพ | # | |               ‘Ng | ie  ด Krungthai      a | zs      1 \\A7 กรุงไทย | Wa โอนเงินสําเร็จ             เร | รหัสอ้างอิง AaOch2ff3d3584863         ear | อ: | สิบตรีณัฐชัยร1 * | กรุงไทย | XXX-X-XX526-6 | ๑@  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | 200(-%-%0(385-0 | จํานวนเงิน                           2,000.00 บาท | คําธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                     29 ม.ค. 2568 - 12"
+    },
+    {
+      "pages": [
+        180
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0180.png",
+      "refs": [
+        "Adb2cfb6c492943cb"
+      ],
+      "accounts": [
+        "XXX-X-XX526-6",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 100.0,
+      "norm_date": "2568-01-30",
+      "in_set1_window": true,
+      "time": "10:21",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "10:20 ดาคาภาการรรรรรรรรรรรรรรรรรรรณีม่ | ซ์ | i                        ๑ | อนเงินสําเร็จ                  Ora | รหัสอ้างอิง Adb2cfb6c492943cb          ว82 | (al shake | สิบตรีณัฐชัยร'”* | กรุงไทย | XXX-X-XX526-6 | ๑@  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                               100.00 บาท | ค่าธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                     30 ม.ค. 2568 - 10:21"
+    },
+    {
+      "pages": [
+        215
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0215.png",
+      "refs": [
+        "A46ede5a746a0426a"
+      ],
+      "accounts": [
+        "XXX-X-XX452-9",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 100.0,
+      "norm_date": "2568-02-02",
+      "in_set1_window": true,
+      "time": "15:25",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "อบอรมมมเเมมนม แน 0    15:24 | ซ์ | i        นแน? | - 0    oe Krungthai | น 7 กรุงไทย | WA โอนเงินสําเรือ                    เครต | รหัสอ้างอิง A46ede5a746a0426a        ขนซา | ๑: | nigda s*** | กรุงไทย | XXX-X-XX452-9 | ๑@   ไปฮัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                                   100.00 บาท | ค่าธรรมเนียม                                      0.00 บาท | วันที่ทํารายการ                       02 ก"
+    },
+    {
+      "pages": [
+        216
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0216.png",
+      "refs": [],
+      "accounts": [
+        "0๕๓1613385",
+        "30๐๐068526",
+        "3920295158"
+      ],
+      "amount": 50.0,
+      "norm_date": null,
+      "in_set1_window": null,
+      "time": "15:27",
+      "direction": "DEFENDANT_TO_VICTIM",
+      "ocr_text": "a    โอนเงินสําเร็จ | on nm. 2568 15:27:13 | @                           JINNIPA PASAT | 0๕๓1613385% | ๑                        สิบตรีณัฐชัย รักษาวงษ์ | 30๐๐0685262% | 50.00 THB | 0.00 THe | BAYM3920295158                       <3 Ee"
+    },
+    {
+      "pages": [
+        217
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0217.png",
+      "refs": [
+        "A62839515ccd04e3a"
+      ],
+      "accounts": [
+        "XXX-X-XX526-6",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 50.0,
+      "norm_date": "2568-02-02",
+      "in_set1_window": true,
+      "time": "15:33",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "1532 โฆฒ--ลร | ซ์ | |                ‘Ng | 4 .   ๑ Krungthai           ม | oe         F) กรุงไทย | WA โอนเงินสําเร็จ           Bist | รหัสอ้างอิง A62839515ccd04e3a    tte  ซ่ | ๑อ: | สิบตรีณัฐชัยร\"\"* | กรุงไทย | XXX-X-XX526-6 | @  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                                     50.00 บาท | ค่าธรรมเนียม                                      0.00 บาท | วันที่ทํารายการ                   "
+    },
+    {
+      "pages": [
+        303
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0303.png",
+      "refs": [
+        "A102da7b59498476b"
+      ],
+      "accounts": [
+        "XXX-X-XX452-9",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 3200.0,
+      "norm_date": "2568-02-03",
+      "in_set1_window": true,
+      "time": "12:40",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "ซ์ | i                      จมส | a   oe Krungthai | = %                 กรุงไทย | WA โอนเงินสําเร็จ                  Beal | รหัสอ้างอิง A102da7b59498476b      pee | fre 2! | nigda s*** | กรุงไทย | XXX-X-XX452-9 | @  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                                3,200.00 บาท | ค่าธรรมเนียม                                      0.00 บาท | วันที่ทํารายการ                     03 n.w. 2568 -"
+    },
+    {
+      "pages": [
+        304
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0304.png",
+      "refs": [
+        "A82cb6118F8674ab0"
+      ],
+      "accounts": [
+        "XXX-X-XX526-6",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 6800.0,
+      "norm_date": "2568-02-03",
+      "in_set1_window": true,
+      "time": "13:45",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "ซ์ | i                      แน? | >        Krungthai | m             fe     กรุงไทย | WA โอนเงินสําเร็จ                  Cy Rao) | รหัสอ้างอิง A82cb6118F8674ab0           eee! | สิบตรีณัฐชัย s*** | กรุงไทย | XXX-X-XX526-6 | @  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                           6,800.00 บาท | ค่าธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                       03 ก.พ. 2568"
+    },
+    {
+      "pages": [
+        319,
+        320
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0319.png",
+      "refs": [
+        "A9d28a58eb7814957"
+      ],
+      "accounts": [
+        "XXX-X-XX452-9",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 4100.0,
+      "norm_date": "2568-02-04",
+      "in_set1_window": true,
+      "time": "16:29",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "1   บณอย IN เงมทร      16:28 | # | i                      น | -   oe Krungthai | \" 7 กรุงไทย | WA โอนเงินสําเร็จ                   [รมทรโต | รหัสอ้างอิง A9d28a58eb7814957         Bea | Cpe aaa: | ๑: | ญณัฐชัย s*** | กรุงไทย | XXX-X-XX452-9 | @  ไปฮัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                                4,100.00 บาท | คําธรรมเนียม                                      0.00 บาท | วันที่ทํารายการ       "
+    },
+    {
+      "pages": [
+        322
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0322.png",
+      "refs": [],
+      "accounts": [
+        "2568200033",
+        "3927446612"
+      ],
+      "amount": 700.0,
+      "norm_date": null,
+      "in_set1_window": null,
+      "time": null,
+      "direction": "DEFENDANT_TO_VICTIM",
+      "ocr_text": "ฐ   โอนเงินสําเร็จ | - คมเกพ.2568200033 | ๑@                           JINNIPA PASAT | 2๐1613385% | ๑                   สิบตรีณัฐชัย รักษาวงษ์ | 20๕๐68526% | 700.00 THB | 0.00 THe | อดเทพ3927446612                   eel | [614"
+    },
+    {
+      "pages": [
+        343
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0343.png",
+      "refs": [
+        "1809606521"
+      ],
+      "accounts": [
+        "1809606521",
+        "XXX-X-XX452-9",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 2500.0,
+      "norm_date": "2568-02-05",
+      "in_set1_window": true,
+      "time": "16:39",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "# | i                      ‘Nd | =   oe Krungthai | ss              “| กรุงไทย | WA โอนเงินสําเร็จ                    ไข้ | รหัสอ้างอิง 1809606521๐6342ส6         ERs | น“ | nigdas*** | กรุงไทย | XXX-X-XX452-9 | ®  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                            2,500.00 บาท | ค่าธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                     05 ก.พ. 2568 - 16:39"
+    },
+    {
+      "pages": [
+        365
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0365.png",
+      "refs": [
+        "A83bf8cccc352481d"
+      ],
+      "accounts": [
+        "XXX-X-XX452-9",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 500.0,
+      "norm_date": "2568-02-07",
+      "in_set1_window": true,
+      "time": "13:08",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "ie .     = | 7 a    96@ Krungthai     5 | a    ' กรุงไทย      LA | @๑ โอนเงินสําเร็จ        Ee | รหัสอ้างอิง A83bf8cccc352481d            Setar | nigsa s*** | กรุงไทย | XXX-X-XX452-9 | @ ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                                   500.00 บาท | คําธรรมเนียม                                      0.00 บาท | วันที่ทํารายการ                           07 n.w. 2568 - 13:08"
+    },
+    {
+      "pages": [
+        375
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0375.png",
+      "refs": [
+        "A92c28d1e208a4c6c"
+      ],
+      "accounts": [
+        "XXX-X-XX452-9",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 4000.0,
+      "norm_date": "2568-02-07",
+      "in_set1_window": true,
+      "time": "21:14",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "จ@ | =- «=    oe Krungthai    wre | xy    Sf? reat?     ma. © | @๑ โอนเงินสําเร็จ         [1พโซ | รหัสอ้างอิง 192628ส18208อ4666           ซุ ieee ว | ful 2; ake | nigda s*** | กรุงไทย | “ XXX-X-XX452-9 | @ ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                               4,000.00 บาท | คําธรรมเนียม                                      0.00 บาท | วันที่ทํารายการ                     07 n.w. 2568 - 21:14"
+    },
+    {
+      "pages": [
+        380,
+        381
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0380.png",
+      "refs": [],
+      "accounts": [],
+      "amount": null,
+      "norm_date": null,
+      "in_set1_window": null,
+      "time": null,
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "แท | wi AS 40               we               eon | SéasyCash by SeaMoney         ๑๐๑ | © ประวัติการขอสินเชื่อ                          > | B การช่าระที่กําลังจะมาถึง | (ธนีด.2026                             ออ9ล.18.> | 05 เย.2025                             อ698.18> | ส5พท.2025                                         8698.18 > | 05 kn. 2005                                    8698.18> | 85 nn. 2025                                   8698.16 > | OB "
+    },
+    {
+      "pages": [
+        407
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0407.png",
+      "refs": [
+        "A3d48de580Fac450c"
+      ],
+      "accounts": [
+        "XXX-X-XX452-9",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 300.0,
+      "norm_date": "2568-02-10",
+      "in_set1_window": true,
+      "time": "15:05",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "1504 ไวไรพ กาย | °                              . | ว      2                 ธัว พท | a | @  โอนเงินสําเร็จ                 นะต | รหัสอ้างอิง A3d48de580Fac450c        eens | เซร์พรร | ๑: | nigsa s*** | กรุงไทย | XXX-X-XX452-9 | ®  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                              300.00 บาท | ค่าธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                    10 ก.พ. 25"
+    },
+    {
+      "pages": [
+        408
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0408.png",
+      "refs": [
+        "A3d48de580fac450c"
+      ],
+      "accounts": [
+        "XXX-X-XX452-9",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 300.0,
+      "norm_date": null,
+      "in_set1_window": null,
+      "time": null,
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "@๑  โอนเงินสําเร็จ                  เศพรนะโต | รหัสอ้างอิง /เวิส่48ส65801ล๓«450๐ «RN | BE rool | OR se | ๑:, | nigda s*** | กรุงไทย | XXX-X-XX452-9 | ๑@  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                                 300.00 บาท | ค่าธรรมเนียม                                    0.00 บาท | ลล ฟ่า๒ ณี ๓ รระ"
+    },
+    {
+      "pages": [
+        468
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0468.png",
+      "refs": [
+        "Afcd7Ifla3accd2a3"
+      ],
+      "accounts": [
+        "XXX-X-XX452-9",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 3300.0,
+      "norm_date": "2568-02-12",
+      "in_set1_window": true,
+      "time": "15:30",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "งงาตองอดทน 15306 | :30 | @     oe Krungthai       4 | “    ว ee       of | @  โอนเงินสําเร็จ              เตระโต | รหัสอ้างอิง Afcd7Ifla3accd2a3           sed | cies | ๑: | nigsa s*** | กรุงไทย | XXX-X-XX452-9 | @  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                                3,300.00 บาท | ค่าธรรมเนียม                                      0.00 บาท | วันที่ทํารายการ                      12 ก.พ. 2568 - "
+    },
+    {
+      "pages": [
+        469,
+        470
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0469.png",
+      "refs": [
+        "Afed71fla3accd2a3"
+      ],
+      "accounts": [
+        "XXX-X-XX452-9",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 3300.0,
+      "norm_date": null,
+      "in_set1_window": null,
+      "time": null,
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "@   โอนเจงินสําเร็อ                       Brae | รหัสอ้างอิง Afed71fla3accd2a3        ah pitas | 4ร | เวเพไต | ๑: | nigéa s*** | กรุงไทย | XXX-X-XX452-9 | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                              3,300.00 win | ค่าธรรมเนียม                                    0.00 บาท | เออนน อ ห อ์อออออ อ 5 สอออ"
+    },
+    {
+      "pages": [
+        497
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0497.png",
+      "refs": [
+        "Ad4954600cc5d4e7a"
+      ],
+      "accounts": [
+        "XXX-X-XX526-6",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 100.0,
+      "norm_date": "2568-02-15",
+      "in_set1_window": true,
+      "time": "12:55",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "น7ะ 7+ | อ่านแล้ว | 12:54 | ee      <P | 2>      use Krungthai      wet | ae   น ngutng       ep | จ        =    ๕ | > โอนเงินสําเรือ              เข | รหัสอ้างอิง Ad4954600cc5d4e7a         ร ภักลนร | rors | สิบตรีณัฐชัย s*** | a    กรุงไทย | ล ว XXX-X-XX526-6 | | | ๑@  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                               100.00 บาท | ค่าธรรมเนียม                                 0.00 บาท | วันท"
+    },
+    {
+      "pages": [
+        517
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0517.png",
+      "refs": [
+        "405564896"
+      ],
+      "accounts": [
+        "XXX-X-XX452-9",
+        "XXX XXX 2327"
+      ],
+      "amount": 3000.0,
+      "norm_date": "2568-02-16",
+      "in_set1_window": true,
+      "time": "18:48",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "ne     16-40 | oe Krungthai        ¥ | 3) กรุงไทย | โอนเงินสําเร็จ                     เดนล | รหัสอ้างอิง 405564896ล58ส4605        apes | เละ จต | Ce = a | ๑: | nigda s*** | กรุงไทย | XXX-X-XX452-9 | a    ไปยัง | นางสาว ณัชชา ขันกสิกรรม | พร้อมเพย์ | XXX XXX 2327 | จํานวนเงิน                               3,000.00 บาท | ค่าธรรมเนียม                                      0.00 บาท | วันที่ทํารายการ                     16 n.w. 2568 - 18:48 | บันทึกช่"
+    },
+    {
+      "pages": [
+        558
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0558.png",
+      "refs": [],
+      "accounts": [
+        "XXX-X-XX385-0"
+      ],
+      "amount": 2980.0,
+      "norm_date": "2568-02-17",
+      "in_set1_window": true,
+      "time": "22:16",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "7       oe Krungthai      7 | ;               กรุงไทย               1 | โอนเงินสําเร็จ                  Rene | รหัสอ้างอิง เล๒4กล102682ล4215       เรญาป | zy A 5 | สิบตรีณัฐชัยร11” — | กรุงไทย             ๕ธ์ | XXX-X-Xx526-6 “ว | @. | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                            2,980.00 บาท | คําธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                    17 ก.พ. 2568 -"
+    },
+    {
+      "pages": [
+        593
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0593.png",
+      "refs": [
+        "Aacea211b347245a9"
+      ],
+      "accounts": [
+        "211๒347245",
+        "XXX-X-XX452-9",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 1000.0,
+      "norm_date": "2568-02-20",
+      "in_set1_window": true,
+      "time": "11:57",
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "11:57 ในย | 4 é                          _ | ด       oe Krungthai       : | |              กรุงไทย             i | โอนเงินสําเร็จ                 OR | “6                           igs | รหัสอ้างอิง เล๕๑ล211๒347245ล9          aged | a heat | ๑อ: | nigsas*** | กรุงไทย | XXX-X-XX452-9 | @  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                                1,000.00 บาท | ค่าธรรมเนียม                            "
+    },
+    {
+      "pages": [
+        594
+      ],
+      "crop_rel": "inchat_slips/inchat_slip_p0594.png",
+      "refs": [],
+      "accounts": [
+        "๕๐8211๒347",
+        "XXX-X-XX452-9",
+        "XXX-X-XX385-0"
+      ],
+      "amount": 1000.0,
+      "norm_date": null,
+      "in_set1_window": null,
+      "time": null,
+      "direction": "VICTIM_TO_DEFENDANT",
+      "ocr_text": "©  โอนเงินสําเรืจ                กด) | รหัสอ้างอิง เล๕๐8211๒347245อ9         เอา | เลโระ | ๑อ๑: | nigde s*** | กรุงไทย | XXX-X-XX452-9 | (8)  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                              1,000.00 win | ค่าธรรมเนียม                                    0.00 บาท | ลส รตราลซากกภาส"
+    }
+  ],
+  "pool_set1_count": 71,
+  "pool_set1_records": [
+    {
+      "file_name": "A4_IMG_ (63).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A8bf6eddda8fb4300",
+      "norm_date": "2568-01-23",
+      "time": "14:42",
+      "amount": 2000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "a   oe Krungthai | 7 ( กรุงไทย | Le                        - | งินสําเรี               [ตงา Tm] | *@ โอนเงินสําเรจ               ช้ทขา | รหัสอฮ้างอิง A8bf6eddda8fb4300        Rie | จาก | — wvysas*** | กรุงไทย | XXX-X-XX452-9 | ๑@  ไปยัง | น.ส. จิัณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                         2,000.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     23 ม.ค. 2568 - 14:42 | บันทึกชวยจํา                            "
+    },
+    {
+      "file_name": "A4_IMG_ (64).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A7a4105b22b2340df",
+      "norm_date": "2568-01-24",
+      "time": "12:00",
+      "amount": 4000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "i   oe Krungthai | 7 ( กรุงไทย | Le                            ๕ | Wa เอนเงินสําเรจ                 โตสน | รหัสอฮ้างอิง A7a4105b22b2340df         Saari | จาก | กรุงไทย | XXX-X-XX452-9 | ๑@  ไปยัง | น.ส. วจิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                         4,000.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                    24 ม.ค. 2568 - 12:00"
+    },
+    {
+      "file_name": "A4_IMG_ (65).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-01-28",
+      "time": "06:36",
+      "amount": 426.93,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "i    oe Krungthai | 7 ( กรุงไทย | Le                =                ๕ | A    ขายบลสําเรจ | รหัสอฮ้างอิง MKTB636372446 | สิบตรีณัฐชัย s* ** | © กรุงไทย | XXX-X-XX526-6 | Vv | -    เอไอเอส รายเดือน / เอไอเอส ไฟเบอร์ | Als | (1143) | หมายเลขโทรศัพทท์ /                       0932622324 | หมายเลขอินเตอร์เน็ต | จํานวนเงิน                               426.93 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                  28 ม.ค. 2568 - 06:36"
+    },
+    {
+      "file_name": "A4_IMG_ (66).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-01-28",
+      "time": "06:36",
+      "amount": 308.16,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "i    oe Krungthai | 7 ( กรุงไทย | Le                =                ๕ | A    ขายบลสําเรจ | รหัสอฮ้างอิง MKTB636487638 | สิบตรีณัฐชัย s* ** | © กรุงไทย | XXX-X-XX526-6 | Vv | -    เอไอเอส รายเดือน / เอไอเอส ไฟเบอร์ | Als | (1143) | หมายเลขโทรศัพทท์ /                     8804209844 | หมายเลขอินเตอร์เน็ต | จํานวนเงิน                                308.16 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                  28 ม.ค. 2568 - 06:36"
+    },
+    {
+      "file_name": "A4_IMG_ (67).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A81434432d62e4a07",
+      "norm_date": "2568-01-28",
+      "time": "06:38",
+      "amount": 1100.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "a   oe Krungthai | 7 ( กรุงไทย | /4   ๐  a             ๕ม)      4 | Wa เอนเงินสําเรจ                 เซร ai | รหัสฮ้างอิง A81434432d62e4a07        ช้เกรรง | อาก | </ สิบตรีณัฐชัยร*”* | กรุงไทย | XXX-X-XX526-6 | ไปยัง | ขะอ           S     ซ้ | นาย ศุภชัย มุดเปย | ทีเอ็มบีธนชาต | XXX-X-XX228-7 | ขํานวนเงิน                          1,100.00 uin | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                  28 ม.ค. 2568 - 06:38"
+    },
+    {
+      "file_name": "A4_IMG_ (68).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "Aa2ba7f47218d48b4",
+      "norm_date": "2568-01-28",
+      "time": "06:40",
+      "amount": 1200.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "WZ   oe Krungthai | 7 ( กรุงไทย | il                              ๕6 ๒ | งินส์                      [เตฑู[ต | %@ โอนเงินสําเรจ                  ญา | รหัสข้างอิง Aa2ba7f47218d48b4        hele ae | cit apa | อาก | - ” สิบตรีณัฐชัย ร*** | กรุงไทย | XXX-X-XX526-6 | ไปยัง | นาย สุธีรัตน์ โตสกุณี | กสิกรไทย | XXX-X-XX754-3 | จํานวนเงิน                          1,200.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                  28 ม.ค. 2568 - 06:40"
+    },
+    {
+      "file_name": "A4_IMG_ (69).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-01-28",
+      "time": "06:42",
+      "amount": 9.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "ae   oe Krungthai | 7 7 ( กรุงไทย | / 4                              ๕ | Wa เอนเงินสําเรจ                 เตนข | เล ie | เพ006723324143035963652224              [อไม ee | ๐  อาก | Tugs s*** | กรุงไทย | XXX-X-XX452-9 | ไปยัง | SY สิบตรีณัฐชัย รักษาวงษ์ | กรุงไทย | XXX-X-XX526-6 | DIUIULDU                                9.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                   28 ม.ค. 2568 - 06:42"
+    },
+    {
+      "file_name": "A4_IMG_ (70).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A4a67775bd1534768",
+      "norm_date": "2568-01-28",
+      "time": "06:42",
+      "amount": 500.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "i   oe Krungthai | 7 ( กรุงไทย | Le                              ๕ | We เอนเงินสําเรง                 ไท | รหัสอ้างอฮิง A4a67775bd1534768         ot fet | [๒]: 4  tees | จาก | - สิบตรีณัฐชัยร\"*\"** | กรุงไทย | XXX-X-XX526-6 | ไปยัง | นาย สุธีรัตน์ โตสกุณี | กสิกรไทย | XXX-X-XX754-3 | จํานวนเงิน                            500.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                   28 ม.ค. 2568 - 06:42"
+    },
+    {
+      "file_name": "A4_IMG_ (71).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-01-28",
+      "time": "06:44",
+      "amount": 10000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "a   oe Krungthai | J        Si กทรุงไทย | Le                              - | อนเงินสําเร็ง                Oper aC) | รหัสอ้างอิง                        นซะ | พ006723324273025211481350        inl ea | จาก | “/ auasnigsea s*** | กรุงไทย | XXX-X-XX526-6 | ไปยัง | -” ณัธฐชัย รักษาวงษ์ | กรุงไทย | XXX-X-XX452-9 | ขํานวนเงิน                        10,000.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                   28 ม.ค. 2568 - 06:44"
+    },
+    {
+      "file_name": "A4_IMG_ (72).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A80f31b9ec67F4acO",
+      "norm_date": "2568-01-28",
+      "time": "17:31",
+      "amount": 20.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "WZ   oe Krungthai | J 7 ( กรุงไทย | / 4              = | Wa เอนเงินสําเรจ                  Ora) | รหัสอฮ้างอิง A80f31b9ec67F4acO         MeL ay | ote ee | อาก | — สสิบตรีญณัฐชัย ร1\"”* | กรุงไทย | XXX-X-XX526-6 | |   ไปยัง | นางสาว ชนัญชิดามนต์ วงค์เขียว | พร้อมเพย์ | XXX XXX 9582 | จํานวนเงิน                              20.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     28 ม.ค. 2568 - 17:31"
+    },
+    {
+      "file_name": "A4_IMG_ (73).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "AaOcb2ff3d3584863",
+      "norm_date": "2568-01-29",
+      "time": "12:51",
+      "amount": 2000.0,
+      "sender": "สิบตรีณัฐชัย S",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "2   ค Krungthai | 7 ( กรุงไทย | Le            =           ๕ | We เอนเงินสําเรง              Een | รหัสอ้างอิง AaOcb2ff3d3584863     ' ณ์ | จาก | </ สิบตรีณัฐชัยร*”* | กรุงไทย | XXX-X-XX526-6 | aN)  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                         2,000.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                    29 ม.ค. 2568 - 12:51 | บันทึกช่วยจํา           9500 วันที่ 1 1800 กลางเดือน"
+    },
+    {
+      "file_name": "A4_IMG_ (74).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-01-31",
+      "time": "12:47",
+      "amount": 140.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "a   oe Krungthai | J 7 ( กรุงไทย | /จ4  ๐  CG           ๕ม)   ee | We เอนเงนสาเรง                 เขเรัตไข | รหัสฮ้างอิง /เ63๒๐1747162๒466๒          Eas | fa) ue | อาก | - wysas*** | กรุงไทย | XXX-X-XX452-9 | |   ไปยัง | นางสาว ชนัญชิดามนต์ วงค์เขียว | พร้อมเพย์ | XXX XXX 9582 | ขํานวนเงิน                             140.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     31 ม.ค. 2568 - 12:47"
+    },
+    {
+      "file_name": "A4_IMG_ (75).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-01-31",
+      "time": "13:28",
+      "amount": 67.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "i   oe Krungthai | J 7 ( กรุงไทย | Le                               ๕ | A     อนเงินสาเรจ                  โดไร | รหัสอ้างอิง /เก็9ธ์สฝ่5ิส3ส91104ล๑๑        rae | or Pe | จาก | - ” สิบตรีณัฐชัย ร*** | กรุงไทย | XXX-X-XX526-6 | |   ไปยัง | นางสุภาณี วิมลศิริสุวรรณ | พร้อมเพย์ | XXX XXX 6332 | จํานวนเงิน                              67.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                      31 ม.ค. 2568 - 13:28"
+    },
+    {
+      "file_name": "A4_IMG_ (76).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "2025013121164169",
+      "norm_date": "2568-01-31",
+      "time": "13:51",
+      "amount": 256.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "a   oe Krungthai | 7 ( กรุงไทย | /จ4            -             ๕6 ๒ | We บ่ายปัลสําเรง                Oho | รหัสอ้างอิง 2025013121164169             Rene | or: nos | ณัฐชัย s*** | — กรุงไทย | :  XXX-X-XX452-9 | Vv | ... K+ shop (S.L WHOLESALE) | รหัสร้านค้า                    KB000001581673 | รหัสธุรกรรม            EMPKB000001581673005 | จํานวนเงิน                             256.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                      31 ม.ค. 2568 - 13:"
+    },
+    {
+      "file_name": "A4_IMG_ (77).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A102da7b59498476b",
+      "norm_date": "2568-02-03",
+      "time": "12:40",
+      "amount": 3200.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "a  oe Krungthai | 7 ( กรุงไทย | hg      _—          ๑ - | Wa เอนเงินสําเรจ             [ชง[ๆ | รหัสอ้างอิง A102da7b59498476b        ee | [ต] อนันจี | จาก | — wvysas*** | กรุงไทย | XXX-X-XX452-9 | ๑@  ไปยัง | น.ส. วจิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                          3,200.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     03 n.w. 2568 - 12:40"
+    },
+    {
+      "file_name": "A4_IMG_ (78).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A82cb6118f8674ab0",
+      "norm_date": "2568-02-03",
+      "time": "13:45",
+      "amount": 6800.0,
+      "sender": "สิบตรีณัฐชัย ร",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "a   oe Krungthai | 7 ( กรุงไทย | Le                =              ๕ | We เอนเงินสําเรง                  นะไข | รหัสอ้างอิง A82cb6118f8674ab0           Stee | el: apo | จาก | </ สิบตรีณัฐชัยร*”* | กรุงไทย | XXX-X-XX526-6 | ๑@  ไปยัง | น.ส. วจิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                         6,800.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     03 n.w. 2568 - 13:45"
+    },
+    {
+      "file_name": "A4_IMG_ (79).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-02-03",
+      "time": "13:49",
+      "amount": 13400.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "a   oe Krungthai | 7 ( กรุงไทย | /จ4             =            ๕6 ๒ | We เอนเงินสําเรง               แมไฟ | สาโป | พ006723949766072210698517      oes 2g | อาก | — สสิบตรีญพัฐชัย ร1\"** | กรุงไทย | XXX-X-XX526-6 | ไปยัง | -” ณัธฐชัย รักษาวงษ์ | กรุงไทย | XXX-X-XX452-9 | ขํานวนเงิน                        13,400.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     03 n.w. 2568 - 13:49"
+    },
+    {
+      "file_name": "A4_IMG_ (80).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "Aaelca27f76d14205",
+      "norm_date": "2568-02-04",
+      "time": "09:08",
+      "amount": 40.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "i   oe Krungthai | J 7 ( กรุงไทย | eo                               - | we เอนเงินสาเรง                  [โต1ชะห้:โข | a   es | รหัสฮ้างอิง Aaelca27f76d14205          งไช | จาก | กรุงไทย | XXX-X-XX452-9 | |   ไปยัง | นาย วรนันท์ ศรีวารี | พร้อมเพย์ | XXX XXX 5900 | จํานวนเงิน                              40.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                  04 n.w. 2568 - 09:08"
+    },
+    {
+      "file_name": "A4_IMG_ (81).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "N006724033545019177975693",
+      "norm_date": "2568-02-04",
+      "time": "09:19",
+      "amount": 1300.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "WZ   oe Krungthai | J 7 ( กรุงไทย | /จ4                              a | Wa โอนเงินสําเร็ง                 เตเรร | N006724033545019177975693            ep 5ม | ๐  อาก | Tugs s*** | กรุงไทย | XXX-X-XX452-9 | ไปยัง | = นายอนุรักษ์ ศรีพูล | กรุงไทย | XXX-X-XX689-6 | ขํานวนเงิน                          1,300.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                   04 ก.พ. 2568 - 09:19"
+    },
+    {
+      "file_name": "A4_IMG_ (82).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A6820b0acdF47464c",
+      "norm_date": "2568-02-04",
+      "time": "12:22",
+      "amount": 30.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "2  ค Krungthai | J 7 ( กรุงไทย | >     —        —_ | Wa เอนเงินสําเรจ          เขซู | รหัสฮ้างอิง A6820b0acdF47464c         สรบนซีมวร | รสซัตข้ | อาก | — tugsas*** | กรุงไทย | XXX-X-XX452-9 | ไปยัง | © uv avi จันทร์พายับ | ออมสิน | XXX-X-XXXX9-253 | จํานวนเงิน                              30.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     04 n.w. 2568 - 12:22"
+    },
+    {
+      "file_name": "A4_IMG_ (83).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A9d28a58eb7814957",
+      "norm_date": "2568-02-04",
+      "time": "16:29",
+      "amount": 4100.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "i   oe Krungthai | 7 ( กรุงไทย | Le                            ๕ | Wa เอนเงินสําเรจ                 Oe aC | รหัสอ้างอิง A9d28a58eb7814957        ete | โฆ เรไข่ | จาก | กรุงไทย | XXX-X-XX452-9 | ๑@  ไปยัง | น.ส. วจิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                          4,100.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     04 n.w. 2568 - 16:29"
+    },
+    {
+      "file_name": "A4_IMG_ (84).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "N006724072067024017276873",
+      "norm_date": "2568-02-04",
+      "time": "20:01",
+      "amount": 700.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "i   oe Krungthai | 7 ( กรุงไทย | /4                         ๕6 ๒ | อนเงินสําเร็ง                         [ตไน๓16.ด] | รหัสฮ้างอิง                                            5 ae ed | N006724072067024017276873      eta | จาก | - ” สิบตรีณัฐชัย ร*** | กรุงไทย | XXX-X-XX526-6 | ไปยัง | -” ณัธฐชัย รักษาวงษ์ | กรุงไทย | XXX-X-XX452-9 | จํานวนเงิน                            700.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                    04 nw. 2568 - 20:01"
+    },
+    {
+      "file_name": "A4_IMG_ (85).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "20250204384839417",
+      "norm_date": "2568-02-04",
+      "time": "23:40",
+      "amount": 200.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "i  oe Krungthai | 7 ( กรุงไทย | Le          =           ๕ | A   ขายบลสําเรจ | รหัสอ้างอิง 20250204384839417 | ญณัฐชัย s*** | - กรงไทย | ร    XXX-X-XX452-9 | Vv | wy กกรมันนี่ วอลเล็ท | ฑ์ (24358) | เบอร์โทรศัพท์ลูกค้า              XXXXXX2324 | หมายเลขการทํารายการ    25020423400269253353 | จํานวนเงิน                            200.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                    04 n.w. 2568 - 23:40"
+    },
+    {
+      "file_name": "A4_IMG_ (86).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-02-05",
+      "time": "16:39",
+      "amount": 2500.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "i   oe Krungthai | 7 ( กรุงไทย | Le                            ๕ | Wa เอนเงินสําเรจ                 [สทยโด | รหัสอ้างอิง 1809๑0652ก๐ส342ฝ1        Hae i | จาก | กรุงไทย | XXX-X-XX452-9 | ๑@  ไปยัง | น.ส. วจิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                          2,500.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     05 n.w. 2568 - 16:39"
+    },
+    {
+      "file_name": "A4_IMG_ (87).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A83bf8cccc352481d",
+      "norm_date": "2568-02-07",
+      "time": "13:08",
+      "amount": 500.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "“% Krungthai จตน ง | -   us กรุงไทย        จ J we | Wa โอนเงินสําเร็จ            Cone | รหัสอ้างอิง A83bf8cccc352481d           รญากร | จาก | SY พทญัฐชัย ร\"”* | กรุงไทย | XXX-X-XX452-9 | ๑@ ไปยัง | น.ส. วิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                              500.00 บาท | ค่าธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                     07 n.w. 2568 - 13:08"
+    },
+    {
+      "file_name": "A4_IMG_ (88).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-02-07",
+      "time": "21:14",
+      "amount": 4000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "a a        “@ Krungthai     a | as   us กรุงไทย        ง ส 0 | Wa โอนเงินสําเร็จ              [ไร[ขี | รหัสอฮ้างอิง 92628ส16208ล4666          seat oe | อาก | =“ vwysas*** | กรุงไทย | XXX-X-XX452-9 | ๑@  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                          4,000.00 un | คําธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                      07 n.w. 2568 - 21:14"
+    },
+    {
+      "file_name": "A4_IMG_ (89).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "Af5e8756020784225",
+      "norm_date": "2568-02-07",
+      "time": "23:18",
+      "amount": 339.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "we            ré. Krungthai       a | Wa โอนเงินสําเร็จ           เฮา | GY                                              td bated | รหัสอฮ้างอิง Af5e8756020784225         a2 aoe | จาก | =“ vwysas*** | กรุงไทย | XXX-X-XX452-9 | |    ไปยัง | นาย วีรชาติ สุวรรณกนิษชฐ์ | พร้อมเพย์ | XXX XXX 0959 | จํานวนเงิน                              339.00 บาท | ค่าธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                    07 n.w. 2568 - 23:18"
+    },
+    {
+      "file_name": "A4_IMG_ (90).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-02-08",
+      "time": "13:09",
+      "amount": 5500.0,
+      "sender": "สิบตรีณัฐชัย ร",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "ee Krungthai =\" ง | = 2 > 7 nsvolna        ง ล | Wa โอนเงินสําเร็จ           [ตะแจ(โต | รหัสอ้างอิง /เต่๕128เอ๒3ล๐7477ส่          ata ee | ‘ten kre | mene | จาก | -” สิบตรีณัฐชัย s*** | กรุงไทย | XXX-X-XX526-6 | ๑@ ไปยัง | น.ส. วิัณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                           5,500.00 บาท | ค่าธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                     08 n.w. 2568 - 13:09"
+    },
+    {
+      "file_name": "A4_IMG_ (91).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "Afcd71fla3acc42a3",
+      "norm_date": "2568-02-12",
+      "time": "15:30",
+      "amount": 3300.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "..      @ |(หนทยไทล| จ ง | ae   us กรุงไทย        @ J ee | Wa โอนเงินสําเร็จ AC) | shad wav Afcd71fla3acc42a3          oe a; ผู | จาก | SY พทญัฐชัย ร\"”* | กรุงไทย | XXX-X-XX452-9 | ๑@  ไปยัง | น.ส. วิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                           3,300.00 บาท | ค่าธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                      12 n.w. 2568 - 15:30"
+    },
+    {
+      "file_name": "A4_IMG_ (92).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A055c4896a58d4e05",
+      "norm_date": "2568-02-16",
+      "time": "18:48",
+      "amount": 3000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "นางสาว ณัชชา ขันกสิกรรม (Proxy)",
+      "ocr_text": "๕@, Krungthai | 1ว / กรุงไทย | โอนเจงินสําเร็จ                  letra cy | รหัสข้างอิง A055c4896a58d4e05       pee a | ky | กพณะระะร | จาก | กรุงไทย | XXX-X-XX452-9 | |   ไปยัง | นางสาว ณัชชา ขันกสีกรรม | พร้อมเพย์ | XXX XXX 2327 | ขํานวนเงิน                         3,000.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     16 n.w. 2568 - 18:48 | บันทึกช่วยจํา                 แม็กยืม ไม่เกินสิ้นเดือน 3900"
+    },
+    {
+      "file_name": "A4_IMG_ (93).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "AbO7056cc25d84856",
+      "norm_date": "2568-02-18",
+      "time": "17:08",
+      "amount": 2600.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "(Ge. Krungthai | 7 / กรุงไทย | โอนเงินสําเร็จ ial | รหัสอ้างอิง AbO7056cc25d84856        ay | จาก | กรุงไทย | XXX-X-XX452-9 | ๑@  ไปยัง | น.ส. วจิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                           2,600.00 บาท | ค่าธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                    18 n.w. 2568 - 17:08"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (393).JPG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A8bf6eddda8tb4300",
+      "norm_date": "2568-01-23",
+      "time": "14:42",
+      "amount": 2000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "# | v7,     “ม | -   oe Krungthai | \\ HA ( กรุงไทย | ร                         ณ์ ๒ | wa เอนเงินสําเรง                Fier | รหัสอ้างอิง A8bf6eddda8tb4300        เบลว | S พณัฐชัย ร\"\"** | กรุงไทย | XXX-X-XX452-9 | @&  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                          2,000.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                    23 ม.ค. 2568 - 14:42 | ปันทึกชวยจํา                                    คืน 250"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (394).JPG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A7a4105b22b2340df",
+      "norm_date": "2568-01-24",
+      "time": "12:00",
+      "amount": 4000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "#                      จ | ‘ | -   oe    Krungthai | tee [ กรุงไทย | / 4              จ | อนเงินสําเร็จ                  OF PAR ac | รหัสข้างอิง A7a4105b22b2340df          Bon ge | จาก | :      ญณัฐชัย s** * | กรุงไทย | XXX-X-XX452-9 | ๑@  ไปยัง | น.ส. วัณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                         4,000.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     24 ม.ค. 2568 - 12:00"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (395).JPG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "AaOcb2ff3d3584863",
+      "norm_date": "2568-01-29",
+      "time": "12:51",
+      "amount": 2000.0,
+      "sender": "สิบตรีณัฐชัย S",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "# | | 4     ข | 7   oe Krungthai | ๐7 /( กรุงไทย | \"ร                      ณ์ ๒ | wa เอนเงินสําเรง              Oral | รหัสฮ้างอิง AaOcb2ff3d3584863     , ara | “ สิบตรีณัฐชัย s*** | กรุงไทย | XXX-X-XX526-6 | @&  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                          2,000.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                    29 ม.ค. 2568 - 12:51 | บันทึกช่วยจํา            9500 วันที่ 1 1800 กลางเดือน"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (396).JPG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A102da7b59498476b",
+      "norm_date": "2568-02-03",
+      "time": "12:40",
+      "amount": 3200.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "ซี                       ฆ | -   oe Krungthai | า7 / กรุงไทย | / 4               ๕ ม | wae เอนเงินสําเรจ                  เข | รหัสอ้างอิง A102da7b59498476b        ฒา | [ต] โรโระข่าว | อาก | ง      ญณัฐชัย s** * | กรุงไทย | XXX-X-XX452-9 | ๑@  ไปยัง | น.ส. จิณห์พิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                          3,200.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                    03 n.w. 2568 - 12:40"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (397).JPG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A82cb6118f8674ab0",
+      "norm_date": "2568-02-03",
+      "time": "13:45",
+      "amount": 6800.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "#                         จ | ‘ | -'    oe    Krungthai | ก ว [ กรุงไทย | Le                จ | We เอนเงินสําเรจ                   ธนไข | รหัสอฮ้างอิง A82cb6118f8674ab0           ee | [๒]: ahs, H re | จาก | อ      สืบตรีณัฐชัยร“*”* | กรุงไทย | XXX-X-XX526-6 | ๑@  ไปยัง | น.ส. วัณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                         6,800.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                    03 n.w. 2568 - 13:45"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (398).JPG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A9d28a58eb7814957",
+      "norm_date": "2568-02-04",
+      "time": "16:29",
+      "amount": 4100.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "#                      จ | -   oe Krungthai | tee [ กรุงไทย | eo               ล              จ | wae เอนเงินสําเรจ                 [สกรโล] | รหัสอ้างอิง A9d28a58eb7814957         eat: | โฆ Rete | จาก | :      ญณัฐชัย s** * | กรุงไทย | XXX-X-XX452-9 | ๑@  ไปยัง | น.ส. วัณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                          4,100.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     04 nw. 2568 - 16:29"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (399).JPG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A809e0652Fcd342dF",
+      "norm_date": "2568-02-05",
+      "time": "16:39",
+      "amount": 2500.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "ซี | ‘ | -   oe Krungthai | า7 / กรุงไทย | / 4               ล              ณ์ | wae เอนเงินสําเรจ                 [ตแสห[ต | รหัสอ้างอิง A809e0652Fcd342dF         นนง ; | จาก | ‘:      ญณัฐชัย s** * | กรุงไทย | XXX-X-XX452-9 | ๑@  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                         2,500.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                    05 n.w. 2568 - 16:39"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (400).JPG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A83bf8cccc352481d",
+      "norm_date": "2568-02-07",
+      "time": "13:08",
+      "amount": 500.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "oe  = | oe      ee. Krungthai    ๑จ | =e   \\ 7 ' กรุงไทย       (| ขา ญ่ | ๕ โอนเงินสําเร็จ          เซโช๊ะสไฟ | รหัสอฮ้างอิง A83bf8cccc352481d          Set tee | อาก | ” wasas*** | กรุงไทย | XXX-X-XX452-9 | ๑@ ไปยัง | น.ส. วิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | จํานวนเงิน                             500.00 บาท | ค่าธรรมเนียม                                  0.00 บาท | วันที่ทํารายการ                    07 n.w. 2568 - 13:08"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (401).JPG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A92c28d1e208a4cbc",
+      "norm_date": "2568-02-07",
+      "time": "21:14",
+      "amount": 4000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "oe  = | oe      ee. Krungthai    ๑จ | ฉ #   ' 7 ' กรุงไทย       she | ๕ โอนเงินสําเร็จ        เศระห[ขิ | รหัสอฮ้างอิง A92c28d1e208a4cbc         ne gee | OES bas | อาก | - wysas*** | กรุงไทย | XXX-X-XX452-9 | ๑@ ไปยัง | น.ส. วิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                          4,000.00 บาท | ค่าธรรมเนียม                                  0.00 บาท | วันที่ทํารายการ                    07 n.w. 2568 - 21:14"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (62).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A8bf6eddda8fb4300",
+      "norm_date": "2568-01-23",
+      "time": "14:42",
+      "amount": 2000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "-   oe Krungthai | 7 ( กรุงไทย | Le                           ๕ | งินสําเรี                 [ตงา Tm] | *@ โอนเงินสําเรจ                 ช้ทขา | รหัสอฮ้างอิง A8bf6eddda8fb4300        Rie | [ety mh | จาก | — wvysas*** | กรุงไทย | XXX-X-XX452-9 | aN)  ไปยัง | น.ส. วิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                         2,000.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     23 ม.ค. 2568 - 14:42 | บันทึกชวยจํา           "
+    },
+    {
+      "file_name": "dup_EDOKFINAL (63).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A7a4105b22b2340df",
+      "norm_date": "2568-01-24",
+      "time": "12:00",
+      "amount": 4000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "WZ   oe Krungthai | 7 ( กรุงไทย | Le              =             “a | We เอนเงินสําเรง                pee | รหัสอฮ้างอิง A7a4105b22b2340df         Saari | จาก | — wvysas*** | กรุงไทย | XXX-X-XX452-9 | aN)  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                         4,000.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                    24 ม.ค. 2568 - 12:00"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (64).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-01-28",
+      "time": "06:36",
+      "amount": 426.93,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "-    oe Krungthai | 7 ( กรุงไทย | Le                =                “a | A    ขายบลสําเรจ | รหัสข้างอิง MKTB636372446 | สิบตรีณัฐชัย s* ** | = nsvina | XXX-X-XX526-6 | Vv | -    เอไอเอส รายเดือน / เอไอเอส ไฟเบอร์ | Als | (1143) | หมายเลขโทรศัพทท์ /                       0932622324 | หมายเลขอินเตอร์เน็ต | จํานวนเงิน                               426.93 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                  28 ม.ค. 2568 - 06:36"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (65).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-01-28",
+      "time": "06:36",
+      "amount": 308.16,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "-    oe Krungthai | 7 ( กรุงไทย | Le                =                “a | A    ขายบลสําเรจ | รหัสข้างอิง MKTB636487638 | สิบตรีณัฐชัย s* ** | = nsvina | XXX-X-XX526-6 | Vv | -    เอไอเอส รายเดือน / เอไอเอส ไฟเบอร์ | Als | (1143) | หมายเลขโทรศัพทท์ /                     8804209844 | หมายเลขอินเตอร์เน็ต | จํานวนเงิน                                308.16 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                  28 ม.ค. 2568 - 06:36"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (66).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A81434432d62e4a07",
+      "norm_date": "2568-01-28",
+      "time": "06:38",
+      "amount": 1.1,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "-   oe Krungthai | 7 ( กรุงไทย | Le               =              ๕ ม | Wa เอนเงินสําเรจ                 เซร ai | รหัสฮ้างอิง A81434432d62e4a07        ช้เกรรง | อาก | — สสิบตรีญณัฐชัย ร1\"”* | กรุงไทย | XXX-X-XX526-6 | ไปยัง | ขะอ           S      ซู | นาย ศุภชัย มุดเปีย | ทีเอ็มบีธนชาต | XXX-X-XX228-7 | ขํานวนเงิน                          1.100.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                  28 ม.ค. 2568 - 06:38"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (67).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "Aa2ba7f47218d48b4",
+      "norm_date": "2568-01-28",
+      "time": "06:40",
+      "amount": 1.2,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "”   ค Krungthai | 7 ( กรุงไทย | ia                              (๕ ) | งินสําเร็                   [เตฑู[ต | %@ โอนเงินสําเรจ                  ญา | รหัสอฮ้างอิง Aa2ba7f47218d48b4        hele ae | cit apa | อาก | 7 สิบตรีณัฐชัยร””” | กรุงไทย | XXX-X-XX526-6 | ไปยัง | นาย สุรีรัตน์ โตสกุญี | กสิกรไทย | XXX-X-XX754-3 | จํานวนเงิน                          1.200.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                  28 ม.ค. 2568 - 06:40"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (68).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-01-28",
+      "time": "06:42",
+      "amount": 0.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "WZ   oe Krungthai | | 7 ( กรุงไทย | / 4        -   ๐  a    ว  น | Wa เอนเงินสําเรจ                 เสตต | เพ006723324143035963652224              [อไม ee | อาก | - ณัฐชัยร\"\"”” | กรุงไทย | XXX-X-XX452-9 | ไปยัง | <7 สิบตรีณัฐชัย รักษาวงษ์ | กรุงไทย | XXX-X-XX526-6 | จํานวนเงิน                                9 00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                   28 ม.ค. 2568 - 06:42"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (69).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A4a67775bd1534768",
+      "norm_date": "2568-01-28",
+      "time": "06:42",
+      "amount": 500.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "i   oe Krungthai | ; 7 ( กรุงไทย | / 4               =              ๕6 ๒ | We เอนเงินสําเรง                 ไท | รหัสฮ้างอิง A4a67775bd1534768        ต้ว fet | fm):  ae | อาก | - สิบตรีณัฐชัยร\"”” | กรุงไทย | XXX-X-XX526-6 | ไปยัง | นาย สุรีรัตน์ โตสกุญี | กสิกรไทย | XXX-X-XX754-3 | WOK                            500.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                   28 ม.ค. 2568 - 06:42"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (70).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-01-28",
+      "time": "06:44",
+      "amount": 10000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "WZ   oe Krungthai | 7 ( กรุงไทย | /4               =              a | We เอนเงินสําเรง                 เซ ญา | รหัสอ้างอิง                        นซะ | พ006723324273025211481350        al eae | อาก | — สสิบตรีญพัฐชัย ร1\"** | กรุงไทย | XXX-X-XX526-6 | ไปยัง | -” ณัธฐชัย รักษาวงษ์ | กรุงไทย | XXX-X-XX452-9 | ขํานวนเงิน                        10,000.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                   28 ม.ค. 2568 - 06:44"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (71).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A80f31b9ec67F4acO",
+      "norm_date": "2568-01-28",
+      "time": "17:31",
+      "amount": 20.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "WZ   oe Krungthai | 7 ( กรุงไทย | eo         _—              = | Wa เอนเงินสําเรจ                  Ora) | รหัสอฮ้างอิง A80f31b9ec67F4acO         MeL ay | ote ee | อาก | — สสิบตรีญณัฐชัย ร1\"”* | กรุงไทย | XXX-X-XX526-6 | |   ไปยัง | นางสาว ชนัญชิดามนต์ วงค์เขียว | พร้อมเพย์ | XXX XXX 9582 | จํานวนเงิน                              20.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     28 ม.ค. 2568 - 17:31"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (72).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "AaOcb2ff3d3584863",
+      "norm_date": "2568-01-29",
+      "time": "12:51",
+      "amount": 2000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "๑2   ค Krungthai | 7 ( กรุงไทย | Le              =             “a | We เอนเงินสําเรง                 Een | รหัสฮ้างอิง AaOcb2ff3d3584863     ' ณ์ | จาก | </ สิบตรีณัฐชัยร*”* | กรุงไทย | XXX-X-XX526-6 | aN)  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                         2,000.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                    29 ม.ค. 2568 - 12:51 | บันทึกช่วยจํา           9500 วันที่ 1 1800 กลางเดือน"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (73).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-01-31",
+      "time": "12:47",
+      "amount": 140.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "WZ   oe Krungthai | 7 ( กรุงไทย | /จ4  ๐  CG           ๕ม)   ee | We เอนเงนสาเรง                 เขเรัตไข | รหัสฮ้างอิง /เ63๒๐1747162๒466๒          Eas | อาก | - wysas*** | กรุงไทย | XXX-X-XX452-9 | |   ไปยัง | นางสาว ชนัญชิดามนต์ วงค์เขียว | พร้อมเพย์ | XXX XXX 9582 | จํานวนเงิน                             140.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     31 ม.ค. 2568 - 12:47"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (74).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "Af9fd5d3d91104aee",
+      "norm_date": "2568-01-31",
+      "time": "13:28",
+      "amount": 67.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "a   oe Krungthai | 7 ( กรุงไทย | Le                =              “a | We เอนเงินสําเรง                  Clb | รหัสอ้างอิง Af9fd5d3d91104aee        rae | จาก | — สสิบตรีญณัฐชัย ร1\"”* | กรุงไทย | XXX-X-XX526-6 | |   ไปยัง | นางสุภาพณี วิมลศิริสุวรรณ | พร้อมเพย์ | XXX XXX 6332 | จํานวนเงิน                              67.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                      31 ม.ค. 2568 - 13:28"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (75).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "2025013121164169",
+      "norm_date": "2568-01-31",
+      "time": "13:51",
+      "amount": 256.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "๑2    ค Krungthai | 7 ( กรุงไทย | /4                =                ๕6 ๒ | We บ่ายปัลสําเรง                    Oho | รหัสฮ้างอิง 2025013121164169             คะภาร โช | ok: nos | ณัฐชัย s*** | -- กรงไทย | :  XXX-X-XX452-9 | Vv | ... K+ shop (S.L WHOLESALE) | รหัสร้านค้า                         KB000001581673 | รหัสธุรกรรม               EMPKB000001581673005 | จํานวนเงิน                             256.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                 "
+    },
+    {
+      "file_name": "dup_EDOKFINAL (76).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A102da7b59498476b",
+      "norm_date": "2568-02-03",
+      "time": "12:40",
+      "amount": 3200.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "WZ   oe Krungthai | 7 ( กรุงไทย | aa        _—             “a    ol | Wa เอนเงินสําเรจ                [ชง[ๆ | รหัสอ้างอิง A102da7b59498476b        ee | [ต] อนันจี | จาก | — wvysas*** | กรุงไทย | XXX-X-XX452-9 | aN)  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                          3,200.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                    03 n.w. 2568 - 12:40"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (77).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A82cb6118f8674ab0",
+      "norm_date": "2568-02-03",
+      "time": "13:45",
+      "amount": 6800.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "-    oe Krungthai | 7 ( กรุงไทย | Le                =               “a | We เอนเงินสําเรง                   นะไข | รหัสอ้างอิง A82cb6118f8674ab0           Stee | el: its, : red | จาก | </ สิบตรีณัฐชัยร*”* | กรุงไทย | XXX-X-XX526-6 | aN)  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                         6,800.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     03 n.w. 2568 - 13:45"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (78).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-02-03",
+      "time": "13:49",
+      "amount": 13400.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "WZ   oe Krungthai | 7 ( กรุงไทย | /4              =             a | We เอนเงินสําเรง                 แมไฟ | สาโป | พ006723949766072210698517       oes 2g | อาก | — สสิบตรีญพัฐชัย ร1\"** | กรุงไทย | XXX-X-XX526-6 | ไปยัง | -” ณัธฐชัย รักษาวงษ์ | กรุงไทย | XXX-X-XX452-9 | ขํานวนเงิน                        13,400.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     03 n.w. 2568 - 13:49"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (79).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "Aaelca27f76d14205",
+      "norm_date": "2568-02-04",
+      "time": "09:08",
+      "amount": 40.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "WZ   oe Krungthai | 7 ( กรุงไทย | / 4        -   ๐  a              ๕   ทา  ๆ | SF     อนเงนสาเรง                 [โต1ชะห้:โข | ELH   es | รหัสฮ้างอิง Aaelca27f76d14205          งไช | จาก | — wvysas*** | กรุงไทย | XXX-X-XX452-9 | |   ไปยัง | นาย วรนันท์ ศรีวารี | พร้อมเพย์ | XXX XXX 5900 | จํานวนเงิน                              40.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                  04 n.w. 2568 - 09:08"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (80).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "N006724033545019177975693",
+      "norm_date": "2568-02-04",
+      "time": "09:19",
+      "amount": 1300.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "a   oe Krungthai | 7 ( กรุงไทย | / 4      _—           ๕6 ๒      | | Wa โอนเงินสําเร็ง              เตเรร | N006724033545019177975693            ep 5ม | อาก | — wysas*** | กรุงไทย | XXX-X-XX452-9 | ไปยัง | <7 นายอนุรักษ์ ศรีพูล | กรุงไทย | XXX-X-XX689-6 | ขํานวนเงิน                          1,300.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                   04 n.w. 2568 - 09:19"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (81).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A6820b0acdf47464c",
+      "norm_date": "2568-02-04",
+      "time": "12:22",
+      "amount": 30.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "2  ค Krungthai | 7 ( กรุงไทย | >     —        —_ | Wa เอนเงินสําเรจ          เขซู | รหัสอฮ้างอิง A6820b0acdf47464c         สรบนซีมวร | รสซัตข้ | อาก | — tugsas*** | กรุงไทย | XXX-X-XX452-9 | ไปยัง | © uv avi จันทร์พายับ | ออมสิน | XXX-X-XXXX9-253 | จํานวนเงิน                              30.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     04 n.w. 2568 - 12:22"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (82).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A9d28a58eb7814957",
+      "norm_date": "2568-02-04",
+      "time": "16:29",
+      "amount": 4100.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "a   oe Krungthai | 7 ( กรุงไทย | Le              =             “a | We เอนเงินสําเรง                [สกรโล | รหัสอ้างอิง A9d28a58eb7814957        ete | โฆ เรไข่ | จาก | — wvysas*** | กรุงไทย | XXX-X-XX452-9 | aN)  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                          4,100.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     04 n.w. 2568 - 16:29"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (84).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "N006724072067024017276873",
+      "norm_date": "2568-02-04",
+      "time": "20:01",
+      "amount": 700.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "a  oe Krungthai | 7 ( กรุงไทย | / 4                    ๕6 ๒ | Wa โอนเงินสําเร็ง            [ตไนลดะ[ด] | รหัสอฮ้างอิง                                            et re | N006724072067024017276873     eta | จาก | “/ auasnigsea s*** | กรุงไทย | XXX-X-XX526-6 | ไปยัง | -” ณัธฐชัย รักษาวงษ์ | กรุงไทย | XXX-X-XX452-9 | จํานวนเงิน                            700.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                   04 n.w. 2568 - 20:01"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (85).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "20250204384839417",
+      "norm_date": "2568-02-04",
+      "time": "23:40",
+      "amount": 200.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง/บิล)",
+      "ocr_text": "WZ  oe Krungthai | 7 ( กรุงไทย | Le          =           “a | A   ขายบลสําเรจ | รหัสฮ้างอิง 20250204384839417 | ญณัฐชัย s*** | — กรุงไทย | ร    XXX-X-XX452-9 | Vv | wy กกรมันนี่ วอลเล็ท | ฑ์ (24358) | เบอร์โทรศัพท์ลูกค้า              XXXXXX2324 | หมายเลขการทํารายการ    25020423400269253353 | จํานวนเงิน                            200.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                    04 n.w. 2568 - 23:40"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (86).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-02-05",
+      "time": "16:39",
+      "amount": 2500.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "WZ   oe Krungthai | 7 ( กรุงไทย | Le              =             “a | We เอนเงินสําเรง                 [ตสห[โต | รหัสอ้างอิง 1809๑0652ก๐ส342ฝ1        Hae i | จาก | — wvysas*** | กรุงไทย | XXX-X-XX452-9 | aN)  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                          2,500.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     05 n.w. 2568 - 16:39"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (87).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A83bf8cccc352481d",
+      "norm_date": "2568-02-07",
+      "time": "13:08",
+      "amount": 500.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "2                    :      a | จ๑       us Krungthai     aa | 0         |    2 | Wa โอนเงินสําเร็จ               Cone | รหัสอฮ้างอิง A83bf8cccc352481d           รญากร | จาก | - ” บญัฐขชัย ร\"** | กรุงไทย | XXX-X-XX452-9 | ๑@  ไปยัง | น.ส. วิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                              500.00 บาท | ค่าธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                      07 n.w. 2568 - 13:08"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (88).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": null,
+      "norm_date": "2568-02-07",
+      "time": "21:14",
+      "amount": 4000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "จ | GF    (ee Krungthai   ฒฒ 0จ ก | =e   โณ” กรุงไทย       | @ J ee | Wa โอนเงินสําเร็จ            [ไร[ขี | รหัสอฮ้างอิง 92628ส16208ล4666          seat oe | จาก | =“ vwysas*** | กรุงไทย | XXX-X-XX452-9 | ๑@ ไปยัง | น.ส. วิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงน                          4,000.00 บาท | ค่าธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                    07 n.w. 2568 - 21:14"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (89).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "Af5e8756020784225",
+      "norm_date": "2568-02-07",
+      "time": "23:18",
+      "amount": 339.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "จ         ee. Krungthai      ฒ - จ“ ก | จ ด - 5 77 กรงไทย          @  J  is | Wa โอนเงินสําเร็จ                 เฮา | GY                           td bated | รหัสข้างอิง Af5e8756020784225         เร สร | fl ๆ    7 ms | อาก | =“ vwysas*** | กรุงไทย | XXX-X-XX452-9 | |   ไปยัง | นาย วีรชาติ สุวรรณกนิษชฐ์ | พร้อมเพย์ | XXX XXX 0959 | จํานวนเงิน                              339.00 บาท | คําธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                    07 n.w. 2568 - 23:18"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (90).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "Adcl28feb3ac7477d",
+      "norm_date": "2568-02-08",
+      "time": "13:09",
+      "amount": 5500.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": ": ๒0อ                    “fw | ee. Krungthai  ae | = 2   77 กรุงไทย      ไล 0 | ๕  โอนเงินสําเร็จ            OF ara | รหัสอ้างอิง Adcl28feb3ac7477d          ata ee | mene | อาก | -” สิบตรีณัฐชัย s*** | กรุงไทย | XXX-X-XX526-6 | ๑@  ไปยัง | น.ส. จิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                           5,500.00 บาท | ค่าธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                     08 ก.พ. 2568 - 13:09"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (91).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "Afcd71fla3acc42a3",
+      "norm_date": "2568-02-12",
+      "time": "15:30",
+      "amount": 3300.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "",
+      "ocr_text": "a, a     {e@ Krungthai   wm | ๑ 7   ‘77 กรุงไทย       'ฐ | Wa โอนเงินสําเร็จ AC) | shad wav Afcd71fla3acc42a3         oe a; ผู | จาก | - ” บญัฐขชัย ร\"** | กรุงไทย | XXX-X-XX452-9 | ๑@ ไปยัง | น.ส. วิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                           3,300.00 บาท | ค่าธรรมเนียม                                 0.00 บาท | วันที่ทํารายการ                     12 n.w. 2568 - 15:30"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (92).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "A055c4896a58d4e05",
+      "norm_date": "2568-02-16",
+      "time": "18:48",
+      "amount": 3000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "นางสาว ณัชชา ขันกสิกรรม (Proxy)",
+      "ocr_text": "๕@. Krungthai | 9 / กรุงไทย | โอนเงินสําเร็จ                  letra cy | รหัสข้างอิง A055c4896a58d4e05       pee a | 2 ee | OR po | จาก | กรุงไทย | XXX-X-XX452-9 | |   ไปยัง | นางสาว ณัชชา ขันกสีกรรม | พร้อมเพย์ | XXX XXX 2327 | ขํานวนเงิน                         3,000.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                     16 ก.พ. 2568 - 18:48 | บันทึกช่วยจํา                แม็กยืม ไม่เกินสิ้นเดือน 3900"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (93).PNG",
+      "source_pool": "Done (Master Unique of 2,835 pool)",
+      "ref_id": "AbO7056cc25d84856",
+      "norm_date": "2568-02-18",
+      "time": "17:08",
+      "amount": 2600.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "ocr_text": "(Ge. Krungthai | \\ A กรุงไทย | โอนเงินสําเร็จ ial | รหัสอ้างอิง AbO7056cc25d84856        ay | จาก | กรุงไทย | XXX-X-XX452-9 | ๑@  ไปยัง | น.ส. วจิณห์นิภา ประสาทเขตรการ | กรุงศรี | XXX-X-XX385-0 | ขํานวนเงิน                          2,600.00 บาท | ค่าธรรมเนียม                               0.00 บาท | วันที่ทํารายการ                    18 n.w. 2568 - 17:08"
+    }
+  ],
+  "ocr_mislabeled_audit": [
+    {
+      "file_name": "A4_IMG_ (107).PNG",
+      "excel_date": "31 ม.ค. 2568",
+      "excel_norm": "2568-01-31",
+      "actual_ocr_date": "31 มี.ค. 2568",
+      "actual_norm": "2568-03-31",
+      "amount": "18,000.00",
+      "reason": "Excel มีการอ่านเดือนผิดพลาด (31 ม.ค. 2568) ทั้งที่ภาพสลิปจริงระบุ 2568-03-31 (อยู่นอกกรอบ Set 1)"
+    }
+  ],
+  "extra35_set1_records": [
+    {
+      "pdf_page": 5,
+      "norm_date": "2568-02-20",
+      "amounts": [
+        "1,000.00",
+        "0.00"
+      ],
+      "ref_id": "Aacea211b347245a9",
+      "ocr_snippet": "A                            a | ,                          .      ง | |        oe Krungthai       » | 1      7! กรุงไทย          | | โอนเงินสําเร็จ                   โต] ป โด | ว     (<4 | รหัสอ้างอิง Aacea211b347245a9          ร | ทเร | อ!๐ | nigéa s*** | กรุงไทย | XXX-X-XX452-9 | @  Tudo | น.ส. จ"
+    }
+  ]
+}
