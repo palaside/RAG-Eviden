@@ -1,0 +1,1461 @@
+{
+  "set_id": "V1_Set3_201-323",
+  "sot_pdf": "D:\\Project\\ชวกม.2\\EDOK_NUI\\FOR TEST In EDOK_NUI\\แชทที่ 1\\Conversation_evidence201-323.pdf",
+  "sot_pdf_total_pages": 797,
+  "date_range": "28 มีนาคม 2568 – 2 ตุลาคม 2568 (ธุรกรรมยืนยัน 30 มี.ค. – 7 พ.ค. 2568)",
+  "exhibit_range": "จ.37 – จ.59",
+  "metrics": {
+    "total_dicut_pages": 808,
+    "pages_with_money_keywords": 748,
+    "verified_transactions_count": 23,
+    "net_loss_thb": 178183.0,
+    "duplicate_slips_count": 7,
+    "defendant_refunds_count": 5,
+    "defendant_refunds_thb": 16500.0,
+    "excluded_audit_groups": 4
+  },
+  "transactions": [
+    {
+      "index": 37,
+      "norm_date": "2568-03-30",
+      "time": "12:42",
+      "amount": 158.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "นาย อนุชิต โพธิ์สาจันทร์ (บัญชีตัวกลางตามคำสั่งจำเลยในแชท / กสิกร 5562211979)",
+      "bank": "Krungthai XXX-X-XX526-6 -> KBANK XXX-X-XX197-9",
+      "ref_id": "Acbed44b95ff34a86",
+      "evidence_mode": "INCHAT_PROXY_EXTRACTED",
+      "chat_pages": [
+        79,
+        80
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0080.png",
+      "pool_file": null,
+      "extra35_page": null,
+      "traced_page_range": [
+        79,
+        80
+      ],
+      "traced_pages": [
+        79,
+        80
+      ],
+      "selected_strip_pages": [
+        79,
+        80
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_37.png",
+      "sot_pdf_pages": [],
+      "issue_quotes": [
+        {
+          "page": 79,
+          "date": "2568-03-30",
+          "snippet": "® 5562211979 ,,.,"
+        },
+        {
+          "page": 80,
+          "date": "2568-03-30",
+          "snippet": "กสิกร  12:37 / 158 9:37 / อนุชิต  12:37 / “3/7 กรุงไทย"
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "norm_date": "2568-03-31",
+      "time": "09:01",
+      "amount": 18000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "Krungthai XXX-X-XX526-6 -> BAY XXX-X-XX385-0",
+      "ref_id": "Ac1ccf6960c5b452a",
+      "evidence_mode": "POOL_MATCHED_TO_BLANK_ALBUM",
+      "chat_pages": [
+        108,
+        109,
+        110
+      ],
+      "inchat_crop": "inchat_slips/pool_slip_e038_18000.png",
+      "pool_file": "A4_IMG_ (107).PNG",
+      "extra35_page": null,
+      "traced_page_range": [
+        108,
+        110
+      ],
+      "traced_pages": [
+        108,
+        109,
+        110
+      ],
+      "selected_strip_pages": [
+        108,
+        109,
+        110
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_38.png",
+      "sot_pdf_pages": [
+        115,
+        331
+      ],
+      "issue_quotes": [
+        {
+          "page": 108,
+          "date": "2568-03-31",
+          "snippet": "๑@ ตืนแล้ว 2206. / ปวดหัวมาก ..2.0, / 08:27 Ome"
+        },
+        {
+          "page": 109,
+          "date": "2568-03-31",
+          "snippet": "@ โอนใช้หนี้เรียบร้อยแล้ว ,,.."
+        },
+        {
+          "page": 110,
+          "date": "2568-03-31",
+          "snippet": "< ดาด้า       ๓ ๒ = / @P au 1500/3000 / อลงกรณ์ แล่มเมือง"
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "norm_date": "2568-04-01",
+      "time": "07:02",
+      "amount": 5000.0,
+      "sender": "นาย ณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา บุญประเสริฐ",
+      "bank": "ttb XXX-X-XX558-9 -> KTB XXX-X-XX764-0",
+      "ref_id": "202504010700463400",
+      "evidence_mode": "INCHAT_AND_POOL",
+      "chat_pages": [
+        127
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0127.png",
+      "pool_file": "dup_EDOKFINAL (406).JPG",
+      "extra35_page": null,
+      "traced_page_range": [
+        126,
+        128
+      ],
+      "traced_pages": [
+        126,
+        127,
+        128
+      ],
+      "selected_strip_pages": [
+        126,
+        127,
+        128
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_39.png",
+      "sot_pdf_pages": [
+        121
+      ],
+      "issue_quotes": [
+        {
+          "page": 126,
+          "date": "2568-03-31",
+          "snippet": "ศ-- / am / Mm @ m"
+        },
+        {
+          "page": 127,
+          "date": "2568-04-01",
+          "snippet": "'โอนเจินสําเร็จ / ค่าธรรมเนียม 0.00"
+        },
+        {
+          "page": 128,
+          "date": "2568-04-01",
+          "snippet": "เย็นๆไปหาหมอเค้าโอนให้นะ ว่างโทร"
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "norm_date": "2568-04-02",
+      "time": "18:21",
+      "amount": 500.0,
+      "sender": "ณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "Krungthai XXX-X-XX452-9 -> BAY XXX-X-XX385-0 (8031133850)",
+      "ref_id": "Ae6a6099604994a56",
+      "evidence_mode": "INCHAT_EXTRACTED",
+      "chat_pages": [
+        167
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0167.png",
+      "pool_file": null,
+      "extra35_page": null,
+      "traced_page_range": [
+        165,
+        167
+      ],
+      "traced_pages": [
+        165,
+        166,
+        167
+      ],
+      "selected_strip_pages": [
+        166,
+        167
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_40.png",
+      "sot_pdf_pages": [
+        166,
+        169
+      ],
+      "issue_quotes": [
+        {
+          "page": 165,
+          "date": "2568-04-02",
+          "snippet": "> ตัวตายใช้หนี้เตงแช้งกัน"
+        },
+        {
+          "page": 166,
+          "date": "2568-04-02",
+          "snippet": "®    ลําพังหาดอกจ่ายมันแค่ 8,000 บาทยัง / ๑@ ใช่ถ้าโอนกรุงศรีมันไม่รู้บัญชี ,, .,."
+        },
+        {
+          "page": 167,
+          "date": "2568-04-02",
+          "snippet": "ต ' กรุงไทย / โอนเงินสําเรือ       lige / กรุงไทย / กรุงศรี"
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "norm_date": "2568-04-03",
+      "time": "11:14",
+      "amount": 25000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "Krungthai XXX-X-XX526-6 -> BAY XXX-X-XX385-0",
+      "ref_id": "Afcdad3ed34294baa",
+      "evidence_mode": "INCHAT_AND_POOL",
+      "chat_pages": [
+        202
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0202.png",
+      "pool_file": "A4_IMG_ (109).PNG",
+      "extra35_page": null,
+      "traced_page_range": [
+        200,
+        203
+      ],
+      "traced_pages": [
+        200,
+        201,
+        202,
+        203
+      ],
+      "selected_strip_pages": [
+        200,
+        201,
+        202
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_41.png",
+      "sot_pdf_pages": [
+        199
+      ],
+      "issue_quotes": [
+        {
+          "page": 200,
+          "date": "2568-04-03",
+          "snippet": "@ แล้วจะไปกู้อะไร ,,.. / ตั้งแต่คบกับเค้ามีแต่เรืองต้องหาเงิน ,  ."
+        },
+        {
+          "page": 201,
+          "date": "2568-04-03",
+          "snippet": "@ ค่าใช้จ่ายเค้า 60.๐"
+        },
+        {
+          "page": 202,
+          "date": "2568-04-03",
+          "snippet": "i            กรุงไทย           | | / โอนเงินสําเร็จ         ล5 / กรุงไทย / กรุงศรี"
+        },
+        {
+          "page": 203,
+          "date": "2568-04-03",
+          "snippet": "@ เค้ารอมันมาค่อยโอนไม่ไให้ไลน์ไว้ ไม่"
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "norm_date": "2568-04-04",
+      "time": "16:06",
+      "amount": 15000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "Krungthai XXX-X-XX526-6 -> BAY XXX-X-XX385-0",
+      "ref_id": "A785efee8358b4e89",
+      "evidence_mode": "INCHAT_AND_POOL",
+      "chat_pages": [
+        240
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0240.png",
+      "pool_file": "A4_IMG_ (1).PNG",
+      "extra35_page": null,
+      "traced_page_range": [
+        238,
+        240
+      ],
+      "traced_pages": [
+        238,
+        239,
+        240
+      ],
+      "selected_strip_pages": [
+        238,
+        240
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_42.png",
+      "sot_pdf_pages": [
+        238,
+        241
+      ],
+      "issue_quotes": [
+        {
+          "page": 238,
+          "date": "2568-04-04",
+          "snippet": "เขาส่งดอกไปเกือบ 20,000 บาท ...๐ / © ที่มันเอาสลิปมาให้เขาดูเมื่อเช้า ,..6 / เขาไม่รู้หรอกส่งๆไปพันนึงมัง 1,500 / บาท 800-900 บาท"
+        },
+        {
+          "page": 239,
+          "date": "2568-04-04",
+          "snippet": "@     โทรแบบเสียง / ย 18:28 / ๑ พู7"
+        },
+        {
+          "page": 240,
+          "date": "2568-04-04",
+          "snippet": "โอนเงินสําเร็จ                  เขหะไข / กรุงไทย / กรุงศรี / จํานวนเงิน                              15,000.00 บาท"
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "norm_date": "2568-04-05",
+      "time": "12:58",
+      "amount": 100.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "Krungthai XXX-X-XX526-6 -> BAY XXX-X-XX385-0",
+      "ref_id": "A72bd99926bd54827",
+      "evidence_mode": "INCHAT_EXTRACTED",
+      "chat_pages": [
+        270
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0270.png",
+      "pool_file": null,
+      "extra35_page": null,
+      "traced_page_range": [
+        268,
+        270
+      ],
+      "traced_pages": [
+        268,
+        269,
+        270
+      ],
+      "selected_strip_pages": [
+        268,
+        270
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_43.png",
+      "sot_pdf_pages": [
+        268,
+        271
+      ],
+      "issue_quotes": [
+        {
+          "page": 268,
+          "date": "2568-04-05",
+          "snippet": "% ไม่ได้รับสาย / ถงแลวนะ 10:01 / 2           my"
+        },
+        {
+          "page": 269,
+          "date": "2568-04-05",
+          "snippet": "ox   แจมใน สว.    >       | / a  2จะ *+ - 2๕.  | / +            2 Le"
+        },
+        {
+          "page": 270,
+          "date": "2568-04-05",
+          "snippet": "กรุงไทย / กรุงศรี / จํานวนเงิน                               100.00 บาท / ค่าธรรมเนียม                                 0.00 บาท"
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "norm_date": "2568-04-07",
+      "time": "12:26",
+      "amount": 13500.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "Krungthai XXX-X-XX526-6 -> BAY XXX-X-XX385-0",
+      "ref_id": "A9bb5475a10ef44de",
+      "evidence_mode": "INCHAT_AND_EXTRA35",
+      "chat_pages": [
+        296
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0296.png",
+      "pool_file": null,
+      "extra35_page": 29,
+      "traced_page_range": [
+        294,
+        296
+      ],
+      "traced_pages": [
+        294,
+        295,
+        296
+      ],
+      "selected_strip_pages": [
+        295,
+        296
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_44.png",
+      "sot_pdf_pages": [
+        289,
+        292,
+        295,
+        298
+      ],
+      "issue_quotes": [
+        {
+          "page": 294,
+          "date": "2568-04-07",
+          "snippet": "@ เขารักมาก .0.๐๑ / @ คิดถึงเป็นห่วงกลับมาเร็วๆ .0..๐ / จะกอดให้หายคิดถึงเลย .0.."
+        },
+        {
+          "page": 295,
+          "date": "2568-04-07",
+          "snippet": "มีสายเรียกเข้าจาก Nui ไม่สามารถรับ / สายได้เนื่องจากปิดใช้งาน \"อนุญาตให้ / โทรเข้า\"              fom"
+        },
+        {
+          "page": 296,
+          "date": "2568-04-07",
+          "snippet": "“3 ' กรุงไทย       | / โอนเงินสําเร็อ          Sgt / กรุงไทย / กรุงศรี"
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "norm_date": "2568-04-07",
+      "time": "12:30",
+      "amount": 1400.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "Krungthai XXX-X-XX526-6 -> BAY XXX-X-XX385-0",
+      "ref_id": "Afd1d46f5b5d44fcb",
+      "evidence_mode": "INCHAT_AND_EXTRA35",
+      "chat_pages": [
+        297
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0297.png",
+      "pool_file": null,
+      "extra35_page": 9,
+      "traced_page_range": [
+        296,
+        297
+      ],
+      "traced_pages": [
+        296,
+        297
+      ],
+      "selected_strip_pages": [
+        296,
+        297
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_45.png",
+      "sot_pdf_pages": [
+        295,
+        298
+      ],
+      "issue_quotes": [
+        {
+          "page": 296,
+          "date": "2568-04-07",
+          "snippet": "“3 ' กรุงไทย       | / โอนเงินสําเร็อ          Sgt / กรุงไทย / กรุงศรี"
+        },
+        {
+          "page": 297,
+          "date": "2568-04-07",
+          "snippet": "! 7 กรุงไทย         i / โอนเงินสําเรือ       eRe / กรุงไทย / กรุงศรี"
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "norm_date": "2568-04-10",
+      "time": "20:45",
+      "amount": 18000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "Krungthai XXX-X-XX526-6 -> BAY XXX-X-XX385-0",
+      "ref_id": "Af3b854d8a13845d7",
+      "evidence_mode": "INCHAT_AND_EXTRA35",
+      "chat_pages": [
+        319
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0319.png",
+      "pool_file": null,
+      "extra35_page": 33,
+      "traced_page_range": [
+        317,
+        319
+      ],
+      "traced_pages": [
+        317,
+        318,
+        319
+      ],
+      "selected_strip_pages": [
+        318,
+        319
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_46.png",
+      "sot_pdf_pages": [
+        310,
+        313,
+        316,
+        319
+      ],
+      "issue_quotes": [
+        {
+          "page": 317,
+          "date": "2568-04-10",
+          "snippet": "@ รวมของตัวด้วยแล้วนะ ,... / ๑ แปป ,»๐๐ / @  & โทรแบบเสียง"
+        },
+        {
+          "page": 318,
+          "date": "2568-04-10",
+          "snippet": "© มันโทรมาแล้ว วันนี้เคลียร์ทันไหม .... / จะบอกนาย so. / ® ครบ 19:35"
+        },
+        {
+          "page": 319,
+          "date": "2568-04-10",
+          "snippet": ":      J) กรุงไทย         4 / โอนเงินสําเร็จ        เซแรซ่โข / กรุงไทย / กรุงศรี"
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "norm_date": "2568-04-12",
+      "time": "16:17",
+      "amount": 29700.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "Krungthai XXX-X-XX526-6 -> BAY XXX-X-XX385-0",
+      "ref_id": "A1cb0e78074834861",
+      "evidence_mode": "INCHAT_AND_EXTRA35",
+      "chat_pages": [
+        346
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0346.png",
+      "pool_file": null,
+      "extra35_page": 34,
+      "traced_page_range": [
+        344,
+        347
+      ],
+      "traced_pages": [
+        344,
+        345,
+        346,
+        347
+      ],
+      "selected_strip_pages": [
+        344,
+        346,
+        347
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_47.png",
+      "sot_pdf_pages": [
+        337,
+        340,
+        343,
+        346
+      ],
+      "issue_quotes": [
+        {
+          "page": 344,
+          "date": "2568-04-12",
+          "snippet": "อ่านแล้ว | / 14:39 น / @ เค้าพักแล่วนะ ,.,.,"
+        },
+        {
+          "page": 345,
+          "date": "2568-04-12",
+          "snippet": "® โพสมาชิพพายหมดเค้า เพื่อนในเฟส / ew & »    ง  7  ฆ ๐   ys / มันทั้งร้าน ปล่อยมัน เค้าทําไรไม่ได้"
+        },
+        {
+          "page": 346,
+          "date": "2568-04-12",
+          "snippet": "กรุงไทย / กรุงศรี / จํานวนเงิน                             29,700.00 บาท / ค่าธรรมเนียม                                      0.00 บาท"
+        },
+        {
+          "page": 347,
+          "date": "2568-04-12",
+          "snippet": "โอนแปป 4... / @     Rom โอนเงินสําเร็จ / Gi             นางสาว วิลาวัลย์ ไม้ทอง / จํานวบเงิน            30,000.00 โห8"
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "norm_date": "2568-04-15",
+      "time": "19:12",
+      "amount": 1400.0,
+      "sender": "นาย ณัฐชัย รักษาวงษ์",
+      "receiver": "นางสาว จิณห์นิภา ประสาทเขตรการ",
+      "bank": "ttb XXX-X-XX558-9 -> SCB XXX-X-XX313-5",
+      "ref_id": "202504151902531655",
+      "evidence_mode": "INCHAT_EXTRACTED",
+      "chat_pages": [
+        394
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0394.png",
+      "pool_file": null,
+      "extra35_page": null,
+      "traced_page_range": [
+        391,
+        394
+      ],
+      "traced_pages": [
+        391,
+        392,
+        393,
+        394
+      ],
+      "selected_strip_pages": [
+        392,
+        394
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_48.png",
+      "sot_pdf_pages": [
+        391
+      ],
+      "issue_quotes": [
+        {
+          "page": 391,
+          "date": "2568-04-15",
+          "snippet": "@ มีเพื่อน , . / ไม่เหงา ss / ome? ใช่แว้ววว"
+        },
+        {
+          "page": 392,
+          "date": "2568-04-15",
+          "snippet": "@ โอนเงินสําเร็จ / จํานวนเงิน                                  4,400.00 / ผู้รับเงินสามารถสแกนคิวอาร์ — Bap / การโอนเงิน          ณี   เตษิ"
+        },
+        {
+          "page": 393,
+          "date": "2568-04-15",
+          "snippet": "2 มาหลังค่ายซื่อยาครับ"
+        },
+        {
+          "page": 394,
+          "date": "2568-04-15",
+          "snippet": "'โอนเงินสําเร็จ / ค่าธรรมเนียม 0.00"
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "norm_date": "2568-04-17",
+      "time": "19:07",
+      "amount": 275.0,
+      "sender": "นาย ณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "ttb XXX-X-XX558-9 -> ttb XXX-X-XX996-5",
+      "ref_id": "202504171903001581",
+      "evidence_mode": "INCHAT_ALBUM_THUMBNAIL",
+      "chat_pages": [
+        430
+      ],
+      "inchat_crop": "inchat_slips/album_thumb_p0430_275.png",
+      "pool_file": null,
+      "extra35_page": null,
+      "traced_page_range": [
+        420,
+        430
+      ],
+      "traced_pages": [
+        420,
+        421,
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430
+      ],
+      "selected_strip_pages": [
+        420,
+        421,
+        430
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_49.png",
+      "sot_pdf_pages": [
+        409,
+        412,
+        418
+      ],
+      "issue_quotes": [
+        {
+          "page": 420,
+          "date": "2568-04-17",
+          "snippet": "5555 1๑22 / © แรกๆอ่ะมันจะได้ไม่เข้าใจผิดหาเฟซมัน / จนเจอ          18:43"
+        },
+        {
+          "page": 421,
+          "date": "2568-04-17",
+          "snippet": "%. ไม่ได้รับสาย / @ ถึงบ้านแล้วนอนแล้วหรอ ., ,: / @ ยังไม่มารอตํารวจ ,., ,."
+        },
+        {
+          "page": 422,
+          "date": "2568-04-17",
+          "snippet": "@  & โทรแบบเสียง / @ ทําเสร็จแล้วกลับบ้าน พักผ่อนนะครับ ,,.,, / เค้าอาบนํานอนละ ,,.,,"
+        },
+        {
+          "page": 423,
+          "date": "2568-04-17",
+          "snippet": "ขอโทษคราบ เมือคืนโทรศัพท์ล่วง"
+        },
+        {
+          "page": 424,
+          "date": "2568-04-17",
+          "snippet": "ง โทรวิดีโอคอล / ฝาก / 7” WN"
+        },
+        {
+          "page": 425,
+          "date": "2568-04-17",
+          "snippet": "๑@    ถึงเซ็นทรัลแล้ว ,... / อ่านแล้ว     x / 10:55   ครบ"
+        },
+        {
+          "page": 426,
+          "date": "2568-04-17",
+          "snippet": "@  วันนีต้องหาเงินอีก1200 งงมาก ,..,, / เมื่อวานจ่ายไป500 ค่าติดตามที่ค้าง ...,"
+        },
+        {
+          "page": 427,
+          "date": "2568-04-17",
+          "snippet": "@  มันมาบ้านแม่โทรมา ให้คุยกับมัน ถ้า / ค่างวดเหลือแค่3งวด ใกล้จะสิ้นสุด / สัญญา ต้องเคลียร์ค่าปรับหรือค่าคง / โปร น่าจะเรืองร้ายแรง ไม่จ่ายชดเชย"
+        },
+        {
+          "page": 428,
+          "date": "2568-04-18",
+          "snippet": "@  เจ  โทรแบบเสียง / @  ไม่สนใจกันแล้ว ,..6 / คนรอ ก็รอ คนเมินก็เมิน ,,.,"
+        },
+        {
+          "page": 429,
+          "date": "2568-04-18",
+          "snippet": "@ ตัวโอนมา1000เค้าก็โอนแค่1000ให้"
+        },
+        {
+          "page": 430,
+          "date": "2568-04-18",
+          "snippet": "|      Fy กรุงไทย         4 / โอนเงินสําเรือ            SHE] / กรุงไทย / จํานวนเงิน                               1,000.00 บาท"
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "norm_date": "2568-04-18",
+      "time": "20:13",
+      "amount": 1000.0,
+      "sender": "ณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "Krungthai XXX-X-XX452-9 -> ttb XXX-X-XX996-5",
+      "ref_id": "A8985bb66347f4836",
+      "evidence_mode": "INCHAT_AND_EXTRA35",
+      "chat_pages": [
+        430
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0430.png",
+      "pool_file": null,
+      "extra35_page": 3,
+      "traced_page_range": [
+        428,
+        430
+      ],
+      "traced_pages": [
+        428,
+        429,
+        430
+      ],
+      "selected_strip_pages": [
+        429,
+        430
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_50.png",
+      "sot_pdf_pages": [
+        418
+      ],
+      "issue_quotes": [
+        {
+          "page": 428,
+          "date": "2568-04-18",
+          "snippet": "@  เจ  โทรแบบเสียง / @  ไม่สนใจกันแล้ว ,..6 / คนรอ ก็รอ คนเมินก็เมิน ,,.,"
+        },
+        {
+          "page": 429,
+          "date": "2568-04-18",
+          "snippet": "@ ตัวโอนมา1000เค้าก็โอนแค่1000ให้"
+        },
+        {
+          "page": 430,
+          "date": "2568-04-18",
+          "snippet": "|      Fy กรุงไทย         4 / โอนเงินสําเรือ            SHE] / กรุงไทย / จํานวนเงิน                               1,000.00 บาท"
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "norm_date": "2568-04-19",
+      "time": "09:57",
+      "amount": 100.0,
+      "sender": "ณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "Krungthai XXX-X-XX452-9 -> ttb XXX-X-XX996-5",
+      "ref_id": "Ae6b49262b2534d26",
+      "evidence_mode": "INCHAT_EXTRACTED",
+      "chat_pages": [
+        434
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0434.png",
+      "pool_file": null,
+      "extra35_page": null,
+      "traced_page_range": [
+        433,
+        434
+      ],
+      "traced_pages": [
+        433,
+        434
+      ],
+      "selected_strip_pages": [
+        433,
+        434
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_51.png",
+      "sot_pdf_pages": [
+        421,
+        424,
+        427
+      ],
+      "issue_quotes": [
+        {
+          "page": 433,
+          "date": "2568-04-19",
+          "snippet": "4อ / งๆ / OF"
+        },
+        {
+          "page": 434,
+          "date": "2568-04-19",
+          "snippet": "@ ขอเงินเติมนํามัน100ได้ปะ เงินไม่มี / แล้ว เงินกินช่างมันก่อน ตัวให้มา100 / โอนเงินสําเรือ        เตรตโข / กรุงไทย"
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "norm_date": "2568-04-21",
+      "time": "13:46",
+      "amount": 100.0,
+      "sender": "ณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "Krungthai XXX-X-XX452-9 -> ttb XXX-X-XX996-5",
+      "ref_id": "A8ab65666dbaa4b27",
+      "evidence_mode": "INCHAT_EXTRACTED",
+      "chat_pages": [
+        457
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0457.png",
+      "pool_file": null,
+      "extra35_page": null,
+      "traced_page_range": [
+        455,
+        457
+      ],
+      "traced_pages": [
+        455,
+        456,
+        457
+      ],
+      "selected_strip_pages": [
+        456,
+        457
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_52.png",
+      "sot_pdf_pages": [
+        445,
+        451,
+        454,
+        457,
+        460,
+        469
+      ],
+      "issue_quotes": [
+        {
+          "page": 455,
+          "date": "2568-04-19",
+          "snippet": "๑@            00:58 / > แแ     @ / @  เสียใจทุกครั้งที่ตัวพูดมาแบบนี้ ว่าเค้า"
+        },
+        {
+          "page": 456,
+          "date": "2568-04-19",
+          "snippet": "คืนเค้าร้องไห้ แล้วถามตัวว่าทําไมต้อง"
+        },
+        {
+          "page": 457,
+          "date": "2568-04-21",
+          "snippet": "|       7 กรุงไทย          i / โอนเงินสําเร็จ           เตธะโข / กรุงไทย / จํานวนเงิน                               100.00 บาท"
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "norm_date": "2568-04-26",
+      "time": "19:33",
+      "amount": 150.0,
+      "sender": "นาย ณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "ttb XXX-X-XX558-9 -> ttb XXX-X-XX996-5",
+      "ref_id": "202504261903334014",
+      "evidence_mode": "INCHAT_EXTRACTED",
+      "chat_pages": [
+        557,
+        558
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0557.png",
+      "pool_file": null,
+      "extra35_page": null,
+      "traced_page_range": [
+        555,
+        558
+      ],
+      "traced_pages": [
+        555,
+        556,
+        557,
+        558
+      ],
+      "selected_strip_pages": [
+        556,
+        557
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_53.png",
+      "sot_pdf_pages": [
+        547
+      ],
+      "issue_quotes": [
+        {
+          "page": 555,
+          "date": "2568-04-26",
+          "snippet": "aR                    จะเอารายวันภล้วจะไม่รอด"
+        },
+        {
+          "page": 556,
+          "date": "2568-04-26",
+          "snippet": "@ เค้าบอกมันไม่น่าเกิน10 ,,.. / @ ให้มันไปบอกไอ้ซัน ,.,., / แต่มันไม่รู้จะบอกอย่างไง ,,.,"
+        },
+        {
+          "page": 557,
+          "date": "2568-04-26",
+          "snippet": "๑@ ตังเค้าเหลือ300กลัวไม่ถึงเงินออก / 'โอนเงินสําเร็จ / 150.00 / oe คืนที่เกินก็ได้นะ"
+        },
+        {
+          "page": 558,
+          "date": "2568-04-26",
+          "snippet": "๑@ คืนให้ 19:37 / คืนที่เกินก็ได้นะ / ก็โอนเกิน3คน ,...."
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "norm_date": "2568-04-28",
+      "time": "19:51",
+      "amount": 600.0,
+      "sender": "นาย ณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "ttb XXX-X-XX558-9 -> ttb XXX-X-XX996-5",
+      "ref_id": "202504281903587028",
+      "evidence_mode": "INCHAT_EXTRACTED",
+      "chat_pages": [
+        586
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0586.png",
+      "pool_file": null,
+      "extra35_page": null,
+      "traced_page_range": [
+        584,
+        586
+      ],
+      "traced_pages": [
+        584,
+        585,
+        586
+      ],
+      "selected_strip_pages": [
+        584,
+        586
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_54.png",
+      "sot_pdf_pages": [
+        577
+      ],
+      "issue_quotes": [
+        {
+          "page": 584,
+          "date": "2568-04-28",
+          "snippet": "%, ไม่ได้รับสาย / @ เน / เคารอทรถนะ 9.45"
+        },
+        {
+          "page": 585,
+          "date": "2568-04-28",
+          "snippet": "อาว 15:38 / กําลังจะไป ,. .. / ฝนมามีด ..-.:"
+        },
+        {
+          "page": 586,
+          "date": "2568-04-28",
+          "snippet": "@ โอนเงินให้เค้าด้วยนะจะเลยไปซื่อ / อาหารแมวตอนกลับบ้าน               ห / 'โอนเงินสําเร็จ / 600.00"
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "norm_date": "2568-05-03",
+      "time": "16:47",
+      "amount": 33300.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "Krungthai XXX-X-XX526-6 -> ttb XXX-X-XX996-5",
+      "ref_id": "A5171dda5ad7f4deb",
+      "evidence_mode": "INCHAT_EXTRACTED",
+      "chat_pages": [
+        659
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0659.png",
+      "pool_file": null,
+      "extra35_page": null,
+      "traced_page_range": [
+        655,
+        665
+      ],
+      "traced_pages": [
+        655,
+        656,
+        657,
+        658,
+        659,
+        660,
+        661,
+        662,
+        663,
+        664,
+        665
+      ],
+      "selected_strip_pages": [
+        656,
+        659,
+        665
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_55.png",
+      "sot_pdf_pages": [
+        634,
+        637,
+        640,
+        643,
+        646,
+        649,
+        652
+      ],
+      "issue_quotes": [
+        {
+          "page": 655,
+          "date": "2568-05-03",
+          "snippet": "32000ก็ได้ .,.,"
+        },
+        {
+          "page": 656,
+          "date": "2568-05-03",
+          "snippet": "® ไม่ไหวหรอกรายวันยอดขนาดนี ,,.. / 10000/500ต่อวัน |..."
+        },
+        {
+          "page": 657,
+          "date": "2568-05-03",
+          "snippet": "15000+17000 ,,.,"
+        },
+        {
+          "page": 658,
+          "date": "2568-05-03",
+          "snippet": "Or / @ รอลุ้นคําตอบ กับเวลาจวนแจ ,,., / @ น"
+        },
+        {
+          "page": 659,
+          "date": "2568-05-03",
+          "snippet": "โอนเงินสําเรือ                 เตตไง / กรุงไทย / จํานวนเงิน                         33,300.00 บาท / ค่าธรรมเนียม                                0.00 บาท"
+        },
+        {
+          "page": 660,
+          "date": "2568-05-03",
+          "snippet": "@๑๓ซะ / แซซี      Se 0 / ไล    ="
+        },
+        {
+          "page": 661,
+          "date": "2568-05-03",
+          "snippet": "๑@ โทรหาแม่แล้ว ว่ามีเงินแค่33000 ,, .. / ๑@  ให้บอกแม่ทางโน้นให้หน่อย ให้เค้า / จะได้ไม่ต้องกู้ใคร ,.."
+        },
+        {
+          "page": 662,
+          "date": "2568-05-03",
+          "snippet": "Pa) Nuttachai / = ไม่มีหรอก แหม่ / เอ้า เผื่อมีคนชอบเนาะ"
+        },
+        {
+          "page": 663,
+          "date": "2568-05-03",
+          "snippet": "แม่โทรมาแล้วนะ เค้าจบที่33000 ที่ / เหลือแม่โน้นจ่าย เค้าจัดการให้ จะได้"
+        },
+        {
+          "page": 664,
+          "date": "2568-05-03",
+          "snippet": "@ รอเงินเข้าก่อน 2.."
+        },
+        {
+          "page": 665,
+          "date": "2568-05-03",
+          "snippet": "โอนเงินสําเร็จ / Ub XXX-X-XX500-7"
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "norm_date": "2568-05-05",
+      "time": "14:42",
+      "amount": 1500.0,
+      "sender": "นาย ณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "ttb XXX-X-XX558-9 -> ttb XXX-X-XX996-5",
+      "ref_id": "202505051402101702",
+      "evidence_mode": "INCHAT_AND_EXTRA35",
+      "chat_pages": [
+        678,
+        679
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0678.png",
+      "pool_file": null,
+      "extra35_page": 10,
+      "traced_page_range": [
+        676,
+        678
+      ],
+      "traced_pages": [
+        676,
+        677,
+        678
+      ],
+      "selected_strip_pages": [
+        676,
+        677,
+        678
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_56.png",
+      "sot_pdf_pages": [
+        667
+      ],
+      "issue_quotes": [
+        {
+          "page": 676,
+          "date": "2568-05-05",
+          "snippet": "ถามมันขาดเท่าไร      เห / 1500naan 300 ,,.: / © มันขอม 20 บาท 4.25 / © มันบอกขาดประมาน4000 ,,..."
+        },
+        {
+          "page": 677,
+          "date": "2568-05-05",
+          "snippet": "เค้าบอดเงินเค้า ,,.. / เตงรับผิดชอบนะครับ ถ้าไม่ได้ / เค้าค้องรับผิดชอบสิ"
+        },
+        {
+          "page": 678,
+          "date": "2568-05-05",
+          "snippet": "'โอนเงินสําเร็จ / 1,500.00"
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "norm_date": "2568-05-06",
+      "time": "18:21",
+      "amount": 5000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "Krungthai XXX-X-XX526-6 -> ttb XXX-X-XX996-5",
+      "ref_id": "A6126875695af43de",
+      "evidence_mode": "INCHAT_AND_EXTRA35",
+      "chat_pages": [
+        691
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0691.png",
+      "pool_file": null,
+      "extra35_page": 20,
+      "traced_page_range": [
+        690,
+        692
+      ],
+      "traced_pages": [
+        690,
+        691,
+        692
+      ],
+      "selected_strip_pages": [
+        690,
+        691
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_57.png",
+      "sot_pdf_pages": [
+        673,
+        676,
+        682
+      ],
+      "issue_quotes": [
+        {
+          "page": 690,
+          "date": "2568-05-06",
+          "snippet": "©  พยายามนะ ไม่บอก ไม่อยากให้แบก / พยยาย          ญู / เค้ารับไม่ไหวหรอกเตง แก้ปัญหาราย"
+        },
+        {
+          "page": 691,
+          "date": "2568-05-06",
+          "snippet": "แต่เงิน ทุกวันจริงๆ / โอนเงินสําเรือ         Bisse jai / กรุงไทย / จํานวนเงิน                           5,000.00 บาท"
+        },
+        {
+          "page": 692,
+          "date": "2568-05-06",
+          "snippet": "ค  โอนเงินสําเรือ                 oss / กรุงไทย / ขํานวนเงิน                          5,000.00 บาท / ค่าธรรมเนียม                                0.00 บาท"
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "norm_date": "2568-05-07",
+      "time": "08:35",
+      "amount": 1400.0,
+      "sender": "นาย ณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "ttb XXX-X-XX558-9 -> ttb XXX-X-XX996-5",
+      "ref_id": "202505070800638100",
+      "evidence_mode": "INCHAT_EXTRACTED",
+      "chat_pages": [
+        699,
+        700
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0699.png",
+      "pool_file": null,
+      "extra35_page": null,
+      "traced_page_range": [
+        698,
+        700
+      ],
+      "traced_pages": [
+        698,
+        699,
+        700
+      ],
+      "selected_strip_pages": [
+        699,
+        700
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_58.png",
+      "sot_pdf_pages": [
+        154,
+        688
+      ],
+      "issue_quotes": [
+        {
+          "page": 698,
+          "date": "2568-05-06",
+          "snippet": "me โทรมาครับ / ๑@    'ทรวิดีโอคอ / x 1 mal a"
+        },
+        {
+          "page": 699,
+          "date": "2568-05-07",
+          "snippet": "ou จะเอาเลยไหม หน. โอนมาละ / ®   โอนมาไว้ก็ได้ครับ ,, .: / โอนเงินสําเร็จ / 202505070800638100          เว"
+        },
+        {
+          "page": 700,
+          "date": "2568-05-07",
+          "snippet": "เนเงิน: ๓  ท       'ไอนเงินสําเร็จ / @  วันนีต้องหาต่อเค่าอะ ไม่พอ จ่าย / @   เมื่อคืนเค้ามาบ้าน พี่เค้าก็เดินมา as / เงิน เค้ารอ                              6"
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "norm_date": "2568-05-07",
+      "time": "19:53",
+      "amount": 7000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา ประสาทเขตรการ",
+      "bank": "Krungthai XXX-X-XX526-6 -> ttb XXX-X-XX996-5",
+      "ref_id": "Ae998dbd4f3364a12",
+      "evidence_mode": "INCHAT_AND_EXTRA35",
+      "chat_pages": [
+        722
+      ],
+      "inchat_crop": "inchat_slips/inchat_slip_p0722.png",
+      "pool_file": null,
+      "extra35_page": 24,
+      "traced_page_range": [
+        720,
+        722
+      ],
+      "traced_pages": [
+        720,
+        721,
+        722
+      ],
+      "selected_strip_pages": [
+        720,
+        721,
+        722
+      ],
+      "issue_strip_rel": "issue_crops/issue_strip_59.png",
+      "sot_pdf_pages": [
+        706
+      ],
+      "issue_quotes": [
+        {
+          "page": 720,
+          "date": "2568-05-07",
+          "snippet": "@ ไม่อีดากับแม่ ,., / แล้วก็รอเงินตัวที่เหลือ ,,... / เมื่อคืนคุยรู้เรืองแล้ว ของพี่แมว ,.,"
+        },
+        {
+          "page": 721,
+          "date": "2568-05-07",
+          "snippet": "ก็ส่งดอกเอา ...»"
+        },
+        {
+          "page": 722,
+          "date": "2568-05-07",
+          "snippet": "E                 ต! กรุงไทย                    | / โอนเงินสําเรือ                    ตะร / กรุงไทย / จํานวนเงิน                               7,000.00 บาท"
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "duplicate_slips": [
+      {
+        "file": "A4_IMG_ (109).PNG / dup_EDOKFINAL (109).PNG",
+        "ref_id": "Afcda43ed34294baa",
+        "amount": 25000.0,
+        "note": "ซ้ำกับ จ.41 (03 เม.ย. 11:14 น. หน้า 202)"
+      },
+      {
+        "file": "A4_IMG_ (1).PNG / dup_EDOKFINAL (113).PNG",
+        "ref_id": "A785efee8358b4e89",
+        "amount": 15000.0,
+        "note": "ซ้ำกับ จ.42 (04 เม.ย. 16:06 น. หน้า 240)"
+      },
+      {
+        "file": "dup_EDOKFINAL (107).PNG",
+        "ref_id": "Ac1ccf6960c5b452a",
+        "amount": 18000.0,
+        "note": "ซ้ำกับ จ.38 (A4_IMG_ (107).PNG / 31 มี.ค. 09:01 น.)"
+      },
+      {
+        "file": "dup_EDOKFINAL (406).JPG",
+        "ref_id": "202504010700463400",
+        "amount": 5000.0,
+        "note": "ซ้ำกับ จ.39 (01 เม.ย. 07:02 น. หน้า 127)"
+      },
+      {
+        "file": "inchat_slip_p0087.png (แคปซ้ำใน V1-213)",
+        "ref_id": "Acbed44b95ff34a86",
+        "amount": 158.0,
+        "note": "ภาพหน้า 87 แคปแชทซ้ำกับหน้า 80 (จ.37)"
+      },
+      {
+        "file": "inchat_slip_p0692.png (สลิปบน)",
+        "ref_id": "A6126875695af43de",
+        "amount": 5000.0,
+        "note": "สลิปอัลบั้มบนหน้า 692 ซ้ำกับสลิปชัดเจนหน้า 691 (จ.57)"
+      },
+      {
+        "file": "เพิ่มเติม 35 รายการ.pdf (หน้า 3, 9, 10, 20, 24, 29, 33, 34)",
+        "ref_id": "8 รายการ",
+        "amount": 77100.0,
+        "note": "สลิปซ้ำกับ จ.44, จ.45, จ.46, จ.47, จ.50, จ.56, จ.57, จ.59 ในแชท V.1 ชุดที่ 3"
+      }
+    ],
+    "defendant_refunds": [
+      {
+        "page": 125,
+        "date": "2568-03-31",
+        "time": "20:53",
+        "amount": 5000.0,
+        "sender": "นางสาว จิณห์นิภา ประสาทเขตรการ (SCB XXX-X-XX313-5)",
+        "receiver": "นาย ณัฐชัย รักษาวงษ์ (ttb x-5589)",
+        "ref_id": "202503310duKEiV2ITmfb9QWu"
+      },
+      {
+        "page": 392,
+        "date": "2568-04-15",
+        "time": "17:37",
+        "amount": 1400.0,
+        "sender": "นางสาว จิณห์นิภา ประสาทเขตรการ (SCB XXX-X-XX313-5)",
+        "receiver": "นาย ณัฐชัย รักษาวงษ์ (ttb x-5589)",
+        "ref_id": "202504156AWbIZEIScOFZ4VVW"
+      },
+      {
+        "page": 612,
+        "date": "2568-04-30",
+        "time": "19:52",
+        "amount": 600.0,
+        "sender": "น.ส. จิณห์นิภา ประสาทเขตรการ (ttb XXX-X-XX996-5)",
+        "receiver": "นาย ณัฐชัย รักษาวงษ์ (ttb XXX-X-XX558-9)",
+        "ref_id": "202504301905017215"
+      },
+      {
+        "page": 666,
+        "date": "2568-05-03",
+        "time": "19:43",
+        "amount": 8000.0,
+        "sender": "น.ส. จิณห์นิภา ประสาทเขตรการ (ttb XXX-X-XX996-5)",
+        "receiver": "นาย ณัฐชัย รักษาวงษ์ (ttb XXX-X-XX558-9)",
+        "ref_id": "202505031903496815"
+      },
+      {
+        "page": 697,
+        "date": "2568-05-06",
+        "time": "21:10",
+        "amount": 1500.0,
+        "sender": "น.ส. จิณห์นิภา ประสาทเขตรการ (ttb XXX-X-XX996-5)",
+        "receiver": "นาย ณัฐชัย รักษาวงษ์ (ttb XXX-X-XX558-9)",
+        "ref_id": "202505062103764152"
+      }
+    ],
+    "excluded_audit": [
+      {
+        "category": "โอนเข้าบัญชีตนเอง (Self-Transfer)",
+        "file_name": "A4_IMG_ (108),(111),(112).PNG",
+        "date": "01 เม.ย. 10:04 / 04 เม.ย. 16:01, 16:05",
+        "amount": "5,000 / 10,000 / 4,000 (19,000 บ.)",
+        "reason": "เป็นการโอนระหว่างบัญชีกรุงไทยของผู้เสียหายเอง (XXX-X-XX526-6 ➔ XXX-X-XX452-9) ไม่ใช่การโอนให้จำเลย"
+      },
+      {
+        "category": "สลิปอดีตถูกส่งอ้างอิงซ้ำในแชทเดือน ก.ย.",
+        "file_name": "set3_page_0784.png",
+        "date": "4 มี.ค. 68, 14:24 น.",
+        "amount": "5,000.00",
+        "reason": "เป็นสลิปเก่าวันที่ 4 มี.ค. 68 (จำเลยโอนให้ผู้เสียหาย Ref 202503041402087818) ซึ่งจำเลยส่งรูปซ้ำในแชทปลาย ก.ย. (หน้า 784)"
+      },
+      {
+        "category": "สลิปภายนอกและช่วงทับซ้อนแชทอื่น (ไม่ปรากฏในแชท V.1 ชุดที่ 3)",
+        "file_name": "A4_IMG_ (105),(106),(110) + สลิป พ.ค.–ก.ย.",
+        "date": "26 มี.ค. – ก.ย. 2568",
+        "amount": "1,200 / 7,020 / 1,100 + ยอด พ.ค.–ก.ย.",
+        "reason": "โอนให้บุคคลภายนอกที่ไม่มีในบทสนทนา V.1 (สุธีรัตน์ / จุรีพร / ขวัญตา) หรือเป็นสลิปช่วง พ.ค.–ก.ย. ที่เกิดขึ้นในไลน์ V.2/V.3 (แยกประมวลผลตามแชท)"
+      },
+      {
+        "category": "สลิปจำเลยโอนให้บุคคลอื่นเองในแชท (Outflows)",
+        "file_name": "P110 / P207 / P261 / P347 / P373 / P665 / P692(ล่าง)",
+        "date": "31 มี.ค. – 6 พ.ค. 2568",
+        "amount": "18,000 / 25,000 / 15,000 / 30,000 / 300 / 33,000 / 2,000",
+        "reason": "เป็นการโอนออกจากบัญชีจำเลยไปหาบุคคลอื่น (อลงกรณ์ / ลัดดาวรรณ / กณิเชษฐ์ / วิลาวัลย์ / วันวิศา / สุพัตรา) ใช้เป็นหลักฐานเส้นทางการเงินปลายทาง"
+      }
+    ]
+  }
+}
