@@ -1,0 +1,152 @@
+{
+  "set_id": "V4_Chat4",
+  "sot_pdf": "D:\\Project\\ชวกม.2\\EDOK_NUI\\FOR TEST In EDOK_NUI\\แชทที่ 4\\Conversation_evidenceV.4.pdf",
+  "sot_pdf_total_pages": 7,
+  "content_pages_extracted": 4,
+  "blank_pages_skipped": [
+    5,
+    6,
+    7
+  ],
+  "sot_page_details": [
+    {
+      "sot_page": 1,
+      "status": "CONTENT_IMAGE",
+      "xref": 9,
+      "raw_size": [
+        1242,
+        1865
+      ]
+    },
+    {
+      "sot_page": 2,
+      "status": "CONTENT_IMAGE",
+      "xref": 12,
+      "raw_size": [
+        1242,
+        1862
+      ]
+    },
+    {
+      "sot_page": 3,
+      "status": "CONTENT_IMAGE",
+      "xref": 15,
+      "raw_size": [
+        1242,
+        1858
+      ]
+    },
+    {
+      "sot_page": 4,
+      "status": "CONTENT_IMAGE",
+      "xref": 18,
+      "raw_size": [
+        1242,
+        1858
+      ]
+    },
+    {
+      "sot_page": 5,
+      "status": "BLANK_NO_IMAGE",
+      "xref": null,
+      "raw_size": null
+    },
+    {
+      "sot_page": 6,
+      "status": "BLANK_NO_IMAGE",
+      "xref": null,
+      "raw_size": null
+    },
+    {
+      "sot_page": 7,
+      "status": "BLANK_NO_IMAGE",
+      "xref": null,
+      "raw_size": null
+    }
+  ],
+  "overlaps_px": [
+    {
+      "from": "V4_SOT_P1.png",
+      "to": "V4_SOT_P2.png",
+      "overlap_px": 78,
+      "ov_std": 78,
+      "ov_wide": 0
+    },
+    {
+      "from": "V4_SOT_P2.png",
+      "to": "V4_SOT_P3.png",
+      "overlap_px": 394,
+      "ov_std": 0,
+      "ov_wide": 394
+    },
+    {
+      "from": "V4_SOT_P3.png",
+      "to": "V4_SOT_P4.png",
+      "overlap_px": 672,
+      "ov_std": 0,
+      "ov_wide": 672
+    }
+  ],
+  "total_dicut_pages": 3,
+  "pdf_a4": "Knowledge/V4_Chat4\\V4_Chat4_A4_CANVAS.pdf",
+  "cross_folder_match": "LINE_capture_800685770.061982.jpg",
+  "pages": [
+    {
+      "page": 1,
+      "png": "Knowledge/V4_Chat4\\pages\\v4_page_0001.png",
+      "width": 807,
+      "height": 1138,
+      "sources": [
+        "V4_SOT_P1.png",
+        "V4_SOT_P2.png",
+        "V4_SOT_P3.png",
+        "V4_SOT_P4.png"
+      ],
+      "sot_pdf_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "a4_jpg": "Knowledge/V4_Chat4\\a4_canvas\\v4_a4_0001.jpg"
+    },
+    {
+      "page": 2,
+      "png": "Knowledge/V4_Chat4\\pages\\v4_page_0002.png",
+      "width": 807,
+      "height": 1150,
+      "sources": [
+        "V4_SOT_P1.png",
+        "V4_SOT_P2.png",
+        "V4_SOT_P3.png",
+        "V4_SOT_P4.png"
+      ],
+      "sot_pdf_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "a4_jpg": "Knowledge/V4_Chat4\\a4_canvas\\v4_a4_0002.jpg"
+    },
+    {
+      "page": 3,
+      "png": "Knowledge/V4_Chat4\\pages\\v4_page_0003.png",
+      "width": 807,
+      "height": 1404,
+      "sources": [
+        "V4_SOT_P1.png",
+        "V4_SOT_P2.png",
+        "V4_SOT_P3.png",
+        "V4_SOT_P4.png"
+      ],
+      "sot_pdf_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "a4_jpg": "Knowledge/V4_Chat4\\a4_canvas\\v4_a4_0003.jpg"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "set_id": "V4_Chat4",
+  "sot_pdf": "D:\\Project\\ชวกม.2\\EDOK_NUI\\FOR TEST In EDOK_NUI\\แชทที่ 4\\Conversation_evidenceV.4.pdf",
+  "sot_pdf_total_pages": 7,
+  "sot_content_pages": 4,
+  "sot_blank_pages": [
+    5,
+    6,
+    7
+  ],
+  "date_range": "อ. 16 ธันวาคม 2568 เวลา 16:50 – 17:12 น.",
+  "exhibit_range": "คงเลขหมายพยานสะสมที่ จ.114 (V.4 ไม่มียอดฟ้องเพิ่ม | แสดง V4-REF-01 ถึง V4-REF-02)",
+  "metrics": {
+    "total_dicut_pages": 3,
+    "pages_with_money_keywords": 3,
+    "verified_new_plaintiff_transfers_count": 0,
+    "new_plaintiff_loss_thb": 0.0,
+    "defendant_refunds_count": 0,
+    "defendant_refunds_thb": 0.0,
+    "reference_profiles_count": 2,
+    "done_dec68_checked_excluded": 5,
+    "xlsx_dec68_checked_excluded": 2
+  },
+  "cumulative_4vol": {
+    "volumes": [
+      {
+        "volume": "V.1 ชุดที่ 1",
+        "exhibit_range": "จ.1–จ.20",
+        "dicut_pages": 609,
+        "verified_counts": 20,
+        "gross_loss_thb": 48130.0,
+        "refund_counts": 2,
+        "refund_thb": 750.0
+      },
+      {
+        "volume": "V.1 ชุดที่ 2",
+        "exhibit_range": "จ.21–จ.36",
+        "dicut_pages": 655,
+        "verified_counts": 16,
+        "gross_loss_thb": 39740.0,
+        "refund_counts": 3,
+        "refund_thb": 8800.0
+      },
+      {
+        "volume": "V.1 ชุดที่ 3",
+        "exhibit_range": "จ.37–จ.59",
+        "dicut_pages": 808,
+        "verified_counts": 23,
+        "gross_loss_thb": 178183.0,
+        "refund_counts": 5,
+        "refund_thb": 16500.0
+      },
+      {
+        "volume": "V.2 แชท 2",
+        "exhibit_range": "0 ใหม่ (คง จ.59)",
+        "dicut_pages": 34,
+        "verified_counts": 0,
+        "gross_loss_thb": 0.0,
+        "refund_counts": 1,
+        "refund_thb": 5000.0
+      },
+      {
+        "volume": "V.3 แชท 3",
+        "exhibit_range": "จ.60–จ.114",
+        "dicut_pages": 521,
+        "verified_counts": 55,
+        "gross_loss_thb": 344010.0,
+        "refund_counts": 4,
+        "refund_thb": 1360.0
+      },
+      {
+        "volume": "V.4 แชท 4 (ชุดนี้)",
+        "exhibit_range": "0 ใหม่ (คง จ.114)",
+        "dicut_pages": 3,
+        "verified_counts": 0,
+        "gross_loss_thb": 0.0,
+        "refund_counts": 0,
+        "refund_thb": 0.0
+      }
+    ],
+    "total_dicut_pages": 2630,
+    "total_verified_counts": 114,
+    "total_gross_loss_thb": 610063.0,
+    "total_refund_counts": 15,
+    "total_refund_thb": 32410.0,
+    "net_after_refunds_thb": 577653.0,
+    "plaintiff_stated_debt_in_v4_thb": 700000.0
+  },
+  "ref_items": [
+    {
+      "ref_code": "V4-REF-01",
+      "title": "รับสภาพหนี้ '700,000' ยินยอมเซ็นสัญญาทางไปรษณีย์ & เสนอผ่อน 3,000/เดือน (16 ธ.ค. 68)",
+      "norm_date": "2568-12-16",
+      "time": "16:50–17:07",
+      "amount": 0.0,
+      "sender": "น.ส. จิณห์นิภา ประสาทเขตรการ (จำเลย) ↔ ส.ต. ณัฐชัย รักษาวงษ์ (โจทก์)",
+      "receiver": "ประกอบสำนวนหลัก V.1–V.3 (ยอดสลิปยืนยัน จ.1–จ.114 = 610,063.00 บ. | โจทก์ทวงในแชท 700,000 บ.)",
+      "bank": "ไม่มีการโอนผ่านธนาคารในห้อง V.4 (อ้างอิงเฉพาะเงื่อนไขผ่อน '11 กพ. กับ 26 กพ. ครั้งละ 1500')",
+      "ref_id": "CHAT-V4-ADMISSION-25681216",
+      "evidence_mode": "WRITTEN_DEBT_ADMISSION",
+      "left_img_rel": "pages/v4_page_0001.png",
+      "right_img_rel": "pages/v4_page_0002.png",
+      "left_label": "V.4 หน้า 1 (16:50–16:53 น.: ยอมเซ็นสัญญา / งวด 3,000/เดือน)",
+      "right_label": "V.4 หน้า 2 (16:53–17:09 น.: ไม่โต้แย้ง '700,000' / รายได้ 15,000)",
+      "selected_strip_pages": [
+        1,
+        2
+      ],
+      "sot_pdf_pages": [
+        1,
+        2
+      ]
+    },
+    {
+      "ref_code": "V4-REF-02",
+      "title": "ท้าทายให้ฟ้อง 'เดี๋ยวไปปรานอมในศาลเอา' & เจตนาบิดผันเป็นคดีแพ่ง (16 ธ.ค. 68)",
+      "norm_date": "2568-12-16",
+      "time": "17:08–17:12",
+      "amount": 0.0,
+      "sender": "น.ส. จิณห์นิภา ประสาทเขตรการ (ชื่อQuote 'กระทหรี่ขอทาน') ↔ ส.ต. ณัฐชัย รักษาวงษ์",
+      "receiver": "หลักฐานพฤติการณ์หลังเกิดเหตุ (ป.อ. ม.341 + คัดค้านรอลงอาญา/ประกันตัว)",
+      "bank": "ไม่มีการโอนเงิน — ปรากฏคำท้า 'ถ้าไม่พอใจอย่างไงก็ไปฟ้องกผ้ได้ / เดี๋ยวไปปรานอมในศาลเอา'",
+      "ref_id": "CHAT-V4-TAUNT-25681216",
+      "evidence_mode": "CIVIL_EVASION_TAUNT",
+      "left_img_rel": "pages/v4_page_0002.png",
+      "right_img_rel": "pages/v4_page_0003.png",
+      "left_label": "V.4 หน้า 2 (17:08–17:09 น.: ปฏิเสธส่ง 5,000 บ./เดือน)",
+      "right_label": "V.4 หน้า 3 (17:09–17:12 น.: ท้าให้ฟ้อง & Quote 'กระทหรี่ขอทาน')",
+      "selected_strip_pages": [
+        2,
+        3
+      ],
+      "sot_pdf_pages": [
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "audit": {
+    "excluded_audit": [
+      {
+        "category": "หน้าขาวเปล่าท้ายไฟล์ SOT PDF (Blank Pages)",
+        "file_name": "Conversation_evidenceV.4.pdf (หน้า 5–7)",
+        "date": "-",
+        "amount": "0.00",
+        "reason": "ตรวจโครงสร้าง PDF พบหน้า 5, 6 และ 7 ไม่มีรูปภาพ (imgs=0) และไม่มีข้อความใดๆ (text='') จึงคัดออกคงเหลือเฉพาะหน้า 1–4 ที่มีภาพแชทจริง"
+      },
+      {
+        "category": "ไฟล์ภาพแคปซ้ำข้ามโฟลเดอร์ (Cross-Folder Match)",
+        "file_name": "แชทที่ 3/LINE_capture_800685770.061982.jpg",
+        "date": "16 ธ.ค. 2568",
+        "amount": "0.00",
+        "reason": "ตรวจเทียบพิกเซลพบว่า LINE_capture ในโฟลเดอร์แชทที่ 3 ตรงกับหน้า 1–4 ของ Conversation_evidenceV.4.pdf (score >= 0.956) และถูกตัดออกจากการนับใน V.3 แล้ว"
+      },
+      {
+        "category": "สลิปนอกแชทในคลัง Done/ เดือน ธ.ค. 68 (5 ไฟล์)",
+        "file_name": "dup_EDOKORIGI (226),(228),(232),(234),(236).jpeg",
+        "date": "15–18 ธ.ค. 2568",
+        "amount": "200 / 80 / 500 / 100 / G-Wallet",
+        "reason": "เป็นการโอนระหว่างบัญชีโจทก์เอง (ttb→KTB 200 และ 100 บ.), โอนให้นายเตี้ย 80 บ., น.ส.ชนัญชิดามนต์ 500 บ. และเติม G-Wallet ไม่เกี่ยวข้องกับจำเลยและไม่ปรากฏใน V.4"
+      },
+      {
+        "category": "แถว Excel เดือน ธ.ค. 68 นอกบริบทแชท (2 แถว)",
+        "file_name": "dup_EDOKORIGI (92),(112).jpeg ใน Jinnipa_Report_Final.xlsx",
+        "date": "16 และ 23 ธ.ค. 2568",
+        "amount": "50.00 / 50.00",
+        "reason": "ไม่ปรากฏบริบทการสั่งโอนหรือสลิปในห้องแชท V.4 (Conversation_evidenceV.4.pdf) จึงไม่นำมานับรวมเป็นยอดฟ้อง 100%"
+      }
+    ]
+  }
+}

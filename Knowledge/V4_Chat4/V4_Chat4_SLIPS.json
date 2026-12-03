@@ -1,0 +1,46 @@
+{
+  "set_id": "V4_Chat4",
+  "date_window": "2568-12-16 (อ. 16 ธันวาคม 2568 16:50–17:12 น.)",
+  "inchat_slips_count": 0,
+  "inchat_slips": [],
+  "done_pool_total_checked": 806,
+  "done_pool_dec68_count": 5,
+  "done_pool_dec68_records": [
+    {
+      "file_name": "dup_EDOKORIGI (226).jpeg",
+      "norm_date": "2568-12-15"
+    },
+    {
+      "file_name": "dup_EDOKORIGI (228).jpeg",
+      "norm_date": "2568-12-16"
+    },
+    {
+      "file_name": "dup_EDOKORIGI (232).jpeg",
+      "norm_date": "2568-12-18"
+    },
+    {
+      "file_name": "dup_EDOKORIGI (234).jpeg",
+      "norm_date": "2568-12-18"
+    },
+    {
+      "file_name": "dup_EDOKORIGI (236).jpeg",
+      "norm_date": "2568-12-18"
+    }
+  ],
+  "xlsx_rows_checked": 87,
+  "xlsx_dec68_count": 2,
+  "xlsx_dec68_records": [
+    {
+      "file_name": "dup_EDOKORIGI (92).jpeg",
+      "date": "16 ธ.ค. 2568",
+      "amount": "50.00"
+    },
+    {
+      "file_name": "dup_EDOKORIGI (112).jpeg",
+      "date": "23 ธ.ค. 2568",
+      "amount": "50.00"
+    }
+  ],
+  "verified_new_plaintiff_transfers_count": 0,
+  "new_plaintiff_loss_thb": 0.0
+}
