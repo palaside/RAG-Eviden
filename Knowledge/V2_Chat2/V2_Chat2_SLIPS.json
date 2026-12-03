@@ -1,0 +1,212 @@
+{
+  "date_window": "2568-03-04 .. 2568-03-17 (V.2 window)",
+  "inchat_slips_count": 1,
+  "inchat_slips": [
+    {
+      "pages": [
+        20,
+        21
+      ],
+      "is_album_post": false,
+      "crop_rel": "inchat_slips/inchat_slip_p0020.png",
+      "refs": [],
+      "accounts": [
+        "XXX-X-XX996-5",
+        "XXX-X-XX526-6",
+        "2025030414"
+      ],
+      "amount": 5000.0,
+      "norm_date": "2568-03-04",
+      "in_v2_window": true,
+      "time": "14:24",
+      "direction": "UNKNOWN",
+      "ocr_text": "โอนเงินสําเร็จ | 4 มี.ค. 68, 14:24 u. | 5,000.00 | ค่าธรรมเนียม 0.00 | uaa. จิณห์นิภา ประสาทเขตรการ | Ub XXX-X-XX996-5, | tt | สิบตรีณัฐชัย รักษาวงษ์ | XXX-X-XX526-6 | ๒8 | 8หัสอ้างอิง: 202503041402087818        8"
+    }
+  ],
+  "pool_v2_count": 19,
+  "pool_v2_records": [
+    {
+      "file_name": "A4_IMG_ (100).PNG",
+      "ref_id": "N006727673034053896171486",
+      "norm_date": "2568-03-12",
+      "time": "20:17",
+      "amount": 1.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา"
+    },
+    {
+      "file_name": "A4_IMG_ (101).PNG",
+      "ref_id": "N006728045213075807833842",
+      "norm_date": "2568-03-16",
+      "time": "12:33",
+      "amount": 700.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": ""
+    },
+    {
+      "file_name": "A4_IMG_ (102).PNG",
+      "ref_id": "Ad9fea7decle94636",
+      "norm_date": "2568-03-16",
+      "time": "12:35",
+      "amount": 1000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": ""
+    },
+    {
+      "file_name": "A4_IMG_ (103).PNG",
+      "ref_id": "A5831c59941454475",
+      "norm_date": "2568-03-17",
+      "time": "16:50",
+      "amount": 2000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": ""
+    },
+    {
+      "file_name": "A4_IMG_ (95).PNG",
+      "ref_id": "N006727158979038411756907",
+      "norm_date": "2568-03-07",
+      "time": "16:22",
+      "amount": 2000.0,
+      "sender": "น.ส. จิณห์นิภา บุญประเสริฐ",
+      "receiver": "น.ส. จิณห์นิภา บุญประเสริฐ"
+    },
+    {
+      "file_name": "A4_IMG_ (96).PNG",
+      "ref_id": null,
+      "norm_date": "2568-03-07",
+      "time": "16:31",
+      "amount": 1550.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": ""
+    },
+    {
+      "file_name": "A4_IMG_ (97).PNG",
+      "ref_id": "N006727164147038401490341",
+      "norm_date": "2568-03-07",
+      "time": "17:49",
+      "amount": 700.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": ""
+    },
+    {
+      "file_name": "A4_IMG_ (98).PNG",
+      "ref_id": "A847b6b683cd84e71",
+      "norm_date": "2568-03-08",
+      "time": "12:00",
+      "amount": 3000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": ""
+    },
+    {
+      "file_name": "A4_IMG_ (99).PNG",
+      "ref_id": "N006727659822045051419835",
+      "norm_date": "2568-03-12",
+      "time": "16:37",
+      "amount": 2000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": ""
+    },
+    {
+      "file_name": "dup_EDOKFINAL (100).PNG",
+      "ref_id": "N006727673034053896171486",
+      "norm_date": "2568-03-12",
+      "time": "20:17",
+      "amount": 1000.0,
+      "sender": "น.ส. จิณห์นิภา บุญประเสริฐ",
+      "receiver": "น.ส. จิณห์นิภา บุญประเสริฐ"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (101).PNG",
+      "ref_id": "N006728045213075807833842",
+      "norm_date": "2568-03-16",
+      "time": "12:33",
+      "amount": 700.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": ""
+    },
+    {
+      "file_name": "dup_EDOKFINAL (102).PNG",
+      "ref_id": "Ad9fea7decle94636",
+      "norm_date": "2568-03-16",
+      "time": "12:35",
+      "amount": 1000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": ""
+    },
+    {
+      "file_name": "dup_EDOKFINAL (103).PNG",
+      "ref_id": "A5831c59941454475",
+      "norm_date": "2568-03-17",
+      "time": "16:50",
+      "amount": 2000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": ""
+    },
+    {
+      "file_name": "dup_EDOKFINAL (403).JPG",
+      "ref_id": "202503171602585398",
+      "norm_date": "2568-03-17",
+      "time": "16:51",
+      "amount": 3000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "ณัฐชัย รักษาวงษ์ (โอนเข้าบัญชีตนเอง)"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (95).PNG",
+      "ref_id": "N006727158979038411756907",
+      "norm_date": "2568-03-07",
+      "time": "16:22",
+      "amount": 2000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": "น.ส. จิณห์นิภา"
+    },
+    {
+      "file_name": "dup_EDOKFINAL (96).PNG",
+      "ref_id": "006727159469038411041311",
+      "norm_date": "2568-03-07",
+      "time": "16:31",
+      "amount": 1550.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": ""
+    },
+    {
+      "file_name": "dup_EDOKFINAL (97).PNG",
+      "ref_id": "N006727164147038401490341",
+      "norm_date": "2568-03-07",
+      "time": "17:49",
+      "amount": 700.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": ""
+    },
+    {
+      "file_name": "dup_EDOKFINAL (98).PNG",
+      "ref_id": "A847b6b683cd84e71",
+      "norm_date": "2568-03-08",
+      "time": "12:00",
+      "amount": 3000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": ""
+    },
+    {
+      "file_name": "dup_EDOKFINAL (99).PNG",
+      "ref_id": "N006727659822045051419835",
+      "norm_date": "2568-03-12",
+      "time": "16:37",
+      "amount": 2000.0,
+      "sender": "สิบตรีณัฐชัย รักษาวงษ์",
+      "receiver": ""
+    }
+  ],
+  "extra35_v2_records": [
+    {
+      "pdf_page": 14,
+      "norm_date": "2568-03-08",
+      "amounts": [
+        "3,000.00",
+        "0.00"
+      ],
+      "ref_id": null,
+      "ocr_snippet": "y ล                                 ) จุ | '      oe Krungthai      4 | |          \"/ กรุงไทย            q | a                                    i | อนเงินสําเรจ                   esti | รหัสอ้างอิง 1847๒6๒683๐ส่84671          ฟะ: | op: ร | QO: | auasnigsa s*** | 2 กรุงไทย | (WY) ว๓%-%%526-6 | ©  T"
+    }
+  ]
+}
