@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476 516" width="476" height="516">
+  <defs>
+    <!-- Metallic outer bevel left/right -->
+    <linearGradient id="rimLeftGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="55%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="rimRightGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="55%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="arrowCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+
+    <!-- Exact vertical left/right half clips -->
+    <clipPath id="clipLeftHalf">
+      <rect x="0" y="0" width="238" height="516"/>
+    </clipPath>
+    <clipPath id="clipRightHalf">
+      <rect x="238" y="0" width="238" height="516"/>
+    </clipPath>
+
+    <!-- Inner shield geometry clip -->
+    <clipPath id="clipInnerShield">
+      <path d="M 238,48
+               C 265,64 316,74 363,75
+               L 365,172
+               C 365,246 314,310 238,340
+               C 162,310 111,246 111,172
+               L 113,75
+               C 160,74 211,64 238,48 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- 1. SHIELD OUTER BEVEL & BORDER -->
+  <g id="shield-outer">
+    <!-- Outer silver bevel left & right -->
+    <path clip-path="url(#clipLeftHalf)" fill="url(#rimLeftGrad)"
+          d="M 238,24
+             C 274,45 332,57 388,58
+             L 391,175
+             C 391,259 332,327 238,358
+             C 144,327 85,259 85,175
+             L 88,58
+             C 144,57 202,45 238,24 Z"/>
+    <path clip-path="url(#clipRightHalf)" fill="url(#rimRightGrad)"
+          d="M 238,24
+             C 274,45 332,57 388,58
+             L 391,175
+             C 391,259 332,327 238,358
+             C 144,327 85,259 85,175
+             L 88,58
+             C 144,57 202,45 238,24 Z"/>
+
+    <!-- Deep navy shield frame -->
+    <path fill="#0e2547"
+          d="M 238,30
+             C 272,50 327,62 381,63
+             L 384,174
+             C 384,254 328,320 238,351
+             C 148,320 92,254 92,174
+             L 95,63
+             C 149,62 204,50 238,30 Z"/>
+
+    <!-- Inner silver trim ring -->
+    <path fill="#cbd5e1" clip-path="url(#clipLeftHalf)"
+          d="M 238,44
+             C 267,61 320,71 368,72
+             L 370,172
+             C 370,248 318,313 238,344
+             C 158,313 106,248 106,172
+             L 108,72
+             C 156,71 209,61 238,44 Z"/>
+    <path fill="#94a3b8" clip-path="url(#clipRightHalf)"
+          d="M 238,44
+             C 267,61 320,71 368,72
+             L 370,172
+             C 370,248 318,313 238,344
+             C 158,313 106,248 106,172
+             L 108,72
+             C 156,71 209,61 238,44 Z"/>
+  </g>
+
+  <!-- 2. SHIELD INNER SPLIT FILL + DOTTED ORBIT -->
+  <g id="shield-inner" clip-path="url(#clipInnerShield)">
+    <rect x="0" y="0" width="238" height="360" fill="#687a8c"/>
+    <rect x="238" y="0" width="238" height="360" fill="#0d2346"/>
+
+    <!-- Subtle inner border shadow -->
+    <path fill="none" stroke="#0b1d3a" stroke-width="5"
+          d="M 238,48
+             C 265,64 316,74 363,75
+             L 365,172
+             C 365,246 314,310 238,340
+             C 162,310 111,246 111,172
+             L 113,75
+             C 160,74 211,64 238,48 Z"/>
+
+    <!-- Dotted circle ring (trimmed cleanly before pillar via clip/arc) -->
+    <path d="M 183,260 A 95,95 0 1 1 293,260" fill="none"
+          stroke="#e2e8f0" stroke-width="3.6"
+          stroke-dasharray="0.5 8.5" stroke-linecap="round"/>
+
+    <!-- 3. CLASSICAL PILLAR BASE AT BOTTOM -->
+    <g id="pillar-base">
+      <!-- Top horizontal architrave bar -->
+      <rect x="176" y="254" width="124" height="8" rx="4" fill="#ffffff" clip-path="url(#clipLeftHalf)"/>
+      <rect x="176" y="254" width="124" height="8" rx="4" fill="#9fb0c4" clip-path="url(#clipRightHalf)"/>
+
+      <!-- Ionic scroll volutes left & right -->
+      <circle cx="198" cy="276" r="10.5" fill="#0b1d3a"/>
+      <circle cx="198" cy="276" r="7.5" fill="#ffffff"/>
+      <circle cx="278" cy="276" r="10.5" fill="#0b1d3a"/>
+      <circle cx="278" cy="276" r="7.5" fill="#9fb0c4"/>
+
+      <!-- Center solid capital neck -->
+      <rect x="210" y="266" width="56" height="22" rx="3" fill="#ffffff" clip-path="url(#clipLeftHalf)"/>
+      <rect x="210" y="266" width="56" height="22" rx="3" fill="#9fb0c4" clip-path="url(#clipRightHalf)"/>
+
+      <!-- Horizontal molding ring -->
+      <rect x="196" y="290" width="84" height="5" rx="2.5" fill="#ffffff" clip-path="url(#clipLeftHalf)"/>
+      <rect x="196" y="290" width="84" height="5" rx="2.5" fill="#9fb0c4" clip-path="url(#clipRightHalf)"/>
+
+      <!-- Classical fluted shaft base with 3 dark U-grooves -->
+      <rect x="200" y="298" width="76" height="44" fill="#ffffff" clip-path="url(#clipLeftHalf)"/>
+      <rect x="200" y="298" width="76" height="44" fill="#9fb0c4" clip-path="url(#clipRightHalf)"/>
+      <!-- 3 dark rounded flutes -->
+      <rect x="211" y="307" width="10" height="36" rx="5" fill="#0b1d3a"/>
+      <rect x="233" y="307" width="10" height="36" rx="5" fill="#0b1d3a"/>
+      <rect x="255" y="307" width="10" height="36" rx="5" fill="#0b1d3a"/>
+    </g>
+
+    <!-- 4. STACKED DOCUMENTS -->
+    <g id="doc-stack">
+      <!-- Back sheet -->
+      <rect x="190" y="130" width="90" height="118" rx="4" fill="#ffffff" stroke="#0d2346" stroke-width="3.5"/>
+      <!-- Middle sheet -->
+      <rect x="201" y="119" width="92" height="118" rx="4" fill="#ffffff" stroke="#0d2346" stroke-width="3.5"/>
+      <!-- Front document sheet -->
+      <path d="M 213,108 L 281,108 L 306,133 L 306,226 C 306,228.5 304,230 301.5,230 L 213,230 C 210.5,230 209,228.5 209,226 L 209,112 C 209,109.5 210.5,108 213,108 Z"
+            fill="#ffffff" stroke="#0d2346" stroke-width="3.5"/>
+      <!-- Right-half subtle cool shading on front sheet -->
+      <path clip-path="url(#clipRightHalf)"
+            d="M 238,110 L 280,110 L 304,134 L 304,228 L 238,228 Z"
+            fill="#e2e8f0" opacity="0.55"/>
+      <!-- Dog-ear fold corner -->
+      <path d="M 281,108 L 281,133 L 306,133 Z" fill="#cbd5e1" stroke="#0d2346" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Document text bars (top & bottom) -->
+      <rect x="228" y="136" width="54" height="6" rx="3" fill="#0d2346"/>
+      <rect x="228" y="149" width="44" height="5" rx="2.5" fill="#0d2346"/>
+      <rect x="228" y="211" width="54" height="6" rx="3" fill="#0d2346"/>
+    </g>
+
+    <!-- 5. THREE CYAN-BLUE ARROWS -->
+    <g id="cyan-arrows">
+      <!-- Top arrow -->
+      <path d="M 150,164 L 296,164 L 296,158 L 323,168 L 296,178 L 296,172 L 150,172 C 147,172 146,164 150,164 Z"
+            fill="url(#arrowCyan)" stroke="#0d2346" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- Middle longest arrow -->
+      <path d="M 135,181 L 315,181 L 315,174 L 343,185 L 315,196 L 315,189 L 135,189 C 132,189 131,181 135,181 Z"
+            fill="url(#arrowCyan)" stroke="#0d2346" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- Bottom arrow -->
+      <path d="M 150,198 L 296,198 L 296,192 L 323,202 L 296,212 L 296,206 L 150,206 C 147,206 146,198 150,198 Z"
+            fill="url(#arrowCyan)" stroke="#0d2346" stroke-width="2.4" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- 6. VECTOR TYPOGRAPHY -->
+  <g id="typography" fill="#0e2547" text-anchor="middle" font-family="'Sarabun', 'Noto Sans Thai', 'Leelawadee UI', 'Segoe UI', sans-serif">
+    <text x="238" y="422" font-size="47" font-weight="500" letter-spacing="0.4">หลักฐานดิจิทัล</text>
+    <text x="238" y="474" font-size="33" font-weight="500" letter-spacing="1.6">DIGITAL EVIDENCE</text>
+  </g>
+</svg>

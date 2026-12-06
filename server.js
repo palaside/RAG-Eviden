@@ -36,8 +36,65 @@ const MIME_TYPES = {
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
-  '.ico': 'image/x-icon'
+  '.ico': 'image/x-icon',
+  '.pdf': 'application/pdf',
+  '.exe': 'application/octet-stream'
 };
+
+const { execFile } = require('child_process');
+const LIVE_CASES_DIR = path.join(__dirname, 'Knowledge', 'LIVE_CASES');
+
+function safeCaseId(raw) {
+  return String(raw || 'CASE_LIVE').replace(/[^A-Za-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'CASE_LIVE';
+}
+
+function readJsonBody(req, limitBytes = 250 * 1024 * 1024) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let total = 0;
+    req.on('data', (c) => {
+      total += c.length;
+      if (total > limitBytes) {
+        reject(new Error('PAYLOAD_TOO_LARGE'));
+        req.destroy();
+        return;
+      }
+      chunks.push(c);
+    });
+    req.on('end', () => {
+      try {
+        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'));
+      } catch (e) {
+        reject(e);
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+function runPythonFlow(action, caseDir, args = []) {
+  return new Promise((resolve, reject) => {
+    const script = path.join(__dirname, 'flow12_pipeline_engine.py');
+    execFile(
+      'python',
+      [script, action, '--case-dir', caseDir, ...args],
+      { cwd: __dirname, maxBuffer: 50 * 1024 * 1024 },
+      (err, stdout, stderr) => {
+        if (err) {
+          reject(new Error((stderr || err.message || 'PYTHON_FLOW_ERROR').trim()));
+          return;
+        }
+        try {
+          const lines = stdout.trim().splitlines ? stdout.trim().splitlines() : stdout.trim().split(/\r?\n/);
+          const lastJson = lines[lines.length - 1];
+          resolve(JSON.parse(lastJson));
+        } catch (parseErr) {
+          reject(new Error('INVALID_PYTHON_JSON: ' + stdout + ' ' + stderr));
+        }
+      }
+    );
+  });
+}
 
 const server = http.createServer((req, res) => {
   const urlParts = req.url.split('?');
@@ -200,6 +257,129 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify({ success: false, error: 'MALFORMED_REQUEST', detail: err.message }));
       }
     });
+    return;
+  }
+
+  // =========================================================================
+  // FLOW 1-12 E2E API ROUTES (/api/flow/*)
+  // =========================================================================
+  if (reqPath === '/api/flow/intake' && req.method === 'POST') {
+    (async () => {
+      try {
+        const payload = await readJsonBody(req);
+        const cid = safeCaseId(payload.caseId || payload.case_no);
+        const caseDir = path.join(LIVE_CASES_DIR, cid);
+        const rawDir = path.join(caseDir, 'raw');
+        if (payload.reset !== false && fs.existsSync(rawDir)) {
+          fs.rmSync(rawDir, { recursive: true, force: true });
+        }
+        fs.mkdirSync(rawDir, { recursive: true });
+
+        const files = Array.isArray(payload.files) ? payload.files : [];
+        for (const f of files) {
+          const safeName = path.basename(String(f.name || 'image.jpg')).replace(/[<>:"/\\|?*]+/g, '_');
+          const b64 = String(f.dataUrl || '').replace(/^data:[^;]+;base64,/, '');
+          const outPath = path.join(rawDir, safeName);
+          fs.writeFileSync(outPath, Buffer.from(b64, 'base64'));
+          if (f.lastModified) {
+            const ts = new Date(Number(f.lastModified));
+            if (!isNaN(ts.getTime())) fs.utimesSync(outPath, ts, ts);
+          }
+        }
+        const engine = String(payload.engine || 'gemini');
+        const out = await runPythonFlow('intake_ocr', caseDir, ['--engine', engine]);
+        out.caseId = cid;
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify(out));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ status: 'ERROR', error: err.message }));
+      }
+    })();
+    return;
+  }
+
+  if (reqPath === '/api/flow/lock-process' && req.method === 'POST') {
+    (async () => {
+      try {
+        const payload = await readJsonBody(req);
+        const cid = safeCaseId(payload.caseId || payload.case_no);
+        const caseDir = path.join(LIVE_CASES_DIR, cid);
+        fs.mkdirSync(caseDir, { recursive: true });
+        const payloadFile = path.join(caseDir, 'lock_payload.json');
+        fs.writeFileSync(payloadFile, JSON.stringify(payload, null, 2), 'utf8');
+        const out = await runPythonFlow('lock_and_process', caseDir, ['--payload-file', payloadFile]);
+        out.caseId = cid;
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify(out));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ status: 'ERROR', error: err.message }));
+      }
+    })();
+    return;
+  }
+
+  if (reqPath === '/api/flow/export-pdf' && req.method === 'POST') {
+    (async () => {
+      try {
+        const payload = await readJsonBody(req);
+        const cid = safeCaseId(payload.caseId || payload.case_no);
+        const caseDir = path.join(LIVE_CASES_DIR, cid);
+        const payloadFile = path.join(caseDir, 'export_payload.json');
+        fs.writeFileSync(payloadFile, JSON.stringify(payload, null, 2), 'utf8');
+        const out = await runPythonFlow('export_pdf', caseDir, ['--payload-file', payloadFile]);
+        out.caseId = cid;
+        out.download_url = `/api/flow/download?caseId=${encodeURIComponent(cid)}&file=${encodeURIComponent(out.pdf_filename)}`;
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify(out));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ status: 'ERROR', error: err.message }));
+      }
+    })();
+    return;
+  }
+
+  if (reqPath === '/api/flow/export-sfx' && req.method === 'POST') {
+    (async () => {
+      try {
+        const payload = await readJsonBody(req);
+        const cid = safeCaseId(payload.caseId || payload.case_no);
+        const caseDir = path.join(LIVE_CASES_DIR, cid);
+        const payloadFile = path.join(caseDir, 'export_payload.json');
+        fs.writeFileSync(payloadFile, JSON.stringify(payload, null, 2), 'utf8');
+        const out = await runPythonFlow('export_sfx', caseDir, ['--payload-file', payloadFile]);
+        out.caseId = cid;
+        out.download_url = `/api/flow/download?caseId=${encodeURIComponent(cid)}&file=${encodeURIComponent(out.sfx_filename)}`;
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify(out));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ status: 'ERROR', error: err.message }));
+      }
+    })();
+    return;
+  }
+
+  if (reqPath === '/api/flow/download' && req.method === 'GET') {
+    const parsedUrl = new URL(req.url, `http://${req.headers.host}`);
+    const cid = safeCaseId(parsedUrl.searchParams.get('caseId'));
+    const relFile = path.normalize(parsedUrl.searchParams.get('file') || '').replace(/^(\.\.[/\\])+/, '');
+    const caseDir = path.join(LIVE_CASES_DIR, cid);
+    const fullPath = path.join(caseDir, relFile);
+    if (!fullPath.startsWith(caseDir) || !fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile()) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('File Not Found');
+      return;
+    }
+    const ext = path.extname(fullPath).toLowerCase();
+    const headers = { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' };
+    if (ext === '.exe' || parsedUrl.searchParams.get('dl') === '1') {
+      headers['Content-Disposition'] = `attachment; filename*=UTF-8''${encodeURIComponent(path.basename(fullPath))}`;
+    }
+    res.writeHead(200, headers);
+    fs.createReadStream(fullPath).pipe(res);
     return;
   }
 

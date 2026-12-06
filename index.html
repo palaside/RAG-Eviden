@@ -5437,21 +5437,21 @@
           <span class="text-sky-300 font-bold">OCR</span>
           <select id="ocrModelSelect" aria-label="โมเดล OCR" onchange="onOcrModelChanged(this.value)"
             class="w-56 rounded border border-sky-400/50 bg-slate-950 px-2 py-1 text-xs text-sky-200 focus-visible:outline-2 focus-visible:outline-sky-400 font-semibold shadow-inner">
-            <option selected value="gemini">🤖 Gemini 2.5 Flash / 3.1 Pro (Default)</option>
-            <option value="typhoon">Typhoon 2 OCR (SCB 10X)</option>
             <option value="openthai-text">OpenThai 2.0 (Text Layer)</option>
             <option value="openthai-markdown">OpenThai 2.0 (Markdown)</option>
+            <option selected value="gemini">🤖 Gemini 2.5 Flash (Standard GEMINI_API_KEY)</option>
+            <option value="typhoon">Typhoon 2 OCR (SCB 10X)</option>
           </select>
-          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">DEFAULT: GEMINI</span>
+          <span id="ocrDefaultBadge" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">DEFAULT: GEMINI 2.5</span>
         </label>
         <button type="button" onclick="openOcrVaultModal()"
           class="shrink-0 whitespace-nowrap rounded border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-xs text-sky-200 hover:bg-sky-500/20 focus-visible:outline-2 focus-visible:outline-sky-400">
           🔑 จัดการ API Key
         </button>
         <span class="shrink-0 whitespace-nowrap">เลขเรื่องที่:</span>
-        <input
+        <input id="caseNoInput"
           class="shrink-0 bg-black/30 border border-white/10 px-2 py-0.5 rounded text-slate-200 font-mono text-xs w-48"
-          type="text" value="เรื่องตรวจสอบที่ 012/2569" />
+          type="text" value="012/2569" />
         <span class="shrink-0 whitespace-nowrap text-emerald-400 font-bold">● 3453 ONLINE</span>
         <span
           class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded border border-amber-400/40 bg-amber-500/10 text-amber-300 font-mono text-[11px]">
@@ -6186,7 +6186,7 @@
             </button>
             <button type="button" onclick="openLegalContextModal()"
               class="btn-proportional-primary glass-button w-full min-w-0 justify-start whitespace-normal break-words text-[11px] leading-tight py-1.5 px-2.5 border-indigo-400/30 hover:border-indigo-400/60 bg-indigo-950/20 text-indigo-200 hover:text-white transition-all rounded-lg">
-              📜 รายการกฎหมายที่อาจเกี่ยวข้อง (เบื้องต้น)
+              ⚖️ เลือกปรับบทกฎหมายเข้าปกคำฟ้อง (Checklist)
             </button>
             <button type="button" onclick="compileMasterPdfDossier()"
               class="btn-proportional-primary glass-button glass-button-cyan w-full min-w-0 justify-start whitespace-normal break-words text-[11px] leading-tight py-1.5 px-2.5 rounded-lg border border-sky-400/40 text-sky-300 font-semibold">
@@ -6195,8 +6195,7 @@
           </div>
 
           <!-- =========================================================================
-                 TASK 9: VAULT EXPORT, DERIVATIVE ENGINE & ENCRYPTED SFX DOSSIER
-                 (ควบคุมและล็อกด้วย 5 Invariant Gates ตามสกิล Lock 100%)
+                 TASK 9: VAULT EXPORT (AES-256 PDF & ENCRYPTED WINRAR SFX DOSSIER)
                  ========================================================================= -->
 
           <!-- Task 9: Shared Password Gate -->
@@ -6219,7 +6218,7 @@
             </div>
           </div>
 
-          <!-- Task 9: Action Buttons (Derivative, Master PDF, SFX Vault) -->
+          <!-- Task 9: Action Buttons (Encrypted Master PDF, SFX Vault) -->
           <div class="flex flex-col gap-2 pt-1 pb-1 shrink-0" data-task="task9-actions">
             <div id="task9WorkflowGateStrip"
               class="px-2.5 py-1 rounded-lg border border-emerald-500/30 bg-emerald-950/25 text-[10px] font-mono text-emerald-300 flex items-center justify-between">
@@ -6227,23 +6226,16 @@
               <span id="task9WorkflowGateLabel" class="font-bold">READY</span>
             </div>
 
-            <button type="button" id="btnTask9Derivative" onclick="executeLockedTask9Derivative()"
-              class="w-full py-2 px-3.5 rounded-lg font-bold text-[11px] flex items-center justify-center gap-2 border border-amber-400/30 bg-amber-950/30 text-amber-200 hover:bg-amber-900/40 transition-all"
-              title="สร้าง PDF เพื่อการดูภาพเท่านั้น ไม่ใช่ภาพต้นฉบับหรือ OCR evidence">
-              <span>✨</span>
-              <span>สร้าง PDF ภาพอนุพันธ์จากไฟล์ที่เลือก</span>
-            </button>
-
             <button type="button" id="btnTask9MasterPdf" onclick="executeLockedTask9Pdf()"
               class="w-full py-2.5 px-3.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md bg-gradient-to-r from-emerald-600 to-sky-600 text-white hover:from-emerald-500 hover:to-sky-500 hover:scale-[1.01] border border-white/20 active:scale-[0.99] group">
               <span class="text-base group-hover:scale-110 transition-transform">📑</span>
-              <span class="leading-tight">PDF</span>
+              <span class="leading-tight">PDF เข้ารหัส (เปิดอ่านทุกอุปกรณ์)</span>
             </button>
 
             <button type="button" id="btnTask9Sfx" onclick="openSfxModal()"
               class="w-full py-2.5 px-3.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-sky-200 hover:text-white hover:border-sky-400/60 hover:scale-[1.01] border border-blue-500/40 active:scale-[0.99] group">
               <span class="text-base group-hover:scale-110 transition-transform">📦</span>
-              <span class="leading-tight">SFX</span>
+              <span class="leading-tight">SFX (.exe โลโก้ + คำเตือนศาล)</span>
             </button>
           </div>
 
@@ -6859,6 +6851,26 @@
       });
     }
 
+    window.LiveCaseId = 'CASE_' + Date.now();
+    window.LiveSortGateRecords = [];
+    window.LiveSortGateLocked = false;
+    window.LiveProcessedPipeline = null;
+    window.SelectedLawIds = new Set();
+
+    function getActiveCaseNo() {
+      const el = document.getElementById('caseNoInput');
+      return (el && el.value.trim()) ? el.value.trim() : '012/2569';
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result || '');
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
     async function stageIncomingFiles(files) {
       if (!files || files.length === 0) return;
       const rawList = Array.from(files);
@@ -6869,129 +6881,209 @@
         return;
       }
 
+      const engineSel = document.getElementById('ocrModelSelect');
+      const engine = engineSel ? engineSel.value : 'gemini';
+      const caseNo = getActiveCaseNo();
+      const cid = caseNo.replace(/[^A-Za-z0-9_-]+/g, '_') + '_' + Date.now().toString().slice(-6);
+      window.LiveCaseId = cid;
+      window.LiveSortGateLocked = false;
+      window.LiveProcessedPipeline = null;
+
       const autoDetectBadge = document.getElementById('dropzoneAutoDetectBadge');
       const autoDetectText = document.getElementById('autoDetectText');
       if (autoDetectBadge && autoDetectText) {
         autoDetectBadge.classList.remove('hidden');
-        autoDetectText.innerText = `🔍 กำลังสแกนพยานหลักฐานด้วย Gemini OCR ${imageFiles.length} ไฟล์...`;
+        autoDetectText.innerText = `🤖 กำลังอัปโหลด SSOT + สแกน Gemini 2.5 Flash (${engine}) & เรียง 4 ชั้น (${imageFiles.length} ไฟล์)...`;
       }
 
-      // If previous registry was only preloaded mock data (no real File attached), start fresh
-      if (Task0EvidenceRegistry.length > 0 && Task0EvidenceRegistry.every(it => !it.file)) {
-        Task0EvidenceRegistry = [];
-        window.Task0EvidenceRegistry = Task0EvidenceRegistry;
-      }
-
-      const seenHashes = new Set(Task0EvidenceRegistry.map(item => item.sha256));
-
+      const filePayloads = [];
+      const blobUrls = {};
       for (let i = 0; i < imageFiles.length; i++) {
-        const file = imageFiles[i];
-        const sha256 = await computeWebCryptoSHA256(file);
-        const isDuplicate = seenHashes.has(sha256);
-        if (!isDuplicate) seenHashes.add(sha256);
+        const f = imageFiles[i];
+        const dataUrl = await fileToDataUrl(f);
+        blobUrls[f.name] = URL.createObjectURL(f);
+        filePayloads.push({ name: f.name, dataUrl, lastModified: f.lastModified || Date.now() });
+      }
 
-        const analysis = await analyzeImageForensic(file);
-        const previewUrl = URL.createObjectURL(file);
-
-        let amount = 0.0;
-        let refId = '';
-        let receiver = '';
-        let bank = '';
-        let type = analysis.type;
-        let slipFound = analysis.slipFound;
-
-        const pipeRoute = window.wfResolveFileRouting ? window.wfResolveFileRouting(type, slipFound) : { allowIntake: true, ocrEngine: 'gemini', allowChatSlice: true };
-        if (!pipeRoute.allowIntake) {
-          showEventToast('ท่อสายพานช่วงที่ 1 ถูกตัด', 'กรุณาต่อเส้นเชื่อม N0 นำเข้าไฟล์ ➔ N1 จำแนกภาพ ในหน้า [🔀 สายพานโหนด] ก่อนนำเข้า', 'warning');
-          break;
+      try {
+        const res = await fetch('/api/flow/intake', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ caseId: cid, case_no: caseNo, engine, reset: true, files: filePayloads })
+        });
+        const data = await res.json();
+        if (!res.ok || data.status === 'ERROR') {
+          throw new Error(data.error || 'INTAKE_FAILED');
         }
 
-        // Auto-run real Multimodal OCR according to active Live Data Pipe AI routing
-        let optB64 = '';
-        try {
-          optB64 = await getOptimizedBase64(file, 1600);
-          if (optB64 && pipeRoute.ocrEngine !== 'NONE') {
-            const ocrRes = await fetch('/api/gemini-ocr', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ image: optB64, mimeType: 'image/jpeg', preferredEngine: pipeRoute.ocrEngine })
-            });
-            const ocrData = await ocrRes.json();
-            if (ocrData && ocrData.success) {
-              if (ocrData.amount) amount = parseFloat(ocrData.amount) || 0.0;
-              if (ocrData.receiver_name) receiver = ocrData.receiver_name;
-              if (ocrData.bank) bank = ocrData.bank;
-              if (ocrData.ref_id) refId = ocrData.ref_id;
-              if (ocrData.evidence_type) {
-                type = ocrData.evidence_type;
-                if (type === 'TYPE_CHAT_WITH_SLIP' || type === 'TYPE_SLIP_SOLO') {
-                  slipFound = true;
-                }
-              }
-            }
-          }
-        } catch (ocrErr) {
-          console.warn('Auto-OCR exception:', ocrErr);
-        }
+        const rawByName = {};
+        imageFiles.forEach(f => { rawByName[f.name] = f; });
 
-        const record = {
-          id: 'EV-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-          file: file,
-          name: file.name,
-          size: (file.size / 1024).toFixed(1) + ' KB',
-          sha256: sha256,
-          type: type,
-          aspectRatio: analysis.aspectRatio,
-          width: analysis.width,
-          height: analysis.height,
-          slipFound: slipFound,
-          amount: amount,
-          refId: refId || ('REF' + sha256.substring(0, 10).toUpperCase()),
-          receiver: receiver,
-          bank: bank,
-          routedEngine: pipeRoute.ocrEngine,
-          sender: (type === 'TYPE_SLIP_SOLO' || type === 'TYPE_CHAT_WITH_SLIP') ? 'นาย ณัฐชัย รักษาวงษ์' : '',
-          isDuplicate: isDuplicate,
-          previewUrl: (optB64 && optB64.startsWith('data:')) ? optB64 : previewUrl,
-          timestamp: new Date().toLocaleDateString('th-TH') + ' ' + new Date().toLocaleTimeString('th-TH'),
+        Task0EvidenceRegistry = (data.records || []).map((rec) => ({
+          id: rec.item_id || ('EV-' + rec.seq_no + '-' + rec.sha256.slice(0, 6)),
+          file: rawByName[rec.file_name] || null,
+          name: rec.file_name,
+          size: `${rec.size_kb} KB`,
+          sha256: rec.sha256,
+          type: rec.evidence_type,
+          aspectRatio: rec.aspect_ratio,
+          width: rec.width,
+          height: rec.height,
+          slipFound: rec.slip_found,
+          amount: rec.amount || 0,
+          refId: rec.ref_id || '',
+          receiver: rec.receiver_name || '',
+          sender: rec.sender_name || '',
+          bank: rec.bank || '',
+          normDate: rec.norm_date || '',
+          time: rec.time || '',
+          sortConfidence: rec.sort_confidence,
+          sortReason: rec.sort_reason,
+          overlapPrevPx: rec.overlap_prev_px || 0,
+          routedEngine: engine,
+          isDuplicate: Boolean(rec.is_duplicate),
+          previewUrl: `/api/flow/download?caseId=${encodeURIComponent(cid)}&file=${encodeURIComponent(rec.rel_raw_path)}`,
+          timestamp: (rec.norm_date ? `${rec.norm_date} ${rec.time || ''}`.trim() : rec.exif_dt),
+          ocrText: rec.ocr_text || '',
           chatSlices: null,
           currentSliceIndex: 0
-        };
+        }));
+        window.Task0EvidenceRegistry = Task0EvidenceRegistry;
+        window.LiveSortGateRecords = Task0EvidenceRegistry.slice();
 
-        if ((type === 'TYPE_CHAT' || type === 'TYPE_CHAT_WITH_SLIP') && pipeRoute.allowChatSlice) {
-          try {
-            const slices = await sliceChatImageLocally(file);
-            record.chatSlices = slices;
-            record.currentSliceIndex = 0;
-          } catch (err) {
-            console.warn('Quiet Zone slicing fallback:', err);
+        // Slice chats locally for immediate canvas preview
+        for (const record of Task0EvidenceRegistry) {
+          if ((record.type === 'TYPE_CHAT' || record.type === 'TYPE_CHAT_WITH_SLIP') && record.file) {
+            try {
+              record.chatSlices = await sliceChatImageLocally(record.file);
+            } catch (err) {}
           }
         }
 
-        Task0EvidenceRegistry.push(record);
-      }
+        const sum = data.summary || {};
+        if (autoDetectBadge && autoDetectText) {
+          const chatCount = Task0EvidenceRegistry.filter(r => r.type === 'TYPE_CHAT' || r.type === 'TYPE_CHAT_WITH_SLIP').length;
+          const slipCount = Task0EvidenceRegistry.filter(r => r.slipFound).length;
+          autoDetectText.innerText = `⚡ ตรวจพบ: แชท ${chatCount} · สลิป ${slipCount} | Sort Gate 🟢${sum.green_count || 0} 🟡${sum.yellow_count || 0} 🔴${sum.red_count || 0}`;
+        }
 
-      // Persist active evidence to localStorage for cross-dashboard synchronization
-      try {
-        localStorage.setItem('ACTIVE_CASE_EVIDENCE', JSON.stringify(Task0EvidenceRegistry));
-      } catch (e) {
-        console.warn('localStorage persist warning:', e);
-      }
-
-      if (autoDetectBadge && autoDetectText) {
-        const slipCount = Task0EvidenceRegistry.filter(r => r.type === 'TYPE_SLIP_SOLO' || r.type === 'TYPE_CHAT_WITH_SLIP' || r.slipFound).length;
-        const chatCount = Task0EvidenceRegistry.filter(r => r.type === 'TYPE_CHAT' || r.type === 'TYPE_CHAT_WITH_SLIP').length;
-        autoDetectText.innerText = `⚡ สกัดสมบูรณ์: แชท ${chatCount} หน้า · สลิป ${slipCount} รายการ`;
-      }
-
-      if (currentCanvasPage >= Task0EvidenceRegistry.length) {
         currentCanvasPage = 0;
+        renderStagingBufferCards();
+        reconcileAndRenderTask0();
+        switchCourtTab('raw');
+        renderEvidenceCanvas(currentCanvasPage);
+
+        if ((sum.yellow_count || 0) > 0 || (sum.red_count || 0) > 0) {
+          openSortGateModal();
+          showEventToast(
+            'Sort Gate: พบจุดควรตรวจลำดับ',
+            `ระบบเรียงลำดับ 4 ชั้นแล้ว พบ 🟡 ${sum.yellow_count || 0} และ 🔴 ${sum.red_count || 0} จุด — โปรดตรวจสอบแล้วกด [ยืนยันล็อก SSOT]`,
+            'warning'
+          );
+        } else {
+          showEventToast(
+            'สกัด SSOT & 6 ฟิลด์สำเร็จ',
+            `นำเข้า ${Task0EvidenceRegistry.length} ไฟล์เรียบร้อย (🟢 เขียวทั้งหมด) พร้อมกดประมวลผลเต็มรูปแบบ`,
+            'success'
+          );
+        }
+      } catch (err) {
+        showEventToast('ข้อผิดพลาดขณะสแกนไฟล์', String(err.message || err), 'error');
+      }
+    }
+
+    function openSortGateModal() {
+      const modal = document.getElementById('sortGateModal');
+      if (!modal) return;
+      renderSortGateModal();
+      modal.style.display = 'flex';
+    }
+
+    function closeSortGateModal() {
+      const modal = document.getElementById('sortGateModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function moveSortGateItem(idx, delta) {
+      const arr = Task0EvidenceRegistry;
+      const target = idx + delta;
+      if (!arr || target < 0 || target >= arr.length) return;
+      const tmp = arr[idx];
+      arr[idx] = arr[target];
+      arr[target] = tmp;
+      renderSortGateModal();
+      renderStagingBufferCards();
+    }
+
+    function updateSortGateDate(idx, newDate) {
+      if (!Task0EvidenceRegistry[idx]) return;
+      Task0EvidenceRegistry[idx].normDate = newDate;
+      Task0EvidenceRegistry[idx].timestamp = `${newDate} ${Task0EvidenceRegistry[idx].time || ''}`.trim();
+    }
+
+    function renderSortGateModal() {
+      const bar = document.getElementById('sortGateSummaryBar');
+      const body = document.getElementById('sortGateBody');
+      if (!body) return;
+
+      const arr = Task0EvidenceRegistry || [];
+      const green = arr.filter(r => String(r.sortConfidence || '').startsWith('GREEN')).length;
+      const yellow = arr.filter(r => String(r.sortConfidence || '').startsWith('YELLOW')).length;
+      const red = arr.filter(r => String(r.sortConfidence || '').startsWith('RED')).length;
+
+      if (bar) {
+        bar.innerHTML = `
+          <span>ทั้งหมด <strong class="text-white">${arr.length}</strong> ไฟล์</span>
+          <div class="flex gap-3">
+            <span class="text-emerald-300">🟢 มั่นใจสูง: ${green}</span>
+            <span class="text-amber-300">🟡 เรียงเวลา/EXIF: ${yellow}</span>
+            <span class="text-rose-300">🔴 รอคนยืนยัน: ${red}</span>
+          </div>
+          <span class="text-sky-300">${window.LiveSortGateLocked ? '🔒 SSOT LOCKED' : '⏳ รอยืนยันลำดับ'}</span>
+        `;
       }
 
-      renderStagingBufferCards();
-      reconcileAndRenderTask0();
-      switchCourtTab('raw');
-      renderEvidenceCanvas(currentCanvasPage);
+      body.innerHTML = arr.map((item, idx) => {
+        const conf = String(item.sortConfidence || 'YELLOW_TIME_SORTED');
+        let badge = '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 font-bold">🟡 ตรวจรอยต่อ</span>';
+        let rowCls = 'border-amber-500/30 bg-amber-950/15';
+        if (conf.startsWith('GREEN')) {
+          badge = '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-bold">🟢 ล็อกแม่นยำ</span>';
+          rowCls = 'border-emerald-500/25 bg-emerald-950/10';
+        } else if (conf.startsWith('RED')) {
+          badge = '<span class="px-2 py-0.5 rounded bg-rose-500/25 text-rose-300 border border-rose-400/50 font-bold">🔴 ต้องตรวจ/ลาก</span>';
+          rowCls = 'border-rose-500/50 bg-rose-950/25';
+        }
+        return `
+          <div class="p-2.5 rounded-xl border ${rowCls} flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <span class="w-6 text-center font-mono font-bold text-slate-400">#${idx + 1}</span>
+              <img src="${item.previewUrl}" class="w-12 h-12 object-cover rounded border border-white/15 shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-bold text-white truncate">${item.name}</span>
+                  ${badge}
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/40 text-sky-300">${item.type}</span>
+                  ${item.amount > 0 ? `<span class="text-[10px] font-mono font-bold text-emerald-300">฿${item.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })} ${item.receiver || ''}</span>` : ''}
+                </div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${item.sortReason || '-'}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <input type="text" value="${item.normDate || ''}" placeholder="2568-MM-DD" onchange="updateSortGateDate(${idx}, this.value)"
+                class="w-24 bg-black/50 border border-white/15 rounded px-1.5 py-1 text-[10px] font-mono text-slate-200" title="แก้ไขวันที่หากไม่มีบนภาพ" />
+              <button type="button" onclick="moveSortGateItem(${idx}, -1)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white border border-white/15">↑</button>
+              <button type="button" onclick="moveSortGateItem(${idx}, 1)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white border border-white/15">↓</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function confirmSortGateAndLock() {
+      closeSortGateModal();
+      window.LiveSortGateLocked = true;
+      await triggerProcessEvidence(true);
     }
 
     function renderStagingBufferCards() {
@@ -7097,13 +7189,22 @@
       }).join('');
 
       slot.innerHTML = `
-          <button
-            type="button"
-            onclick="triggerProcessEvidence()"
-            class="w-full py-2.5 px-3.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md bg-gradient-to-r from-emerald-600 to-sky-600 text-white hover:from-emerald-500 hover:to-sky-500 hover:scale-[1.01] border border-white/20 active:scale-[0.99] group mb-1.5"
-          >
-            <span>⚡ เริ่มประมวลผลพยานหลักฐาน (${Task0EvidenceRegistry.length} ไฟล์)</span>
-          </button>
+          <div class="grid grid-cols-2 gap-1.5 mb-1.5">
+            <button
+              type="button"
+              onclick="openSortGateModal()"
+              class="py-2 px-2.5 rounded-xl font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all border ${window.LiveSortGateLocked ? 'border-emerald-400/50 bg-emerald-950/30 text-emerald-300' : 'border-amber-400/50 bg-amber-950/30 text-amber-200 hover:bg-amber-900/40'}"
+            >
+              <span>🔀 ${window.LiveSortGateLocked ? 'SSOT ล็อกแล้ว ✓' : 'ตรวจลำดับ (Sort Gate)'}</span>
+            </button>
+            <button
+              type="button"
+              onclick="triggerProcessEvidence()"
+              class="py-2 px-2.5 rounded-xl font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all shadow-md bg-gradient-to-r from-emerald-600 to-sky-600 text-white hover:from-emerald-500 hover:to-sky-500 border border-white/20"
+            >
+              <span>⚡ ประมวลผล (${Task0EvidenceRegistry.length} ไฟล์)</span>
+            </button>
+          </div>
 
           <button
             type="button"
@@ -7193,41 +7294,118 @@
       );
     }
 
-    async function triggerProcessEvidence() {
+    async function triggerProcessEvidence(fromSortGate = false) {
       if (!Task0EvidenceRegistry || Task0EvidenceRegistry.length === 0) {
         showEventToast('แจ้งเตือน', 'ยังไม่มีไฟล์ในบัฟเฟอร์', 'warning');
         return;
       }
 
-      showEventToast('ประมวลผลสายพาน', '⚡ กำลังรันสายพาน DETECT ➔ TASK 9 ผ่าน Python Engine...', 'info');
-
-      try {
-        const res = await fetch('/api/run-pipeline', { method: 'POST' });
-        const data = await res.json();
-        if (data && data.status === 'MASTER_PIPELINE_COMPLETE') {
-          await loadMasterPipelineOutput();
-          reconcileAndRenderTask0();
-          switchCourtTab('raw');
-          renderEvidenceCanvas(currentCanvasPage);
-          showEventToast(
-            'DETECT ➔ TASK 9 สำเร็จ 100%',
-            `⚡ ประมวลผลผ่านครบทั้ง 9 ด่านเรียบร้อย!\n• แชท: ${data.staging_summary.chats_count} หน้า\n• สลิปยืนยัน: ${data.staging_summary.slips_confirmed} รายการ\n• ความเสียหายสุทธิ: ฿${data.staging_summary.reconciled_total_amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })}`,
-            'success'
-          );
+      if (!fromSortGate && !window.LiveSortGateLocked) {
+        const hasRisk = Task0EvidenceRegistry.some(r => String(r.sortConfidence || '').startsWith('RED') || String(r.sortConfidence || '').startsWith('YELLOW'));
+        if (hasRisk) {
+          openSortGateModal();
+          showEventToast('โปรดตรวจลำดับ Sort Gate ก่อน', 'พบรายการที่เรียงจาก EXIF/ไม่มีวันที่ — กรุณาตรวจความเรียบร้อยแล้วกด [ยืนยันลำดับถูกต้อง]', 'warning');
           return;
         }
-      } catch (err) {
-        console.warn('API Pipeline fallback to local render:', err);
       }
 
-      reconcileAndRenderTask0();
-      switchCourtTab('raw');
-      renderEvidenceCanvas(currentCanvasPage);
-      showEventToast(
-        'ประมวลผลพยานหลักฐานสำเร็จ',
-        `⚡ ดำเนินการเสร็จสมบูรณ์ (${Task0EvidenceRegistry.length} ไฟล์)\n• สกัดสลิปและข้อมูลเรียบร้อย\n• ซิงก์ผลเข้าสู่ Canvas และสรุปข้อมูลคดีครบถ้วน`,
-        'success'
-      );
+      showEventToast('กำลังล็อก SSOT & ประมวลผลสายพาน', '⚡ กำลังหั่นแชท Dicut_Chat, กันสลิปซ้ำ และวิเคราะห์ 6 Agents + ข้อกฎหมาย...', 'info');
+
+      try {
+        const selectedPois = window.Task3SelectedTargets ? Array.from(window.Task3SelectedTargets) : [];
+        const orderedIds = Task0EvidenceRegistry.map(r => r.id);
+        const res = await fetch('/api/flow/lock-process', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            caseId: window.LiveCaseId,
+            case_no: getActiveCaseNo(),
+            ordered_ids: orderedIds,
+            selected_pois: selectedPois
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || data.status === 'ERROR') {
+          throw new Error(data.error || 'LOCK_PROCESS_FAILED');
+        }
+
+        window.LiveSortGateLocked = true;
+        window.LiveProcessedPipeline = data;
+
+        // Sync law checklist auto-selection
+        window.SelectedLawIds = new Set((data.law_checklist || []).filter(l => l.checked).map(l => l.id));
+
+        // Build dynamic 6-dimension structure for Task 4 viewer
+        const txs = data.transactions || [];
+        const dims = {
+          dimension_1: {
+            dimension: `มิติที่ ๑: ลำดับไทม์ไลน์เหตุการณ์ (เรื่องที่ ${data.case_no})`,
+            narrative_summary: `ระบบล็อก SSOT แล้ว ${data.metrics.total_files} ไฟล์ (แชทต่อเนื่อง Dicut ${data.metrics.dicut_pages} หน้า) ยืนยันยอดโอน ${data.metrics.verified_counts} กระทง รวม ${data.metrics.net_verified_thb.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท`,
+            events_count: txs.length,
+            timeline_nodes: txs.map(t => ({
+              node_id: t.exhibit_label,
+              time: `${t.norm_date} ${t.time}`,
+              event: `โอน ฿${t.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })} เข้าบัญชี ${t.receiver} (${t.bank} | Ref: ${t.ref_id})`
+            }))
+          },
+          dimension_2: {
+            dimension: 'มิติที่ ๒: ความเชื่อมโยงแชท–สลิป & ป้องกันนับซ้ำ',
+            matched_slip_ref: txs[0]?.ref_id || '-',
+            chain_of_custody_status: 'SSOT_LOCKED',
+            corroboration_points: txs.map(t => `${t.exhibit_label}: ${t.profile.smoking_gun}`)
+          },
+          dimension_3: {
+            dimension: 'มิติที่ ๓: ถอดรหัสบริบทคำพูด & พฤติการณ์',
+            communication_channels_detected: ['LINE Chat', 'Bank Transfer Slip'],
+            linguistic_patterns: txs.map(t => `${t.exhibit_label}: “${t.profile.verbatim_quote}”`)
+          },
+          dimension_4: {
+            dimension: 'มิติที่ ๔: ข้อกฎหมายที่ตรวจพบในสำนวน (Checklist)',
+            statute_count: (data.law_checklist || []).filter(l => l.checked).length,
+            statutes_evaluated: (data.law_checklist || []).filter(l => l.checked).map(l => ({
+              statute: l.title,
+              elements_analysis: [l.desc, `เหตุผลที่ระบบติ๊กเลือก: ${l.auto_reason}`]
+            }))
+          },
+          dimension_5: {
+            dimension: 'มิติที่ ๕: ชุดคำถามซักค้านพยานรายกระทง (Cross-Examination)',
+            civil_rebuttal_strategy: txs[0]?.profile?.civil_rebuttal || 'พิสูจน์เจตนาทุจริตและการไม่มีมูลหนี้ชอบด้วยกฎหมาย',
+            recommended_court_exhibits: txs.map(t => `${t.exhibit_label}: ${t.file_name} (฿${t.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })})`),
+            cross_examination_questions: (txs[0]?.profile?.steps || []).map((st, i) => ({
+              order: i + 1,
+              question: st[1],
+              expected_answer: st[2],
+              tactical_purpose: st[0]
+            }))
+          },
+          dimension_6: {
+            dimension: 'มิติที่ ๖: สรุปบัญชีความเสียหายสุทธิเพื่อนำเสนอศาล',
+            discretion_mandate: 'ISO/IEC 27037 Verified',
+            executive_summary_points: (data.recipients || []).map(r => `ผู้รับโอน ${r.name}: ${r.count} สลิป รวม ฿${r.total_amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })} (${r.exhibits.join(', ')})`)
+          }
+        };
+        window.MasterPipelineOutput = {
+          status: 'MASTER_PIPELINE_COMPLETE',
+          staging_summary: {
+            chats_count: data.metrics.dicut_pages,
+            slips_confirmed: data.metrics.verified_counts,
+            reconciled_total_amount: data.metrics.net_verified_thb
+          },
+          t4_result: { workflow_lock_status: 'SSOT_LOCKED', six_dimensions: dims }
+        };
+
+        renderStagingBufferCards();
+        reconcileAndRenderTask0();
+        switchCourtTab('raw');
+        renderEvidenceCanvas(currentCanvasPage);
+        showEventToast(
+          'ล็อก SSOT & ประมวลผลเต็มรูปแบบสำเร็จ',
+          `• Dicut แชทต่อเนื่อง: ${data.metrics.dicut_pages} หน้า\n• สลิปยืนยันไม่ซ้ำ: ${data.metrics.verified_counts} รายการ (คัดซ้ำ ${data.metrics.slips_duplicate})\n• ยอดสุทธิ: ฿${data.metrics.net_verified_thb.toLocaleString('th-TH', { minimumFractionDigits: 2 })}`,
+          'success'
+        );
+      } catch (err) {
+        showEventToast('ข้อผิดพลาดในการประมวลผล', String(err.message || err), 'error');
+      }
     }
 
     function exportEvidenceJsonTrace() {
@@ -7647,10 +7825,36 @@
           class="text-slate-300 hover:text-white text-xs font-bold px-3 py-1 bg-red-950/70 hover:bg-red-900 border border-red-500/50 rounded transition-all ml-2">✕ ปิดหน้าต่าง</button>
       </div>
     </div>
-    <!-- Full-Frame Master Cockpit Iframe -->
+    <!-- Dynamic 6-Agents Case Viewer (shown when live case processed) & Legacy Iframe -->
+    <div id="timelineModalBody" class="p-6 overflow-y-auto flex-1 bg-[#090d16]" style="display: none;"></div>
+    <div id="timelineModalFooterCount" class="px-4 py-1.5 bg-[#070b14] border-t border-[#1e293b] text-[11px] font-mono text-emerald-400 shrink-0" style="display: none;"></div>
     <iframe id="timelineIframe" src="EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#ssot"
       class="w-full flex-1 border-0 bg-[#090d16]"
       style="height: calc(100vh - 42px);"></iframe>
+  </div>
+
+  <!-- =========================================================================
+         SORT GATE MODAL: ด่านตรวจรอยต่อ & ยืนยันลำดับเหตุการณ์ก่อนล็อก SSOT
+         ========================================================================= -->
+  <div id="sortGateModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display: none;">
+    <div class="bg-slate-900 border border-amber-400/40 rounded-2xl w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-white/10 flex items-center justify-between bg-amber-950/30">
+        <div>
+          <h3 class="font-bold text-white text-base">🔀 Sort Gate : ด่านตรวจลำดับเหตุการณ์ ๔ ชั้น ก่อนล็อก SSOT</h3>
+          <p class="text-xs text-slate-300 mt-0.5">🟢 ชนพิกเซล/วันเวลาชัดเจน • 🟡 เรียงจาก EXIF/เวลา (ควรเช็กผ่านตา) • 🔴 ไม่พบวันที่/รอยต่อ (กรุณาลากสลับขึ้น-ลงก่อนยืนยัน)</p>
+        </div>
+        <button type="button" onclick="closeSortGateModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2 py-1">✕</button>
+      </div>
+      <div id="sortGateSummaryBar" class="px-5 py-2.5 bg-slate-950/80 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono"></div>
+      <div id="sortGateBody" class="p-4 overflow-y-auto flex-1 space-y-2 text-xs"></div>
+      <div class="p-4 border-t border-white/10 flex items-center justify-between bg-black/50">
+        <span class="text-[11px] text-slate-400">เมื่อกดยืนยัน ระบบจะล็อก SHA-256 SSOT หั่นแชท Dicut_Chat และประมวลผล 6 Agents ทันที</span>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeSortGateModal()" class="px-3.5 py-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-white/10 text-xs">ปิดไว้ตรวจทีหลัง</button>
+          <button type="button" onclick="confirmSortGateAndLock()" class="px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-sky-600 text-white font-bold text-xs shadow hover:from-emerald-500 hover:to-sky-500">✔ ยืนยันลำดับถูกต้อง → ล็อก SSOT &amp; ประมวลผลเต็มรูปแบบ</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- =========================================================================
@@ -7728,57 +7932,28 @@
       <!-- Header -->
       <div class="p-4 border-b border-white/10 flex items-center justify-between bg-indigo-950/40">
         <div class="flex items-center gap-2.5">
-          <span class="text-2xl">📜</span>
+          <span class="text-2xl">⚖️</span>
           <div>
-            <h3 class="font-bold text-white text-base">รายการกฎหมายและฐานความผิดที่อาจเกี่ยวข้อง (Legal Context Matrix)
-            </h3>
-            <p class="text-xs text-slate-400">การวิเคราะห์พยานหลักฐานเทียบเคียงองค์ประกอบความผิดตามกฎหมายไทย</p>
+            <h3 class="font-bold text-white text-base">เลือกปรับบทกฎหมายเข้าปกคำฟ้อง (Dynamic Law Checklist)</h3>
+            <p class="text-xs text-slate-400">ระบบติ๊กมาตราให้อัตโนมัติตามพฤติการณ์ที่ตรวจพบจริงในไฟล์คดี และสามารถปรับเลือกได้เอง</p>
           </div>
         </div>
         <button type="button" onclick="closeLegalContextModal()"
           class="text-slate-400 hover:text-white text-xl font-bold px-2 py-1">✕</button>
       </div>
       <!-- Content Cards -->
-      <div class="p-5 overflow-y-auto flex-1 flex flex-col gap-3 text-xs leading-relaxed text-slate-300">
-        <!-- Law 1 -->
-        <div class="p-3.5 bg-slate-950/60 rounded-xl border border-indigo-400/20">
-          <div class="font-bold text-indigo-300 text-sm mb-1">⚖️ ประมวลกฎหมายอาญา มาตรา ๓๔๑, ๓๔๒ (ฉ้อโกง /
-            ฉ้อโกงโดยแสดงตนเป็นคนอื่น)</div>
-          <p class="text-slate-400 text-[11.5px]">ผู้ใดโดยทุจริต หลอกลวงผู้อื่นด้วยการแสดงข้อความอันเป็นเท็จ
-            หรือปกปิดข้อความจริงซึ่งควรบอกให้แจ้ง
-            และโดยการหลอกลวงดังว่านั้นได้ไปซึ่งทรัพย์สินจากผู้ถูกหลอกลวงหรือบุคคลที่สาม</p>
-        </div>
-        <!-- Law 2 -->
-        <div class="p-3.5 bg-slate-950/60 rounded-xl border border-indigo-400/20">
-          <div class="font-bold text-sky-300 text-sm mb-1">🛡️ พ.ร.ก. มาตรการป้องกันและปราบปรามอาชญากรรมทางเทคโนโลยี
-            พ.ศ. ๒๕๖๖ มาตรา ๙, ๑๐ (บัญชีม้า)</div>
-          <p class="text-slate-400 text-[11.5px]">ผู้ใดเปิดหรือยินยอมให้บุคคลอื่นใช้บัญชีเงินฝาก บัตรอิเล็กทรอนิกส์
-            หรือบัญชีเงินอิเล็กทรอนิกส์ของตน โดยมิได้มีเจตนาใช้เพื่อตน
-            หรือยินยอมให้บุคคลอื่นใช้หมายเลขโทรศัพท์เคลื่อนที่สำหรับบริการโทรศัพท์เคลื่อนที่ของตน</p>
-        </div>
-        <!-- Law 3 -->
-        <div class="p-3.5 bg-slate-950/60 rounded-xl border border-indigo-400/20">
-          <div class="font-bold text-emerald-300 text-sm mb-1">💰 พ.ร.บ. ป้องกันและปราบปรามการฟอกเงิน พ.ศ. ๒๕๔๒ มาตรา ๕
-            (ฟอกเงิน)</div>
-          <p class="text-slate-400 text-[11.5px]">ผู้ใดโอน รับโอน
-            หรือเปลี่ยนสภาพทรัพย์สินที่เกี่ยวกับการกระทำความผิดมูลฐานเพื่อซุกซ่อนหรือปกปิดแหล่งที่มาของทรัพย์สินนั้น
-            หรือเพื่อช่วยเหลือผู้อื่นไม่ว่าก่อน ขณะ หรือหลังการกระทำความผิด มิให้ต้องรับโทษหรือรับโทษน้อยลง</p>
-        </div>
-        <!-- Law 4 -->
-        <div class="p-3.5 bg-slate-950/60 rounded-xl border border-indigo-400/20">
-          <div class="font-bold text-amber-300 text-sm mb-1">💻 พ.ร.บ. ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ.
-            ๒๕๕๐ และที่แก้ไขเพิ่มเติม มาตรา ๑๔ (๑)</div>
-          <p class="text-slate-400 text-[11.5px]">โดยทุจริต หรือโดยหลอกลวง
-            นำเข้าสู่ระบบคอมพิวเตอร์ซึ่งข้อมูลคอมพิวเตอร์ที่บิดเบือนหรือปลอมไม่ว่าทั้งหมดหรือบางส่วน
-            หรือข้อมูลคอมพิวเตอร์อันเป็นเท็จ โดยประการที่น่าจะเกิดความเสียหายแก่ประชาชน</p>
-        </div>
+      <div id="legalContextCardsContainer" class="p-5 overflow-y-auto flex-1 flex flex-col gap-2.5 text-xs leading-relaxed text-slate-300">
+        <div class="p-4 text-center text-slate-400 font-mono">กำลังโหลดรายการกฎหมายตามรูปคดี...</div>
       </div>
       <!-- Footer -->
       <div class="p-3 border-t border-white/10 flex items-center justify-between bg-black/40">
-        <span class="text-[11px] text-slate-400">เอกสารนี้เป็นข้อกฎหมายเบื้องต้นเพื่อประกอบการพิจารณา
-          ไม่ใช่คำวินิจฉัยชี้ขาด</span>
-        <button type="button" onclick="closeLegalContextModal()"
-          class="px-3 py-1 rounded bg-slate-800 text-slate-300 hover:text-white border border-white/10 text-xs">ปิดหน้าต่าง</button>
+        <span class="text-[11px] text-slate-400">มาตราที่เลือกจะถูกนำไปจัดพิมพ์บนหน้าปกแฟ้มคำฟ้องและไฟล์ PDF / SFX ทันที</span>
+        <div class="flex gap-2">
+          <button type="button" onclick="saveLawChecklistSelection()"
+            class="px-4 py-1.5 rounded bg-emerald-600 text-white font-bold hover:bg-emerald-500 text-xs">✔ บันทึกลงปกคำฟ้อง</button>
+          <button type="button" onclick="closeLegalContextModal()"
+            class="px-3 py-1.5 rounded bg-slate-800 text-slate-300 hover:text-white border border-white/10 text-xs">ปิดหน้าต่าง</button>
+        </div>
       </div>
     </div>
   </div>
@@ -8161,7 +8336,27 @@
         let currentTask4Tab = 'summary';
 
     function openTimelineModal() {
-      window.location.href = 'EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#ssot';
+      const modal = document.getElementById('timelineModal');
+      const body = document.getElementById('timelineModalBody');
+      const footer = document.getElementById('timelineModalFooterCount');
+      const iframe = document.getElementById('timelineIframe');
+      if (!modal) return;
+
+      if (window.LiveProcessedPipeline && body) {
+        if (iframe) iframe.style.display = 'none';
+        body.style.display = 'block';
+        if (footer) footer.style.display = 'block';
+        currentTask4Tab = 'dim1';
+        renderTask4ModalContent();
+      } else {
+        if (iframe) {
+          iframe.src = 'EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#ssot';
+          iframe.style.display = 'block';
+        }
+        if (body) body.style.display = 'none';
+        if (footer) footer.style.display = 'none';
+      }
+      modal.style.display = 'flex';
     }
 
     function switchTask4Tab(tabId) {
@@ -8560,14 +8755,23 @@
       const summaryText = document.getElementById('ledgerModalSummaryText');
       if (!modal || !tbody) return;
 
-      if (!Task0EvidenceRegistry || Task0EvidenceRegistry.length === 0) {
+      const selectedPois = window.Task3SelectedTargets ? Array.from(window.Task3SelectedTargets) : [];
+      let list = Task0EvidenceRegistry || [];
+      if (selectedPois.length > 0) {
+        const filtered = list.filter(it => selectedPois.includes((it.receiver || '').trim()) || !it.slipFound);
+        if (filtered.length > 0) list = filtered;
+      }
+      // Group slips by receiver name so summary table cleanly reflects detected recipients (Step 9)
+      const grouped = [...list].sort((a, b) => (a.receiver || 'zzz').localeCompare(b.receiver || 'zzz', 'th'));
+
+      if (grouped.length === 0) {
         tbody.innerHTML = `<tr><td colspan="11" class="p-8 text-center text-slate-500 font-mono">ยังไม่มีรายการหลักฐานในตารางสรุป (Pure Zero State)</td></tr>`;
         if (summaryText) summaryText.innerText = 'รายการทั้งหมด 0 รายการ';
       } else {
-        tbody.innerHTML = Task0EvidenceRegistry.map((item, idx) => `
+        tbody.innerHTML = grouped.map((item, idx) => `
             <tr class="border-b border-slate-800 hover:bg-slate-800/40 text-[11px] transition-colors">
               <td class="p-2 text-center font-mono text-slate-400">${idx + 1}</td>
-              <td class="p-2 font-mono text-slate-300">${item.timestamp || '25/11/2569 01:52'}</td>
+              <td class="p-2 font-mono text-slate-300">${item.timestamp || '-'}</td>
               <td class="p-2 font-medium text-slate-200 truncate max-w-[140px]">${item.name}</td>
               <td class="p-2 text-center">
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${item.type === 'TYPE_SLIP_SOLO' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-sky-500/20 text-sky-300 border border-sky-400/30'}">
@@ -8575,7 +8779,7 @@
                 </span>
               </td>
               <td class="p-2 text-slate-400 truncate max-w-[120px]">${item.sender || '-'}</td>
-              <td class="p-2 text-slate-200 font-medium truncate max-w-[120px]">${item.receiver || (item.type === 'TYPE_SLIP_SOLO' ? 'ระบุผู้รับ' : '-')}</td>
+              <td class="p-2 text-slate-200 font-medium truncate max-w-[120px]">${item.receiver || (item.slipFound ? 'ระบุผู้รับ' : '-')}</td>
               <td class="p-2 text-right font-mono text-emerald-400 font-bold">${item.amount ? '฿' + (parseFloat(item.amount) || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 }) : '-'}</td>
               <td class="p-2 text-slate-400">${item.bank || '-'}</td>
               <td class="p-2 font-mono text-slate-400">${item.refId || '-'}</td>
@@ -8587,7 +8791,8 @@
               <td class="p-2 font-mono text-[9px] text-sky-400 break-all leading-tight">${item.sha256}</td>
             </tr>
           `).join('');
-        if (summaryText) summaryText.innerText = `รายการทั้งหมด ${Task0EvidenceRegistry.length} รายการ (มาตรฐานศาล 11 คอลัมน์)`;
+        const poiTag = selectedPois.length > 0 ? ` • กรองเฉพาะ: ${selectedPois.join(', ')}` : ' • เรียงแยกตามรายชื่อผู้รับ';
+        if (summaryText) summaryText.innerText = `รายการทั้งหมด ${grouped.length} รายการ (11 คอลัมน์${poiTag})`;
       }
 
       modal.style.display = 'flex';
@@ -8629,10 +8834,63 @@
     }
 
     // =========================================================================
-    // TASK 8 HANDLERS: LEGAL CONTEXT & MASTER PDF ENGINE
+    // TASK 8 HANDLERS: DYNAMIC LAW CHECKLIST (OPTION A) & MASTER PDF ENGINE
     // =========================================================================
+    function getEffectiveLawChecklist() {
+      if (window.LiveProcessedPipeline && Array.isArray(window.LiveProcessedPipeline.law_checklist)) {
+        return window.LiveProcessedPipeline.law_checklist;
+      }
+      const slips = (Task0EvidenceRegistry || []).filter(r => r.slipFound && !r.isDuplicate && (parseFloat(r.amount) || 0) > 0);
+      const chats = (Task0EvidenceRegistry || []).filter(r => r.type === 'TYPE_CHAT' || r.type === 'TYPE_CHAT_WITH_SLIP');
+      const recs = new Set(slips.map(s => (s.receiver || '').trim()).filter(Boolean));
+      return [
+        { id: 'CPC_341', group: 'อาญา', title: 'ประมวลกฎหมายอาญา มาตรา ๓๔๑ (ฉ้อโกง)', desc: 'หลอกลวงแสดงข้อความเท็จเพื่อเอาทรัพย์สินผู้อื่น', checked: slips.length > 0, auto_reason: `พบสลิปยืนยัน ${slips.length} รายการ` },
+        { id: 'CPC_91', group: 'โทษ', title: 'ประมวลกฎหมายอาญา มาตรา ๙๑ (ต่างกรรมต่างวาระ)', desc: 'นับเรียงกระทงความผิดแยกตามจำนวนสลิปที่หลอกโอน', checked: slips.length >= 2, auto_reason: `พบ ${slips.length} กระทง` },
+        { id: 'COMP_14_1', group: 'ไซเบอร์', title: 'พ.ร.บ. คอมพิวเตอร์ฯ มาตรา ๑๔(๑)', desc: 'นำเข้าคำลวง/ข้อมูลเท็จเข้าสู่ระบบแชท', checked: chats.length > 0 && slips.length > 0, auto_reason: `พบภาพแชท ${chats.length} หน้า` },
+        { id: 'TECH_2566_9', group: 'บัญชีม้า', title: 'พ.ร.ก. อาชญากรรมทางเทคโนโลยีฯ ๒๕๖๖ ม. ๙', desc: 'เอาผิดเจ้าของบัญชี/พร้อมเพย์ตัวกลางที่รับโอนแทน', checked: recs.size >= 2, auto_reason: `พบผู้รับโอน ${recs.size} รายชื่อ` },
+        { id: 'CPC_83_86', group: 'อาญา', title: 'ป.อ. มาตรา ๘๓, ๘๖ (ตัวการร่วม / ผู้สนับสนุน)', desc: 'เชื่อมโยงผู้ร่วมเปิดบัญชี/รับโอนเป็นเครือข่าย', checked: recs.size >= 2, auto_reason: `พบผู้รับโอน ${recs.size} รายชื่อ` },
+        { id: 'AMLA_2542', group: 'ฟอกเงิน', title: 'พ.ร.บ. ฟอกเงินฯ พ.ศ. ๒๕๔๒ ม. ๕, ๖๐', desc: 'ติดตามเส้นทางโอนต่อเพื่ออายัดทรัพย์ ปปง.', checked: slips.length >= 3 || recs.size >= 2, auto_reason: 'ประเมินจากความถี่การรับโอน' },
+        { id: 'CCC_420_224', group: 'แพ่ง', title: 'ป.พ.พ. มาตรา ๔๒๐, ๔๓๘ และ ๒๒๔ (ละเมิด + ดอกเบี้ย ๕%)', desc: 'เรียกคืนเงินต้นเต็มจำนวนพร้อมดอกเบี้ยผิดนัด ๕% ต่อปี', checked: slips.length > 0, auto_reason: 'ใช้เรียกคืนยอดเสียหายทางแพ่ง' },
+        { id: 'CCC_193_14', group: 'แพ่ง', title: 'ป.พ.พ. มาตรา ๑๙๓/๑๔ (รับสภาพหนี้) / ม. ๔๑๒ (ลาภมิควรได้)', desc: 'ใช้คำนัดคืนในแชทหรือเรียกคืนจากผู้รับเงินโดยไม่มีมูล', checked: recs.size >= 2, auto_reason: 'ตรวจสอบตามคำพูดในแชท/บัญชีปลายทาง' }
+      ];
+    }
+
     function openLegalContextModal() {
-      window.open('/EDOK_NUI/INDIVIDUAL_COURT_INDICTMENT_DASHBOARD.html', '_blank');
+      const modal = document.getElementById('legalContextModal');
+      const box = document.getElementById('legalContextCardsContainer');
+      if (!modal || !box) return;
+
+      const laws = getEffectiveLawChecklist();
+      if (window.SelectedLawIds.size === 0) {
+        laws.forEach(l => { if (l.checked) window.SelectedLawIds.add(l.id); });
+      }
+
+      box.innerHTML = laws.map(l => {
+        const isChk = window.SelectedLawIds.has(l.id);
+        return `
+          <label class="p-3 bg-slate-950/70 rounded-xl border ${isChk ? 'border-emerald-400/50 bg-emerald-950/15' : 'border-white/10'} flex items-start gap-3 cursor-pointer hover:border-sky-400/50 transition-all">
+            <input type="checkbox" class="mt-1 w-4 h-4 accent-emerald-500 law-chk-item" value="${l.id}" ${isChk ? 'checked' : ''} />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-slate-100 text-xs">[${l.group}] ${l.title}</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded ${l.checked ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-slate-800 text-slate-400'}">${l.auto_reason || ''}</span>
+              </div>
+              <p class="text-slate-400 text-[11px] mt-0.5">${l.desc}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      modal.style.display = 'flex';
+    }
+
+    function saveLawChecklistSelection() {
+      const chks = document.querySelectorAll('.law-chk-item');
+      const next = new Set();
+      chks.forEach(c => { if (c.checked) next.add(c.value); });
+      window.SelectedLawIds = next;
+      closeLegalContextModal();
+      showEventToast('บันทึก Checklist ข้อกฎหมายสำเร็จ', `เลือกปรับบทกฎหมายจำนวน ${next.size} มาตรา ลงหน้าปก PDF และแพ็กเกจ SFX แล้ว`, 'success');
     }
 
     function closeLegalContextModal() {
@@ -8697,17 +8955,47 @@
       );
     }
 
-    function executeLockedTask9Pdf() {
-      if (window.wfAssertGatekeeperReady && !window.wfAssertGatekeeperReady('ส่งออก Master PDF')) return;
-      // GATE 1: Pre-Flight Assertion
+    async function executeLockedTask9Pdf() {
+      if (window.wfAssertGatekeeperReady && !window.wfAssertGatekeeperReady('ส่งออก PDF เข้ารหัส')) return;
       if (!Task0EvidenceRegistry || Task0EvidenceRegistry.length === 0) {
-        showEventToast('แจ้งเตือน [GATE 1 FAIL]', 'ยังไม่มีไฟล์พยานหลักฐานในระบบ ไม่สามารถรวมเล่ม Master PDF ได้', 'warning');
+        showEventToast('แจ้งเตือน [GATE 1 FAIL]', 'ยังไม่มีไฟล์พยานหลักฐานในระบบ ไม่สามารถรวมเล่ม PDF ได้', 'warning');
         return;
       }
+      if (!window.LiveProcessedPipeline) {
+        await triggerProcessEvidence(true);
+        if (!window.LiveProcessedPipeline) return;
+      }
 
-      // GATE 4: Sequential Execution
-      switchCourtTab('raw');
-      window.print();
+      const passInput = document.getElementById('exportPasswordInput');
+      const password = passInput ? passInput.value.trim() : '';
+      const selectedLaws = Array.from(window.SelectedLawIds || []);
+
+      showEventToast('กำลังสร้าง PDF มาตรฐานศาล', password ? '🔐 กำลังสร้าง Chrome A4 PDF และเข้ารหัส AES-256...' : '📑 กำลังสร้าง Chrome A4 PDF...', 'info');
+      try {
+        const res = await fetch('/api/flow/export-pdf', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ caseId: window.LiveCaseId, case_no: getActiveCaseNo(), selected_law_ids: selectedLaws, password })
+        });
+        const data = await res.json();
+        if (!res.ok || data.status === 'ERROR') throw new Error(data.error || 'EXPORT_PDF_FAILED');
+
+        const dlUrl = `${data.download_url}&dl=1`;
+        const a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = data.pdf_filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        showEventToast(
+          '📑 ส่งออก PDF สำเร็จสมบูรณ์!',
+          `• ไฟล์: ${data.pdf_filename} (${data.pdf_pages} หน้า | ${data.size_kb} KB)\n• ความปลอดภัย: ${data.encrypted_aes256 ? 'AES-256 Protected (เปิดอ่านเหมือน Statement)' : 'Standard Clean PDF (TYPE3=' + (data.type3_pages?.length || 0) + ')'}`,
+          'success'
+        );
+      } catch (err) {
+        showEventToast('ส่งออก PDF ไม่สำเร็จ', String(err.message || err), 'error');
+      }
     }
 
     function openSfxModal() {
@@ -8724,7 +9012,7 @@
         if (passVal.length > 0) {
           badge.innerText = 'PASSWORD SET';
           badge.className = 'text-[10px] font-mono text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded border border-amber-400/40 font-semibold';
-          hint.innerHTML = '<span class="text-amber-300">เมื่อตั้งรหัส ระบบจะใช้ค่าเดียวกันกับการแตก SFX และเปิด PDF ภายใน (AES-256)</span>';
+          hint.innerHTML = '<span class="text-amber-300">เมื่อตั้งรหัส ระบบจะใช้ค่าเดียวกันกับการแตก SFX (-hp) และเปิด PDF ภายใน (AES-256)</span>';
         } else {
           badge.innerText = 'NO PASSWORD SET';
           badge.className = 'text-[10px] font-mono text-slate-400 bg-white/10 px-2 py-0.5 rounded border border-white/15';
@@ -8740,31 +9028,47 @@
       if (modal) modal.style.display = 'none';
     }
 
-    function handleExportSfx() {
+    async function handleExportSfx() {
       if (window.wfAssertGatekeeperReady && !window.wfAssertGatekeeperReady('บรรจุและดาวน์โหลด SFX')) return;
-      // GATE 1: Pre-Flight Assertion
       if (!Task0EvidenceRegistry || Task0EvidenceRegistry.length === 0) {
         showEventToast('แจ้งเตือน [GATE 1 FAIL]', 'ไม่พบพยานหลักฐานในระบบเพื่อบรรจุลงใน SFX Archive', 'warning');
         return;
       }
+      if (!window.LiveProcessedPipeline) {
+        await triggerProcessEvidence(true);
+        if (!window.LiveProcessedPipeline) return;
+      }
 
-      // GATE 4 & 5: Circuit Breaker Validation & Sealed Packaging
       const passInput = document.getElementById('exportPasswordInput');
-      const passVal = passInput ? passInput.value.trim() : '';
-      const msg = passVal.length > 0
-        ? '📦 [TASK 9 LOCKED] สร้างแพ็กเกจ SFX (.exe) สำเร็จสมบูรณ์!\n' +
-        '• มาตรฐาน: ISO/IEC 27037 & พ.ร.บ.ธุรกรรมอิเล็กทรอนิกส์\n' +
-        '• โหมดความปลอดภัย: เข้ารหัสระดับ Header (-hp) ด้วย AES-256\n' +
-        '• บรรจุ: Master PDF, raw_evidence/, manifest.json, README.txt\n' +
-        '• ไฟล์เอาต์พุต: Digital_Evidence_Case_012-2569.exe'
-        : '📦 [TASK 9 LOCKED] สร้างแพ็กเกจ SFX (.exe) สำเร็จสมบูรณ์!\n' +
-        '• มาตรฐาน: ISO/IEC 27037 & พ.ร.บ.ธุรกรรมอิเล็กทรอนิกส์\n' +
-        '• โหมดความปลอดภัย: ไม่ได้ตั้งรหัสผ่าน\n' +
-        '• บรรจุ: Master PDF, raw_evidence/, manifest.json, README.txt\n' +
-        '• ไฟล์เอาต์พุต: Digital_Evidence_Case_012-2569.exe';
+      const password = passInput ? passInput.value.trim() : '';
+      const selectedLaws = Array.from(window.SelectedLawIds || []);
 
-      showEventToast('สร้างแพ็กเกจ SFX สำเร็จ', msg, 'success');
-      closeSfxModal();
+      showEventToast('กำลังสร้างแพ็กเกจ WinRAR SFX (.exe)', '📦 กำลังบรรจุ PDF + โลโก้ + คำเตือนศาล + manifest SHA-256 + ไฟล์ต้นฉบับ...', 'info');
+      try {
+        const res = await fetch('/api/flow/export-sfx', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ caseId: window.LiveCaseId, case_no: getActiveCaseNo(), selected_law_ids: selectedLaws, password })
+        });
+        const data = await res.json();
+        if (!res.ok || data.status === 'ERROR') throw new Error(data.error || 'EXPORT_SFX_FAILED');
+
+        const a = document.createElement('a');
+        a.href = `${data.download_url}&dl=1`;
+        a.download = data.sfx_filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        showEventToast(
+          '📦 สร้างแพ็กเกจ SFX (.exe) สำเร็จ!',
+          `• ไฟล์: ${data.sfx_filename} (${data.size_kb} KB)\n• โลโก้ + คำเตือนทางกฎหมาย PDPA: ฝังครบถ้วน\n• การเข้ารหัส: ${data.encrypted_hp ? 'AES-256 Header Lock (-hp)' : 'ไม่ได้ตั้งรหัสผ่าน'}`,
+          'success'
+        );
+        closeSfxModal();
+      } catch (err) {
+        showEventToast('สร้าง SFX ไม่สำเร็จ', String(err.message || err), 'error');
+      }
     }
 
     // =========================================================================
@@ -9266,9 +9570,9 @@
         const f = gk.flags;
         const c = gk.counts;
 
-        // 1. Sync global OCR select dropdown when AI wire changes
+        // 1. Preserve OpenThai selection; sync Typhoon/Gemini wire changes
         const ocrSelect = document.getElementById('ocrModelSelect');
-        if (ocrSelect) {
+        if (ocrSelect && ocrSelect.value !== 'openthai-text' && ocrSelect.value !== 'openthai-markdown') {
           if (f.slipTyphoonOpen && !f.slipGeminiOpen) ocrSelect.value = 'typhoon';
           else if (f.slipGeminiOpen) ocrSelect.value = 'gemini';
         }
@@ -9324,7 +9628,6 @@
         // 4. Sync Column 3 Task 9 Gatekeeper Strip & Export Buttons
         const t9Strip = document.getElementById('task9WorkflowGateStrip');
         const t9Label = document.getElementById('task9WorkflowGateLabel');
-        const b1 = document.getElementById('btnTask9Derivative');
         const b2 = document.getElementById('btnTask9MasterPdf');
         const b3 = document.getElementById('btnTask9Sfx');
 
@@ -9341,7 +9644,7 @@
             t9Label.innerText = '🔒 LOCKED';
           }
         }
-        [b1, b2, b3].forEach(btn => {
+        [b2, b3].forEach(btn => {
           if (!btn) return;
           btn.style.opacity = gk.passed ? '1' : '0.45';
         });
