@@ -1345,6 +1345,25 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
     return out_html
 
 
+def find_chromium_binary():
+    env_bin = (os.environ.get("CHROME_BIN") or os.environ.get("CHROMIUM_PATH") or "").strip()
+    if env_bin and os.path.exists(env_bin):
+        return env_bin
+    for name in ("google-chrome", "chromium", "chromium-browser", "chrome"):
+        found = shutil.which(name)
+        if found:
+            return found
+    for win_path in (
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    ):
+        if os.path.exists(win_path):
+            return win_path
+    raise FileNotFoundError("Chrome/Chromium binary not found. Install chromium or set CHROME_BIN.")
+
+
 def cmd_export_pdf(case_dir, payload):
     proc_path = os.path.join(case_dir, "processed_pipeline.json")
     if not os.path.exists(proc_path):
@@ -1358,15 +1377,20 @@ def cmd_export_pdf(case_dir, payload):
     plain_pdf = os.path.abspath(os.path.join(case_dir, f"Digital_Evidence_{safe_case}_plain.pdf"))
     final_pdf = os.path.abspath(os.path.join(case_dir, f"Digital_Evidence_Case_{safe_case}.pdf"))
 
-    chrome = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-    if not os.path.exists(chrome):
-        chrome = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+    chrome = find_chromium_binary()
     profile = os.path.join(case_dir, ".chrome_profile")
     os.makedirs(profile, exist_ok=True)
-    subprocess.run([
+    cmd = [
         chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-        f"--user-data-dir={profile}", f"--print-to-pdf={plain_pdf}", Path(os.path.abspath(out_html)).as_uri()
-    ], check=True)
+        "--disable-extensions", "--no-first-run",
+    ]
+    if os.name != "nt":
+        cmd.extend(["--no-sandbox", "--disable-dev-shm-usage", "--disable-setuid-sandbox"])
+    cmd.extend([f"--user-data-dir={profile}", f"--print-to-pdf={plain_pdf}", Path(os.path.abspath(out_html)).as_uri()])
+    try:
+        subprocess.run(cmd, check=True)
+    finally:
+        shutil.rmtree(profile, ignore_errors=True)
 
     # Verify Type3 clean
     fdoc = fitz.open(plain_pdf)

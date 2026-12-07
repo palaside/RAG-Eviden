@@ -2,29 +2,127 @@ const http = require('http');
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { exec } = require('child_process');
 
 const PORT = process.env.PORT || 3333;
+const HOST = process.env.HOST || '0.0.0.0';
+const AI_IDLE_TTL_MS = Math.max(1000, Number(process.env.AI_SWITCH_IDLE_MS || 5 * 60 * 1000));
 
-// Load API Key from environment or .env file
-function getGoogleApiKey() {
-  let key = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
-  if (key && key.trim()) return key.trim();
-
+function readEnvFileMap() {
+  const map = {};
   const envPath = path.join(__dirname, '.env');
-  if (fs.existsSync(envPath)) {
-    const lines = fs.readFileSync(envPath, 'utf8').split('\n');
-    for (let line of lines) {
-      line = line.trim();
-      if (line.startsWith('GOOGLE_API_KEY=')) {
-        return line.split('=')[1].trim().replace(/^["']|["']$/g, '');
-      } else if (line.startsWith('GEMINI_API_KEY=')) {
-        return line.split('=')[1].trim().replace(/^["']|["']$/g, '');
-      }
-    }
+  if (!fs.existsSync(envPath)) return map;
+  const lines = fs.readFileSync(envPath, 'utf8').split('\n');
+  for (let line of lines) {
+    line = line.trim();
+    if (!line || line.startsWith('#') || !line.includes('=')) continue;
+    const eqIdx = line.indexOf('=');
+    const k = line.slice(0, eqIdx).trim();
+    const v = line.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, '');
+    if (v) map[k] = v;
+  }
+  return map;
+}
+
+function getEnvValue(names) {
+  for (const name of names) {
+    if (process.env[name] && process.env[name].trim()) return process.env[name].trim();
+  }
+  const fileMap = readEnvFileMap();
+  for (const name of names) {
+    if (fileMap[name]) return fileMap[name];
   }
   return null;
 }
+
+// Load API Key & optional Admin PIN from environment or .env file
+function getGoogleApiKey() {
+  return getEnvValue(['GEMINI_API_KEY', 'GOOGLE_API_KEY']);
+}
+
+function getAdminPin() {
+  return getEnvValue(['ADMIN_ACCESS_PIN', 'ADMIN_PIN']);
+}
+
+// Owner-controlled AI API Gatekeeper Switch (Default: OFF, auto-cutoff 5 min idle after OCR)
+const aiSwitchState = {
+  enabled: false,
+  turnedOnAt: 0,
+  lastUsedAt: 0,
+  expiresAt: 0,
+  ocrRunningCount: 0,
+  cutoffReason: 'INITIAL_LOCKED'
+};
+
+function refreshAiSwitch() {
+  if (
+    aiSwitchState.enabled &&
+    aiSwitchState.ocrRunningCount === 0 &&
+    aiSwitchState.expiresAt > 0 &&
+    Date.now() >= aiSwitchState.expiresAt
+  ) {
+    aiSwitchState.enabled = false;
+    aiSwitchState.expiresAt = 0;
+    aiSwitchState.cutoffReason = 'AUTO_IDLE_5MIN';
+    console.log('🔒 [AI SWITCH] Auto-cutoff to OFF after 5 minutes idle.');
+  }
+}
+
+function getAiSwitchSnapshot() {
+  refreshAiSwitch();
+  const remainingMs = aiSwitchState.enabled
+    ? (aiSwitchState.ocrRunningCount > 0 ? AI_IDLE_TTL_MS : Math.max(0, aiSwitchState.expiresAt - Date.now()))
+    : 0;
+  return {
+    enabled: aiSwitchState.enabled,
+    ocrRunning: aiSwitchState.ocrRunningCount > 0,
+    ocrRunningCount: aiSwitchState.ocrRunningCount,
+    idleTimeoutSeconds: Math.round(AI_IDLE_TTL_MS / 1000),
+    remainingSeconds: Math.ceil(remainingMs / 1000),
+    expiresAt: aiSwitchState.expiresAt || null,
+    lastUsedAt: aiSwitchState.lastUsedAt || null,
+    cutoffReason: aiSwitchState.cutoffReason,
+    pinRequired: Boolean(getAdminPin()),
+    apiKeyConfigured: Boolean(getGoogleApiKey())
+  };
+}
+
+function verifyAdminPin(candidatePin) {
+  const expected = getAdminPin();
+  if (!expected) return true;
+  const a = Buffer.from(String(candidatePin || ''), 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+setInterval(refreshAiSwitch, 1000).unref();
+
+// PDPA Storage Cleanup: remove expired runtime case folders in Knowledge/LIVE_CASES/
+const LIVE_CASES_DIR = path.join(__dirname, 'Knowledge', 'LIVE_CASES');
+const LIVE_CASE_TTL_HOURS = Math.max(1, Number(process.env.LIVE_CASE_TTL_HOURS || 24));
+function cleanupExpiredLiveCases() {
+  try {
+    if (!fs.existsSync(LIVE_CASES_DIR)) return;
+    const cutoffMs = Date.now() - LIVE_CASE_TTL_HOURS * 3600 * 1000;
+    for (const entry of fs.readdirSync(LIVE_CASES_DIR, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const dirPath = path.join(LIVE_CASES_DIR, entry.name);
+      try {
+        const st = fs.statSync(dirPath);
+        if (st.mtimeMs < cutoffMs) {
+          fs.rmSync(dirPath, { recursive: true, force: true });
+        }
+      } catch (e) {
+        console.warn('[PDPA Cleanup] dir warn:', e.message);
+      }
+    }
+  } catch (e) {
+    console.warn('[PDPA Cleanup] warn:', e.message);
+  }
+}
+cleanupExpiredLiveCases();
+setInterval(cleanupExpiredLiveCases, 30 * 60 * 1000).unref();
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -42,7 +140,6 @@ const MIME_TYPES = {
 };
 
 const { execFile } = require('child_process');
-const LIVE_CASES_DIR = path.join(__dirname, 'Knowledge', 'LIVE_CASES');
 
 function safeCaseId(raw) {
   return String(raw || 'CASE_LIVE').replace(/[^A-Za-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'CASE_LIVE';
@@ -75,8 +172,9 @@ function readJsonBody(req, limitBytes = 250 * 1024 * 1024) {
 function runPythonFlow(action, caseDir, args = []) {
   return new Promise((resolve, reject) => {
     const script = path.join(__dirname, 'flow12_pipeline_engine.py');
+    const pyBin = process.env.PYTHON_BIN || (process.platform === 'win32' ? 'python' : 'python3');
     execFile(
-      'python',
+      pyBin,
       [script, action, '--case-dir', caseDir, ...args],
       { cwd: __dirname, maxBuffer: 50 * 1024 * 1024 },
       (err, stdout, stderr) => {
@@ -100,10 +198,63 @@ const server = http.createServer((req, res) => {
   const urlParts = req.url.split('?');
   const reqPath = urlParts[0];
 
+  // =========================================================================
+  // OWNER AI API SWITCH (/api/ai-switch): Manual ON + Auto-Cutoff 5 min idle
+  // =========================================================================
+  if (reqPath === '/api/ai-switch' && req.method === 'GET') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify(getAiSwitchSnapshot()));
+    return;
+  }
+
+  if (reqPath === '/api/ai-switch' && req.method === 'POST') {
+    (async () => {
+      try {
+        const payload = await readJsonBody(req, 64 * 1024);
+        const action = String(payload.action || '').toLowerCase();
+        if (action === 'off') {
+          aiSwitchState.enabled = false;
+          aiSwitchState.expiresAt = 0;
+          aiSwitchState.cutoffReason = 'MANUAL_OFF';
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify(getAiSwitchSnapshot()));
+          return;
+        }
+        if (action === 'on') {
+          if (!verifyAdminPin(payload.pin)) {
+            res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' });
+            res.end(JSON.stringify({ error: 'INVALID_ADMIN_PIN', message: 'รหัส PIN สำหรับเปิดสวิตช์ไม่ถูกต้อง', ...getAiSwitchSnapshot() }));
+            return;
+          }
+          const now = Date.now();
+          aiSwitchState.enabled = true;
+          aiSwitchState.turnedOnAt = now;
+          aiSwitchState.lastUsedAt = now;
+          aiSwitchState.expiresAt = now + AI_IDLE_TTL_MS;
+          aiSwitchState.cutoffReason = '';
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify(getAiSwitchSnapshot()));
+          return;
+        }
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'INVALID_ACTION' }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: err.message }));
+      }
+    })();
+    return;
+  }
+
   // ---------------------------------------------------------------------------
-  // API ROUTE: /api/active-case-sync (handle JSON file generation)
+  // API ROUTE: /api/active-case-sync (legacy dev/test route; disabled in prod)
   // ---------------------------------------------------------------------------
   if (reqPath === '/api/active-case-sync' && req.method === 'POST') {
+    if (process.env.NODE_ENV === 'production') {
+      res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ success: false, error: 'LEGACY_ROUTE_DISABLED_IN_PRODUCTION' }));
+      return;
+    }
     let body = '';
     req.on('data', chunk => { body += chunk; });
     req.on('end', async () => {
@@ -165,12 +316,30 @@ const server = http.createServer((req, res) => {
         }
         const mimeType = payload.mimeType || 'image/jpeg';
         const apiKey = getGoogleApiKey();
+        refreshAiSwitch();
+        if (!aiSwitchState.enabled) {
+          res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ success: false, error: 'AI_API_SWITCH_OFF', message: 'สวิตช์ AI API ปิดอยู่ (OFF) — กรุณากดเปิดเป็น ON ก่อนใช้งาน', aiSwitch: getAiSwitchSnapshot() }));
+          return;
+        }
 
         if (!apiKey) {
           res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
           res.end(JSON.stringify({ success: false, error: 'GEMINI_API_KEY_MISSING' }));
           return;
         }
+        aiSwitchState.ocrRunningCount += 1;
+        aiSwitchState.lastUsedAt = Date.now();
+        let ocrSettled = false;
+        const releaseGeminiOcr = () => {
+          if (ocrSettled) return;
+          ocrSettled = true;
+          aiSwitchState.ocrRunningCount = Math.max(0, aiSwitchState.ocrRunningCount - 1);
+          if (aiSwitchState.enabled) {
+            aiSwitchState.lastUsedAt = Date.now();
+            aiSwitchState.expiresAt = Date.now() + AI_IDLE_TTL_MS;
+          }
+        };
 
         const promptText = 
           'You are a certified digital forensic examiner in criminal cases. ' +
@@ -218,6 +387,7 @@ const server = http.createServer((req, res) => {
           let gData = '';
           gRes.on('data', c => { gData += c; });
           gRes.on('end', () => {
+            releaseGeminiOcr();
             try {
               const parsedG = JSON.parse(gData);
               const textContent = parsedG.candidates?.[0]?.content?.parts?.[0]?.text;
@@ -246,6 +416,7 @@ const server = http.createServer((req, res) => {
         });
 
         gReq.on('error', (err) => {
+          releaseGeminiOcr();
           res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
           res.end(JSON.stringify({ success: false, error: err.message }));
         });
@@ -266,6 +437,17 @@ const server = http.createServer((req, res) => {
   if (reqPath === '/api/flow/intake' && req.method === 'POST') {
     (async () => {
       try {
+        refreshAiSwitch();
+        if (!aiSwitchState.enabled) {
+          res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({
+            status: 'API_LOCKED',
+            error: 'AI_API_SWITCH_OFF',
+            message: 'สวิตช์ AI API ปิดอยู่ (OFF) — กรุณากดเปิดสวิตช์เป็น ON ก่อนเริ่มสแกน OCR',
+            aiSwitch: getAiSwitchSnapshot()
+          }));
+          return;
+        }
         const payload = await readJsonBody(req);
         const cid = safeCaseId(payload.caseId || payload.case_no);
         const caseDir = path.join(LIVE_CASES_DIR, cid);
@@ -287,13 +469,25 @@ const server = http.createServer((req, res) => {
           }
         }
         const engine = String(payload.engine || 'gemini');
-        const out = await runPythonFlow('intake_ocr', caseDir, ['--engine', engine]);
+        aiSwitchState.ocrRunningCount += 1;
+        aiSwitchState.lastUsedAt = Date.now();
+        let out;
+        try {
+          out = await runPythonFlow('intake_ocr', caseDir, ['--engine', engine]);
+        } finally {
+          aiSwitchState.ocrRunningCount = Math.max(0, aiSwitchState.ocrRunningCount - 1);
+          if (aiSwitchState.enabled) {
+            aiSwitchState.lastUsedAt = Date.now();
+            aiSwitchState.expiresAt = Date.now() + AI_IDLE_TTL_MS;
+          }
+        }
         out.caseId = cid;
+        out.aiSwitch = getAiSwitchSnapshot();
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify(out));
       } catch (err) {
         res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ status: 'ERROR', error: err.message }));
+        res.end(JSON.stringify({ status: 'ERROR', error: err.message, aiSwitch: getAiSwitchSnapshot() }));
       }
     })();
     return;
@@ -342,23 +536,12 @@ const server = http.createServer((req, res) => {
   }
 
   if (reqPath === '/api/flow/export-sfx' && req.method === 'POST') {
-    (async () => {
-      try {
-        const payload = await readJsonBody(req);
-        const cid = safeCaseId(payload.caseId || payload.case_no);
-        const caseDir = path.join(LIVE_CASES_DIR, cid);
-        const payloadFile = path.join(caseDir, 'export_payload.json');
-        fs.writeFileSync(payloadFile, JSON.stringify(payload, null, 2), 'utf8');
-        const out = await runPythonFlow('export_sfx', caseDir, ['--payload-file', payloadFile]);
-        out.caseId = cid;
-        out.download_url = `/api/flow/download?caseId=${encodeURIComponent(cid)}&file=${encodeURIComponent(out.sfx_filename)}`;
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify(out));
-      } catch (err) {
-        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ status: 'ERROR', error: err.message }));
-      }
-    })();
+    res.writeHead(410, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({
+      status: 'ERROR',
+      error: 'SFX_REMOVED_USE_AES256_PDF',
+      message: 'ระบบปรับเป็นโหมดส่งออก PDF เข้ารหัส AES-256 แบบสเตทเม้นแล้ว (ยกเลิกแพ็กเกจ .exe เพื่อรองรับทุกอุปกรณ์และ Cloud)'
+    }));
     return;
   }
 
@@ -384,9 +567,15 @@ const server = http.createServer((req, res) => {
   }
 
   // =========================================================================
-  // API ROUTE: /api/run-pipeline (DETECT -> TASK 9)
+  // API ROUTE: /api/run-pipeline (legacy test trigger — blocked in prod/PIN-gated)
   // =========================================================================
   if (reqPath === '/api/run-pipeline' && req.method === 'POST') {
+    const hdrPin = req.headers['x-admin-pin'];
+    if (process.env.NODE_ENV === 'production' || !verifyAdminPin(hdrPin)) {
+      res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ success: false, error: 'LEGACY_ROUTE_LOCKED' }));
+      return;
+    }
     const cmd = 'python -c "from master_pipeline_orchestrator import MasterPipelineOrchestrator; from test_master_e2e_detect_to_task9 import TestMasterE2EWorkflow; TestMasterE2EWorkflow.setUpClass(); t = TestMasterE2EWorkflow(); t.setUp(); orch = MasterPipelineOrchestrator(\'012/2569\'); orch.execute_full_pipeline(t.evidence_dataset, \'MASTER_PIPELINE_OUTPUT.json\')"';
     exec(cmd, { cwd: __dirname }, (error, stdout, stderr) => {
       if (error) {
@@ -471,7 +660,27 @@ const server = http.createServer((req, res) => {
     normPath = '/index.html';
   }
 
-  let filePath = path.join(__dirname, normPath);
+  let filePath = path.resolve(__dirname, '.' + (normPath.startsWith('/') ? normPath : '/' + normPath));
+
+  // Pre-Deploy Static Security Shield: block dotfiles (.env, .git), server code, Python scripts, archives, and LIVE_CASES
+  const rootResolved = path.resolve(__dirname);
+  const relStatic = path.relative(rootResolved, filePath).replace(/\\/g, '/');
+  const lowerRel = relStatic.toLowerCase();
+  const hasDotSegment = relStatic.split('/').some(seg => seg.startsWith('.'));
+  const blockedExact = new Set(['server.js', 'package.json', 'package-lock.json', 'requirements.txt']);
+  const blockedExt = /\.(env|py|pyc|ps1|bat|cmd|sh|rar|zip|7z|exe|log|db|sqlite)$/i;
+  if (
+    !filePath.startsWith(rootResolved + path.sep) && filePath !== rootResolved ||
+    hasDotSegment ||
+    blockedExact.has(lowerRel) ||
+    blockedExt.test(lowerRel) ||
+    lowerRel.startsWith('knowledge/live_cases/') ||
+    lowerRel === 'knowledge/live_cases'
+  ) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Forbidden');
+    return;
+  }
 
   // If file doesn't exist at direct path and it's an image, attempt auto-resolution
   if (!fs.existsSync(filePath) && /\.(jpe?g|png|webp|gif|bmp|svg)$/i.test(normPath)) {
@@ -526,10 +735,11 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, HOST, () => {
   console.log(`\n======================================================`);
   console.log(`🚀 DIGITAL EVIDENCE SUITE V.2 SERVER IS LIVE!`);
-  console.log(`👉 Local: http://localhost:${PORT}/ (index.html)`);
+  console.log(`👉 Bind: http://${HOST}:${PORT}/ (Local: http://localhost:${PORT}/)`);
+  console.log(`🔒 AI API Switch: OFF (Manual ON + 5-Min Idle Auto-Cutoff)`);
   console.log(`🤖 Gemini Multimodal OCR API: POST http://localhost:${PORT}/api/gemini-ocr`);
   console.log(`⚡ DETECT -> TASK 9 Pipeline: POST http://localhost:${PORT}/api/run-pipeline`);
   console.log(`======================================================\n`);

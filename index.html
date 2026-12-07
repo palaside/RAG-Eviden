@@ -5448,11 +5448,28 @@
           class="shrink-0 whitespace-nowrap rounded border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-xs text-sky-200 hover:bg-sky-500/20 focus-visible:outline-2 focus-visible:outline-sky-400">
           🔑 จัดการ API Key
         </button>
+        <!-- Owner AI API Toggle Switch (Manual ON + 5-Min Idle Auto-Cutoff) -->
+        <div id="aiSwitchControl"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-rose-500/40 bg-slate-950/90 px-2 py-1 shadow-inner"
+          title="สวิตช์เปิด–ปิด GEMINI_API_KEY (เจ้าของเปิดเองเท่านั้น • จบ OCR แล้วนิ่งเกิน 5 นาทีตัดเป็น OFF อัตโนมัติ)">
+          <span class="text-[10px] font-bold text-slate-300 tracking-wide">AI API</span>
+          <div class="inline-flex rounded-md bg-black/70 p-0.5 border border-white/10">
+            <button type="button" id="btnAiSwitchOff" onclick="setAiSwitch('off')"
+              class="px-2 py-0.5 rounded text-[10px] font-bold transition-all bg-rose-600 text-white shadow">
+              OFF
+            </button>
+            <button type="button" id="btnAiSwitchOn" onclick="setAiSwitch('on')"
+              class="px-2 py-0.5 rounded text-[10px] font-bold transition-all text-slate-400 hover:text-white">
+              ON
+            </button>
+          </div>
+          <span id="aiSwitchCountdown" class="text-[10px] font-mono text-rose-300 font-semibold min-w-[74px] text-center">🔒 ปิดอยู่</span>
+        </div>
         <span class="shrink-0 whitespace-nowrap">เลขเรื่องที่:</span>
         <input id="caseNoInput"
           class="shrink-0 bg-black/30 border border-white/10 px-2 py-0.5 rounded text-slate-200 font-mono text-xs w-48"
           type="text" value="012/2569" />
-        <span class="shrink-0 whitespace-nowrap text-emerald-400 font-bold">● 3453 ONLINE</span>
+        <span id="serverPortBadge" class="shrink-0 whitespace-nowrap text-emerald-400 font-bold">● ONLINE</span>
         <span
           class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded border border-amber-400/40 bg-amber-500/10 text-amber-300 font-mono text-[11px]">
           ● BATCH 500 หลุดพิกัดลด
@@ -6195,14 +6212,14 @@
           </div>
 
           <!-- =========================================================================
-                 TASK 9: VAULT EXPORT (AES-256 PDF & ENCRYPTED WINRAR SFX DOSSIER)
+                 TASK 9: VAULT EXPORT (AES-256 STATEMENT-STYLE COURT PDF)
                  ========================================================================= -->
 
-          <!-- Task 9: Shared Password Gate -->
+          <!-- Task 9: Password Gate -->
           <div class="glass-nested p-3 rounded-xl thai-clearance-stack shrink-0" data-task="task9-password-gate">
             <div class="flex items-center justify-between mb-1">
               <span class="typo-label min-w-0 whitespace-nowrap font-bold text-slate-200 text-[10px]">
-                🔑 รหัสผ่าน PDF และ SFX
+                🔑 รหัสผ่านเปิด PDF (แบบสเตทเม้น)
               </span>
               <span
                 class="text-[10px] text-slate-400 font-mono font-semibold flex items-center gap-1 bg-white/5 px-1.5 py-0.5 rounded border border-white/10"
@@ -6210,15 +6227,15 @@
                 NO PASSWORD SET
               </span>
             </div>
-            <input type="password" id="exportPasswordInput" placeholder="ถ้าเว้นว่าง ไฟล์ PDF และ SFX จะไม่ตั้งรหัสผ่าน"
+            <input type="password" id="exportPasswordInput" placeholder="กรอกรหัสผ่านเปิดไฟล์ PDF (หรือเว้นว่างถ้าไม่ล็อก)"
               oninput="handlePasswordInputChange(this.value)"
               class="input-proportional glass-input font-mono text-xs py-1.5 w-full bg-black/40 border border-white/15 rounded-lg px-2.5 text-white" />
             <div class="text-[10px] text-slate-400 leading-tight mt-1">
-              ถ้าเว้นว่าง ไฟล์ PDF และ SFX จะไม่ตั้งรหัสผ่าน
+              ตั้งรหัสแล้วจะเข้ารหัสไฟล์ PDF แบบ AES-256 เปิดอ่านเหมือนสเตทเม้นธนาคาร
             </div>
           </div>
 
-          <!-- Task 9: Action Buttons (Encrypted Master PDF, SFX Vault) -->
+          <!-- Task 9: Action Button (Encrypted Statement-Style Master PDF) -->
           <div class="flex flex-col gap-2 pt-1 pb-1 shrink-0" data-task="task9-actions">
             <div id="task9WorkflowGateStrip"
               class="px-2.5 py-1 rounded-lg border border-emerald-500/30 bg-emerald-950/25 text-[10px] font-mono text-emerald-300 flex items-center justify-between">
@@ -6229,14 +6246,10 @@
             <button type="button" id="btnTask9MasterPdf" onclick="executeLockedTask9Pdf()"
               class="w-full py-2.5 px-3.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md bg-gradient-to-r from-emerald-600 to-sky-600 text-white hover:from-emerald-500 hover:to-sky-500 hover:scale-[1.01] border border-white/20 active:scale-[0.99] group">
               <span class="text-base group-hover:scale-110 transition-transform">📑</span>
-              <span class="leading-tight">PDF เข้ารหัส (เปิดอ่านทุกอุปกรณ์)</span>
+              <span class="leading-tight">PDF เข้ารหัส (แบบสเตทเม้น • เปิดทุกอุปกรณ์)</span>
             </button>
 
-            <button type="button" id="btnTask9Sfx" onclick="openSfxModal()"
-              class="w-full py-2.5 px-3.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-sky-200 hover:text-white hover:border-sky-400/60 hover:scale-[1.01] border border-blue-500/40 active:scale-[0.99] group">
-              <span class="text-base group-hover:scale-110 transition-transform">📦</span>
-              <span class="leading-tight">SFX (.exe โลโก้ + คำเตือนศาล)</span>
-            </button>
+            <div id="exportDownloadLinksBox" class="hidden flex flex-col gap-1.5 pt-1 text-[10.5px]"></div>
           </div>
 
         </div>
@@ -6881,6 +6894,18 @@
         return;
       }
 
+      const fileInputEl = document.getElementById('evidence-file-input');
+      const swState = await syncAiSwitchStatus();
+      if (!swState || !swState.enabled) {
+        showEventToast(
+          '🔒 สวิตช์ AI API ปิดอยู่ (OFF)',
+          'เพื่อป้องกันค่าใช้จ่าย API รั่วไหล กรุณากดสลับสวิตช์ "AI API" ด้านบนเป็น [ON] ก่อนเริ่มสแกน OCR',
+          'warning'
+        );
+        if (fileInputEl) fileInputEl.value = '';
+        return;
+      }
+
       const engineSel = document.getElementById('ocrModelSelect');
       const engine = engineSel ? engineSel.value : 'gemini';
       const caseNo = getActiveCaseNo();
@@ -6895,6 +6920,7 @@
         autoDetectBadge.classList.remove('hidden');
         autoDetectText.innerText = `🤖 กำลังอัปโหลด SSOT + สแกน Gemini 2.5 Flash (${engine}) & เรียง 4 ชั้น (${imageFiles.length} ไฟล์)...`;
       }
+      renderAiSwitchUi({ ...window.__aiSwitchState, enabled: true, ocrRunning: true });
 
       const filePayloads = [];
       const blobUrls = {};
@@ -6912,6 +6938,11 @@
           body: JSON.stringify({ caseId: cid, case_no: caseNo, engine, reset: true, files: filePayloads })
         });
         const data = await res.json();
+        if (data && data.aiSwitch) renderAiSwitchUi(data.aiSwitch);
+        if (res.status === 403 && data.error === 'AI_API_SWITCH_OFF') {
+          if (fileInputEl) fileInputEl.value = '';
+          throw new Error(data.message || 'สวิตช์ AI API ปิดอยู่ (OFF)');
+        }
         if (!res.ok || data.status === 'ERROR') {
           throw new Error(data.error || 'INTAKE_FAILED');
         }
@@ -7446,12 +7477,123 @@
 
     function openOcrVaultModal() {
       const current = localStorage.getItem('preferred_ocr_engine') || 'gemini';
+      const st = window.__aiSwitchState || {};
+      const swText = st.enabled ? `🟢 ON (ตัดอัตโนมัติใน ${st.remainingSeconds || 0} วิ)` : '🔒 OFF (ล็อกอยู่ — กดเปิดเองก่อนสแกน)';
       showEventToast(
-        '🔑 การตั้งค่าโมเดล OCR (ค่าเริ่มต้น: Gemini)',
-        `โมเดลหลัก: ${current.toUpperCase()} (ค่าเริ่มต้น)\nระบบเชื่อมต่อ Google Gemini Multimodal Forensic Engine อัตโนมัติเรียบร้อย`,
-        'success'
+        '🔑 การตั้งค่าโมเดล OCR & สวิตช์ API',
+        `โมเดลหลัก: ${current.toUpperCase()}\nสถานะสวิตช์ GEMINI_API_KEY: ${swText}`,
+        st.enabled ? 'success' : 'info'
       );
     }
+
+    // =========================================================================
+    // OWNER AI API TOGGLE SWITCH (Manual ON + 5-Min Idle Auto-Cutoff to OFF)
+    // =========================================================================
+    window.__aiSwitchState = { enabled: false, remainingSeconds: 0, ocrRunning: false, pinRequired: false, cutoffReason: 'INITIAL_LOCKED' };
+
+    function renderAiSwitchUi(st) {
+      const prevEnabled = Boolean(window.__aiSwitchState && window.__aiSwitchState.enabled);
+      window.__aiSwitchState = Object.assign({ enabled: false, remainingSeconds: 0, ocrRunning: false }, st || {});
+      const cur = window.__aiSwitchState;
+
+      const wrap = document.getElementById('aiSwitchControl');
+      const btnOff = document.getElementById('btnAiSwitchOff');
+      const btnOn = document.getElementById('btnAiSwitchOn');
+      const lbl = document.getElementById('aiSwitchCountdown');
+
+      if (wrap && btnOff && btnOn && lbl) {
+        if (cur.enabled) {
+          wrap.className = 'shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/60 bg-emerald-950/40 px-2 py-1 shadow-inner';
+          btnOn.className = 'px-2 py-0.5 rounded text-[10px] font-bold transition-all bg-emerald-600 text-white shadow';
+          btnOff.className = 'px-2 py-0.5 rounded text-[10px] font-bold transition-all text-slate-400 hover:text-white';
+          if (cur.ocrRunning) {
+            lbl.className = 'text-[10px] font-mono text-sky-300 font-semibold min-w-[74px] text-center animate-pulse';
+            lbl.innerText = '⏳ กำลังสแกน';
+          } else {
+            const sec = Math.max(0, Number(cur.remainingSeconds || 0));
+            const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+            const ss = String(sec % 60).padStart(2, '0');
+            lbl.className = 'text-[10px] font-mono text-emerald-300 font-semibold min-w-[74px] text-center';
+            lbl.innerText = `🟢 ${mm}:${ss}`;
+          }
+        } else {
+          wrap.className = 'shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-rose-500/40 bg-slate-950/90 px-2 py-1 shadow-inner';
+          btnOff.className = 'px-2 py-0.5 rounded text-[10px] font-bold transition-all bg-rose-600 text-white shadow';
+          btnOn.className = 'px-2 py-0.5 rounded text-[10px] font-bold transition-all text-slate-400 hover:text-white';
+          lbl.className = 'text-[10px] font-mono text-rose-300 font-semibold min-w-[74px] text-center';
+          lbl.innerText = cur.cutoffReason === 'AUTO_IDLE_5MIN' ? '🔒 ตัด 5 นาที' : '🔒 ปิดอยู่';
+        }
+      }
+
+      if (prevEnabled && !cur.enabled && cur.cutoffReason === 'AUTO_IDLE_5MIN') {
+        showEventToast(
+          '🔒 สวิตช์ AI API ตัดเป็น OFF อัตโนมัติ',
+          'ครบ 5 นาทีหลังจบ OCR โดยไม่มีการใช้งานเพิ่ม ระบบสลับสวิตช์ปิดเรียบร้อย (กด Export/ดู KPI ต่อได้ตามปกติ)',
+          'warning'
+        );
+      }
+    }
+
+    async function syncAiSwitchStatus() {
+      try {
+        const res = await fetch('/api/ai-switch', { cache: 'no-store' });
+        if (!res.ok) return window.__aiSwitchState;
+        const st = await res.json();
+        renderAiSwitchUi(st);
+        return st;
+      } catch (e) {
+        return window.__aiSwitchState;
+      }
+    }
+
+    async function setAiSwitch(action) {
+      let pin = '';
+      if (action === 'on' && window.__aiSwitchState && window.__aiSwitchState.pinRequired) {
+        const entered = window.prompt('🔑 กรุณาใส่รหัส Admin PIN เพื่อเปิดสวิตช์ AI OCR (เปิดใช้งานและนับถอยหลัง 5 นาทีหลังจบงาน):');
+        if (entered === null) return;
+        pin = entered;
+      }
+      try {
+        const res = await fetch('/api/ai-switch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action, pin })
+        });
+        const data = await res.json();
+        renderAiSwitchUi(data);
+        if (!res.ok) {
+          showEventToast('ไม่สามารถเปิดสวิตช์ได้', data.message || data.error || 'PIN ไม่ถูกต้อง', 'error');
+          return;
+        }
+        if (data.enabled) {
+          showEventToast('🟢 เปิดสวิตช์ AI API สำเร็จ', 'พร้อมสแกน OCR (จะตัดเป็น OFF อัตโนมัติเมื่อจบงานแล้วนิ่งเกิน 5 นาที)', 'success');
+        } else {
+          showEventToast('🔒 ปิดสวิตช์ AI API (OFF)', 'ตัดการเชื่อมต่อ Gemini OCR แล้ว (ทำงานขั้นถัดไป/ส่งออก PDF-SFX ต่อได้ตามปกติ)', 'info');
+        }
+      } catch (err) {
+        showEventToast('เชื่อมต่อสวิตช์ไม่สำเร็จ', String(err.message || err), 'error');
+      }
+    }
+
+    (function initAiSwitchMonitor() {
+      const portBadge = document.getElementById('serverPortBadge');
+      if (portBadge) {
+        const p = window.location.port || (window.location.protocol === 'https:' ? '443' : '80');
+        portBadge.innerText = `● ${p} ONLINE`;
+      }
+      syncAiSwitchStatus();
+      setInterval(() => {
+        const cur = window.__aiSwitchState;
+        if (cur && cur.enabled && !cur.ocrRunning) {
+          if (cur.remainingSeconds > 1) {
+            renderAiSwitchUi({ ...cur, remainingSeconds: cur.remainingSeconds - 1 });
+          } else {
+            syncAiSwitchStatus();
+          }
+        }
+      }, 1000);
+      setInterval(syncAiSwitchStatus, 5000);
+    })();
 
     function toggleOcrInspect() {
       if (!Task0EvidenceRegistry || Task0EvidenceRegistry.length === 0) {
@@ -7959,92 +8101,6 @@
   </div>
 
   <!-- =========================================================================
-         TASK 8 MODAL: ส่งออก SFX ป้องกันแพ็กเกจส่งออก (SFX EXPORT MODAL)
-         ========================================================================= -->
-  <div id="sfxModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-    style="display: none;">
-    <div
-      class="bg-slate-900 border border-sky-400/40 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Header -->
-      <div class="p-4 border-b border-white/10 flex items-center justify-between bg-sky-950/40">
-        <div class="flex items-center gap-2.5">
-          <span class="text-2xl">📦</span>
-          <div>
-            <h3 class="font-bold text-slate-100 text-sm">ส่งออกพยานหลักฐานดิจิทัล (Self-Extracting SFX Dossier)</h3>
-            <p class="text-[11px] text-sky-300 font-mono">ENCRYPTED DIGITAL DOSSIER · WINRAR SFX 1:1</p>
-          </div>
-        </div>
-        <button type="button" onclick="closeSfxModal()"
-          class="text-slate-400 hover:text-white text-xl font-bold px-2 py-1">✕</button>
-      </div>
-      <!-- Content Body -->
-      <div class="p-5 overflow-y-auto flex-1 flex flex-col gap-4 text-xs leading-relaxed text-slate-300">
-        <div class="p-3.5 bg-slate-950/60 rounded-xl border border-sky-400/20">
-          <span class="font-bold text-sky-300 text-xs block mb-1">
-            🛡️ การป้องกันแพ็กเกจส่งออก
-          </span>
-          <p class="text-slate-300 leading-relaxed text-[11.5px]">
-            ระบบสร้าง PDF รายงานและแพ็กเกจ SFX พร้อม SHA-256 ใน manifest ก่อนดาวน์โหลด
-          </p>
-        </div>
-
-        <div class="thai-clearance-stack">
-          <div class="flex items-center justify-between">
-            <label class="font-bold text-slate-200">
-              รหัสผ่านร่วมสำหรับ PDF และ SFX:
-            </label>
-            <span id="sfxModalPasswordBadge"
-              class="text-[10px] font-mono text-slate-400 bg-white/10 px-2 py-0.5 rounded border border-white/15">
-              NO PASSWORD SET
-            </span>
-          </div>
-          <div class="text-[10.5px] mt-1" id="sfxModalPasswordHint">
-            <span class="text-slate-400">เว้นว่างไว้: PDF และ SFX จะไม่บังคับรหัสผ่าน</span>
-          </div>
-        </div>
-
-        <div class="thai-clearance-stack">
-          <label class="font-bold text-slate-200">
-            ไฟล์ที่จะบรรจุใน SFX:
-          </label>
-          <div
-            class="p-3 rounded-lg bg-black/40 border border-white/10 space-y-1.5 font-mono text-[11px] text-slate-300 mt-1">
-            <div class="flex items-center gap-2">
-              <span class="text-emerald-400">✓</span>
-              <span>1. Digital_Evidence_Report.pdf</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-emerald-400">✓</span>
-              <span>2. manifest.json (รายการและ SHA-256 ของไฟล์ในแพ็กเกจ)</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-emerald-400">✓</span>
-              <span>3. README.txt</span>
-            </div>
-          </div>
-          <div class="text-[10px] text-slate-400 mt-1">รวมไฟล์ต้นฉบับที่อัปโหลดทุกไฟล์ พร้อมภาพหลักฐานใน PDF ฉบับเต็ม
-          </div>
-        </div>
-      </div>
-      <!-- Footer -->
-      <div class="p-4 border-t border-white/10 flex items-center justify-between bg-black/40">
-        <span class="text-[11px] text-slate-400 font-mono">
-          เอาต์พุต: Digital_Evidence_Case_012-2569.exe
-        </span>
-        <div class="flex gap-2.5">
-          <button type="button" onclick="handleExportSfx()"
-            class="btn-proportional-primary glass-button glass-button-cyan text-xs font-bold px-4 py-2 rounded-lg border border-sky-400/40 text-sky-200 hover:text-white">
-            สร้างและดาวน์โหลด SFX จริง
-          </button>
-          <button type="button" onclick="closeSfxModal()"
-            class="btn-proportional-compact rounded-lg bg-white/10 text-slate-200 hover:bg-white/15 text-xs px-3 py-1.5">
-            ปิดหน้าต่าง
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
     function reconcileAndRenderTask0() {
       if (window.Task0EvidenceRegistry && window.Task0EvidenceRegistry !== Task0EvidenceRegistry) {
@@ -8981,6 +9037,7 @@
         if (!res.ok || data.status === 'ERROR') throw new Error(data.error || 'EXPORT_PDF_FAILED');
 
         const dlUrl = `${data.download_url}&dl=1`;
+        recordExportDownloadLink('PDF', data.pdf_filename, dlUrl, `${data.pdf_pages} หน้า • ${data.size_kb} KB`);
         const a = document.createElement('a');
         a.href = dlUrl;
         a.download = data.pdf_filename;
@@ -8998,77 +9055,19 @@
       }
     }
 
-    function openSfxModal() {
-      if (window.wfAssertGatekeeperReady && !window.wfAssertGatekeeperReady('สร้างแพ็กเกจเข้ารหัส SFX (.exe)')) return;
-      // GATE 1: Pre-Flight Assertion for Password & Evidence State
-      const modal = document.getElementById('sfxModal');
-      const passInput = document.getElementById('exportPasswordInput');
-      const badge = document.getElementById('sfxModalPasswordBadge');
-      const hint = document.getElementById('sfxModalPasswordHint');
-      const passVal = passInput ? passInput.value.trim() : '';
-
-      // GATE 3: Immutable Parameter Sync
-      if (badge && hint) {
-        if (passVal.length > 0) {
-          badge.innerText = 'PASSWORD SET';
-          badge.className = 'text-[10px] font-mono text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded border border-amber-400/40 font-semibold';
-          hint.innerHTML = '<span class="text-amber-300">เมื่อตั้งรหัส ระบบจะใช้ค่าเดียวกันกับการแตก SFX (-hp) และเปิด PDF ภายใน (AES-256)</span>';
-        } else {
-          badge.innerText = 'NO PASSWORD SET';
-          badge.className = 'text-[10px] font-mono text-slate-400 bg-white/10 px-2 py-0.5 rounded border border-white/15';
-          hint.innerHTML = '<span class="text-slate-400">เว้นว่างไว้: PDF และ SFX จะไม่บังคับรหัสผ่าน</span>';
-        }
-      }
-
-      if (modal) modal.style.display = 'flex';
-    }
-
-    function closeSfxModal() {
-      const modal = document.getElementById('sfxModal');
-      if (modal) modal.style.display = 'none';
-    }
-
-    async function handleExportSfx() {
-      if (window.wfAssertGatekeeperReady && !window.wfAssertGatekeeperReady('บรรจุและดาวน์โหลด SFX')) return;
-      if (!Task0EvidenceRegistry || Task0EvidenceRegistry.length === 0) {
-        showEventToast('แจ้งเตือน [GATE 1 FAIL]', 'ไม่พบพยานหลักฐานในระบบเพื่อบรรจุลงใน SFX Archive', 'warning');
-        return;
-      }
-      if (!window.LiveProcessedPipeline) {
-        await triggerProcessEvidence(true);
-        if (!window.LiveProcessedPipeline) return;
-      }
-
-      const passInput = document.getElementById('exportPasswordInput');
-      const password = passInput ? passInput.value.trim() : '';
-      const selectedLaws = Array.from(window.SelectedLawIds || []);
-
-      showEventToast('กำลังสร้างแพ็กเกจ WinRAR SFX (.exe)', '📦 กำลังบรรจุ PDF + โลโก้ + คำเตือนศาล + manifest SHA-256 + ไฟล์ต้นฉบับ...', 'info');
-      try {
-        const res = await fetch('/api/flow/export-sfx', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ caseId: window.LiveCaseId, case_no: getActiveCaseNo(), selected_law_ids: selectedLaws, password })
-        });
-        const data = await res.json();
-        if (!res.ok || data.status === 'ERROR') throw new Error(data.error || 'EXPORT_SFX_FAILED');
-
-        const a = document.createElement('a');
-        a.href = `${data.download_url}&dl=1`;
-        a.download = data.sfx_filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-
-        showEventToast(
-          '📦 สร้างแพ็กเกจ SFX (.exe) สำเร็จ!',
-          `• ไฟล์: ${data.sfx_filename} (${data.size_kb} KB)\n• โลโก้ + คำเตือนทางกฎหมาย PDPA: ฝังครบถ้วน\n• การเข้ารหัส: ${data.encrypted_hp ? 'AES-256 Header Lock (-hp)' : 'ไม่ได้ตั้งรหัสผ่าน'}`,
-          'success'
-        );
-        closeSfxModal();
-      } catch (err) {
-        showEventToast('สร้าง SFX ไม่สำเร็จ', String(err.message || err), 'error');
-      }
+    function recordExportDownloadLink(kind, fileName, url, meta) {
+      window.__exportLinks = window.__exportLinks || {};
+      window.__exportLinks[kind] = { kind, fileName, url, meta };
+      const box = document.getElementById('exportDownloadLinksBox');
+      if (!box) return;
+      box.classList.remove('hidden');
+      box.innerHTML = Object.values(window.__exportLinks).map(item => `
+        <a href="${item.url}" download="${item.fileName}"
+          class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-sky-400/30 bg-sky-950/35 text-sky-200 hover:bg-sky-900/40 transition-all">
+          <span class="truncate font-mono">⬇️ ${item.kind}: ${item.fileName}</span>
+          <span class="shrink-0 text-[9.5px] text-emerald-300 font-mono">${item.meta}</span>
+        </a>
+      `).join('');
     }
 
     // =========================================================================
@@ -9173,10 +9172,10 @@
         },
         {
           id: 'N6_EXPORT', x: 1250, y: 418, w: 192, stage: 5,
-          icon: '📦', title: 'Task 9: ส่งออกศาล',
-          extract: 'Master PDF • CSV 11 ช่อง • SFX .EXE',
+          icon: '📑', title: 'Task 9: ส่งออก PDF',
+          extract: 'Master PDF (AES-256) • CSV 11 ช่อง',
           accent: '#38bdf8',
-          dblAction: 'sfx',
+          dblAction: 'pdf',
           inPorts: [{ id: 'in_sealed', label: 'SealedDossier', type: 'SEALED_DOSSIER' }],
           outPorts: []
         }
@@ -9422,7 +9421,7 @@
           case 'N4_AG3': return f.ag3Open ? 'ACTIVE • ดับเบิลคลิกเปิดแชท' : '⏭ BYPASS (ข้ามนิติภาษา)';
           case 'N4_AG46': return f.ag46Open ? 'ACTIVE • ดับเบิลคลิกเปิดคำฟ้อง' : '⏭ BYPASS';
           case 'N5_GATE': return gk.passed ? '✓ ผ่านเกณฑ์ครบทุกด่าน' : `❌ ติดด่าน (${gk.reasons.length})`;
-          case 'N6_EXPORT': return gk.passed ? 'พร้อมส่งออก PDF / SFX' : '🔒 ล็อกการส่งออกชั่วคราว';
+          case 'N6_EXPORT': return gk.passed ? 'พร้อมส่งออก PDF (AES-256)' : '🔒 ล็อกการส่งออกชั่วคราว';
           default: return '';
         }
       }
@@ -9629,7 +9628,6 @@
         const t9Strip = document.getElementById('task9WorkflowGateStrip');
         const t9Label = document.getElementById('task9WorkflowGateLabel');
         const b2 = document.getElementById('btnTask9MasterPdf');
-        const b3 = document.getElementById('btnTask9Sfx');
 
         if (t9Strip && t9Label) {
           if (gk.passed) {
@@ -9644,10 +9642,7 @@
             t9Label.innerText = '🔒 LOCKED';
           }
         }
-        [b2, b3].forEach(btn => {
-          if (!btn) return;
-          btn.style.opacity = gk.passed ? '1' : '0.45';
-        });
+        if (b2) b2.style.opacity = gk.passed ? '1' : '0.45';
 
         // 5. Broadcast active workflow routing to 6-Agent Cockpit via FORENSIC_EVENT_TUNNEL_V1
         try {
@@ -9938,7 +9933,7 @@
           if (!card) return;
           const action = card.getAttribute('data-dbl-action');
           if (action === 'ledger') openLedgerModal();
-          else if (action === 'sfx') openSfxModal();
+          else if (action === 'pdf' || action === 'sfx') executeLockedTask9Pdf();
           else if (action === 'agent2' || action === 'agent3' || action === 'agent4') {
             openTimelineModal();
           }

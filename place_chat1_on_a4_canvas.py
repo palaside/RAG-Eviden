@@ -24,14 +24,33 @@ BLOCK_W, BLOCK_H = 807, 1115
 
 
 def load_fonts():
-    bold_p = r"C:\Windows\Fonts\Sarabun-Bold.ttf"
-    reg_p = r"C:\Windows\Fonts\Sarabun-Regular.ttf"
-    if not os.path.exists(reg_p):
-        reg_p = bold_p
-    f_hdr_b = ImageFont.truetype(bold_p, 24)
-    f_hdr_r = ImageFont.truetype(reg_p, 20)
-    f_ftr = ImageFont.truetype(reg_p, 16)
-    return f_hdr_b, f_hdr_r, f_ftr
+    repo_dir = os.path.dirname(os.path.abspath(__file__))
+    bold_candidates = [
+        os.path.join(repo_dir, "fonts", "Sarabun-Bold.ttf"),
+        r"C:\Windows\Fonts\Sarabun-Bold.ttf",
+        "/usr/share/fonts/truetype/sarabun/Sarabun-Bold.ttf",
+        "/usr/share/fonts/truetype/tlwg/Garuda-Bold.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSansThai-Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    ]
+    reg_candidates = [
+        os.path.join(repo_dir, "fonts", "Sarabun-Regular.ttf"),
+        r"C:\Windows\Fonts\Sarabun-Regular.ttf",
+        "/usr/share/fonts/truetype/sarabun/Sarabun-Regular.ttf",
+        "/usr/share/fonts/truetype/tlwg/Garuda.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSansThai-Regular.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    ]
+    bold_p = next((p for p in bold_candidates if os.path.exists(p)), None)
+    reg_p = next((p for p in reg_candidates if os.path.exists(p)), bold_p)
+    if bold_p and reg_p:
+        return (
+            ImageFont.truetype(bold_p, 24),
+            ImageFont.truetype(reg_p, 20),
+            ImageFont.truetype(reg_p, 16),
+        )
+    fallback = ImageFont.load_default()
+    return fallback, fallback, fallback
 
 
 def get_clean_vertical_bounds(arr):
