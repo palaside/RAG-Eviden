@@ -5306,6 +5306,614 @@
         display: none !important;
       }
     }
+
+    /* Runtime Modal, Switch & Dynamic Utility Styles (beyond initial static Tailwind bundle) */
+    #timelineModal,
+    #sortGateModal,
+    #ledgerModal,
+    #legalContextModal {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 9500 !important;
+    }
+    #timelineModal { background-color: #090d16 !important; color: #f1f5f9 !important; }
+    #timelineModalBody { background-color: #090d16 !important; color: #e2e8f0 !important; }
+    #timelineModalFooterCount { background-color: #070b14 !important; border-top: 1px solid #1e293b !important; }
+    #sortGateModal,
+    #ledgerModal,
+    #legalContextModal { background-color: rgba(2, 6, 23, 0.88) !important; backdrop-filter: blur(8px); }
+
+    .bg-\[\#070b14\] { background-color: #070b14 !important; }
+    .bg-\[\#090d16\] { background-color: #090d16 !important; }
+    .bg-\[\#0f172a\] { background-color: #0f172a !important; }
+    .border-\[\#1e293b\] { border-color: #1e293b !important; }
+    .bg-black\/85 { background-color: rgba(0, 0, 0, 0.85) !important; }
+    .bg-black\/70 { background-color: rgba(0, 0, 0, 0.70) !important; }
+    .bg-black\/50 { background-color: rgba(0, 0, 0, 0.50) !important; }
+    .bg-black\/40 { background-color: rgba(0, 0, 0, 0.40) !important; }
+    .bg-black\/35 { background-color: rgba(0, 0, 0, 0.35) !important; }
+    .bg-black\/30 { background-color: rgba(0, 0, 0, 0.30) !important; }
+    .bg-black\/20 { background-color: rgba(0, 0, 0, 0.20) !important; }
+    .bg-white\/5 { background-color: rgba(255, 255, 255, 0.05) !important; }
+    .bg-slate-800 { background-color: #1e293b !important; }
+    .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.90) !important; }
+    .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.90) !important; }
+    .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.60) !important; }
+    .bg-slate-950\/90 { background-color: rgba(2, 6, 23, 0.92) !important; }
+    .bg-slate-950\/80 { background-color: rgba(2, 6, 23, 0.80) !important; }
+    .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.70) !important; }
+    .bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.60) !important; }
+    .bg-rose-600 { background-color: #e11d48 !important; }
+    .bg-rose-500\/25 { background-color: rgba(244, 63, 94, 0.25) !important; }
+    .bg-emerald-950\/60 { background-color: rgba(2, 44, 34, 0.60) !important; }
+    .bg-emerald-950\/30 { background-color: rgba(2, 44, 34, 0.30) !important; }
+    .bg-emerald-950\/25 { background-color: rgba(2, 44, 34, 0.25) !important; }
+    .bg-emerald-950\/20 { background-color: rgba(2, 44, 34, 0.20) !important; }
+    .bg-emerald-950\/15 { background-color: rgba(2, 44, 34, 0.15) !important; }
+    .bg-emerald-500\/25 { background-color: rgba(16, 185, 129, 0.25) !important; }
+    .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.20) !important; }
+    .bg-emerald-500\/10 { background-color: rgba(16, 185, 129, 0.10) !important; }
+    .bg-sky-950\/60 { background-color: rgba(8, 47, 73, 0.60) !important; }
+    .bg-sky-950\/40 { background-color: rgba(8, 47, 73, 0.40) !important; }
+    .bg-sky-950\/35 { background-color: rgba(8, 47, 73, 0.35) !important; }
+    .bg-sky-950\/30 { background-color: rgba(8, 47, 73, 0.30) !important; }
+    .bg-sky-500\/30 { background-color: rgba(14, 165, 233, 0.30) !important; }
+    .bg-sky-500\/20 { background-color: rgba(14, 165, 233, 0.20) !important; }
+    .bg-sky-500\/10 { background-color: rgba(14, 165, 233, 0.10) !important; }
+    .bg-amber-950\/60 { background-color: rgba(69, 26, 3, 0.65) !important; }
+    .bg-amber-950\/30 { background-color: rgba(69, 26, 3, 0.35) !important; }
+    .bg-amber-500\/25 { background-color: rgba(245, 158, 11, 0.25) !important; }
+    .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.20) !important; }
+    .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.10) !important; }
+    .bg-indigo-950\/40 { background-color: rgba(30, 27, 75, 0.40) !important; }
+    .bg-indigo-950\/20 { background-color: rgba(30, 27, 75, 0.20) !important; }
+    .bg-red-950\/70 { background-color: rgba(69, 10, 10, 0.70) !important; }
+    .border-white\/5 { border-color: rgba(255, 255, 255, 0.05) !important; }
+    .border-white\/10 { border-color: rgba(255, 255, 255, 0.10) !important; }
+    .border-white\/15 { border-color: rgba(255, 255, 255, 0.15) !important; }
+    .border-white\/20 { border-color: rgba(255, 255, 255, 0.20) !important; }
+    .border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.45) !important; }
+    .border-red-500\/50 { border-color: rgba(239, 68, 68, 0.50) !important; }
+    .border-emerald-400\/20 { border-color: rgba(52, 211, 153, 0.20) !important; }
+    .border-emerald-400\/30 { border-color: rgba(52, 211, 153, 0.30) !important; }
+    .border-emerald-400\/40 { border-color: rgba(52, 211, 153, 0.40) !important; }
+    .border-emerald-400\/50 { border-color: rgba(52, 211, 153, 0.50) !important; }
+    .border-emerald-400\/60 { border-color: rgba(52, 211, 153, 0.60) !important; }
+    .border-emerald-500\/30 { border-color: rgba(16, 185, 129, 0.30) !important; }
+    .border-emerald-500\/40 { border-color: rgba(16, 185, 129, 0.40) !important; }
+    .border-emerald-500\/50 { border-color: rgba(16, 185, 129, 0.50) !important; }
+    .border-sky-400\/20 { border-color: rgba(56, 189, 248, 0.20) !important; }
+    .border-sky-400\/30 { border-color: rgba(56, 189, 248, 0.30) !important; }
+    .border-sky-400\/40 { border-color: rgba(56, 189, 248, 0.40) !important; }
+    .border-sky-400\/50 { border-color: rgba(56, 189, 248, 0.50) !important; }
+    .border-sky-400\/60 { border-color: rgba(56, 189, 248, 0.60) !important; }
+    .border-amber-400\/20 { border-color: rgba(251, 191, 36, 0.20) !important; }
+    .border-amber-400\/30 { border-color: rgba(251, 191, 36, 0.30) !important; }
+    .border-amber-400\/40 { border-color: rgba(251, 191, 36, 0.40) !important; }
+    .border-amber-400\/50 { border-color: rgba(251, 191, 36, 0.50) !important; }
+    .border-amber-400\/60 { border-color: rgba(251, 191, 36, 0.60) !important; }
+    .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.40) !important; }
+    .border-indigo-400\/30 { border-color: rgba(129, 140, 248, 0.30) !important; }
+    .border-indigo-400\/40 { border-color: rgba(129, 140, 248, 0.40) !important; }
+    .border-slate-800 { border-color: #1e293b !important; }
+    .border-l-2 { border-left-width: 2px !important; border-left-style: solid; }
+    .text-rose-300 { color: #fda4af !important; }
+    .text-sky-200\/90 { color: rgba(186, 230, 253, 0.90) !important; }
+    .ring-2 { box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.85) !important; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .p-0\.5 { padding: 0.125rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .space-y-1\.5 > :not(:last-child) { margin-bottom: 0.375rem; }
+    .space-y-2\.5 > :not(:last-child) { margin-bottom: 0.625rem; }
+    .max-h-\[90vh\] { max-height: 90vh !important; }
+    .max-w-\[95vw\] { max-width: 95vw !important; }
+    .max-w-md { max-width: 28rem !important; }
+    .bg-rose-950\/25 { background-color: rgba(76, 5, 25, 0.28) !important; }
+    .border-rose-500\/50 { border-color: rgba(244, 63, 94, 0.50) !important; }
+    .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.30) !important; }
+    .border-emerald-500\/25 { border-color: rgba(16, 185, 129, 0.25) !important; }
+    .bg-emerald-950\/10 { background-color: rgba(2, 44, 34, 0.10) !important; }
+    .hover\:bg-red-900:hover { background-color: #7f1d1d !important; }
+    .hover\:bg-slate-700:hover { background-color: #334155 !important; }
+    .min-w-\[74px\] { min-width: 74px; }
+    .w-28 { width: 7rem; }
+    .w-6 { width: 1.5rem; }
+    .ml-1\.5 { margin-left: 0.375rem; }
+    .ml-4 { margin-left: 1rem; }
+    .pl-4 { padding-left: 1rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pt-1\.5 { padding-top: 0.375rem; }
+    .mb-0\.5 { margin-bottom: 0.125rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[10\.5px\] { font-size: 10.5px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-\[9px\] { font-size: 9px; }
+    .text-\[8\.5px\] { font-size: 8.5px; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    @media (min-width: 768px) { .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    /* =========================================================================
+       AGENT 6: PRESIDENT OF THE SUPREME COURT COCKPIT (Scoped to #timelineModal)
+       ========================================================================= */
+    #timelineModal {
+      --a6-bg-dark: #050811;
+      --a6-bg-panel: #0b1120;
+      --a6-bg-card: #101a30;
+      --a6-border: #1e293b;
+      --a6-primary: #38bdf8;
+      --a6-gold: #facc15;
+      --a6-gold-dark: #ca8a04;
+      --a6-success: #22c55e;
+      --a6-danger: #ef4444;
+      --a6-text: #f8fafc;
+      --a6-muted: #94a3b8;
+      background-color: #050811 !important;
+      color: #f8fafc;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    #timelineModal * { box-sizing: border-box; }
+    #timelineModal .a6-spine-bar {
+      background: linear-gradient(90deg, #0b1222 0%, #111c33 50%, #0b1222 100%);
+      border-bottom: 1.5px solid #0284c7;
+      padding: 6px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    }
+    #timelineModal .a6-spine-left,
+    #timelineModal .a6-spine-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    #timelineModal .a6-stage-pill {
+      background: #0284c7;
+      color: #ffffff;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+    #timelineModal .a6-select {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      max-width: 240px;
+      cursor: pointer;
+    }
+    #timelineModal .a6-spine-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    #timelineModal .a6-spine-btn:hover { background: #334155; border-color: #38bdf8; color: #fff; }
+    #timelineModal .a6-spine-btn.a6-search { border-color: #38bdf8; color: #38bdf8; background: rgba(56, 189, 248, 0.1); }
+    #timelineModal .a6-spine-btn.a6-export { background: #0369a1; border-color: #38bdf8; color: #fff; }
+    #timelineModal .a6-spine-btn.a6-close { background: rgba(127, 29, 29, 0.75); border-color: rgba(239, 68, 68, 0.6); color: #fecaca; }
+    #timelineModal .a6-spine-btn.a6-close:hover { background: #991b1b; color: #fff; }
+    #timelineModal .a6-scroll-body {
+      flex: 1;
+      overflow-y: auto;
+      background: #050811;
+      padding: 0 0 48px 0;
+    }
+    #timelineModal .a6-crown-shell {
+      background: linear-gradient(135deg, #090e1c 0%, #151d33 50%, #1a1505 100%);
+      border-bottom: 2px solid var(--a6-gold-dark);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.65);
+    }
+    #timelineModal .a6-crown-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 24px 10px;
+    }
+    #timelineModal .a6-crown-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 260px;
+    }
+    #timelineModal .a6-crown-icon {
+      font-size: 26px;
+      background: rgba(234, 179, 8, 0.15);
+      border: 1px solid var(--a6-gold);
+      padding: 4px 10px;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(234, 179, 8, 0.3);
+      flex-shrink: 0;
+    }
+    #timelineModal .a6-crown-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    #timelineModal .a6-crown-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
+    #timelineModal .a6-badge-gold {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      padding: 3px 10px;
+      background: rgba(234, 179, 8, 0.15);
+      color: var(--a6-gold);
+      border: 1px solid var(--a6-gold);
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    #timelineModal .a6-badge-blue {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      padding: 3px 10px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    #timelineModal .a6-btn-gold {
+      background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+      color: #000;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    #timelineModal .a6-btn-gold:hover { box-shadow: 0 0 15px rgba(234, 179, 8, 0.45); transform: translateY(-1px); }
+    #timelineModal .a6-btn-blue {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #fff;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    #timelineModal .a6-btn-green {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #fff;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      border: 1px solid #34d399;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    #timelineModal .a6-agent-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      padding: 0 24px 10px;
+      width: 100%;
+    }
+    #timelineModal .a6-agent-card-nav {
+      background: rgba(16, 26, 48, 0.65);
+      border: 1px solid var(--a6-border);
+      border-radius: 8px;
+      padding: 8px 6px;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-width: 0;
+    }
+    #timelineModal .a6-agent-card-nav:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--a6-primary);
+      color: #fff;
+    }
+    #timelineModal .a6-agent-card-nav.a6-boss-active {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.25) 0%, rgba(202, 138, 4, 0.35) 100%);
+      border-color: var(--a6-gold);
+      color: var(--a6-gold);
+      box-shadow: 0 0 12px rgba(234, 179, 8, 0.25);
+    }
+    #timelineModal .a6-ac-title { font-weight: 700; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    #timelineModal .a6-ac-desc { font-size: 10px; color: var(--a6-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    #timelineModal .a6-tier2-bar {
+      padding: 10px 24px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    #timelineModal .a6-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    #timelineModal .a6-kpi-box {
+      background: var(--a6-bg-panel);
+      border: 1px solid var(--a6-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    #timelineModal .a6-kpi-box.a6-kpi-gold { border-left: 4px solid var(--a6-gold); border-color: rgba(234, 179, 8, 0.35); background: rgba(234, 179, 8, 0.05); }
+    #timelineModal .a6-kpi-box.a6-kpi-blue { border-left: 4px solid var(--a6-primary); border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.05); }
+    #timelineModal .a6-kpi-box.a6-kpi-green { border-left: 4px solid var(--a6-success); border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.05); }
+    #timelineModal .a6-kpi-box.a6-kpi-red { border-left: 4px solid var(--a6-danger); border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.05); }
+    #timelineModal .a6-kpi-val { font-size: 24px; font-weight: 800; line-height: 1.2; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    #timelineModal .a6-kpi-lbl { font-size: 12px; color: var(--a6-muted); margin-top: 3px; }
+    #timelineModal .a6-container { max-width: 1480px; margin: 18px auto; padding: 0 24px; }
+    #timelineModal .a6-boss-tabs {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 0 auto 18px auto;
+      max-width: 1260px;
+      border-bottom: 1px solid var(--a6-border);
+      padding-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    #timelineModal .a6-btab-btn {
+      background: var(--a6-bg-card);
+      border: 1px solid var(--a6-border);
+      color: var(--a6-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: all 0.2s;
+      min-width: 168px;
+    }
+    #timelineModal .a6-btab-btn:hover { border-color: var(--a6-gold); color: #fff; }
+    #timelineModal .a6-btab-btn.active {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.2) 0%, rgba(202, 138, 4, 0.3) 100%);
+      border-color: var(--a6-gold);
+      color: var(--a6-gold);
+      box-shadow: 0 0 15px rgba(234, 179, 8, 0.22);
+    }
+    #timelineModal .a6-btab-btn.a6-tab-green { border-color: rgba(16, 185, 129, 0.45); background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 42, 0.75) 100%); }
+    #timelineModal .a6-btab-btn.a6-tab-green .a6-btab-main { color: #34d399; }
+    #timelineModal .a6-btab-btn.a6-tab-green.active { background: linear-gradient(135deg, rgba(16, 185, 129, 0.28) 0%, rgba(5, 150, 105, 0.38) 100%); border-color: #10b981; color: #fff; }
+    #timelineModal .a6-btab-btn.a6-tab-blue { border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.1); }
+    #timelineModal .a6-btab-btn.a6-tab-blue .a6-btab-main { color: #38bdf8; }
+    #timelineModal .a6-btab-btn.a6-tab-blue.active { background: rgba(56, 189, 248, 0.24); border-color: #38bdf8; color: #fff; }
+    #timelineModal .a6-btab-btn.a6-tab-white { border-color: rgba(226, 232, 240, 0.45); background: rgba(248, 250, 252, 0.08); }
+    #timelineModal .a6-btab-btn.a6-tab-white .a6-btab-main { color: #ffffff; }
+    #timelineModal .a6-btab-main { font-size: 13px; font-weight: 700; white-space: nowrap; }
+    #timelineModal .a6-btab-sub { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+    #timelineModal .a6-sim-card {
+      background: var(--a6-bg-panel);
+      border: 1px solid var(--a6-border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    #timelineModal .a6-sim-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+    #timelineModal .a6-step-box {
+      background: #080d1a;
+      border: 1px solid var(--a6-gold);
+      background-color: rgba(234, 179, 8, 0.04);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 0 15px rgba(234, 179, 8, 0.12);
+    }
+    #timelineModal .a6-step-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--a6-primary);
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    #timelineModal .a6-step-name { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    #timelineModal .a6-step-detail { font-size: 13px; color: var(--a6-muted); line-height: 1.5; }
+    #timelineModal .a6-spotlight-bar {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.16) 0%, rgba(15, 23, 42, 0.95) 100%);
+      border: 1.5px solid #38bdf8;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 18px 0;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    #timelineModal .a6-court-dialogue-box {
+      background: #040711;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+    #timelineModal .a6-dialogue-speaker {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    #timelineModal .a6-speaker-lawyer { color: #38bdf8; }
+    #timelineModal .a6-speaker-witness { color: #f87171; }
+    #timelineModal .a6-speaker-judge { color: var(--a6-gold); }
+    #timelineModal .a6-dialogue-bubble {
+      background: #0f172a;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      margin-bottom: 14px;
+      line-height: 1.55;
+      color: #f8fafc;
+    }
+    #timelineModal .a6-dialogue-bubble.witness {
+      background: #1e1b18;
+      border-left: 3px solid #f87171;
+    }
+    #timelineModal .a6-dialogue-bubble.judge {
+      background: rgba(234, 179, 8, 0.1);
+      border-left: 3px solid var(--a6-gold);
+      color: #fef08a;
+    }
+    #timelineModal .a6-flip-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
+    #timelineModal .a6-flip-box { border-radius: 10px; padding: 18px; border: 1px solid var(--a6-border); }
+    #timelineModal .a6-flip-civil { background: rgba(239, 68, 68, 0.06); border-color: rgba(239, 68, 68, 0.35); }
+    #timelineModal .a6-flip-criminal { background: rgba(34, 197, 94, 0.06); border-color: rgba(34, 197, 94, 0.35); }
+    #timelineModal .a6-wave-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+    #timelineModal .a6-wave-card { background: var(--a6-bg-card); border: 1px solid var(--a6-border); border-radius: 10px; padding: 16px; }
+    #timelineModal .a6-wave-num { font-family: monospace; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 4px; color: #fff; display: inline-block; margin-bottom: 8px; }
+    #timelineModal .a6-exhibit-table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+    #timelineModal .a6-exhibit-table th { background: #091224; padding: 10px 14px; border: 1px solid var(--a6-border); font-size: 13px; color: var(--a6-muted); text-align: left; }
+    #timelineModal .a6-exhibit-table td { padding: 10px 14px; border: 1px solid var(--a6-border); font-size: 13.5px; color: #e2e8f0; vertical-align: top; }
+    #timelineModal .a6-ex-badge { font-family: monospace; font-weight: 700; color: #fff; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); padding: 3px 10px; border-radius: 4px; display: inline-block; }
+    #timelineModal.a6-court-mode .a6-agent-nav-grid,
+    #timelineModal.a6-court-mode .a6-crown-actions { display: none !important; }
+    @media (max-width: 1100px) {
+      #timelineModal .a6-agent-nav-grid { display: flex; overflow-x: auto; }
+      #timelineModal .a6-agent-card-nav { flex: 0 0 155px; }
+      #timelineModal .a6-kpi-row { grid-template-columns: repeat(2, 1fr); }
+      #timelineModal .a6-sim-steps,
+      #timelineModal .a6-flip-comparison,
+      #timelineModal .a6-mode-toggle-group,
+      #timelineModal .a6-spotlight-body,
+      #timelineModal .a6-grid-4cards,
+      #timelineModal .a6-def-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Screen 1: Dual-Mode Staging Buffer Studio (1:1 SLIP_INCIDENT_DUAL_BUFFER_STUDIO) */
+    #timelineModal .a6-mode-bar { background: rgba(15, 23, 42, 0.9); border: 1.5px solid rgba(56, 189, 248, 0.25); border-radius: 14px; padding: 18px 22px; margin-bottom: 18px; }
+    #timelineModal .a6-mode-toggle-group { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+    #timelineModal .a6-mode-btn { background: #0b132b; border: 2px solid #1e293b; border-radius: 12px; padding: 14px 18px; cursor: pointer; text-align: left; color: #f1f5f9; display: flex; flex-direction: column; gap: 6px; transition: all 0.2s; }
+    #timelineModal .a6-mode-btn.active.mode-2 { border-color: #38bdf8; background: linear-gradient(135deg, rgba(56, 189, 248, 0.18) 0%, rgba(2, 132, 199, 0.28) 100%); box-shadow: 0 0 22px rgba(56, 189, 248, 0.25); }
+    #timelineModal .a6-mode-btn.active.mode-1 { border-color: #f59e0b; background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(180, 83, 9, 0.28) 100%); box-shadow: 0 0 22px rgba(245, 158, 11, 0.25); }
+    #timelineModal .a6-spotlight-card { background: linear-gradient(145deg, rgba(15, 23, 42, 0.96) 0%, rgba(10, 16, 30, 0.98) 100%); border: 2px solid #38bdf8; border-radius: 16px; padding: 22px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(56, 189, 248, 0.28); margin-bottom: 22px; }
+    #timelineModal .a6-spotlight-body { display: grid; grid-template-columns: 440px 1fr; gap: 22px; margin-top: 16px; }
+    #timelineModal .a6-visual-box { background: #050811; border: 1.5px solid #1e293b; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    #timelineModal .a6-visual-tabs { display: flex; gap: 6px; }
+    #timelineModal .a6-v-tab { flex: 1; padding: 8px 8px; font-size: 12px; font-weight: 700; background: #0f172a; border: 1px solid #334155; color: #94a3b8; border-radius: 6px; cursor: pointer; text-align: center; }
+    #timelineModal .a6-v-tab.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    #timelineModal .a6-slip-stage { position: relative; width: 100%; height: 480px; background: #000; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; border: 1px solid rgba(255, 255, 255, 0.08); }
+    #timelineModal .a6-slip-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    #timelineModal .a6-breakdown-row { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.06); border-left: 4px solid #38bdf8; border-radius: 0 8px 8px 0; padding: 12px 16px; }
+    #timelineModal .a6-breakdown-row.emerald { border-left-color: #10b981; background: rgba(16, 185, 129, 0.05); }
+    #timelineModal .a6-breakdown-row.rose { border-left-color: #f43f5e; background: rgba(244, 63, 94, 0.05); }
+    #timelineModal .a6-breakdown-row.gold { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.05); }
+    #timelineModal .a6-chat-quote { background: #0f172a; border: 1px solid #334155; border-left: 4px solid #38bdf8; border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 600; color: #38bdf8; margin-top: 6px; }
+    #timelineModal .a6-smoking-box { background: rgba(244, 63, 94, 0.1); border: 1.5px dashed #f43f5e; border-radius: 8px; padding: 12px 14px; font-size: 13px; color: #fecdd3; margin-top: 6px; line-height: 1.5; }
+    #timelineModal .a6-q-box { background: rgba(245, 158, 11, 0.08); border: 1px solid #b45309; border-radius: 8px; padding: 10px 14px; display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+    #timelineModal .a6-q-num { background: #b45309; color: #fff; font-family: monospace; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; }
+    #timelineModal .a6-slips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 14px; margin-top: 14px; }
+    #timelineModal .a6-slip-card { background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: all 0.2s; }
+    #timelineModal .a6-slip-card:hover { border-color: #38bdf8; transform: translateY(-2px); }
+    #timelineModal .a6-slip-card.featured { border: 2px solid #f59e0b; box-shadow: 0 0 18px rgba(245, 158, 11, 0.35); }
+    #timelineModal .a6-card-thumb { width: 100%; height: 155px; background: #000; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    #timelineModal .a6-card-thumb img { max-width: 100%; max-height: 100%; object-fit: cover; }
+    #timelineModal .a6-card-badge { position: absolute; top: 8px; left: 8px; font-family: monospace; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: #0284c7; color: #fff; border: 1px solid #38bdf8; }
+
+    /* Screen 2: Task 5 Pure Slip SOT Engine (2x2 Bento Cards) */
+    #timelineModal .a6-grid-4cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    #timelineModal .a6-t5-card { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 22px; position: relative; overflow: hidden; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); }
+    #timelineModal .a6-t5-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+    #timelineModal .a6-t5-card.c1::before { background: #10b981; }
+    #timelineModal .a6-t5-card.c2::before { background: #38bdf8; }
+    #timelineModal .a6-t5-card.c3::before { background: #f43f5e; }
+    #timelineModal .a6-t5-card.c4::before { background: #f59e0b; }
+
+    /* Screen 3: SSOT Stream */
+    #timelineModal .a6-stats6 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    #timelineModal .a6-stat-card { background: #060b18; border: 1px solid #1e293b; border-radius: 8px; padding: 12px 16px; }
+    #timelineModal .a6-node-stream { border-left: 3px solid #1e293b; margin-left: 22px; padding-left: 24px; }
+    #timelineModal .a6-node-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 18px 22px; margin-bottom: 18px; position: relative; }
+    #timelineModal .a6-node-card::before { content: ''; position: absolute; left: -34px; top: 24px; width: 16px; height: 16px; border-radius: 50%; background: #0284c7; border: 3px solid #050811; }
+
+    /* Screen 4: Target Focus Selector (Agent 1) */
+    #timelineModal .a6-target-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; margin-top: 14px; }
+    #timelineModal .a6-target-card { background: #0b1329; border: 1.5px solid #1e293b; border-radius: 12px; padding: 18px 20px; cursor: pointer; display: flex; flex-direction: column; gap: 12px; transition: all 0.2s; }
+    #timelineModal .a6-target-card:hover { border-color: #38bdf8; transform: translateY(-2px); }
+    #timelineModal .a6-target-card.selected { border-color: #38bdf8; background: #0e1a38; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3); }
+    #timelineModal .a6-target-kpi { background: #060b18; border: 1px solid #162036; border-radius: 8px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Screens 7, 8, 9, 10: Agent 4 Indictment + Table + White A4 Papers */
+    #timelineModal .a6-subtabs { display: flex; justify-content: center; gap: 10px; border-bottom: 2px solid #1e293b; margin: 16px 0 20px; flex-wrap: wrap; }
+    #timelineModal .a6-subtab { background: #0f172a; border: 1px solid #1e293b; border-bottom: none; color: #94a3b8; padding: 10px 18px; border-radius: 8px 8px 0 0; cursor: pointer; font-size: 14px; font-weight: 700; }
+    #timelineModal .a6-subtab.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+    #timelineModal .a6-def-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 18px; }
+    #timelineModal .a6-def-card { background: #0f172a; border: 1.5px solid #334155; border-radius: 10px; padding: 20px; }
+    #timelineModal .a6-def-card.c0 { border-color: #ef4444; background: linear-gradient(180deg, rgba(239, 68, 68, 0.06) 0%, #0f172a 100%); }
+    #timelineModal .a6-def-card.c1 { border-color: #f59e0b; background: linear-gradient(180deg, rgba(245, 158, 11, 0.06) 0%, #0f172a 100%); }
+    #timelineModal .a6-def-card.c2 { border-color: #8b5cf6; background: linear-gradient(180deg, rgba(139, 92, 246, 0.06) 0%, #0f172a 100%); }
+    #timelineModal .a6-def-card.c3 { border-color: #06b6d4; background: linear-gradient(180deg, rgba(6, 182, 212, 0.06) 0%, #0f172a 100%); }
+    #timelineModal .a6-def-accounts { background: #090d16; border: 1px solid #1e293b; border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-size: 13.5px; color: #cbd5e1; }
+    #timelineModal .a6-offense-box { background: rgba(15, 23, 42, 0.75); border-left: 3px solid #ef4444; padding: 8px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; }
+    #timelineModal .a6-court-doc { background: #ffffff; color: #0f172a; padding: 48px 56px; border-radius: 8px; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6); max-width: 900px; margin: 0 auto; font-size: 15.5px; line-height: 1.75; }
+    #timelineModal .a6-nav-pill { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 5px 12px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    #timelineModal .a6-nav-pill.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
   </style>
 </head>
 
@@ -6358,6 +6966,7 @@
     // EVENT-DRIVEN INLINE INDICATOR SYSTEM (ZERO TOAST / NON-BLOCKING)
     // =========================================================================
     function showEventToast(title, message, type = 'success') {
+      const autoDetectBadge = document.getElementById('dropzoneAutoDetectBadge');
       const autoDetectText = document.getElementById('autoDetectText');
       const canvasOcrText = document.getElementById('canvasOcrText');
       const firstLine = (message && typeof message === 'string') ? message.split(/\r?\n/)[0] : '';
@@ -6366,8 +6975,40 @@
         canvasOcrText.innerText = summary.substring(0, 75);
       }
       if (autoDetectText && type !== 'info') {
-        autoDetectText.innerText = summary.substring(0, 65);
+        autoDetectText.innerText = summary.substring(0, 95);
+        if (autoDetectBadge) {
+          autoDetectBadge.classList.remove('hidden');
+          if (type === 'error' || type === 'warning') {
+            autoDetectBadge.className = 'p-2 rounded-lg bg-amber-950/60 border border-amber-400/60 text-[11px] text-amber-200 flex items-center justify-between';
+          } else {
+            autoDetectBadge.className = 'p-2 rounded-lg bg-sky-950/40 border border-sky-400/30 text-[11px] text-sky-300 flex items-center justify-between';
+          }
+        }
       }
+      // Also display unmistakable visible top-right floating banner so user never misses warnings/errors
+      try {
+        let box = document.getElementById('liveFloatingToast');
+        if (!box) {
+          box = document.createElement('div');
+          box.id = 'liveFloatingToast';
+          box.style.cssText = 'position:fixed;top:68px;right:18px;z-index:9999;max-width:420px;padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.45;box-shadow:0 12px 30px rgba(0,0,0,0.45);backdrop-filter:blur(10px);transition:opacity .25s ease;';
+          document.body.appendChild(box);
+        }
+        const palette = {
+          error: 'background:rgba(127,29,29,0.94);border:1px solid rgba(248,113,113,0.7);color:#fecaca;',
+          warning: 'background:rgba(120,53,15,0.95);border:1px solid rgba(251,191,36,0.75);color:#fef3c7;',
+          info: 'background:rgba(12,74,110,0.92);border:1px solid rgba(56,189,248,0.6);color:#e0f2fe;',
+          success: 'background:rgba(6,78,59,0.94);border:1px solid rgba(52,211,153,0.65);color:#d1fae5;'
+        };
+        box.style.cssText = 'position:fixed;top:68px;right:18px;z-index:9999;max-width:420px;padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.45;box-shadow:0 12px 30px rgba(0,0,0,0.45);backdrop-filter:blur(10px);transition:opacity .25s ease;' + (palette[type] || palette.info);
+        box.innerHTML = `<div style="font-weight:700;margin-bottom:2px;">${String(title || '')}</div><div style="white-space:pre-line;opacity:0.95;">${String(message || '')}</div>`;
+        box.style.opacity = '1';
+        box.style.display = 'block';
+        clearTimeout(window.__toastHideTimer);
+        window.__toastHideTimer = setTimeout(() => {
+          if (box) box.style.display = 'none';
+        }, type === 'error' || type === 'warning' ? 6500 : 4000);
+      } catch (e) {}
       console.log('[App Event ' + type + ']:', title, message);
     }
 
@@ -6895,15 +7536,27 @@
       }
 
       const fileInputEl = document.getElementById('evidence-file-input');
-      const swState = await syncAiSwitchStatus();
+      let swState = await syncAiSwitchStatus();
       if (!swState || !swState.enabled) {
-        showEventToast(
-          '🔒 สวิตช์ AI API ปิดอยู่ (OFF)',
-          'เพื่อป้องกันค่าใช้จ่าย API รั่วไหล กรุณากดสลับสวิตช์ "AI API" ด้านบนเป็น [ON] ก่อนเริ่มสแกน OCR',
-          'warning'
+        const swWrap = document.getElementById('aiSwitchControl');
+        if (swWrap) swWrap.classList.add('ring-2', 'ring-amber-400', 'animate-pulse');
+        const okTurnOn = window.confirm(
+          `🔒 ตอนนี้สวิตช์ AI API อยู่ที่ช่อง [OFF]\n\nคุณเลือกไว้ ${imageFiles.length} ไฟล์ — ต้องการเปิดสวิตช์เป็น [ON] เพื่อสแกน OCR ตอนนี้เลยไหม?\n(เมื่อสแกนจบแล้วนิ่งเกิน 5 นาที ระบบจะตัดกลับเป็น OFF ให้อัตโนมัติ)`
         );
-        if (fileInputEl) fileInputEl.value = '';
-        return;
+        if (swWrap) swWrap.classList.remove('ring-2', 'ring-amber-400', 'animate-pulse');
+        if (okTurnOn) {
+          await setAiSwitch('on');
+          swState = await syncAiSwitchStatus();
+        }
+        if (!swState || !swState.enabled) {
+          showEventToast(
+            '🔒 สวิตช์ AI API ปิดอยู่ (OFF)',
+            'กรุณากดเปิดสวิตช์ "AI API" ด้านบนเป็น [ON] ก่อนเลือกไฟล์สแกน OCR',
+            'warning'
+          );
+          if (fileInputEl) fileInputEl.value = '';
+          return;
+        }
       }
 
       const engineSel = document.getElementById('ocrModelSelect');
@@ -7718,10 +8371,19 @@
         const dateW = ctx.measureText(dateStr).width;
         ctx.fillText(dateStr, contentRight - dateW, ribbonTop + 62);
 
-        // Dynamic Fit Corroborated Value
+        // Dynamic Fit Corroborated Value (prevent collision with right-hand timestamp)
+        const corroStartX = contentLeft + corroLblW;
+        const maxCorroW = Math.max(80, (contentRight - dateW - 16) - corroStartX);
         ctx.font = "100 14pt 'Sarabun', sans-serif";
         ctx.fillStyle = '#111827';
-        ctx.fillText(corroText, contentLeft + corroLblW, ribbonTop + 62);
+        let fitText = corroText;
+        if (ctx.measureText(fitText).width > maxCorroW) {
+          while (fitText.length > 4 && ctx.measureText(fitText + '...').width > maxCorroW) {
+            fitText = fitText.slice(0, -1);
+          }
+          fitText = fitText.trimEnd() + '...';
+        }
+        ctx.fillText(fitText, corroStartX, ribbonTop + 62);
       };
 
       if (logo.complete) {
@@ -7812,7 +8474,16 @@
             const img = new Image();
             img.src = activeItem.previewUrl;
             const drawDirect = () => {
-              ctx.drawImage(img, chatTopX, chatTopY, chatBlockW, chatBlockH);
+              const nw = img.naturalWidth || chatBlockW;
+              const nh = img.naturalHeight || chatBlockH;
+              const scale = Math.min(chatBlockW / nw, chatBlockH / nh);
+              const dw = Math.max(1, Math.round(nw * scale));
+              const dh = Math.max(1, Math.round(nh * scale));
+              const dx = chatTopX + Math.floor((chatBlockW - dw) / 2);
+              const dy = chatTopY + Math.floor((chatBlockH - dh) / 2);
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = 'high';
+              ctx.drawImage(img, dx, dy, dw, dh);
             };
             if (img.complete && img.naturalWidth > 0) drawDirect();
             else img.onload = () => { drawDirect(); drawRibbonContent(); drawFooter(); };
@@ -7944,35 +8615,16 @@
   <!-- =========================================================================
          TASK 4 MODAL: MASTER SSOT STITCH VIEWER (UI ตาม MASTER_SSOT_STITCH_VIEWER.html บังคับ)
          ========================================================================= -->
-  <div id="timelineModal" class="fixed inset-0 bg-[#090d16] z-50 flex flex-col p-0"
-    style="display: none;">
-    <!-- Top Action Toolbar -->
-    <div class="flex items-center justify-between px-4 py-2 bg-[#070b14] border-b border-[#1e293b] shrink-0">
-      <div class="flex items-center gap-3">
-        <span class="text-amber-400 font-bold text-sm flex items-center gap-1.5">
-          <span>👑</span> ศูนย์บัญชาการประธานศาลฎีกา (AGENT 6 MASTER COCKPIT)
-        </span>
-        <span class="text-[10px] text-slate-400 font-mono hidden" id="timelineProcessingIndicator">กำลังประมวลผล...</span>
-        <a href="EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#ssot" target="_blank"
-          class="text-xs text-sky-400 hover:text-sky-300 underline font-semibold flex items-center gap-1">
-          ↗ เปิดแท็บเต็มหน้าต่าง
-        </a>
-      </div>
-      <div class="flex items-center gap-2">
-        <a href="EDOK_NUI/SLIP_INCIDENT_DUAL_BUFFER_STUDIO.html" target="_blank" class="text-xs px-2.5 py-1 rounded bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 hover:text-white transition-colors">🎛️ สลิป ๒ โหมด &amp; ประเด็นเด่น</a>
-        <a href="EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#task4" onclick="document.getElementById('timelineIframe').src='EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#task4'; return false;" class="text-xs px-2.5 py-1 rounded bg-[#0f172a] border border-amber-500/40 text-amber-300 hover:text-white transition-colors">🛡️ ๖. 6-Agent Deep Forensic</a>
-        <a href="EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#simulator" onclick="document.getElementById('timelineIframe').src='EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#simulator'; return false;" class="text-xs px-2.5 py-1 rounded bg-[#0f172a] border border-[#1e293b] text-slate-300 hover:text-white transition-colors">🎭 ๑. Cross-Exam</a>
-        <a href="EDOK_NUI/MASTER_SSOT_STITCH_VIEWER.html" onclick="document.getElementById('timelineIframe').src='EDOK_NUI/MASTER_SSOT_STITCH_VIEWER.html'; return false;" class="text-xs px-2.5 py-1 rounded bg-[#0f172a] border border-[#1e293b] text-emerald-400 hover:text-white transition-colors">🏛️ SSOT Viewer</a>
-        <button type="button" onclick="closeTimelineModal()"
-          class="text-slate-300 hover:text-white text-xs font-bold px-3 py-1 bg-red-950/70 hover:bg-red-900 border border-red-500/50 rounded transition-all ml-2">✕ ปิดหน้าต่าง</button>
-      </div>
-    </div>
-    <!-- Dynamic 6-Agents Case Viewer (shown when live case processed) & Legacy Iframe -->
-    <div id="timelineModalBody" class="p-6 overflow-y-auto flex-1 bg-[#090d16]" style="display: none;"></div>
-    <div id="timelineModalFooterCount" class="px-4 py-1.5 bg-[#070b14] border-t border-[#1e293b] text-[11px] font-mono text-emerald-400 shrink-0" style="display: none;"></div>
-    <iframe id="timelineIframe" src="EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#ssot"
-      class="w-full flex-1 border-0 bg-[#090d16]"
-      style="height: calc(100vh - 42px);"></iframe>
+  <div id="timelineModal" class="fixed inset-0 bg-[#050811] z-50 flex flex-col p-0"
+    style="display: none; position: fixed; inset: 0; z-index: 9500; background-color: #050811;">
+    <!-- Top Pipeline Utility Bar (1:1 Agent 6 Cockpit Spine Bar, 100% Live Case Context) -->
+    <div id="timelineModalTopBar" class="a6-spine-bar shrink-0"></div>
+    <!-- Dynamic Agent 6 President of the Supreme Court Cockpit (100% synced with uploaded case files) -->
+    <div id="timelineModalBody" class="a6-scroll-body flex-1"></div>
+    <div id="timelineModalFooterCount" class="px-4 py-1.5 bg-[#070b14] border-t border-[#1e293b] text-[11px] font-mono text-emerald-400 shrink-0"></div>
+    <iframe id="timelineIframe" src="about:blank"
+      class="w-full flex-1 border-0 bg-[#050811]"
+      style="display: none;"></iframe>
   </div>
 
   <!-- =========================================================================
@@ -8100,7 +8752,6 @@
     </div>
   </div>
 
-  <!-- =========================================================================
   <script>
     function reconcileAndRenderTask0() {
       if (window.Task0EvidenceRegistry && window.Task0EvidenceRegistry !== Task0EvidenceRegistry) {
@@ -8387,9 +9038,37 @@
 
 
     // =========================================================================
-    // TASK 4 HANDLERS: TIMELINE & EVIDENCE SEQUENCE
+    // TASK 4 HANDLERS: AGENT 6 SUPREME COURT COCKPIT (100% LIVE CASE DATA)
     // =========================================================================
-        let currentTask4Tab = 'summary';
+    let currentTask4Tab = 'sim';
+    window.__a6ActiveAgent = 'agent6';
+    window.__a6SelectedReceiver = 'ALL';
+    window.__a6SelectedItemIdx = 0;
+    window.__a6SearchOpen = false;
+    window.__a6SearchQuery = '';
+    window.__a6CourtMode = false;
+    window.__a6DualMode = 2; // 2 = Corroborated, 1 = Unattached
+    window.__a6DualImgTab = 'slip'; // 'slip' | 'chat' | 'dossier'
+    window.__a6Agent1Sort = 'amount';
+    window.__a6Agent1Selected = new Set();
+    window.__a6Agent4Subtab = 'defendants'; // 'defendants' | 'counts' | 'subpoena' | 'amlc'
+    window.__a6SsotFilter = 'ALL';
+
+    function a6Esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function a6ImgSrc(relPath, fallbackUrl) {
+      if (relPath) {
+        return `/api/flow/download?caseId=${encodeURIComponent(window.LiveCaseId || 'CASE_LIVE')}&file=${encodeURIComponent(relPath)}`;
+      }
+      return fallbackUrl || '';
+    }
 
     function openTimelineModal() {
       const modal = document.getElementById('timelineModal');
@@ -8398,26 +9077,1085 @@
       const iframe = document.getElementById('timelineIframe');
       if (!modal) return;
 
-      if (window.LiveProcessedPipeline && body) {
-        if (iframe) iframe.style.display = 'none';
-        body.style.display = 'block';
-        if (footer) footer.style.display = 'block';
-        currentTask4Tab = 'dim1';
-        renderTask4ModalContent();
-      } else {
-        if (iframe) {
-          iframe.src = 'EDOK_NUI/AGENT6_PRESIDENT_SUPREME_COURT_DASHBOARD.html#ssot';
-          iframe.style.display = 'block';
-        }
-        if (body) body.style.display = 'none';
-        if (footer) footer.style.display = 'none';
-      }
+      if (iframe) iframe.style.display = 'none';
+      if (body) body.style.display = 'block';
+      if (footer) footer.style.display = 'block';
+      window.__a6ActiveAgent = 'agent6';
+      currentTask4Tab = 'sim';
+      renderTask4ModalContent();
       modal.style.display = 'flex';
     }
 
-    function switchTask4Tab(tabId) {
-      currentTask4Tab = tabId;
+    function switchA6AgentView(agentKey) {
+      window.__a6ActiveAgent = agentKey || 'agent6';
       renderTask4ModalContent();
+    }
+
+    function switchTask4Tab(tabId) {
+      const alias = { summary: 'dual', dim1: 'deep', dim2: 'deep', dim3: 'heatmap', dim4: 'defense', dim5: 'sim', dim6: 'deep' };
+      window.__a6ActiveAgent = 'agent6';
+      currentTask4Tab = alias[tabId] || tabId || 'sim';
+      renderTask4ModalContent();
+    }
+
+    function onA6DefendantChange(val) { window.__a6SelectedReceiver = val || 'ALL'; window.__a6SelectedItemIdx = 0; renderTask4ModalContent(); }
+    function onA6CountChange(idx) { window.__a6SelectedItemIdx = Number(idx) || 0; renderTask4ModalContent(); }
+    function setA6DualMode(m) { window.__a6DualMode = Number(m) || 2; renderTask4ModalContent(); }
+    function setA6DualImgTab(t) { window.__a6DualImgTab = t || 'slip'; renderTask4ModalContent(); }
+    function setA6Agent4Subtab(s) { window.__a6Agent4Subtab = s || 'defendants'; renderTask4ModalContent(); }
+    function setA6SsotFilter(f) { window.__a6SsotFilter = f || 'ALL'; renderTask4ModalContent(); }
+    function setA6Agent1Sort(s) { window.__a6Agent1Sort = s || 'amount'; renderTask4ModalContent(); }
+    function toggleA6TargetCard(name) {
+      if (window.__a6Agent1Selected.has(name)) window.__a6Agent1Selected.delete(name);
+      else window.__a6Agent1Selected.add(name);
+      renderTask4ModalContent();
+    }
+    function selectAllA6Targets(flag, names) {
+      window.__a6Agent1Selected.clear();
+      if (flag && Array.isArray(names)) names.forEach(n => window.__a6Agent1Selected.add(n));
+      renderTask4ModalContent();
+    }
+    function printA6WhiteDoc(docElId, title) {
+      const el = document.getElementById(docElId);
+      if (!el) return;
+      const w = window.open('', '_blank', 'width=940,height=1050');
+      if (!w) { window.print(); return; }
+      w.document.write(`<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>${a6Esc(title)}</title><style>body{font-family:'Sarabun',sans-serif;background:#fff;color:#0f172a;padding:36px 48px;font-size:15pt;line-height:1.7;} h2,div,p,li{margin-bottom:8px;} @media print{body{padding:0;}}</style></head><body>${el.innerHTML}</body></html>`);
+      w.document.close();
+      w.focus();
+      setTimeout(() => w.print(), 250);
+    }
+
+    function toggleA6SearchBar() {
+      window.__a6SearchOpen = !window.__a6SearchOpen;
+      renderTask4ModalContent();
+      if (window.__a6SearchOpen) {
+        const inp = document.getElementById('a6SearchInput');
+        if (inp) inp.focus();
+      }
+    }
+
+    function onA6SearchInput(val) {
+      window.__a6SearchQuery = (val || '').trim();
+      renderTask4ModalContent();
+    }
+
+    function toggleA6CourtMode() {
+      window.__a6CourtMode = !window.__a6CourtMode;
+      const modal = document.getElementById('timelineModal');
+      if (modal) modal.classList.toggle('a6-court-mode', window.__a6CourtMode);
+      renderTask4ModalContent();
+    }
+
+    function normalizeA6Items(live) {
+      const recs = live.recs || [];
+      const dicuts = live.dicuts || [];
+      if (live.txs && live.txs.length > 0) {
+        return live.txs.map((t, idx) => {
+          const recMatch = recs.find(r => r.sha256 === t.sha256 || r.name === t.file_name);
+          const dicutMatch = dicuts.find(d => (d.sources || []).includes(t.file_name)) || dicuts[idx] || dicuts[0] || null;
+          return {
+            idx,
+            label: t.exhibit_label || `จ.${idx + 1}`,
+            countTitle: `กรรมที่ ${t.index || idx + 1}`,
+            fileName: t.file_name || '-',
+            receiver: t.receiver || 'ไม่ระบุผู้รับ',
+            sender: t.sender || 'ผู้เสียหาย / ผู้โอน',
+            bank: t.bank || '-',
+            account: t.account || 'XXX-X-XXXXX-X',
+            refId: t.ref_id || '-',
+            evidenceMode: t.evidence_mode || 'TYPE_CHAT_WITH_SLIP',
+            amount: Number(t.amount) || 0,
+            datetime: (t.profile && t.profile.thai_datetime) || `${t.norm_date || '-'} ${t.time || ''}`.trim(),
+            sha256: t.sha256 || (recMatch ? recMatch.sha256 : '-'),
+            typology: (t.profile && t.profile.typology) || 'ธุรกรรมต้องสงสัยแห่งคดี',
+            quote: (t.profile && t.profile.verbatim_quote) || (recMatch && recMatch.ocrText ? recMatch.ocrText.replace(/\s+/g, ' ').slice(0, 140) : '-'),
+            psy: (t.profile && t.profile.psy_analysis) || '',
+            smokingGun: (t.profile && t.profile.smoking_gun) || '',
+            legal: (t.profile && t.profile.legal_analysis) || '',
+            rebuttal: (t.profile && t.profile.civil_rebuttal) || '',
+            steps: (t.profile && Array.isArray(t.profile.steps)) ? t.profile.steps : [],
+            thumbSrc: a6ImgSrc(t.rel_raw_path || t.context_chat_rel, recMatch ? recMatch.previewUrl : ''),
+            rawSrc: a6ImgSrc(t.rel_raw_path, recMatch ? recMatch.previewUrl : ''),
+            chatSrc: a6ImgSrc((dicutMatch && dicutMatch.rel_png) || t.context_chat_rel || t.rel_raw_path, recMatch ? recMatch.previewUrl : ''),
+            dossierSrc: a6ImgSrc((dicutMatch && dicutMatch.rel_png) || t.context_chat_rel, recMatch ? recMatch.previewUrl : ''),
+            ocrText: (recMatch && recMatch.ocrText) || '',
+            sourceIdx: recMatch ? recs.indexOf(recMatch) : -1,
+            isDuplicate: Boolean(recMatch && recMatch.isDuplicate)
+          };
+        });
+      }
+      return recs.map((r, idx) => ({
+        idx,
+        label: `EV-${idx + 1}`,
+        countTitle: `รายการที่ ${idx + 1}`,
+        fileName: r.name || '-',
+        receiver: r.receiver || 'รอระบุผู้รับ (รอประมวลผล)',
+        sender: 'ผู้เสียหาย / ผู้โอน',
+        bank: r.bank || '-',
+        account: 'รอสกัดเลขบัญชี',
+        refId: r.refId || '-',
+        evidenceMode: r.type || 'TYPE_CHAT',
+        amount: parseFloat(r.amount) || 0,
+        datetime: r.timestamp || '-',
+        sha256: r.sha256 || '-',
+        typology: r.type === 'TYPE_CHAT_WITH_SLIP' ? 'แชท+สลิปโอนเงิน' : (r.type === 'TYPE_SLIP_SOLO' ? 'สลิปโอนเงินเดี่ยว' : 'หน้าแชทสนทนา'),
+        quote: (r.ocrText || '').replace(/\s+/g, ' ').slice(0, 160) || 'รอการสกัดข้อความเต็มรูปแบบ',
+        psy: 'ตรวจพบหลักฐานแชท/สลิปในเซสชันนี้ (รอ Lock SSOT เพื่อวิเคราะห์จิตวิทยาลวง)',
+        smokingGun: r.refId ? `พบสลิป Ref: ${r.refId} ยอด ${(parseFloat(r.amount) || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท เชื่อมโยงในภาพเดียวกัน` : 'รอยืนยันพยานเอกสารฉบับเต็ม',
+        legal: 'เตรียมเทียบองค์ประกอบฐานความผิดตาม Checklist ที่เลือก',
+        rebuttal: 'กด "⚡ ประมวลผล" ทางซ้าย เพื่อล็อก SSOT และสร้างสคริปต์ซักค้าน 4 จังหวะจาก AI ของคดีนี้',
+        steps: [],
+        thumbSrc: r.previewUrl || '',
+        rawSrc: r.previewUrl || '',
+        chatSrc: r.previewUrl || '',
+        dossierSrc: r.previewUrl || '',
+        ocrText: r.ocrText || '',
+        sourceIdx: idx,
+        isDuplicate: Boolean(r.isDuplicate)
+      }));
+    }
+
+    function buildLiveDimensionsFromCase() {
+      const pipe = window.LiveProcessedPipeline || null;
+      const recs = Array.isArray(Task0EvidenceRegistry) ? Task0EvidenceRegistry : [];
+      const txs = (pipe && Array.isArray(pipe.transactions)) ? pipe.transactions : [];
+      const dicuts = (pipe && Array.isArray(pipe.dicut_pages)) ? pipe.dicut_pages : [];
+      const selLaws = (pipe && Array.isArray(pipe.law_checklist))
+        ? pipe.law_checklist.filter(l => (!window.SelectedLawIds || window.SelectedLawIds.size === 0) ? l.checked : window.SelectedLawIds.has(l.id))
+        : [];
+      const netAmt = txs.length > 0
+        ? txs.reduce((a, t) => a + (Number(t.amount) || 0), 0)
+        : recs.filter(r => !r.isDuplicate).reduce((a, r) => a + (parseFloat(r.amount) || 0), 0);
+      const refList = txs.map(t => `${t.exhibit_label}: ${t.ref_id}`).join(' · ') || recs.map(r => r.refId).filter(Boolean).join(' · ') || '-';
+
+      const timelineNodes = (txs.length > 0 ? txs.map(t => ({
+        node_id: t.exhibit_label,
+        time: `${t.norm_date || '-'} ${t.time || ''}`.trim(),
+        event: `โอน ${Number(t.amount || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท เข้า ${t.receiver} (${t.bank || '-'}) • Ref: ${t.ref_id} • คำพูด: "${(t.profile && t.profile.verbatim_quote) || '-'}"`
+      })) : recs.map((r, i) => ({
+        node_id: `EV-${i + 1}`,
+        time: r.timestamp || '-',
+        event: `${r.name} (${r.type}) ${r.receiver ? '• ผู้รับ: ' + r.receiver : ''} ${r.amount ? '• ยอด: ' + Number(r.amount).toLocaleString('th-TH', { minimumFractionDigits: 2 }) + ' บาท' : ''}`
+      })));
+
+      const corrPoints = txs.length > 0
+        ? txs.map(t => `[${t.exhibit_label}] ${t.profile?.smoking_gun || ''} | บริบท: "${t.profile?.verbatim_quote || '-'}"`)
+        : recs.map((r, i) => `ไฟล์ #${i + 1} ${r.name}: SHA-256 ${r.sha256}`);
+
+      const lingPatterns = txs.length > 0
+        ? txs.map(t => `[${t.exhibit_label} • ${t.profile?.typology || ''}] ${t.profile?.psy_analysis || ''} | คำพูดที่พบ: "${t.profile?.verbatim_quote || '-'}"`)
+        : recs.map(r => `${r.name}: ${(r.ocrText || '').replace(/\s+/g, ' ').slice(0, 180) || 'รอประมวลผลเต็มรูปแบบ'}`);
+
+      const statutesEvaluated = selLaws.length > 0
+        ? selLaws.map(l => ({
+            statute: `[${l.group}] ${l.title}`,
+            elements_analysis: [l.desc, `เหตุผลอัตโนมัติ: ${l.auto_reason}`]
+          }))
+        : [{ statute: 'รอประมวลผลหรือเลือกมาตราจาก Checklist', elements_analysis: ['กดปุ่ม "⚡ ประมวลผล" หรือเปิด "⚖️ เลือกปรับบทกฎหมายเข้าปกคำฟ้อง"'] }];
+
+      const crossQuestions = [];
+      txs.forEach(t => {
+        (t.profile?.steps || []).forEach(([badge, q, ans]) => {
+          crossQuestions.push({
+            order: `${t.exhibit_label} ${badge}`,
+            question: q,
+            expected_answer: ans,
+            tactical_purpose: `ผูกพยานหลักฐาน ${t.exhibit_label} (${t.file_name}) ยอด ${Number(t.amount || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท`
+          });
+        });
+      });
+
+      return {
+        isEmpty: recs.length === 0 && txs.length === 0,
+        isProcessed: Boolean(pipe),
+        recs, txs, dicuts, laws: selLaws, netAmt,
+        workflow_lock_status: pipe ? 'SSOT_LOCKED_LIVE' : 'STAGED_WAIT_PROCESS',
+        six_dimensions: {
+          dimension_1: {
+            dimension: 'มิติที่ ๑: ไทม์ไลน์พยานหลักฐานจริงของคดีนี้ (Live Chronological Sequence)',
+            narrative_summary: pipe
+              ? `เรื่องที่ ${pipe.case_no} — ยืนยัน ${txs.length} กระทง จาก ${recs.length} ไฟล์ (ตัดซ้ำ ${pipe.metrics?.slips_duplicate || 0} รายการ) ยอดความเสียหายสุทธิ ${netAmt.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท`
+              : `นำเข้าแล้ว ${recs.length} ไฟล์ (ยังไม่ได้กดปุ่ม "⚡ ประมวลผล" — กำลังแสดงข้อมูลที่สกัดได้จาก OCR เบื้องต้น)`,
+            timeline_nodes: timelineNodes
+          },
+          dimension_2: {
+            dimension: 'มิติที่ ๒: จุดเชื่อมโยงสลิป–แชท & จุดตาย (Smoking Gun)',
+            matched_slip_ref: refList,
+            chain_of_custody_status: pipe ? 'SSOT_LOCKED ✓' : 'STAGED (รอ Lock SSOT)',
+            corroboration_points: corrPoints
+          },
+          dimension_3: {
+            dimension: 'มิติที่ ๓: ถ้อยคำแชทและพฤติการณ์จริงที่สกัดได้ (Agent 3)',
+            communication_channels_detected: ['หลักฐานภาพนำเข้าจริง (OCR + SHA-256)'],
+            linguistic_patterns: lingPatterns
+          },
+          dimension_4: {
+            dimension: 'มิติที่ ๔: ฐานความผิดตาม Checklist จริงของคดีนี้ (Agent 4)',
+            statute_count: selLaws.length,
+            statutes_evaluated: statutesEvaluated
+          },
+          dimension_5: {
+            dimension: 'มิติที่ ๕: ชุดคำถามซักค้านเฉพาะกระทง (Agent 6)',
+            civil_rebuttal_strategy: txs[0]?.profile?.civil_rebuttal || 'กด "⚡ ประมวลผล" เพื่อสร้างชุดคำถามซักค้าน 4 จังหวะเฉพาะกระทงทั้งหมดของคดีนี้',
+            cross_examination_questions: crossQuestions,
+            recommended_court_exhibits: txs.map(t => `หมาย ${t.exhibit_label}: ${t.file_name} — ${t.receiver} (${Number(t.amount || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บ. | SHA-256: ${t.sha256.slice(0, 16)}...)`)
+          },
+          dimension_6: {
+            dimension: 'มิติที่ ๖: บทสรุปดุลพินิจศาล & ยอดสุทธิแห่งคดี',
+            discretion_mandate: 'ดุลพินิจของพนักงานสอบสวน พนักงานอัยการ และศาลสถิตยุติธรรมโดยสมบูรณ์ ๑๐๐%',
+            executive_summary_points: [
+              `คดีเรื่องที่ ${pipe?.case_no || getActiveCaseNo()} • จำนวนไฟล์นำเข้าจริง ${recs.length} ไฟล์ • กระทงยืนยัน ${txs.length} รายการ`,
+              `ยอดความเสียหายสุทธิ (Zero Double-Counting): ฿${netAmt.toLocaleString('th-TH', { minimumFractionDigits: 2 })}`,
+              'ทุกไฟล์อ้างอิงจากภาพต้นฉบับจริงที่สแกนในเซสชันนี้ 100% ไม่มีข้อมูลคดีอื่นปะปน'
+            ]
+          }
+        }
+      };
+    }
+
+    function renderA6TopBar(state) {
+      const topBar = document.getElementById('timelineModalTopBar');
+      if (!topBar) return;
+      const recOpts = [
+        `<option value="ALL"${state.selectedReceiver === 'ALL' ? ' selected' : ''}>🎯 เป้าหมายทั้งหมด (${state.allItems.length} รายการ)</option>`,
+        ...state.uniqueReceivers.map((name, i) => {
+          const code = `DEF-${String(i + 1).padStart(2, '0')}`;
+          const sel = state.selectedReceiver === name ? ' selected' : '';
+          return `<option value="${a6Esc(name)}"${sel}>🎯 ${code}: ${a6Esc(name)}</option>`;
+        })
+      ].join('');
+      const countOpts = state.filteredItems.length > 0
+        ? state.filteredItems.map((it, i) => {
+            const sel = i === state.activeIdx ? ' selected' : '';
+            const amt = it.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+            return `<option value="${i}"${sel}>🔥 ${a6Esc(it.countTitle)} (${amt} บาท • ${a6Esc(it.label)})</option>`;
+          }).join('')
+        : '<option value="0">⏳ ยังไม่มีรายการนำเข้า</option>';
+
+      topBar.innerHTML = `
+        <div class="a6-spine-left">
+          <span class="a6-stage-pill">ด่าน 6/6: Agent 6 (ปิดเกมในศาล &amp; Export)</span>
+          <select class="a6-select" id="a6DefendantSelect" onchange="onA6DefendantChange(this.value)" title="เปลี่ยนบุคคลเป้าหมาย">${recOpts}</select>
+          <select class="a6-select" id="a6CountSelect" onchange="onA6CountChange(this.value)" title="เปลี่ยนกรรมโฟกัส">${countOpts}</select>
+          <button type="button" class="a6-spine-btn a6-export" onclick="switchTask4Tab('binder')">📘 แฟ้ม A4 ทนาย ➔</button>
+        </div>
+        <div class="a6-spine-right">
+          <button type="button" class="a6-spine-btn a6-search" onclick="toggleA6SearchBar()">🔍 ค้นหาในคดี</button>
+          <button type="button" class="a6-spine-btn" onclick="switchTask4Tab('dual')">💰 ยอดสุทธิ (กันนับซ้ำ)</button>
+          <button type="button" class="a6-spine-btn" onclick="switchTask4Tab('exhibit')">🛡️ SHA-256</button>
+          <button type="button" class="a6-spine-btn" onclick="toggleA6CourtMode()">🏛️ ${window.__a6CourtMode ? 'ออกโหมดขึ้นศาล' : 'โหมดขึ้นศาล'}</button>
+          <button type="button" class="a6-spine-btn a6-close" onclick="closeTimelineModal()">✕ ปิดหน้าต่าง</button>
+        </div>
+      `;
+    }
+
+    function renderA6CrownHeader(live, state) {
+      const caseNo = (window.LiveProcessedPipeline && window.LiveProcessedPipeline.case_no) || (typeof getActiveCaseNo === 'function' ? getActiveCaseNo() : '001/2569');
+      const netStr = live.netAmt.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+      const actCount = state.allItems.length;
+      const activeStepsLen = (state.activeItem && state.activeItem.steps.length > 0) ? state.activeItem.steps.length : 3;
+      const dicutCount = (live.dicuts || []).length;
+      const ag = window.__a6ActiveAgent || 'agent6';
+      const navCards = [
+        { key: 'ssot', icon: '🏛️', title: '[1] SSOT Stream', desc: `${live.recs.length} ภาพ • Dicut ${dicutCount} หน้า` },
+        { key: 'agent1', icon: '🎯', title: 'Agent 1: คลังบุคคล', desc: `ผู้รับ ${state.uniqueReceivers.length} ราย & สารบบ` },
+        { key: 'agent2', icon: '🕸️', title: 'Agent 2: ผังเงิน 4 เลน', desc: `ยอดสุทธิ ฿${netStr}` },
+        { key: 'agent3', icon: '🧠', title: 'Agent 3: นิติภาษา', desc: `วิเคราะห์แชท & สลิปจริง` },
+        { key: 'agent4', icon: '⚖️', title: 'Agent 4: สำนวนฟ้อง', desc: `กฎหมาย ${live.laws.length} ฐาน & คำร้อง` },
+        { key: 'agent5', icon: '🎴', title: 'Agent 5 / Task 5', desc: `Pure Slip SOT 4 การ์ด & 11 มิติ` },
+        { key: 'agent6', icon: '👑', title: 'Agent 6: ประธานศาลฎีกา', desc: `ศูนย์บัญชาการสูงสุด ๖ เอเจนต์` }
+      ];
+      return `
+        <div class="a6-crown-shell">
+          <div class="a6-crown-meta">
+            <div class="a6-crown-title-group">
+              <div class="a6-crown-icon">👑</div>
+              <div>
+                <div class="a6-crown-title">
+                  <span>Agent 6: President of the Supreme Court</span>
+                  <span class="a6-badge-gold">จอมทัพประธานศาลฎีกา</span>
+                  <span class="a6-badge-blue">คดีเรื่องที่ ${a6Esc(caseNo)} • ${live.isProcessed ? 'SSOT LOCKED ✓' : 'STAGED PREVIEW'}</span>
+                </div>
+                <div class="a6-crown-sub">
+                  ศูนย์บัญชาการสูงสุดคุม ๖ เอเจนต์ • พยานหลักฐานจริง ${actCount} รายการ • ผู้รับโอน ${state.uniqueReceivers.length} บัญชี • ยอดสุทธิ ฿${netStr}
+                </div>
+              </div>
+            </div>
+            <div class="a6-crown-actions" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="a6-btn-green" onclick="switchTask4Tab('dual')">🎛️ สตูดิโอสลิป ๒ โหมด &amp; ประเด็นเด่น</button>
+              <button type="button" class="a6-btn-gold" onclick="switchTask4Tab('binder')">📘 เปิดแฟ้มสำนวน A4 (ทนาย)</button>
+              <button type="button" class="a6-btn-blue" onclick="closeTimelineModal()">📊 DASHBOARD</button>
+            </div>
+          </div>
+
+          <div class="a6-agent-nav-grid">
+            ${navCards.map(c => `
+              <div class="a6-agent-card-nav ${ag === c.key ? 'a6-boss-active' : ''}" onclick="switchA6AgentView('${c.key}')">
+                <span class="a6-ac-title">${c.icon} ${c.title}</span>
+                <span class="a6-ac-desc">${c.desc}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="a6-tier2-bar">
+            <div class="a6-kpi-row">
+              <div class="a6-kpi-box a6-kpi-gold">
+                <div class="a6-kpi-val" style="color:#facc15;">6 เอเจนต์</div>
+                <div class="a6-kpi-lbl">สายพานความเชี่ยวชาญภายใต้การบังคับบัญชา</div>
+              </div>
+              <div class="a6-kpi-box a6-kpi-blue">
+                <div class="a6-kpi-val" style="color:#38bdf8;">${actCount} กรรม</div>
+                <div class="a6-kpi-lbl">จัดสารบบพยานเอกสารศาล (หมาย จ.๑ - จ.${Math.max(1, actCount)})</div>
+              </div>
+              <div class="a6-kpi-box a6-kpi-green">
+                <div class="a6-kpi-val" style="color:#22c55e;">${live.isProcessed ? '100% SSOT' : 'STAGED'}</div>
+                <div class="a6-kpi-lbl">ยอดสุทธิ ฿${netStr} (ปลอดการนับซ้ำ 100%)</div>
+              </div>
+              <div class="a6-kpi-box a6-kpi-red">
+                <div class="a6-kpi-val" style="color:#f87171;">${activeStepsLen} สเต็ป</div>
+                <div class="a6-kpi-lbl">กลยุทธ์ต้อนจำเลยสารภาพในคอกพยาน (Simulator)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderA6BossTabs(actCount) {
+      const tabs = [
+        { id: 'sim', main: '🎭 ๑. Cross-Exam Simulator', sub: 'ห้องจำลองซักค้านพยาน ๓ สเต็ป', cls: '' },
+        { id: 'flip', main: '🔄 ๒. Civil-to-Criminal Flip', sub: 'เอนจินพลิกคดีแพ่งเป็นอาญา', cls: '' },
+        { id: 'heatmap', main: '🌊 ๓. Urgency Heatmap', sub: 'คลื่นจิตวิทยาล่อลวงจากแชทจริง', cls: '' },
+        { id: 'defense', main: '🛡️ ๔. Defense-Buster Matrix', sub: 'ตารางทำลายข้อต่อสู้จำเลย', cls: '' },
+        { id: 'exhibit', main: '📑 ๕. Court Exhibit Gen', sub: `สารบบพยานศาล จ.๑ - จ.${Math.max(1, actCount)}`, cls: '' },
+        { id: 'deep', main: '🛡️ ๖. 6-Agent Deep Forensic', sub: '[WORKFLOW LOCKED] Pure Slip & ๖ มิติ', cls: 'a6-tab-green' },
+        { id: 'dual', main: '🎛️ ๗. Dual-Buffer & Spotlight', sub: 'สลิป ๒ ระบบ & ประเด็นเด่น', cls: 'a6-tab-blue' },
+        { id: 'binder', main: '📘 ๘. แฟ้มสำนวน A4 (ทนาย)', sub: 'รายบุคคล ➔ รายกรรม (ข้อ ๒–๕)', cls: 'a6-tab-white' }
+      ];
+      return `
+        <div class="a6-boss-tabs">
+          ${tabs.map(t => `
+            <button type="button" class="a6-btab-btn ${t.cls} ${currentTask4Tab === t.id ? 'active' : ''}" onclick="switchTask4Tab('${t.id}')">
+              <span class="a6-btab-main">${t.main}</span>
+              <span class="a6-btab-sub">${t.sub}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function buildA6RecipientGroups(items) {
+      const map = new Map();
+      items.forEach(it => {
+        const key = it.receiver || 'ไม่ระบุผู้รับ';
+        if (!map.has(key)) map.set(key, { name: key, count: 0, total: 0, banks: new Set(), accounts: new Set(), items: [] });
+        const g = map.get(key);
+        g.count += 1;
+        g.total += it.amount;
+        if (it.bank && it.bank !== '-') g.banks.add(it.bank);
+        if (it.account && !it.account.includes('รอสกัด')) g.accounts.add(it.account);
+        g.items.push(it);
+      });
+      return Array.from(map.values()).sort((a, b) => b.total - a.total);
+    }
+
+    // SCREEN 3: [1] SSOT Stream
+    function renderSsotStreamView(live, state) {
+      const f = window.__a6SsotFilter || 'ALL';
+      const dupCount = (live.recs || []).filter(r => r.isDuplicate).length;
+      const items = state.filteredItems.filter(it => {
+        if (f === 'SLIP') return it.amount > 0 || it.refId !== '-';
+        if (f === 'DUP') return it.isDuplicate;
+        return true;
+      });
+      return `
+        <div class="a6-sim-card" style="padding:18px 22px;">
+          <div style="font-size:13.5px; color:#fbbf24; font-weight:700; margin-bottom:12px;">
+            ⚡ กำลังแสดงผลจากหลักฐานปัจจุบันของคดี (${live.recs.length} ไฟล์) • สกัดยอดเงินจริงและผู้รับโอนตามผลลัพธ์ OCR สด
+          </div>
+          <div class="a6-stats6">
+            <div class="a6-stat-card"><div style="font-size:24px; font-weight:800; color:#fff;">${live.recs.length}</div><div style="font-size:12px; color:#94a3b8;">📁 ไฟล์ภาพทั้งหมดจากที่นำเข้า</div></div>
+            <div class="a6-stat-card"><div style="font-size:24px; font-weight:800; color:#38bdf8;">${Math.max(0, live.recs.length - dupCount)}</div><div style="font-size:12px; color:#94a3b8;">💎 ภาพต้นฉบับ (Unique Masters)</div></div>
+            <div class="a6-stat-card"><div style="font-size:24px; font-weight:800; color:#f43f5e;">${dupCount}</div><div style="font-size:12px; color:#94a3b8;">⛔ ภาพซ้ำที่คัดกรองทิ้ง (Duplicates)</div></div>
+            <div class="a6-stat-card"><div style="font-size:24px; font-weight:800; color:#22c55e;">${state.allItems.length}</div><div style="font-size:12px; color:#94a3b8;">🟢 โหนดเชื่อมต่อต่อเนื่อง (Monotonic)</div></div>
+            <div class="a6-stat-card"><div style="font-size:24px; font-weight:800; color:#ef4444;">${new Set(state.allItems.map(x => (x.datetime || '').slice(0, 10))).size}</div><div style="font-size:12px; color:#94a3b8;">🔴 จำนวนช่วงวันที่พบ</div></div>
+            <div class="a6-stat-card"><div style="font-size:24px; font-weight:800; color:#f59e0b;">${(live.dicuts || []).length}</div><div style="font-size:12px; color:#94a3b8;">🟡 หน้า Dicut_Chat A4</div></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
+            <button type="button" class="a6-nav-pill ${f === 'ALL' ? 'active' : ''}" onclick="setA6SsotFilter('ALL')">ดูทั้งหมด (${state.filteredItems.length} โหนด)</button>
+            <button type="button" class="a6-nav-pill ${f === 'SLIP' ? 'active' : ''}" onclick="setA6SsotFilter('SLIP')">🟢 เฉพาะโหนดที่มีสลิป (${state.filteredItems.filter(x => x.amount > 0).length})</button>
+            <button type="button" class="a6-nav-pill ${f === 'DUP' ? 'active' : ''}" onclick="setA6SsotFilter('DUP')">⛔ โหนดที่ซ้ำ (${dupCount})</button>
+            <input type="text" value="${a6Esc(window.__a6SearchQuery)}" oninput="onA6SearchInput(this.value)" placeholder="🔍 ค้นหาชื่อไฟล์, วันที่, หรือข้อความแชท..." style="flex:1; min-width:220px; background:#090d16; border:1px solid #334155; color:#fff; padding:6px 12px; border-radius:6px; font-size:13px;" />
+          </div>
+          <div class="a6-node-stream">
+            ${items.map((it, i) => `
+              <div class="a6-node-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                  <div style="font-size:18px; font-weight:800; color:#38bdf8;">#NODE-${String(i + 1).padStart(3, '0')}: ${a6Esc(it.fileName)}</div>
+                  <span style="background:#1e3a8a; color:#bfdbfe; border:1px solid #3b82f6; padding:4px 10px; border-radius:4px; font-size:12.5px; font-weight:700;">🌐 บทสนทนา/หลักฐานในคดี (${a6Esc(it.label)})</span>
+                </div>
+                <div style="background:rgba(15,23,42,0.7); border:1px solid #1e293b; border-radius:8px; padding:12px 16px; margin-bottom:12px;">
+                  <div style="font-weight:700; color:#e2e8f0; margin-bottom:6px;">🎯 ประเด็นและบริบทที่น่าจับตาในภาพนี้ (Key Forensic Highlights):</div>
+                  <ul style="font-size:13.5px; color:#cbd5e1; line-height:1.7; padding-left:18px; margin:0;">
+                    <li><strong>📌 พฤติการณ์สำคัญ:</strong> ${a6Esc(it.typology)} — "${a6Esc(it.quote)}"</li>
+                    <li><strong>👤 บุคคลที่เกี่ยวข้อง:</strong> ผู้รับโอน: ${a6Esc(it.receiver)} | ผู้โอน: ${a6Esc(it.sender)}</li>
+                    <li><strong>💰 รายการธุรกรรม/ยอดเงิน:</strong> <span style="color:#4ade80; font-weight:700;">฿${it.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })} (${a6Esc(it.bank)} • Ref: ${a6Esc(it.refId)})</span></li>
+                    <li><strong>⏰ ไทม์แสตมป์เวลา:</strong> <span style="color:#fde047;">${a6Esc(it.datetime)}</span></li>
+                    <li><strong>🔗 ความต่อเนื่องสายพาน:</strong> <span style="color:#38bdf8; font-family:monospace; font-size:12px;">SHA-256: ${a6Esc(it.sha256)}</span></li>
+                  </ul>
+                </div>
+                ${it.thumbSrc ? `<div style="text-align:center; background:#050811; padding:10px; border-radius:8px;"><img src="${a6Esc(it.thumbSrc)}" style="max-height:360px; max-width:100%; object-fit:contain; border-radius:6px; cursor:pointer;" onclick="${it.sourceIdx >= 0 ? `selectEvidenceFile(${it.sourceIdx}); closeTimelineModal();` : ''}" title="คลิกเพื่อเปิดบนแคนวาสหลัก" /></div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // SCREEN 4: Agent 1 Target Focus Selector
+    function renderAgent1TargetView(live, state) {
+      let groups = buildA6RecipientGroups(state.allItems);
+      const q = (window.__a6SearchQuery || '').toLowerCase();
+      if (q) groups = groups.filter(g => g.name.toLowerCase().includes(q) || Array.from(g.accounts).some(a => a.toLowerCase().includes(q)));
+      if (window.__a6Agent1Sort === 'count') groups.sort((a, b) => b.count - a.count);
+      else if (window.__a6Agent1Sort === 'name') groups.sort((a, b) => a.name.localeCompare(b.name, 'th'));
+      else groups.sort((a, b) => b.total - a.total);
+
+      if (window.__a6Agent1Selected.size === 0 && groups.length > 0) window.__a6Agent1Selected.add(groups[0].name);
+      const selGroups = groups.filter(g => window.__a6Agent1Selected.has(g.name));
+      const selSum = selGroups.reduce((a, g) => a + g.total, 0);
+      const allNamesJson = a6Esc(JSON.stringify(groups.map(g => g.name)));
+
+      return `
+        <div class="a6-sim-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <input type="text" value="${a6Esc(window.__a6SearchQuery)}" oninput="onA6SearchInput(this.value)" placeholder="🔍 ค้นหาชื่อ-นามสกุล, เลขบัญชี (ค้นหาเบื้องหลังได้)..." style="flex:1; min-width:260px; background:#090d16; border:1px solid #334155; color:#fff; padding:8px 14px; border-radius:8px; font-size:13.5px;" />
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <span style="font-size:13px; color:#94a3b8;">เรียงตาม:</span>
+              <button type="button" class="a6-nav-pill ${window.__a6Agent1Sort === 'amount' ? 'active' : ''}" onclick="setA6Agent1Sort('amount')">💰 ยอดเงินสูงสุด</button>
+              <button type="button" class="a6-nav-pill ${window.__a6Agent1Sort === 'count' ? 'active' : ''}" onclick="setA6Agent1Sort('count')">🧾 จำนวนสลิป</button>
+              <button type="button" class="a6-nav-pill ${window.__a6Agent1Sort === 'name' ? 'active' : ''}" onclick="setA6Agent1Sort('name')">🔤 ชื่อ ก-ฮ</button>
+              <button type="button" class="a6-nav-pill" onclick="selectAllA6Targets(true, ${allNamesJson})">เลือกทั้งหมด</button>
+              <button type="button" class="a6-nav-pill" onclick="selectAllA6Targets(false, [])">ยกเลิกทั้งหมด</button>
+            </div>
+          </div>
+          <div style="background:rgba(15,23,42,0.85); border:1px solid #334155; border-radius:8px; padding:10px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div style="font-size:13px; color:#cbd5e1;"><strong style="color:#38bdf8;">💡 คำแนะนำการใช้งาน:</strong> คลิกที่การ์ดเพื่อเลือกบุคคลที่ต้องการตรวจสอบ ข้อมูลบัญชีจะซิงค์ไปยัง Agent 2 และ Agent 4 อัตโนมัติ</div>
+            <div style="font-size:13.5px; color:#94a3b8;">เลือกแล้ว: <strong style="color:#38bdf8;">${selGroups.length}</strong> คน | ยอดเงินรวม: <strong style="color:#22c55e;">${selSum.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</strong></div>
+          </div>
+          <div class="a6-target-cards">
+            ${groups.map(g => {
+              const isSel = window.__a6Agent1Selected.has(g.name);
+              return `
+                <div class="a6-target-card ${isSel ? 'selected' : ''}" onclick="toggleA6TargetCard('${a6Esc(g.name)}')">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                    <div style="font-size:18px; font-weight:800; color:#fff;">${a6Esc(g.name)}</div>
+                    <div style="width:22px; height:22px; border-radius:4px; border:2px solid ${isSel ? '#38bdf8' : '#64748b'}; background:${isSel ? '#0284c7' : '#0f172a'}; color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:900;">${isSel ? '✔' : ''}</div>
+                  </div>
+                  <div class="a6-target-kpi">
+                    <div><div style="font-size:12px; color:#94a3b8;">ยอดเงิน:</div><div style="font-size:18px; font-weight:800; color:#22c55e;">${g.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</div></div>
+                    <div style="text-align:right;"><div style="font-size:12px; color:#94a3b8;">สลิป/หลักฐาน:</div><div style="font-size:18px; font-weight:800; color:#38bdf8;">${g.count} รายการ</div></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // SCREEN 5: Agent 2 Beneficiary Network & SVG Fraud Graph
+    function renderAgent2NetworkView(live, state) {
+      const selSet = window.__a6Agent1Selected;
+      const focused = selSet.size > 0 ? state.allItems.filter(it => selSet.has(it.receiver)) : state.filteredItems;
+      const activeTxs = focused.length > 0 ? focused : state.filteredItems;
+      const totalAmt = activeTxs.reduce((a, b) => a + b.amount, 0);
+      const targetNames = Array.from(new Set(activeTxs.map(t => t.receiver))).join(' + ') || 'ไม่ระบุเป้าหมาย';
+      const senderName = activeTxs[0]?.sender || 'ผู้เสียหาย / ผู้โอน';
+
+      const accMap = {};
+      activeTxs.forEach(t => {
+        const key = `${t.bank} | ${t.account}`;
+        if (!accMap[key]) accMap[key] = { bank: t.bank, account: t.account, count: 0, sum: 0 };
+        accMap[key].count += 1;
+        accMap[key].sum += t.amount;
+      });
+      const accList = Object.values(accMap).sort((a, b) => b.sum - a.sum);
+      const visibleAccs = accList.slice(0, 5);
+      const startY = 70, centerY = 180, stepY = visibleAccs.length > 1 ? (220 / (visibleAccs.length - 1)) : 0;
+
+      const svgNodes = visibleAccs.map((acc, i) => {
+        const accY = visibleAccs.length === 1 ? centerY : (startY + i * stepY);
+        return `
+          <line x1="580" y1="${centerY}" x2="720" y2="${accY}" stroke="#38bdf8" stroke-width="2" opacity="0.7"/>
+          <rect x="720" y="${accY - 22}" width="340" height="44" rx="8" fill="#090d16" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="735" y="${accY - 4}" fill="#ffffff" font-size="13" font-weight="700">${a6Esc(acc.bank.slice(0, 24))}</text>
+          <text x="735" y="${accY + 14}" fill="#93c5fd" font-size="11.5">${a6Esc(acc.account.slice(0, 24))}</text>
+          <text x="1045" y="${accY + 4}" fill="#22c55e" font-size="13" font-weight="800" text-anchor="end">${acc.sum.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บ. (${acc.count})</text>
+        `;
+      }).join('');
+
+      return `
+        <div class="a6-sim-card" style="background:transparent; border:none; padding:0;">
+          <div style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; margin-bottom:18px;">
+            <div class="a6-stat-card"><div style="font-size:18px; font-weight:800; color:#38bdf8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${a6Esc(targetNames)}</div><div style="font-size:12px; color:#94a3b8;">🎯 บุคคลเป้าหมายที่โฟกัส</div></div>
+            <div class="a6-stat-card"><div style="font-size:20px; font-weight:800; color:#22c55e;">${totalAmt.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</div><div style="font-size:12px; color:#94a3b8;">💸 ยอดเงินโอนเข้าเป้าหมายสุทธิ</div></div>
+            <div class="a6-stat-card"><div style="font-size:20px; font-weight:800; color:#38bdf8;">${activeTxs.length} รายการ</div><div style="font-size:12px; color:#94a3b8;">🧾 จำนวนสลิปโอนเงินที่ตรวจพบ</div></div>
+            <div class="a6-stat-card"><div style="font-size:20px; font-weight:800; color:#e2e8f0;">${accList.length} ช่องทาง</div><div style="font-size:12px; color:#94a3b8;">🏦 บัญชีธนาคาร &amp; พร้อมเพย์เป้าหมาย</div></div>
+          </div>
+
+          <div style="background:linear-gradient(135deg, rgba(15,23,42,0.96) 0%, rgba(30,25,10,0.7) 50%, rgba(15,23,42,0.96) 100%); border:2px solid #f59e0b; border-radius:12px; padding:18px; margin-bottom:18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <div style="font-size:12px; font-weight:800; color:#fbbf24; font-family:monospace;">🎛️ DUAL-MODE STAGING BUFFER ENGINE (จุดรับสลิป &amp; กู้สิทธิ์)</div>
+                <div style="font-size:17px; font-weight:800; color:#fff;">ระบบบริหารจัดการสลิป ๒ โหมด (${activeTxs.length} รายการในคดีนี้)</div>
+              </div>
+              <button type="button" class="a6-btn-blue" onclick="switchTask4Tab('dual')">🔍 เปิดสตูดิโอสลิป ๒ โหมดเต็มจอ ➔</button>
+            </div>
+          </div>
+
+          <div class="a6-sim-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="font-size:17px; font-weight:700; color:#fff;">🌐 แผนผังเครือข่ายความสัมพันธ์ทางการเงิน (Interactive Fraud Network Graph)</h3>
+              <span style="font-size:12.5px; color:#94a3b8;">ผู้เสียหาย ➔ เป้าหมายที่เลือก ➔ บัญชีปลายทาง</span>
+            </div>
+            <div style="background:#060b18; border:1px solid #1e293b; border-radius:10px; padding:12px;">
+              <svg width="100%" height="300" viewBox="0 0 1100 360" preserveAspectRatio="xMidYMid meet">
+                <circle cx="150" cy="${centerY}" r="48" fill="#1e3a8a" stroke="#38bdf8" stroke-width="3"/>
+                <text x="150" y="${centerY - 6}" fill="#ffffff" font-size="15" font-weight="800" text-anchor="middle">ผู้เสียหาย</text>
+                <text x="150" y="${centerY + 16}" fill="#93c5fd" font-size="13" font-weight="600" text-anchor="middle">${a6Esc(senderName.slice(0, 20))}</text>
+                <line x1="198" y1="${centerY}" x2="480" y2="${centerY}" stroke="#f43f5e" stroke-width="4" stroke-dasharray="6"/>
+                <rect x="245" y="${centerY - 32}" width="190" height="26" rx="4" fill="#0f172a" stroke="#f43f5e" stroke-width="1.5"/>
+                <text x="340" y="${centerY - 15}" fill="#fca5a5" font-size="12" font-weight="700" text-anchor="middle">โอนเข้า: ${totalAmt.toLocaleString('th-TH')} บ. (${activeTxs.length})</text>
+                <circle cx="530" cy="${centerY}" r="50" fill="#7f1d1d" stroke="#f43f5e" stroke-width="3.5"/>
+                <text x="530" y="${centerY - 8}" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">🎯 เป้าหมาย</text>
+                <text x="530" y="${centerY + 14}" fill="#fca5a5" font-size="11.5" font-weight="600" text-anchor="middle">${a6Esc(targetNames.slice(0, 20))}</text>
+                ${svgNodes}
+              </svg>
+            </div>
+          </div>
+
+          <div class="a6-sim-card">
+            <h3 style="font-size:17px; font-weight:700; color:#fff; margin-bottom:10px;">🏦 บัญชีธนาคารและช่องทางรับเงินเฉพาะของเป้าหมาย (Destination Accounts Matrix)</h3>
+            <div style="overflow-x:auto;">
+              <table class="a6-exhibit-table">
+                <thead><tr><th>ลำดับ</th><th>ธนาคารผู้รับ</th><th>เลขที่บัญชี / พร้อมเพย์</th><th style="text-align:right;">ยอดเงินโอนเข้าบัญชีนี้</th><th style="text-align:center;">จำนวนสลิป</th><th style="text-align:right;">สัดส่วน %</th><th style="text-align:center;">สถานะบัญชี</th></tr></thead>
+                <tbody>
+                  ${accList.map((acc, i) => `
+                    <tr>
+                      <td><strong>#${i + 1}</strong></td>
+                      <td><strong>${a6Esc(acc.bank)}</strong></td>
+                      <td><code style="color:#38bdf8;">${a6Esc(acc.account)}</code></td>
+                      <td style="text-align:right; color:#22c55e; font-weight:700;">${acc.sum.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</td>
+                      <td style="text-align:center;"><span class="a6-ex-badge">${acc.count} สลิป</span></td>
+                      <td style="text-align:right; color:#94a3b8;">${totalAmt > 0 ? ((acc.sum / totalAmt) * 100).toFixed(1) : '0.0'}%</td>
+                      <td style="text-align:center;"><span style="background:#7f1d1d; color:#fca5a5; border:1px solid #ef4444; padding:2px 8px; border-radius:4px; font-size:12px;">🎯 บัญชีเป้าหมาย</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // SCREEN 6: Agent 3 Inter-Entity Forensic Relationship Matrix
+    function renderAgent3MatrixView(live, state) {
+      const groups = buildA6RecipientGroups(state.allItems);
+      const colors = [
+        { b: 'rgba(239,68,68,0.55)', c: '#f87171', bg: 'rgba(239,68,68,0.15)', foot: '#fca5a5', ico: '👩‍💼', role: 'บัญชีรับโอนหลัก' },
+        { b: 'rgba(245,158,11,0.55)', c: '#fbbf24', bg: 'rgba(245,158,11,0.15)', foot: '#fde68a', ico: '👤', role: 'ผู้เกี่ยวข้องในธุรกรรม' },
+        { b: 'rgba(168,85,247,0.55)', c: '#c084fc', bg: 'rgba(168,85,247,0.15)', foot: '#e9d5ff', ico: '👥', role: 'บัญชีรองรับ / เครือข่าย' }
+      ];
+      return `
+        <div class="a6-sim-card" style="background:transparent; border:none; padding:0;">
+          <div style="display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px; margin-bottom:18px;">
+            <div class="a6-stat-card"><div style="font-size:22px; font-weight:800; color:#38bdf8;">${state.allItems.length}</div><div style="font-size:12px; color:#94a3b8;">📜 บรรทัด/ข้อความพยาน</div></div>
+            <div class="a6-stat-card"><div style="font-size:22px; font-weight:800; color:#f97316;">${groups.length}</div><div style="font-size:12px; color:#94a3b8;">🎭 บุคคล/บัญชีในแชท</div></div>
+            <div class="a6-stat-card"><div style="font-size:22px; font-weight:800; color:#f59e0b;">${state.allItems.filter(x => x.quote && x.quote !== '-').length}</div><div style="font-size:12px; color:#94a3b8;">💬 ข้อความลวง/คำขอ</div></div>
+            <div class="a6-stat-card"><div style="font-size:22px; font-weight:800; color:#22c55e;">${live.laws.length}</div><div style="font-size:12px; color:#94a3b8;">⚖️ ฐานความผิดเชื่อมโยง</div></div>
+            <div class="a6-stat-card"><div style="font-size:22px; font-weight:800; color:#f43f5e;">${state.allItems.filter(x => x.amount > 0).length}</div><div style="font-size:12px; color:#94a3b8;">🎯 หลักฐานจุดตาย 1:1 สลิป</div></div>
+          </div>
+          <div class="a6-sim-card" style="border-color:rgba(56,189,248,0.35);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+              <div>
+                <h2 style="font-size:18px; font-weight:700; color:#fff;">🕸️ ผังความเชื่อมโยงบุคคลและความสัมพันธ์แห่งคดี (Inter-Entity Forensic Relationship Matrix)</h2>
+                <p style="font-size:13px; color:#94a3b8; margin-top:2px;">วิเคราะห์สายพานการสั่งการโอนเงินและข้อความที่สกัดได้จริงจากแชท</p>
+              </div>
+              <span class="a6-badge-blue">SSOT LINGUISTIC GRAPH</span>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px;">
+              ${groups.map((g, i) => {
+                const st = colors[i % colors.length];
+                const sample = g.items[0];
+                return `
+                  <div style="background:rgba(15,23,42,0.85); border:1.5px solid ${st.b}; border-radius:8px; padding:14px;">
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                      <span style="font-size:20px;">${st.ico}</span>
+                      <div><strong style="color:${st.c}; font-size:14.5px;">${a6Esc(g.name)}</strong><div style="font-size:11.5px; color:${st.foot};">${st.role}</div></div>
+                    </div>
+                    <div style="font-size:12.5px; color:#cbd5e1; line-height:1.6;">
+                      <div>• <strong>ธนาคาร/บัญชี:</strong> ${a6Esc(Array.from(g.banks).join(', ') || '-')} (${a6Esc(Array.from(g.accounts).join(', ') || '-')})</div>
+                      <div>• <strong>ยอดเงินรวม:</strong> ${g.count} รายการ (${g.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท)</div>
+                      <div>• <strong>คำพูดจริงในแชท:</strong> "${a6Esc((sample && sample.quote || '-').slice(0, 75))}"</div>
+                    </div>
+                    <div style="margin-top:10px; background:${st.bg}; border-radius:4px; padding:4px 8px; font-size:11.5px; color:${st.foot};">
+                      ⚖️ ${a6Esc((sample && sample.typology) || 'เชื่อมโยงหลักฐานต้นฉบับจริง')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+              <div style="background:rgba(15,23,42,0.85); border:1.5px solid rgba(56,189,248,0.5); border-radius:8px; padding:14px;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                  <span style="font-size:20px;">🎭</span>
+                  <div><strong style="color:#38bdf8; font-size:14.5px;">ข้อความ/บริบทล่อลวงที่พบในไฟล์</strong><div style="font-size:11.5px; color:#bae6fd;">Extracted Case Dialogue</div></div>
+                </div>
+                <div style="font-size:12.5px; color:#cbd5e1; line-height:1.6;">
+                  ${state.allItems.slice(0, 3).map(it => `<div>• <strong>${a6Esc(it.label)}:</strong> "${a6Esc(it.quote.slice(0, 70))}"</div>`).join('')}
+                </div>
+                <div style="margin-top:10px; background:rgba(56,189,248,0.15); border-radius:4px; padding:4px 8px; font-size:11.5px; color:#bae6fd;">🧠 ถอดจาก OCR จริงในเซสชันนี้ 100%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // SCREENS 7, 8, 9, 10: Agent 4 Indictment Suite (4 Sub-tabs)
+    function renderAgent4IndictmentView(live, state) {
+      const sub = window.__a6Agent4Subtab || 'defendants';
+      const groups = buildA6RecipientGroups(state.allItems);
+      const netStr = live.netAmt.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+      const banksSet = Array.from(new Set(state.allItems.map(x => `${x.bank} ${x.account} (${x.receiver})`)));
+      const senderName = state.allItems[0]?.sender || 'ผู้เสียหาย / ผู้ร้อง';
+      const mainDef = groups[0]?.name || 'ผู้รับโอนเป้าหมาย';
+      const lawsText = live.laws.map(l => l.title).join(', ') || 'ฉ้อโกงตาม ป.อ. ม. ๓๔๑';
+
+      let paneHtml = '';
+      if (sub === 'defendants') {
+        paneHtml = `
+          <div class="a6-def-grid">
+            ${groups.map((g, i) => `
+              <div class="a6-def-card c${i % 4}">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+                  <div><div style="font-size:19px; font-weight:800; color:#f8fafc;">${a6Esc(g.name)}</div><div style="font-size:13.5px; color:#94a3b8;">ผู้เกี่ยวข้อง/ผู้รับโอนรายที่ ${i + 1} (${g.count} กระทง)</div></div>
+                  <span style="background:${i === 0 ? '#ef4444' : '#f59e0b'}; color:#fff; font-size:12px; padding:3px 10px; border-radius:12px; font-weight:700;">รายที่ ${i + 1}</span>
+                </div>
+                <div class="a6-def-accounts">
+                  <div style="font-weight:700; color:#38bdf8; margin-bottom:4px;">🏦 บัญชีธนาคารและช่องทางที่ตรวจพบ:</div>
+                  ${Array.from(new Set(g.items.map(x => `${x.bank} เลขที่ ${x.account}`))).map(b => `<div>• ${a6Esc(b)}</div>`).join('')}
+                  <div style="color:#22c55e; font-weight:700; margin-top:4px;">ยอดเงินตรวจพบรับโอน: ${g.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท (${g.count} รายการ)</div>
+                </div>
+                <div style="font-size:13px; color:#cbd5e1; margin-bottom:10px;">
+                  <strong>พฤติการณ์โดยย่อ:</strong> ${a6Esc(g.items.map(x => `${x.label}: "${x.quote.slice(0, 60)}"`).join(' | '))}
+                </div>
+                ${(live.laws.length > 0 ? live.laws : [{ title: 'รอเลือกมาตราใน Checklist / กดประมวลผล', desc: 'สามารถเลือกปรับบทกฎหมายที่แผงซ้าย', auto_reason: 'อ้างอิงตามหลักฐานจริงในคดี' }]).map(l => `
+                  <div class="a6-offense-box">
+                    <div style="font-weight:800; color:#fca5a5; font-size:14.5px;">⚖️ ${a6Esc(l.title)}</div>
+                    <div style="font-size:12.5px; color:#38bdf8;">${a6Esc(l.desc)}</div>
+                    <div style="font-size:12px; color:#94a3b8; margin-top:2px;">${a6Esc(l.auto_reason || '')}</div>
+                  </div>
+                `).join('')}
+              </div>
+            `).join('')}
+          </div>`;
+      } else if (sub === 'counts') {
+        paneHtml = `
+          <div class="a6-sim-card">
+            <h3 style="font-size:17px; font-weight:800; color:#f59e0b; margin-bottom:12px;">⚖️ บัญชีกระทงความผิดต่างกรรมต่างวาระ เรียงกระทงลงโทษ (${state.allItems.length} กระทง ตาม ป.อ. มาตรา ๙๑)</h3>
+            <div style="overflow-x:auto;">
+              <table class="a6-exhibit-table">
+                <thead><tr><th>กระทงที่</th><th>วัน เวลา เกิดเหตุ</th><th>จำเลย/ผู้เกี่ยวข้อง</th><th>พฤติการณ์กลอุบายหลอกลวง (คำพูดแชทจริง)</th><th>ยอดเงิน (บาท)</th><th>บัญชีธนาคารปลายทาง</th><th>พยานหลักฐานอ้างอิง</th><th>ฐานความผิด</th></tr></thead>
+                <tbody>
+                  ${state.allItems.map((it, idx) => `
+                    <tr>
+                      <td><strong style="color:#f59e0b;">กระทงที่ ${idx + 1}</strong></td>
+                      <td>${a6Esc(it.datetime)}</td>
+                      <td><strong style="color:#f8fafc;">${a6Esc(it.receiver)}</strong></td>
+                      <td><strong>${a6Esc(it.typology)}</strong><div style="font-size:12px; color:#94a3b8; font-style:italic;">"${a6Esc(it.quote)}"</div></td>
+                      <td style="color:#22c55e; font-weight:700;">${it.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</td>
+                      <td>${a6Esc(it.bank)} • ${a6Esc(it.account)}</td>
+                      <td><code style="color:#38bdf8;">${a6Esc(it.fileName)}</code></td>
+                      <td style="color:#f87171;">${a6Esc(lawsText)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      } else if (sub === 'subpoena') {
+        paneHtml = `
+          <div style="text-align:right; max-width:900px; margin:0 auto 12px;"><button type="button" class="a6-btn-blue" onclick="printA6WhiteDoc('a6SubpoenaPaper', 'คำร้องขอออกหมายเรียกพยานเอกสาร')">🖨️ พิมพ์คำร้องขอออกหมายเรียกต่อศาล</button></div>
+          <div id="a6SubpoenaPaper" class="a6-court-doc">
+            <div style="text-align:center; margin-bottom:24px;">
+              <div style="font-size:17px; font-weight:700;">(คำร้องขอออกหมายเรียกพยานเอกสารในคดีอาญา)</div>
+              <div style="font-size:21px; font-weight:800; text-decoration:underline;">คำร้องขอให้ศาลมีหมายเรียกพยานเอกสารและข้อมูลอิเล็กทรอนิกส์</div>
+              <div style="font-size:15px; color:#475569;">ตามประมวลกฎหมายวิธีพิจารณาความอาญา มาตรา ๒๒๖ และ มาตรา ๒๒๗</div>
+            </div>
+            <p><strong>ข้อ ๑.</strong> คดีนี้ ผู้ร้อง (${a6Esc(senderName)}) ได้ร้องทุกข์/ดำเนินคดีกับ <strong>${a6Esc(mainDef)}</strong> และผู้เกี่ยวข้องรวม ${groups.length} ราย ในฐานความผิด: ${a6Esc(lawsText)} ยอดความเสียหายสุทธิ ${netStr} บาท จากพยานหลักฐาน ${state.allItems.length} รายการ</p>
+            <p style="margin-top:14px;"><strong>ข้อ ๒.</strong> เพื่อพิสูจน์ข้อเท็จจริงให้สิ้นกระแสความ ผู้ร้องขอให้ศาลมีหมายเรียกพยานเอกสารไปยังสถาบันการเงินปลายทางตามหลักฐานที่ตรวจพบ ดังนี้:</p>
+            <ol style="padding-left:22px; margin:12px 0;">${banksSet.map(b => `<li><strong>${a6Esc(b)}</strong></li>`).join('')}</ol>
+            <p style="margin-top:14px;"><strong>รายการพยานเอกสารที่ขอออกหมายเรียก:</strong> (๑) Statement ย้อนหลังฉบับเต็ม (๒) เอกสารเปิดบัญชี/KYC (๓) Audit Logs / IP / Device ID (๔) ภาพกล้อง CCTV ตู้ ATM/สาขา (๕) หนังสือรับรองตาม พ.ร.บ. ธุรกรรมทางอิเล็กทรอนิกส์</p>
+            <div style="text-align:center; margin-top:36px;">ควรมิควรแล้วแต่จะโปรด<br><br>(ลงชื่อ)........................................................... ผู้ร้อง<br>( ${a6Esc(senderName)} )</div>
+          </div>`;
+      } else {
+        paneHtml = `
+          <div style="text-align:right; max-width:900px; margin:0 auto 12px;"><button type="button" class="a6-btn-blue" onclick="printA6WhiteDoc('a6AmlcPaper', 'หนังสือคำร้อง ปปง.')">🏛️ พิมพ์หนังสือคำร้อง ปปง.</button></div>
+          <div id="a6AmlcPaper" class="a6-court-doc">
+            <div style="text-align:center; margin-bottom:24px;">
+              <div style="font-size:17px; font-weight:700;">(หนังสือคำร้องต่อพนักงานเจ้าหน้าที่ตามกฎหมายฟอกเงิน)</div>
+              <div style="font-size:21px; font-weight:800; text-decoration:underline;">คำร้องขอให้ดำเนินการตรวจสอบและมีคำสั่งยึดหรืออายัดทรัพย์สินที่เกี่ยวกับการกระทำความผิดไว้ชั่วคราว</div>
+              <div style="font-size:15px; color:#475569;">ตามพระราชบัญญัติป้องกันและปราบปรามการฟอกเงิน พ.ศ. ๒๕๔๒ มาตรา ๓ (๑๘), มาตรา ๔๘ และ มาตรา ๔๙</div>
+            </div>
+            <p><strong>กราบเรียน:</strong> เลขาธิการคณะกรรมการป้องกันและปราบปรามการฟอกเงิน (เลขาธิการ ปปง.)</p>
+            <p><strong>เรื่อง:</strong> ขอให้ตรวจสอบเส้นทางการเงินและอายัดทรัพย์สินของ <strong>${a6Esc(mainDef)}</strong> กับพวก</p>
+            <p style="margin-top:14px;"><strong>ข้อความ:</strong> ด้วยข้าพเจ้า ${a6Esc(senderName)} ได้ได้รับความเสียหายจากกรณีโอนเงินรวม ${state.allItems.length} กระทง คิดเป็นยอดเงินความเสียหายสุทธิ <strong>${netStr} บาท</strong> ไปยังบัญชีดังต่อไปนี้: ${banksSet.map(b => a6Esc(b)).join('; ')}</p>
+            <p style="margin-top:14px;"><strong>คำขอให้ดำเนินการเร่งด่วน:</strong> ขอให้เลขาธิการ ปปง. สั่งตรวจสอบเส้นทางการเงินและมีคำสั่งอายัดทรัพย์สินในบัญชีที่เกี่ยวข้องไว้ชั่วคราวตามมาตรา ๔๘ และคุ้มครองสิทธิผู้เสียหายตามกฎหมายต่อไป</p>
+            <div style="text-align:center; margin-top:36px;">จึงเรียนมาเพื่อโปรดพิจารณาดำเนินการโดยเร่งด่วน<br><br>(ลงชื่อ)........................................................... ผู้ยื่นคำร้อง<br>( ${a6Esc(senderName)} )</div>
+          </div>`;
+      }
+
+      return `
+        <div class="a6-sim-card" style="background:transparent; border:none; padding:0;">
+          <div style="display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px;">
+            <div class="a6-stat-card"><div style="font-size:22px; font-weight:800; color:#ef4444;">${groups.length} ราย</div><div style="font-size:12px; color:#94a3b8;">👥 ผู้รับ/ผู้ถูกกล่าวหา</div></div>
+            <div class="a6-stat-card"><div style="font-size:22px; font-weight:800; color:#f59e0b;">${state.allItems.length} กระทง</div><div style="font-size:12px; color:#94a3b8;">⚖️ กระทงความผิด (ป.อ. ม. ๙๑)</div></div>
+            <div class="a6-stat-card"><div style="font-size:22px; font-weight:800; color:#38bdf8;">${netStr} บ.</div><div style="font-size:12px; color:#94a3b8;">💰 ยอดความเสียหายตรวจพบรวม</div></div>
+            <div class="a6-stat-card"><div style="font-size:22px; font-weight:800; color:#22c55e;">${banksSet.length} บัญชี</div><div style="font-size:12px; color:#94a3b8;">🏛️ บัญชีที่ขอหมายเรียกศาล</div></div>
+            <div class="a6-stat-card"><div style="font-size:22px; font-weight:800; color:#8b5cf6;">ปปง. ม. ๔๘</div><div style="font-size:12px; color:#94a3b8;">🛡️ คำร้องอายัดทรัพย์สินเร่งด่วน</div></div>
+          </div>
+          <div class="a6-subtabs">
+            <button type="button" class="a6-subtab ${sub === 'defendants' ? 'active' : ''}" onclick="setA6Agent4Subtab('defendants')">📁 แถบสำนวนฟ้องร้องแยกบุคคล</button>
+            <button type="button" class="a6-subtab ${sub === 'counts' ? 'active' : ''}" onclick="setA6Agent4Subtab('counts')">⚖️ แถบบัญชีกระทงความผิด (${state.allItems.length} กระทง)</button>
+            <button type="button" class="a6-subtab ${sub === 'subpoena' ? 'active' : ''}" onclick="setA6Agent4Subtab('subpoena')">📜 คำขอออกหมายเรียกพยานเอกสาร (Statement)</button>
+            <button type="button" class="a6-subtab ${sub === 'amlc' ? 'active' : ''}" onclick="setA6Agent4Subtab('amlc')">🛡️ หนังสือคำร้องขออายัดทรัพย์ ปปง.</button>
+          </div>
+          ${paneHtml}
+        </div>
+      `;
+    }
+
+    // SCREEN 2: Task 5 Pure Slip SOT Engine (2x2 Bento Grid) + 6-Agent Forensic
+    function renderTask5PureSlipView(live, state, dims) {
+      const groups = buildA6RecipientGroups(state.allItems);
+      const whale = groups[0] || { name: 'รอระบุ', total: 0, count: 0 };
+      const netStr = live.netAmt.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+      const whalePct = live.netAmt > 0 ? ((whale.total / live.netAmt) * 100).toFixed(1) : '100.0';
+      const dupCount = (window.LiveProcessedPipeline?.metrics?.slips_duplicate) || (live.recs || []).filter(r => r.isDuplicate).length;
+      const blocks = [dims.dimension_1, dims.dimension_2, dims.dimension_3, dims.dimension_4, dims.dimension_5, dims.dimension_6];
+
+      return `
+        <div class="a6-sim-card" style="background:transparent; border:none; padding:0;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:1px solid rgba(56,189,248,0.2); padding-bottom:14px; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h2 style="font-size:20px; font-weight:800; color:#fff; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span>🎴 TASK 5: PURE SLIP SOT ENGINE</span>
+                <span style="background:linear-gradient(135deg,#ec4899,#8b5cf6); color:#fff; padding:3px 10px; border-radius:6px; font-size:12px;">10x PARADIGM SHIFT</span>
+                <span style="background:rgba(16,185,129,0.15); border:1px solid #10b981; color:#34d399; padding:3px 10px; border-radius:20px; font-size:12px;">🔒 ${live.workflow_lock_status}</span>
+              </h2>
+              <p style="color:#64748b; font-size:13px; margin-top:4px;">การ์ดทั้ง 4 ใบในโหมดความเสียหายสุทธิ &amp; บัญชีปลายทาง (Single Source of Truth)</p>
+            </div>
+            <div style="text-align:right; font-family:monospace; font-size:12px; color:#94a3b8;">PIPELINE: <strong style="color:#38bdf8;">LIVE CASE</strong><br>ENGINE: <strong style="color:#10b981;">PURE SLIP SOT</strong></div>
+          </div>
+
+          <div class="a6-grid-4cards">
+            <div class="a6-t5-card c1">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><div style="font-size:16px; font-weight:700; color:#fff;">การ์ดใบที่ ๑ — ยอดความเสียหายสุทธิจริง (Net Principal Loss)</div><span style="font-family:monospace; font-size:11px; color:#10b981;">CARD_01_NET_PRINCIPAL_LOSS</span></div>
+              <div style="font-family:monospace; font-size:32px; font-weight:800; color:#34d399; margin:10px 0;">${netStr} บาท</div>
+              <div style="font-size:13.5px; color:#cbd5e1;">จำนวนรายการที่ยืนยัน: <strong>${state.allItems.length} รายการ</strong> <span style="color:#f43f5e; margin-left:8px;">(ตัดซ้ำ ${dupCount} รายการ)</span></div>
+              <div style="font-size:12px; color:#94a3b8; margin-top:14px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.06);">📌 กฎเหล็ก: คำนวณเฉพาะสลิปสำเร็จที่หักสลิปซ้ำออก 100% เป็นยอดที่ใช้ยืนยันต่อศาล</div>
+            </div>
+            <div class="a6-t5-card c2">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><div style="font-size:16px; font-weight:700; color:#fff;">การ์ดใบที่ ๒ — บัญชีปลายทางหลัก (Whale Beneficiary Index)</div><span style="font-family:monospace; font-size:11px; color:#38bdf8;">CARD_02_WHALE_BENEFICIARY_INDEX</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:baseline;">
+                <div style="font-family:monospace; font-size:30px; font-weight:800; color:#38bdf8; margin:8px 0;">${whale.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</div>
+                <div style="color:#a7f3d0; font-weight:700; font-size:15px;">สัดส่วน ${whalePct}%</div>
+              </div>
+              <div style="font-size:13.5px; color:#fff; margin-bottom:8px;">🎯 บัญชีรับหลัก: <strong style="color:#38bdf8;">${a6Esc(whale.name)}</strong> (${whale.count} รายการ)</div>
+              ${groups.slice(0, 3).map((g, idx) => `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:12.5px;"><span><strong>${idx + 1}. ${a6Esc(g.name)}</strong> (${g.count})</span><span style="color:#38bdf8; font-family:monospace;">${g.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บ.</span></div>`).join('')}
+              <div style="font-size:12px; color:#94a3b8; margin-top:10px;">📌 กฎเหล็ก: ชี้เป้าบัญชีปลายทางที่รับเงินมากที่สุดเพื่อให้อัยการ/ปปง. อายัดทรัพย์ด่วน</div>
+            </div>
+            <div class="a6-t5-card c3">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><div style="font-size:16px; font-weight:700; color:#fff;">การ์ดใบที่ ๓ — ดัชนีความถี่การโอน (Velocity Monitor)</div><span style="font-family:monospace; font-size:11px; color:#f43f5e;">CARD_03_FRAUD_VELOCITY_BURST</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:baseline;">
+                <div style="font-family:monospace; font-size:30px; font-weight:800; color:#fb7185; margin:8px 0;">${state.allItems.length} <span style="font-size:15px; font-weight:400; color:#94a3b8;">ธุรกรรมที่ตรวจจับได้</span></div>
+                <span style="background:rgba(239,68,68,0.2); color:#f87171; padding:3px 10px; border-radius:4px; font-size:12px; font-weight:700;">FORENSIC LOCK</span>
+              </div>
+              <div style="font-size:12.5px; color:#cbd5e1;">ช่วงเวลาหลักฐานแรก: <strong>${a6Esc(state.allItems[0]?.datetime || '-')}</strong></div>
+              <div style="font-size:12px; color:#94a3b8; margin-top:14px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.06);">⚖️ นิติวิทยาศาสตร์: ใช้พิสูจน์พฤติการณ์เร่งรัดกดดันให้โอนต่อเนื่อง</div>
+            </div>
+            <div class="a6-t5-card c4">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><div style="font-size:16px; font-weight:700; color:#fff;">การ์ดใบที่ ๔ — ระบบคัดกรองซ้ำ (Tamper &amp; Dedup Guard)</div><span style="font-family:monospace; font-size:11px; color:#f59e0b;">CARD_04_TAMPER_DEDUP_GUARD</span></div>
+              <div style="font-family:monospace; font-size:30px; font-weight:800; color:#fbbf24; margin:8px 0;">${dupCount} <span style="font-size:15px; font-weight:400; color:#94a3b8;">รายการซ้ำถูกคัดออก</span></div>
+              <div style="font-size:13px; color:#34d399; font-weight:700;">🛡️ สถานะรับรองแฮช SHA-256: 100% VERIFIED_CLEAN</div>
+              <div style="font-size:12px; color:#94a3b8; margin-top:14px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.06);">📌 กฎเหล็ก: คัดกรองไฟล์/Ref ID ซ้ำออกทันที ป้องกันการนับยอดความเสียหายซ้ำซ้อนในชั้นศาล</div>
+            </div>
+          </div>
+
+          <div class="a6-sim-card" style="margin-top:20px;">
+            <h3 style="font-size:17px; font-weight:700; color:#34d399; margin-bottom:12px;">🛡️ 6-Agent Deep Forensic Suite (๖ มิติจากไฟล์คดีนี้)</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:12px;">
+              ${blocks.map((d, idx) => d ? `<div style="background:#09101d; border:1px solid #1e293b; border-radius:8px; padding:14px;"><div style="font-size:14px; font-weight:700; color:#38bdf8; margin-bottom:4px;">มิติที่ ${idx + 1}: ${a6Esc(d.dimension || '')}</div><div style="font-size:12.5px; color:#cbd5e1;">${a6Esc(d.narrative_summary || d.civil_rebuttal_strategy || d.discretion_mandate || d.matched_slip_ref || '')}</div></div>` : '').join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // SCREEN 1: Dual-Mode Staging Buffer Studio (1:1 SLIP_INCIDENT_DUAL_BUFFER_STUDIO)
+    function renderA6DualStudioView(live, state) {
+      const m = window.__a6DualMode || 2;
+      const imgTab = window.__a6DualImgTab || 'slip';
+      const corrItems = state.filteredItems.filter(it => it.evidenceMode !== 'TYPE_SLIP_SOLO');
+      const looseItems = state.filteredItems.filter(it => it.evidenceMode === 'TYPE_SLIP_SOLO');
+      const visibleItems = (m === 2 ? (corrItems.length > 0 ? corrItems : state.filteredItems) : (looseItems.length > 0 ? looseItems : state.filteredItems));
+      const spot = visibleItems[state.activeIdx] || state.activeItem;
+      const spotImg = imgTab === 'chat' ? spot.chatSrc : (imgTab === 'dossier' ? spot.dossierSrc : spot.rawSrc) || spot.thumbSrc;
+      const amtStr = spot.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+      const steps = spot.steps.length > 0 ? spot.steps : [
+        ['Q1', `ในวันที่ ${spot.datetime} พยานได้แสดงข้อความ "${spot.quote.slice(0, 80)}" เพื่อขอรับโอนเงิน ${amtStr} บาท จริงหรือไม่?`, ''],
+        ['Q2', `บัญชีธนาคาร ${spot.bank} ชื่อ "${spot.receiver}" (Ref: ${spot.refId}) เป็นบัญชีที่รับเงินยอด ${amtStr} บาทนี้ใช่หรือไม่?`, '']
+      ];
+
+      return `
+        <div class="a6-sim-card" style="background:transparent; border:none; padding:0;">
+          <div class="a6-mode-bar">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <h2 style="font-size:16.5px; font-weight:800; color:#fff;">🔄 เลือกระบบการทำงานของสลิป (Dual-Mode Staging Buffer)</h2>
+              <span style="font-family:monospace; font-size:12px; color:#38bdf8;">สลิปผูกแชท ${corrItems.length} กรรม • สลิปเดี่ยว ${looseItems.length} ฉบับ • ปลอดการนับซ้ำ 100%</span>
+            </div>
+            <div class="a6-mode-toggle-group">
+              <button type="button" class="a6-mode-btn mode-2 ${m === 2 ? 'active' : ''}" onclick="setA6DualMode(2)">
+                <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="font-size:15px;">🟢 ระบบที่ ๒: สลิปที่เกี่ยวกับเนื้อหา (Corroborated Incidents)</strong><span style="background:rgba(56,189,248,0.2); color:#38bdf8; border:1px solid #38bdf8; font-size:11px; padding:2px 8px; border-radius:6px;">${corrItems.length} รายการ</span></div>
+                <div style="font-size:12.5px; color:#94a3b8;">แสดงสลิปและพยานหลักฐานที่มีบทสนทนาแนบในแชทครบทุกมิติคำพูดและคำถามซักค้าน</div>
+              </button>
+              <button type="button" class="a6-mode-btn mode-1 ${m === 1 ? 'active' : ''}" onclick="setA6DualMode(1)">
+                <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="font-size:15px;">🔴 ระบบที่ ๑: สลิปที่ไม่เกี่ยวกับเนื้อหา (Loose Slips)</strong><span style="background:rgba(245,158,11,0.2); color:#fbbf24; border:1px solid #f59e0b; font-size:11px; padding:2px 8px; border-radius:6px;">${looseItems.length} สลิปนอกแชท</span></div>
+                <div style="font-size:12.5px; color:#94a3b8;">รองรับสลิปโอนเงินเดี่ยวเพื่อจับคู่กรอบเวลาแชทและรวมเป็นพยานมัดตัวจำเลย</div>
+              </button>
+            </div>
+          </div>
+
+          <section class="a6-spotlight-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:14px;">
+              <div>
+                <div style="font-family:monospace; font-size:11.5px; font-weight:700; color:#f59e0b;">🌟 INCIDENT SPOTLIGHT • สปอตไลต์สลิปประเด็นเด่นแห่งคดี</div>
+                <h2 style="font-size:20px; font-weight:800; color:#fff; margin-top:2px;">${a6Esc(spot.countTitle)} (${amtStr} บาท • ${a6Esc(spot.typology)})</h2>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:12.5px; color:#cbd5e1; font-weight:700;">เลือกประเด็นเหตุการณ์:</span>
+                <select class="a6-select" style="border:2px solid #38bdf8; max-width:380px;" onchange="onA6CountChange(this.value)">
+                  ${visibleItems.map((it, idx) => `<option value="${idx}"${it.idx === spot.idx ? ' selected' : ''}>${a6Esc(it.countTitle)}: ${a6Esc(it.receiver)} (${it.amount.toLocaleString('th-TH')} บ.)</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="a6-spotlight-body">
+              <div class="a6-visual-box">
+                <div class="a6-visual-tabs">
+                  <button type="button" class="a6-v-tab ${imgTab === 'slip' ? 'active' : ''}" onclick="setA6DualImgTab('slip')">🧾 ภาพสลิปหลักฐาน</button>
+                  <button type="button" class="a6-v-tab ${imgTab === 'chat' ? 'active' : ''}" onclick="setA6DualImgTab('chat')">💬 ภาพแชทจริง (Dicut)</button>
+                  <button type="button" class="a6-v-tab ${imgTab === 'dossier' ? 'active' : ''}" onclick="setA6DualImgTab('dossier')">📑 แผ่นสำนวนศาล</button>
+                </div>
+                <div class="a6-slip-stage">
+                  ${spotImg ? `<img src="${a6Esc(spotImg)}" alt="Evidence Visual" />` : '<span style="color:#64748b;">ไม่มีภาพพรีวิว</span>'}
+                </div>
+                <div style="font-size:11.5px; color:#94a3b8; text-align:center;">พิกัดไฟล์: <span style="font-family:monospace; color:#38bdf8;">${a6Esc(spot.fileName)}</span></div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div class="a6-breakdown-row">
+                  <div style="font-family:monospace; font-size:11.5px; font-weight:700; color:#94a3b8;">💬 บับเบิ้ลแชทจริงที่จำเลยพิมพ์ (VERBATIM CHAT QUOTE):</div>
+                  <div class="a6-chat-quote">"${a6Esc(spot.quote)}"</div>
+                </div>
+                <div class="a6-breakdown-row emerald">
+                  <div style="font-family:monospace; font-size:11.5px; font-weight:700; color:#94a3b8;">⏱️ ข้อมูลธุรกรรมการเงิน (TRANSACTION ANATOMY):</div>
+                  <div style="font-size:13.5px; color:#f1f5f9; margin-top:4px;">
+                    ยอดเงิน: <strong style="color:#34d399; font-size:15.5px;">${amtStr} บาท</strong> | วันเวลา: <strong>${a6Esc(spot.datetime)}</strong><br>
+                    ผู้รับโอน/เป้าหมาย: <strong>${a6Esc(spot.receiver)}</strong> | ธนาคาร: ${a6Esc(spot.bank)} | Ref: <code style="color:#38bdf8;">${a6Esc(spot.refId)}</code>
+                    <div style="margin-top:8px; padding:6px 10px; border-radius:6px; background:rgba(15,23,42,0.85); border:1px solid #38bdf8; font-size:12px;"><strong style="color:#38bdf8;">🟢 ตรวจสอบหลักฐานจริง:</strong> SHA-256 ${a6Esc(spot.sha256.slice(0, 24))}...</div>
+                  </div>
+                </div>
+                <div class="a6-breakdown-row rose">
+                  <div style="font-family:monospace; font-size:11.5px; font-weight:700; color:#94a3b8;">🔍 ผลการเชื่อมโยงนิติวิทยาศาสตร์ (FORENSIC SMOKING GUN):</div>
+                  <div class="a6-smoking-box">⚠️ <strong>${a6Esc(spot.typology)}</strong><br>${a6Esc(spot.smokingGun)}</div>
+                </div>
+                <div class="a6-breakdown-row gold">
+                  <div style="font-family:monospace; font-size:11.5px; font-weight:700; color:#94a3b8;">⚔️ ชุดคำถามซักค้านเผด็จศึกพยานในศาล (KILLER CROSS-EXAMINATION MATRIX):</div>
+                  <div class="a6-q-box">
+                    ${steps.map((st, idx) => `<div style="font-size:12.8px; color:#fef3c7; display:flex; gap:8px; align-items:flex-start;"><span class="a6-q-num">Q${idx + 1}</span><span>${a6Esc(st[1] || st[0])}</span></div>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h3 style="font-size:17px; font-weight:700; color:#fff;">📋 สลิปและพยานหลักฐานในคดีนี้ (${visibleItems.length} รายการ)</h3>
+            <input type="text" value="${a6Esc(window.__a6SearchQuery)}" oninput="onA6SearchInput(this.value)" placeholder="🔍 ค้นหาตามกรรม, ยอดเงิน, หรือชื่อ..." style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:7px 12px; color:#fff; width:260px; font-size:13px;" />
+          </div>
+          <div class="a6-slips-grid">
+            ${visibleItems.map((it, idx) => `
+              <div class="a6-slip-card ${it.idx === spot.idx ? 'featured' : ''}" onclick="onA6CountChange(${idx})">
+                <div class="a6-card-thumb">
+                  <span class="a6-card-badge">${a6Esc(it.countTitle)}: ${it.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บ.</span>
+                  ${it.thumbSrc ? `<img src="${a6Esc(it.thumbSrc)}" alt="thumb" />` : '<span style="color:#64748b;">📄</span>'}
+                </div>
+                <div style="padding:12px; display:flex; flex-direction:column; gap:4px;">
+                  <div style="font-family:monospace; font-size:17px; font-weight:800; color:#34d399;">฿${it.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</div>
+                  <div style="font-size:11.5px; color:#94a3b8;">⏰ ${a6Esc(it.datetime)}</div>
+                  <div style="font-size:12.5px; font-weight:600; color:#e2e8f0;">👤 ${a6Esc(it.receiver)}</div>
+                  <div style="font-size:11px; color:#64748b;">🏦 ${a6Esc(it.fileName)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // SCREEN 11: แฟ้มสำนวน A4 (ทนาย) — Vector/Exhibit Pills + White Clean Court Sheet
+    function renderA6TrialBinderView(live, state) {
+      const it = state.activeItem;
+      const amtStr = it.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+      const steps = it.steps.length > 0 ? it.steps : [['ข้อ ๕ (คำถามซักค้าน)', `ในวันที่ ${it.datetime} ได้มีการรับโอนยอด ${amtStr} บาท เข้าบัญชี ${it.receiver} Ref: ${it.refId} จริงหรือไม่?`, 'ใช่']];
+      return `
+        <div class="a6-sim-card" style="background:transparent; border:none; padding:0;">
+          <div style="background:#070b14; border:1px solid #1e293b; border-radius:8px; padding:10px 16px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+            <span style="font-size:13px; font-weight:700; color:#94a3b8;">🎯 คัดกรองจำเลยตามพยานหลักฐาน:</span>
+            <button type="button" class="a6-nav-pill ${state.selectedReceiver === 'ALL' ? 'active' : ''}" onclick="onA6DefendantChange('ALL')">🌐 แสดงสารบบทั้งหมด (${state.allItems.length} แผ่น)</button>
+            ${state.uniqueReceivers.map(r => `<button type="button" class="a6-nav-pill ${state.selectedReceiver === r ? 'active' : ''}" onclick="onA6DefendantChange('${a6Esc(r)}')">👤 ${a6Esc(r)}</button>`).join('')}
+          </div>
+
+          <div style="background:#0b1120; border:1px solid #1e293b; border-radius:8px; padding:12px 16px; margin-bottom:14px;">
+            <div style="font-size:13px; font-weight:700; color:#38bdf8; margin-bottom:8px;">⚡ สารบัญทางลัดพยานหลักฐาน (รวม ${state.filteredItems.length} แผ่น):</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${state.filteredItems.map((x, idx) => `<button type="button" class="a6-nav-pill ${x.idx === it.idx ? 'active' : ''}" onclick="onA6CountChange(${idx})">${a6Esc(x.countTitle)} (${a6Esc(x.label)})</button>`).join('')}
+            </div>
+          </div>
+
+          <div style="background:#0f172a; border:1px solid #1e293b; border-radius:10px; overflow:hidden;">
+            <div style="background:#162036; padding:10px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #334155;">
+              <span style="font-size:13.5px; font-weight:700; color:#facc15;">📁 แผ่นที่ ${it.idx + 1}: ${a6Esc(it.countTitle)} — ${a6Esc(it.receiver)} (${amtStr} บาท)</span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="a6-spine-btn" onclick="switchTask4Tab('sim')">⚖️ ซักค้าน ๓ สเต็ป</button>
+                <button type="button" class="a6-btn-blue" onclick="closeTimelineModal(); executeLockedTask9Pdf();">🖨️ ส่งออกแฟ้ม A4 PDF จริง</button>
+                ${it.sourceIdx >= 0 ? `<button type="button" class="a6-spine-btn" onclick="selectEvidenceFile(${it.sourceIdx}); closeTimelineModal();">🔍 เปิดบนแคนวาส</button>` : ''}
+              </div>
+            </div>
+            <div style="padding:24px; background:#090d16;">
+              <div class="a6-court-doc" style="max-width:980px;">
+                <div style="display:flex; justify-content:space-between; border-bottom:2px solid #0f172a; padding-bottom:6px; margin-bottom:14px; font-weight:800;">
+                  <span>แฟ้มพยานเอกสารศาล (หมาย ${a6Esc(it.label)}) • ${a6Esc(it.countTitle)}</span>
+                  <span>รับรองตาม ป.วิ.อ. ม. ๒๒๖</span>
+                </div>
+                <div style="display:grid; grid-template-columns:280px 1fr; gap:18px; align-items:start;">
+                  <div style="border:1px solid #cbd5e1; padding:8px; text-align:center; background:#f8fafc;">
+                    ${it.thumbSrc ? `<img src="${a6Esc(it.thumbSrc)}" style="max-width:100%; max-height:420px; object-fit:contain;" />` : '<span>ไม่มีภาพ</span>'}
+                    <div style="font-size:11px; color:#475569; margin-top:6px;">ไฟล์: ${a6Esc(it.fileName)}</div>
+                  </div>
+                  <div style="font-size:14px; line-height:1.65;">
+                    <div style="margin-bottom:10px;"><strong>ข้อ ๒ ข้อมูลการเงิน:</strong> ยอด <strong>${amtStr} บาท</strong> | ผู้รับ: <strong>${a6Esc(it.receiver)}</strong> | ธนาคาร ${a6Esc(it.bank)} | Ref: ${a6Esc(it.refId)} | เวลา ${a6Esc(it.datetime)}</div>
+                    <div style="margin-bottom:10px;"><strong>ข้อ ๓ คำพูดแชทที่ตรวจพบ:</strong> "${a6Esc(it.quote)}"</div>
+                    <div style="margin-bottom:10px;"><strong>ข้อ ๔ พฤติการณ์ &amp; ข้อกฎหมาย:</strong> ${a6Esc(it.smokingGun)} | ${a6Esc(it.legal || live.laws.map(l => l.title).join(', '))}</div>
+                    <div><strong>ข้อ ๕ คำถามซักค้าน:</strong><ol style="padding-left:18px; margin-top:4px;">${steps.map(s => `<li>${a6Esc(s[1])} (คาดว่าตอบ: <strong>${a6Esc(s[2] || 'ใช่')}</strong>)</li>`).join('')}</ol></div>
+                  </div>
+                </div>
+                <div style="margin-top:16px; padding-top:8px; border-top:1px solid #cbd5e1; font-size:10.5px; color:#64748b; text-align:center;">
+                  DIGITAL EVIDENCE เป็นเพียงเครื่องมืออำนวยความสะดวกให้กับผู้ว่าจ้าง โดยไม่ได้ดัดแปลง แก้ไข เพิ่ม-ลบ เนื้อหาจากต้นฉบับใดๆ • SHA-256: ${a6Esc(it.sha256)}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // SCREEN 12: Agent 6 Simulator (Default Boss Tab)
+    function renderA6SimulatorTab(live, it) {
+      const amtStr = it.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+      const steps = it.steps.length > 0 ? it.steps : [
+        ['จังหวะที่ ๑ (ตรึงฐานบัญชี & การโอน)', `ในวันที่ ${it.datetime} บัญชีธนาคาร ${it.bank} ชื่อ "${it.receiver}" ได้รับเงินโอนยอด ${amtStr} บาท (Ref: ${it.refId}) จากพยานหลักฐานภาพ ${it.fileName} ใช่หรือไม่?`, 'ใช่ (จำนนต่อหลักฐานสลิปธนาคารและ SHA-256)'],
+        ['จังหวะที่ ๒ (ต้อนคำพูดแชทจริง)', `พยานยอมรับหรือไม่ว่า ข้อความแชทที่ปรากฏคู่กับสลิปในไฟล์ ${it.fileName} ("${it.quote.slice(0, 90)}") เป็นข้อความที่สนทนากันจริงในวันเวลาดังกล่าว?`, 'รับ (ยืนยันจากไฟล์ภาพต้นฉบับและผล OCR)'],
+        ['จังหวะที่ ๓ (เผด็จศึกข้ออ้าง)', `หากพยานอ้างว่าเป็นเรื่องอื่นที่ไม่ใช่เหตุจูงใจให้โอนเงิน ${amtStr} บาท พยานมีเอกสารหักล้างบันทึกช่วยจำ/ข้อความแชทนี้หรือไม่?`, 'ไม่มี (กด "⚡ ประมวลผล" ทางซ้ายเพื่อ Lock SSOT เต็มรูปแบบ)']
+      ];
+
+      const qaHtml = steps.map(([badge, q, ans]) => `
+        <div style="margin-bottom:10px;">
+          <div class="a6-dialogue-speaker a6-speaker-lawyer">⚖️ ทนายโจทก์ / พนักงานอัยการ (${a6Esc(badge)}):</div>
+          <div class="a6-dialogue-bubble">"${a6Esc(q)}"</div>
+          <div class="a6-dialogue-speaker a6-speaker-witness">👤 จำเลย / ผู้รับโอน (${a6Esc(it.receiver)} ในคอกพยาน):</div>
+          <div class="a6-dialogue-bubble witness">"${a6Esc(ans)}"</div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="a6-sim-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h2 style="font-size:19px; font-weight:700; color:#fff;">🎭 Killer Cross-Examination Simulator (ห้องจำลองซักค้านพยาน ${steps.length} สเต็ป • ${a6Esc(it.countTitle)})</h2>
+              <p style="color:#94a3b8; font-size:13.5px; margin-top:2px;">ระบบจำลองการซักค้านชี้นำ (Leading Trap) ในคอกพยานศาล: <strong style="color:#38bdf8;">${a6Esc(it.fileName)}</strong></p>
+            </div>
+            <span class="a6-badge-gold">COURTROOM TRIAL READY</span>
+          </div>
+
+          <div class="a6-sim-steps">
+            <div class="a6-step-box"><span class="a6-step-badge">STEP 1</span><div class="a6-step-name">ตรึงฐานราก (Premise Lock)</div><div class="a6-step-detail">ผูกตัวตนบัญชีผู้รับ <strong>${a6Esc(it.receiver)}</strong> (${a6Esc(it.bank)}) ยอดเงิน <strong>${amtStr} บาท</strong> เลขอ้างอิง ${a6Esc(it.refId)} จากไฟล์ ${a6Esc(it.fileName)}</div></div>
+            <div class="a6-step-box"><span class="a6-step-badge">STEP 2</span><div class="a6-step-name">ดักจับคำรับรอง (Representation Capture)</div><div class="a6-step-detail">นำบับเบิ้ลแชทจริงมาวางตรงหน้า: "${a6Esc(it.quote.slice(0, 115))}" เพื่อให้พยานยืนยันข้อความ ณ เวลา ${a6Esc(it.datetime)}</div></div>
+            <div class="a6-step-box"><span class="a6-step-badge">STEP 3</span><div class="a6-step-name">เผด็จศึกสารภาพ (Checkmate &amp; Vacuum)</div><div class="a6-step-detail">${a6Esc(it.smokingGun || 'หักล้างข้ออ้างด้วยเส้นเวลาและพยานเอกสาร SHA-256')}</div></div>
+          </div>
+
+          <div class="a6-spotlight-bar">
+            <div style="display:flex; align-items:center; gap:14px; flex:1; min-width:260px;">
+              <div style="width:58px; height:58px; border-radius:8px; overflow:hidden; background:#000; border:1px solid #38bdf8; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
+                ${it.thumbSrc ? `<img src="${a6Esc(it.thumbSrc)}" style="max-width:100%; max-height:100%; object-fit:contain;" alt="Slip Thumb" />` : '<span style="font-size:22px;">🖼️</span>'}
+              </div>
+              <div style="min-width:0;">
+                <div style="font-size:11.5px; font-weight:800; color:#fbbf24; font-family:monospace;">🌟 INCIDENT SPOTLIGHT • สปอตไลต์สลิป &amp; พยานหลักฐานมัดตัว (หมาย ${a6Esc(it.label)})</div>
+                <div style="font-size:15.5px; font-weight:800; color:#fff; margin-top:2px;">${a6Esc(it.typology)} ${amtStr} บาท (${a6Esc(it.datetime)}) • ธนาคาร ${a6Esc(it.bank)} Ref: ${a6Esc(it.refId)}</div>
+                <div style="font-size:12.5px; color:#cbd5e1; margin-top:2px;">บับเบิ้ลแชทจริง: <span style="color:#38bdf8;">"${a6Esc(it.quote.slice(0, 125))}"</span></div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${!live.isProcessed ? `<button type="button" class="a6-btn-gold" onclick="closeTimelineModal(); triggerProcessEvidence();">⚡ ประมวลผลและล็อก SSOT</button>` : ''}
+              <button type="button" class="a6-btn-blue" onclick="switchTask4Tab('dual')">🔍 ตรวจสลิปประเด็นนี้ในสตูดิโอ ➔</button>
+            </div>
+          </div>
+
+          <div class="a6-court-dialogue-box">
+            ${qaHtml}
+            <div class="a6-dialogue-speaker a6-speaker-judge">🏛️ ศาลบันทึกคำเบิกความพยาน (หมาย ${a6Esc(it.label)}):</div>
+            <div class="a6-dialogue-bubble judge">"${a6Esc(it.legal || `พยานหลักฐาน ${it.label} (${it.fileName}) ปรากฏยอดโอนเงิน ${amtStr} บาท เข้าบัญชี ${it.receiver} (${it.bank}) Ref: ${it.refId} เมื่อ ${it.datetime}`)}"</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderA6FlipTab(live, it) {
+      const netStr = live.netAmt.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+      return `
+        <div class="a6-sim-card">
+          <h2 style="font-size:19px; font-weight:700; color:#fff;">🔄 Civil-to-Criminal Flip Engine (เอนจินพลิกคดีแพ่งเป็นอาญา • ฿${netStr})</h2>
+          <div class="a6-flip-comparison">
+            <div class="a6-flip-box a6-flip-civil"><h3 style="color:#f87171; font-size:15.5px; font-weight:700; margin-bottom:10px;">❌ ฝ่ายจำเลยอ้าง "เรื่องทางแพ่ง"</h3><ul style="color:#cbd5e1; font-size:13.5px; line-height:1.7; padding-left:18px;"><li>อ้างการโอนยอด ฿${netStr} เป็นการยืม/ธุรกรรมทั่วไป</li><li>อ้างข้อความ "${a6Esc(it.quote.slice(0, 80))}" เพื่อหลีกเลี่ยงเจตนาทุจริต</li></ul></div>
+            <div class="a6-flip-box a6-flip-criminal"><h3 style="color:#4ade80; font-size:15.5px; font-weight:700; margin-bottom:10px;">⚡ ยุทธศาสตร์พลิกเป็น "คดีอาญา" (${a6Esc(it.label)})</h3><ul style="color:#cbd5e1; font-size:13.5px; line-height:1.7; padding-left:18px;"><li><strong>หลักฐานมัดตัว:</strong> ${a6Esc(it.rebuttal || it.smokingGun)}</li>${live.laws.map(l => `<li><strong>${a6Esc(l.title)}:</strong> ${a6Esc(l.auto_reason || l.desc)}</li>`).join('')}</ul></div>
+          </div>
+        </div>`;
+    }
+
+    function renderA6HeatmapTab(state) {
+      const colors = ['#0284c7', '#7c3aed', '#dc2626', '#d97706'];
+      return `<div class="a6-sim-card"><h2 style="font-size:19px; font-weight:700; color:#fff;">🌊 Urgency Heatmap (คลื่นพฤติการณ์จากหลักฐานจริง ${state.filteredItems.length} รายการ)</h2><div class="a6-wave-grid">${state.filteredItems.map((it, i) => `<div class="a6-wave-card"><span class="a6-wave-num" style="background:${colors[i % 4]};">${a6Esc(it.label)} • ${a6Esc(it.datetime)}</span><div style="font-size:15.5px; font-weight:700; color:#fff; margin-bottom:6px;">${a6Esc(it.typology)} (฿${it.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })})</div><div style="font-size:13px; color:#cbd5e1; margin-bottom:8px;">${a6Esc(it.psy || '-')}</div><div style="background:#070c17; padding:10px; border-radius:6px; font-size:12.5px; color:#94a3b8; border-left:3px solid #38bdf8;">"${a6Esc(it.quote)}"</div></div>`).join('')}</div></div>`;
+    }
+
+    function renderA6DefenseTab(live, it) {
+      return `<div class="a6-sim-card"><h2 style="font-size:19px; font-weight:700; color:#fff;">🛡️ Defense-Buster Matrix (ตาม Checklist คดีนี้ ${live.laws.length} ฐาน)</h2><div style="margin-top:14px; display:flex; flex-direction:column; gap:12px;">${live.laws.length > 0 ? live.laws.map((l, i) => `<div style="background:#09101d; border:1px solid #1e293b; border-radius:10px; padding:16px;"><div style="font-weight:700; color:#facc15; margin-bottom:6px;">XC_0${i + 1}: ${a6Esc(l.title)} (อ้างอิง ${a6Esc(it.label)})</div><div style="background:rgba(239,68,68,0.08); border-left:3px solid #ef4444; padding:8px 12px; font-size:13px; color:#fca5a5;">${a6Esc(l.desc)} — ${a6Esc(l.auto_reason || '')}</div></div>`).join('') : '<div style="color:#94a3b8;">กรุณากด "⚡ ประมวลผล" หรือปรับบทกฎหมายจาก Checklist ด้านซ้าย</div>'}</div></div>`;
+    }
+
+    function renderA6ExhibitTab(state) {
+      return `<div class="a6-sim-card"><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;"><h2 style="font-size:19px; font-weight:700; color:#fff;">📑 Court Exhibit Index (สารบบพยานเอกสาร ${state.filteredItems.length} รายการ)</h2><button type="button" class="a6-btn-gold" onclick="closeTimelineModal(); executeLockedTask9Pdf();">🖨️ สั่งพิมพ์แฟ้มสำนวน PDF</button></div><div style="overflow-x:auto;"><table class="a6-exhibit-table"><thead><tr><th>หมายเอกสาร</th><th>กรรมที่ &amp; SHA-256</th><th>ผู้รับโอน</th><th>ยอดเงิน</th><th>วันเวลา</th><th style="text-align:center;">ดูบนแคนวาส</th></tr></thead><tbody>${state.filteredItems.map(it => `<tr><td><span class="a6-ex-badge">${a6Esc(it.label)}</span></td><td><strong>${a6Esc(it.countTitle)}:</strong> ${a6Esc(it.fileName)}<div style="font-size:11px; color:#64748b; font-family:monospace;">SHA-256: ${a6Esc(it.sha256)}</div></td><td style="color:#38bdf8;">${a6Esc(it.receiver)}</td><td style="color:#22c55e; font-weight:700;">฿${it.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td><td>${a6Esc(it.datetime)}</td><td style="text-align:center;">${it.sourceIdx >= 0 ? `<button type="button" class="a6-spine-btn" onclick="selectEvidenceFile(${it.sourceIdx}); closeTimelineModal();">🔍 เปิดดูภาพ</button>` : '-'}</td></tr>`).join('')}</tbody></table></div></div>`;
     }
 
     function renderTask4ModalContent() {
@@ -8425,376 +10163,66 @@
       const footerCount = document.getElementById('timelineModalFooterCount');
       if (!body) return;
 
-      const t4 = window.MasterPipelineOutput?.t4_result || {
-        workflow_lock_status: 'VERIFIED_LOCKED',
-        six_dimensions: {
-          dimension_1: {
-            dimension: 'มิติที่ ๑: ลำดับไทม์ไลน์สตอรี่พฤติการณ์ (Chronological Story Arc)',
-            narrative_summary: 'ผู้ต้องหาสร้างความสัมพันธ์ในแชท เริ่มต้นจากการขอยืมเงินจำนวนน้อยเพื่อสร้างความไว้ใจ จากนั้นเร่งรัดขอเพิ่มยอดเงินฉุกเฉินและส่งเลขบัญชีหลายธนาคารภายในระยะเวลาสั้น',
-            events_count: 5,
-            timeline_nodes: [
-              { node_id: 'NODE_01', time: '08:15', event: 'ทักแชทขอยืมเงิน 2,000 บาท อ้างความจำเป็นเร่งด่วน' },
-              { node_id: 'NODE_02', time: '08:18', event: 'ผู้เสียหายโอนเงิน 2,000 บาท ผ่าน SCB เข้าบัญชีที่แจ้ง' },
-              { node_id: 'NODE_03', time: '10:45', event: 'ส่งข้อความเร่งรัดยอดมัดจำ 8,500 บาท ขู่ว่าจะโดนยึดเงินหากโอนไม่ทัน' },
-              { node_id: 'NODE_04', time: '10:48', event: 'ผู้เสียหายโอนเงิน 8,500 บาท ผ่าน KBANK สำเร็จ' }
-            ]
-          },
-          dimension_2: {
-            dimension: 'มิติที่ ๒: ความเชื่อมโยงแชท-สลิป (Corroboration & Smoking Gun)',
-            matched_slip_ref: '20261120KBANK0094182',
-            chain_of_custody_status: 'VERIFIED_LOCKED',
-            corroboration_points: [
-              'เลขบัญชีที่ผู้ต้องหาส่งในแชท ตรงกับเลขบัญชีผู้รับในสลิปการโอนเงิน 100%',
-              'เวลาสั่งโอนในแชท (10:45 น.) กับเวลาโอนสำเร็จในสลิป (10:48 น.) ห่างกันเพียง 3 นาที (Burst Transaction)',
-              'สลิปถูกนำมาแสดงในแชทเพื่อยืนยันการรับเงินระหว่างคู่กรณีจริง'
-            ]
-          },
-          dimension_3: {
-            dimension: 'มิติที่ ๓: ถอดรหัสจิตวิทยาและกลอุบายการหลอกลวง (Linguistic Manipulation)',
-            communication_channels_detected: ['LINE Messenger', 'Mobile Banking App'],
-            linguistic_patterns: [
-              'Urgency Escalation: อ้างเหตุจำเป็นเร่งด่วน บีบเวลาให้ผู้เสียหายไม่มีเวลาไตร่ตรอง',
-              'Emotional Leverage: ใช้ความสัมพันธ์ส่วนตัวและการสัญญาว่าจะคืนเงินทันทีเพื่อสร้างความตายใจ',
-              'Multi-Account Switching: สลับส่งเลขบัญชีต่างธนาคาร/ต่างชื่อภายในระยะเวลาอันสั้น'
-            ]
-          },
-          dimension_4: {
-            dimension: 'มิติที่ ๔: การปรับบทกฎหมายอาญา (Legal Corpus & Charges)',
-            statute_count: 4,
-            statutes_evaluated: [
-              {
-                statute: 'ประมวลกฎหมายอาญา มาตรา ๓๔๑ (ฉ้อโกง)',
-                elements_analysis: [
-                  'องค์ประกอบที่ ๑ (โดยทุจริต หลอกลวงด้วยการแสดงข้อความอันเป็นเท็จ): ข้ออ้างเรื่องความจำเป็นเร่งด่วนเป็นเท็จตั้งแต่ต้น',
-                  'องค์ประกอบที่ ๒ (ได้ไปซึ่งทรัพย์สิน): ผู้เสียหายหลงเชื่อจึงโอนเงินเข้าบัญชีตามที่สั่งการ',
-                  'คำแนะนำสำหรับทนาย: พิสูจน์เจตนาทุจริตที่มีอยู่ตั้งแต่ก่อนรับโอนเงิน'
-                ]
-              },
-              {
-                statute: 'ประมวลกฎหมายอาญา มาตรา ๘๓ (ตัวการร่วม)',
-                elements_analysis: [
-                  'พิจารณาความสัมพันธ์ระหว่างผู้สั่งการในแชทกับเจ้าของบัญชีผู้รับเงิน',
-                  'หากมีการแบ่งหน้าที่กันทำ (คนหนึ่งแชทหลอก อีกคนหนึ่งเปิดบัญชีรับเงิน) ถือเป็นตัวการร่วมกันกระทำผิด',
-                  'แนวทางปฏิบัติ: ออกหมายเรียกรายการเดินบัญชี (Statement) เพื่อดูการโอนเงินต่อไปยังบุคคลอื่น'
-                ]
-              },
-              {
-                statute: 'พ.ร.ก. มาตรการป้องกันและปราบปรามอาชญากรรมทางเทคโนโลยี พ.ศ. ๒๕๖๖ (พ.ร.ก. บัญชีม้า)',
-                elements_analysis: [
-                  'มาตรา ๙: ผู้ใดเปิดหรือยินยอมให้บุคคลอื่นใช้บัญชีเงินฝากโดยมิได้มีเจตนาใช้เพื่อตน มีโทษจำคุกไม่เกิน ๓ ปี',
-                  'มาตรา ๑๐-๑๑: ผู้เป็นธุระจัดหาหรือโฆษณาซื้อขายบัญชีม้า มีโทษจำคุก ๒ ถึง ๕ ปี'
-                ]
-              },
-              {
-                statute: 'พ.ร.บ. ป้องกันและปราบปรามการฟอกเงิน พ.ศ. ๒๕๔๒ (มาตรา ๕)',
-                elements_analysis: [
-                  'การโอน รับโอน หรือเปลี่ยนสภาพทรัพย์สินที่เกี่ยวกับการกระทำความผิดมูลฐานฉ้อโกง',
-                  'เป็นช่องทางในการยื่นคำร้องขออายัดทรัพย์สินเร่งด่วนต่อสำนักงาน ปปง.'
-                ]
-              }
-            ]
-          },
-          dimension_5: {
-            dimension: 'มิติที่ ๕: สคริปต์คำถามซักค้านพยานในศาล (Killer Cross-Examination Script)',
-            civil_rebuttal_strategy: 'ทำลายข้อต่อสู้เรื่องกู้ยืมเงินทางแพ่ง โดยพิสูจน์ว่าไม่มีสัญญาเงินกู้ ไม่มีเจตนาชำระหนี้ และข้ออ้างที่ใช้เป็นความเท็จตั้งแต่ต้น จึงเป็นคดีอาญาฐานฉ้อโกง มิใช่ข้อพิพาททางแพ่ง',
-            recommended_court_exhibits: [
-              'เอกสาร จ.๑: สำเนาบทสนทนาแชทพร้อมรับรองความถูกต้องตาม พ.ร.บ.ธุรกรรมอิเล็กทรอนิกส์',
-              'เอกสาร จ.๒: สลิปโอนเงินและรายงานการตรวจสอบเลขอ้างอิงจากธนาคาร',
-              'เอกสาร จ.๓: บัญชีคุมลายนิ้วมือดิจิทัล SHA-256 (Chain of Custody Manifest)'
-            ],
-            cross_examination_questions: [
-              {
-                order: 1,
-                question: 'ถามพยาน: ในวันเวลาที่เกิดเหตุ มีการส่งข้อความระบุชื่อบัญชีผู้รับและยอดเงินเข้าสู่ไลน์ของผู้เสียหาย ใช่หรือไม่?',
-                expected_answer: 'ใช่ / ยอมรับข้อความ',
-                tactical_purpose: 'ล็อกให้พยานยอมรับความถูกต้องแท้จริงของพยานหลักฐานแชทตั้งแต่ต้น'
-              },
-              {
-                order: 2,
-                question: 'ถามพยาน: และหลังจากส่งข้อความเพียง ๓ นาที มีเงินโอนเข้าสู่บัญชีดังกล่าวจริง ใช่หรือไม่?',
-                expected_answer: 'ใช่',
-                tactical_purpose: 'เชื่อมโยงข้อความสั่งการกับการได้รับทรัพย์สินเข้าเป็นเนื้อเดียวกัน'
-              },
-              {
-                order: 3,
-                question: 'ถามพยาน: ผู้โอนและเจ้าของบัญชีผู้รับ เคยมีนิติสัมพันธ์ สัญญาจ้าง หรือหนี้สินผูกพันตามกฎหมายแพ่งใดๆ ต่อกันมาก่อนหรือไม่?',
-                expected_answer: 'ไม่เคยมี',
-                tactical_purpose: 'ตัดข้อต่อสู้เรื่องมูลหนี้ทางแพ่งหรือการชำระหนี้เดิม'
-              },
-              {
-                order: 4,
-                question: 'ถามพยาน: ข้ออ้างที่ระบุว่าจะนำเงินไปวางมัดจำฉุกเฉินนั้น ในความเป็นจริงไม่มีการนำเงินไปวางมัดจำตามที่กล่าวอ้าง ใช่หรือไม่?',
-                expected_answer: 'ยอมรับว่าไม่มีการมัดจำจริง หรือตอบเลี่ยง',
-                tactical_purpose: 'เปิดโปงข้อความเท็จอันเป็นองค์ประกอบความผิดฐานฉ้อโกง'
-              },
-              {
-                order: 5,
-                question: 'ถามพยาน: เงินที่โอนเข้ามาในบัญชีดังกล่าว ถูกถอนออกเป็นเงินสดหรือโอนต่อไปยังบัญชีบุคคลอื่นทันที ใช่หรือไม่?',
-                expected_answer: 'ใช่',
-                tactical_purpose: 'ชี้ให้ศาลเห็นพฤติการณ์ถ่ายโอนทรัพย์สิน (ฟอกเงิน / บัญชีม้า)'
-              }
-            ]
-          },
-          dimension_6: {
-            dimension: 'มิติที่ ๖: บทสรุปดุลพินิจเชิงตุลาการ (Judicial Summary Digest)',
-            discretion_mandate: 'ดุลพินิจของพนักงานสอบสวน พนักงานอัยการ และศาลสถิตยุติธรรมโดยสมบูรณ์ ๑๐๐%',
-            executive_summary_points: [
-              'พยานหลักฐานดิจิทัลผ่านการรับรองความถูกต้องครบถ้วนตามมาตรฐาน ISO/IEC 27037',
-              'พฤติการณ์มีลักษณะครบองค์ประกอบความผิดฐานฉ้อโกง และมีความเชื่อมโยงกับบัญชีรับโอนเงินอย่างชัดเจน',
-              'ระบบจัดทำรายงานนี้ขึ้นเพื่อเป็นเครื่องมือช่วยวิเคราะห์ของทนายความ มิได้เป็นการชี้ขาดคำพิพากษาล่วงหน้า'
-            ]
-          }
-        }
-      };
+      const live = buildLiveDimensionsFromCase();
+      const allItems = normalizeA6Items(live);
+      const uniqueReceivers = Array.from(new Set(allItems.map(it => it.receiver).filter(r => r && !r.startsWith('รอระบุ'))));
+      if (window.__a6SelectedReceiver !== 'ALL' && !uniqueReceivers.includes(window.__a6SelectedReceiver)) {
+        window.__a6SelectedReceiver = 'ALL';
+      }
+      let filteredItems = allItems.filter(it => window.__a6SelectedReceiver === 'ALL' || it.receiver === window.__a6SelectedReceiver);
+      if (window.__a6SearchQuery && window.__a6ActiveAgent === 'agent6' && currentTask4Tab === 'sim') {
+        const q = window.__a6SearchQuery.toLowerCase();
+        filteredItems = filteredItems.filter(it => `${it.label} ${it.fileName} ${it.receiver} ${it.bank} ${it.refId} ${it.quote}`.toLowerCase().includes(q));
+      }
+      if (window.__a6SelectedItemIdx >= filteredItems.length) window.__a6SelectedItemIdx = 0;
+      const activeItem = filteredItems[window.__a6SelectedItemIdx] || allItems[0] || null;
+      const state = { allItems, uniqueReceivers, filteredItems, selectedReceiver: window.__a6SelectedReceiver, activeIdx: window.__a6SelectedItemIdx, activeItem };
 
-      const dims = t4.six_dimensions || {};
+      renderA6TopBar(state);
 
-      // Tabs Header
-      const tabsHtml = `
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-2.5 mb-3 border-b border-white/10 select-none no-scrollbar">
-          <button type="button" onclick="switchTask4Tab('summary')" class="px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-all ${currentTask4Tab === 'summary' ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 shadow-sm' : 'text-slate-400 hover:text-white hover:bg-white/5'}">
-            🕒 สรุปภาพรวม ๖ มิติ
-          </button>
-          <button type="button" onclick="switchTask4Tab('dim1')" class="px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-all ${currentTask4Tab === 'dim1' ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 shadow-sm' : 'text-slate-400 hover:text-white hover:bg-white/5'}">
-            🤖 ๑. ไทม์ไลน์สตอรี่
-          </button>
-          <button type="button" onclick="switchTask4Tab('dim2')" class="px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-all ${currentTask4Tab === 'dim2' ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 shadow-sm' : 'text-slate-400 hover:text-white hover:bg-white/5'}">
-            🔗 ๒. แชท-สลิปประจักษ์
-          </button>
-          <button type="button" onclick="switchTask4Tab('dim3')" class="px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-all ${currentTask4Tab === 'dim3' ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 shadow-sm' : 'text-slate-400 hover:text-white hover:bg-white/5'}">
-            🧠 ๓. จิตวิทยาหลอกลวง
-          </button>
-          <button type="button" onclick="switchTask4Tab('dim4')" class="px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-all ${currentTask4Tab === 'dim4' ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 shadow-sm' : 'text-slate-400 hover:text-white hover:bg-white/5'}">
-            ⚖️ ๔. กฎหมายอาญา ๔ ฐาน
-          </button>
-          <button type="button" onclick="switchTask4Tab('dim5')" class="px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-all ${currentTask4Tab === 'dim5' ? 'bg-amber-500/25 text-amber-300 border border-amber-400/50 shadow-sm' : 'text-slate-400 hover:text-white hover:bg-white/5'}">
-            🎯 ๕. คำถามซักค้านพยาน (๕ ข้อ)
-          </button>
-          <button type="button" onclick="switchTask4Tab('dim6')" class="px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-all ${currentTask4Tab === 'dim6' ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 shadow-sm' : 'text-slate-400 hover:text-white hover:bg-white/5'}">
-            📑 ๖. สรุปดุลพินิจศาล
-          </button>
-        </div>
-      `;
-
-      let contentHtml = '';
-
-      if (currentTask4Tab === 'summary') {
-        contentHtml = `
-          <div class="space-y-4">
-            <!-- Overview KPI Cards -->
-            <div class="grid grid-cols-3 gap-3">
-              <div class="p-3 rounded-xl bg-slate-950/60 border border-emerald-400/20">
-                <span class="text-[10px] text-slate-400 font-mono block">สถานะล็อกระบบ</span>
-                <span class="text-sm font-bold text-emerald-300">VERIFIED_LOCKED 🔒</span>
-                <span class="text-[10px] text-slate-500 block mt-0.5">5-Stage Invariant Gates</span>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-950/60 border border-sky-400/20">
-                <span class="text-[10px] text-slate-400 font-mono block">ฐานความผิดที่ปรับบท</span>
-                <span class="text-sm font-bold text-sky-300">๔ ฐานความผิดอาญา</span>
-                <span class="text-[10px] text-slate-500 block mt-0.5">ป.อ. ๓๔๑, ๘๓, บัญชีม้า, ฟอกเงิน</span>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-950/60 border border-amber-400/20">
-                <span class="text-[10px] text-slate-400 font-mono block">สคริปต์คำถามซักค้าน</span>
-                <span class="text-sm font-bold text-amber-300">๕ คำถามชี้นำพยาน</span>
-                <span class="text-[10px] text-slate-500 block mt-0.5">ทำลายข้อต่อสู้ทางแพ่ง</span>
-              </div>
-            </div>
-
-            <!-- Chronological Timeline List -->
-            <div class="mt-4">
-              <h4 class="font-bold text-slate-200 text-xs mb-3 flex items-center gap-2">
-                <span>🕒 ลำดับเหตุการณ์พยานหลักฐานจริง (Chronological Master Sequence)</span>
-                <span class="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-400/30">${Task0EvidenceRegistry.length} เหตุการณ์</span>
-              </h4>
-              <div class="relative border-l-2 border-emerald-400/40 ml-4 pl-4 space-y-3">
-                ${Task0EvidenceRegistry.map((item, idx) => `
-                  <div class="relative">
-                    <span class="absolute -left-[23px] top-1 w-3 h-3 rounded-full ${item.type === 'TYPE_SLIP_SOLO' ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-sky-400 shadow-[0_0_8px_#38bdf8]'}"></span>
-                    <div class="p-3 bg-slate-950/70 rounded-xl border border-white/10 hover:border-emerald-400/40 transition-all flex items-start justify-between gap-3">
-                      <div class="flex-1 min-w-0">
-                        <div class="flex items-center gap-2 mb-1">
-                          <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${item.type === 'TYPE_SLIP_SOLO' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-sky-500/20 text-sky-300 border border-sky-400/30'}">
-                            ${item.type === 'TYPE_SLIP_SOLO' ? 'สลิปโอนเงิน' : 'หน้าแชท'}
-                          </span>
-                          <span class="text-slate-400 font-mono text-[11px]">${item.timestamp || '25/11/2569'}</span>
-                          <span class="text-slate-500 text-[10px]">ลำดับที่ ${idx + 1}</span>
-                        </div>
-                        <div class="font-semibold text-slate-200 text-xs truncate">${item.name}</div>
-                        ${item.type === 'TYPE_SLIP_SOLO' ? `
-                          <div class="mt-1 text-[11px] text-emerald-300 flex items-center gap-3">
-                            <span>ผู้รับ: <strong>${item.receiver || 'ระบุผู้รับ'}</strong></span>
-                            <span>ยอดเงิน: <strong>฿${(parseFloat(item.amount) || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}</strong></span>
-                            ${item.bank ? `<span>ธนาคาร: ${item.bank}</span>` : ''}
-                          </div>
-                        ` : `
-                          <div class="mt-1 text-[11px] text-sky-300">
-                            <span>บริบท: บทสนทนาทั่วไปในคดี (ความสัมพันธ์แห่งคดี)</span>
-                          </div>
-                        `}
-                        <div class="mt-1 font-mono text-[9px] text-slate-500 truncate">SHA-256: ${item.sha256}</div>
-                      </div>
-                      ${item.previewUrl ? `
-                        <img src="${item.previewUrl}" class="w-12 h-14 object-cover rounded border border-white/10 shrink-0 cursor-pointer hover:scale-105 transition-transform" onclick="selectEvidenceFile(${idx}); closeTimelineModal();" title="คลิกเพื่อดูบนแคนวาส" />
-                      ` : ''}
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (currentTask4Tab === 'dim1') {
-        const d1 = dims.dimension_1 || {};
-        contentHtml = `
-          <div class="space-y-3">
-            <div class="p-3.5 rounded-xl bg-slate-950/70 border border-emerald-400/30">
-              <h4 class="font-bold text-emerald-300 text-sm mb-1.5">${d1.dimension || 'มิติที่ ๑'}</h4>
-              <p class="text-slate-300 leading-relaxed text-xs">${d1.narrative_summary || '-'}</p>
-            </div>
-            <div class="space-y-2">
-              <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">โหนดเหตุการณ์สำคัญแห่งคดี:</span>
-              ${(d1.timeline_nodes || []).map(n => `
-                <div class="p-2.5 rounded-lg bg-black/40 border border-white/10 flex items-center gap-3">
-                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold">${n.node_id}</span>
-                  <span class="font-mono text-slate-400 text-xs">${n.time}</span>
-                  <span class="text-slate-200 text-xs flex-1">${n.event}</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else if (currentTask4Tab === 'dim2') {
-        const d2 = dims.dimension_2 || {};
-        contentHtml = `
-          <div class="space-y-3">
-            <div class="p-3.5 rounded-xl bg-slate-950/70 border border-emerald-400/30">
-              <h4 class="font-bold text-emerald-300 text-sm mb-1.5">${d2.dimension || 'มิติที่ ๒'}</h4>
-              <div class="flex items-center gap-4 text-xs font-mono mb-2">
-                <span class="text-slate-400">เลขอ้างอิงสลิปหลัก: <strong class="text-emerald-300">${d2.matched_slip_ref || '-'}</strong></span>
-                <span class="text-slate-400">สถานะห่วงโซ่หลักฐาน: <strong class="text-sky-300">${d2.chain_of_custody_status || 'VERIFIED_LOCKED'}</strong></span>
-              </div>
-            </div>
-            <div class="space-y-2">
-              <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">จุดเชื่อมโยงทางนิติวิทยาศาสตร์ (Smoking Gun Points):</span>
-              ${(d2.corroboration_points || []).map((pt, i) => `
-                <div class="p-2.5 rounded-lg bg-black/40 border border-white/10 flex items-start gap-2.5 text-xs">
-                  <span class="text-emerald-400 font-bold shrink-0">✓ จุดที่ ${i+1}:</span>
-                  <span class="text-slate-200 leading-relaxed">${pt}</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else if (currentTask4Tab === 'dim3') {
-        const d3 = dims.dimension_3 || {};
-        contentHtml = `
-          <div class="space-y-3">
-            <div class="p-3.5 rounded-xl bg-slate-950/70 border border-emerald-400/30">
-              <h4 class="font-bold text-emerald-300 text-sm mb-1.5">${d3.dimension || 'มิติที่ ๓'}</h4>
-              <p class="text-slate-400 text-xs">ช่องทางการสื่อสารที่ตรวจพบ: <strong>${(d3.communication_channels_detected || []).join(', ')}</strong></p>
-            </div>
-            <div class="space-y-2">
-              <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">แบบแผนจิตวิทยาและกลอุบายที่ตรวจพบ (Linguistic Patterns):</span>
-              ${(d3.linguistic_patterns || []).map((lp, i) => `
-                <div class="p-2.5 rounded-lg bg-black/40 border border-white/10 flex items-start gap-2.5 text-xs">
-                  <span class="text-amber-400 font-bold shrink-0">⚠️ รูปแบบที่ ${i+1}:</span>
-                  <span class="text-slate-200 leading-relaxed">${lp}</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else if (currentTask4Tab === 'dim4') {
-        const d4 = dims.dimension_4 || {};
-        contentHtml = `
-          <div class="space-y-3">
-            <div class="p-3.5 rounded-xl bg-slate-950/70 border border-emerald-400/30 flex items-center justify-between">
-              <h4 class="font-bold text-emerald-300 text-sm">${d4.dimension || 'มิติที่ ๔'}</h4>
-              <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono text-[10px] font-bold">${d4.statute_count || 4} ฐานความผิด</span>
-            </div>
-            <div class="space-y-3">
-              ${(d4.statutes_evaluated || []).map(st => `
-                <div class="p-3 rounded-xl bg-black/40 border border-white/10 space-y-1.5">
-                  <div class="font-bold text-sky-300 text-xs flex items-center gap-2">
-                    <span>⚖️</span>
-                    <span>${st.statute}</span>
-                  </div>
-                  <ul class="space-y-1 pl-4 list-disc text-slate-300 text-xs">
-                    ${(st.elements_analysis || []).map(el => `<li class="leading-relaxed">${el}</li>`).join('')}
-                  </ul>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else if (currentTask4Tab === 'dim5') {
-        const d5 = dims.dimension_5 || {};
-        contentHtml = `
-          <div class="space-y-3">
-            <!-- Civil Rebuttal Banner -->
-            <div class="p-3.5 rounded-xl bg-amber-950/30 border border-amber-400/40 space-y-1.5">
-              <div class="flex items-center gap-2 text-amber-300 font-bold text-xs">
-                <span>🛡️</span>
-                <span>กลยุทธ์ทำลายข้อต่อสู้เรื่องกู้ยืมเงินทางแพ่ง (Civil Rebuttal Strategy)</span>
-              </div>
-              <p class="text-slate-200 text-xs leading-relaxed">${d5.civil_rebuttal_strategy || '-'}</p>
-            </div>
-
-            <!-- Cross-Examination Questions -->
-            <div class="space-y-2.5">
-              <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider block">ชุดคำถามซักค้านชี้นำพยานในศาล (Killer Cross-Examination Script):</span>
-              ${(d5.cross_examination_questions || []).map(q => `
-                <div class="p-3 rounded-xl bg-black/40 border border-white/10 space-y-1.5">
-                  <div class="flex items-start gap-2">
-                    <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] font-bold shrink-0">คำถามที่ ${q.order}</span>
-                    <span class="font-semibold text-slate-100 text-xs leading-relaxed">${q.question}</span>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2 mt-1 pl-4 text-[11px]">
-                    <div class="p-1.5 rounded bg-slate-900/60 border border-white/5">
-                      <span class="text-emerald-400 font-bold block mb-0.5">คำตอบที่พยานต้องตอบ:</span>
-                      <span class="text-slate-300">${q.expected_answer}</span>
-                    </div>
-                    <div class="p-1.5 rounded bg-slate-900/60 border border-white/5">
-                      <span class="text-sky-400 font-bold block mb-0.5">วัตถุประสงค์เชิงยุทธวิธี:</span>
-                      <span class="text-slate-300">${q.tactical_purpose}</span>
-                    </div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-
-            <!-- Recommended Exhibits -->
-            <div class="p-3 rounded-xl bg-slate-950/60 border border-white/10 space-y-1.5">
-              <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">บัญชีพยานเอกสารที่เสนอแนะยื่นศาล:</span>
-              <ul class="space-y-1 pl-4 list-disc text-slate-300 text-xs">
-                ${(d5.recommended_court_exhibits || []).map(ex => `<li>${ex}</li>`).join('')}
-              </ul>
-            </div>
-          </div>
-        `;
-      } else if (currentTask4Tab === 'dim6') {
-        const d6 = dims.dimension_6 || {};
-        contentHtml = `
-          <div class="space-y-3">
-            <div class="p-3.5 rounded-xl bg-slate-950/70 border border-emerald-400/30 space-y-1.5">
-              <h4 class="font-bold text-emerald-300 text-sm">${d6.dimension || 'มิติที่ ๖'}</h4>
-              <p class="text-amber-300 font-semibold text-xs">⚖️ อำนาจการวินิจฉัย: ${d6.discretion_mandate || 'ดุลพินิจศาล ๑๐๐%'}</p>
-            </div>
-            <div class="space-y-2">
-              <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">สาระสำคัญทางนิติวิทยาศาสตร์:</span>
-              ${(d6.executive_summary_points || []).map(pt => `
-                <div class="p-2.5 rounded-lg bg-black/40 border border-white/10 flex items-start gap-2 text-xs">
-                  <span class="text-emerald-400 font-bold">●</span>
-                  <span class="text-slate-200 leading-relaxed">${pt}</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
+      if (live.isEmpty || !activeItem) {
+        body.innerHTML = `<div style="min-height:70vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:40px; color:#94a3b8;"><div style="font-size:48px; margin-bottom:12px;">👑</div><div style="font-size:18px; font-weight:700; color:#facc15; margin-bottom:6px;">Agent 6: Supreme Court Cockpit (Pure Zero State)</div><div style="font-size:13.5px; max-width:520px;">กรุณานำเข้าภาพแชท/สลิปโอนเงินทางคอลัมน์ซ้าย แล้วกด <strong>⚡ ประมวลผล</strong> เพื่อเปิดใช้งานระบบจริงของคุณ</div></div>`;
+        if (footerCount) footerCount.innerText = 'Agent 6 Cockpit: Pure Zero State (รอไฟล์นำเข้า)';
+        return;
       }
 
-      body.innerHTML = tabsHtml + contentHtml;
-      if (footerCount) footerCount.innerText = `Task 4: วิเคราะห์ ๖ มิติเสร็จสมบูรณ์ • สเตตัส: ${t4.workflow_lock_status || 'VERIFIED_LOCKED'}`;
+      const dims = live.six_dimensions || {};
+      const ag = window.__a6ActiveAgent || 'agent6';
+      const searchBoxHtml = window.__a6SearchOpen ? `
+        <div style="max-width:1260px; margin:0 auto 14px auto; display:flex; gap:8px; align-items:center;">
+          <input id="a6SearchInput" type="text" value="${a6Esc(window.__a6SearchQuery)}" oninput="onA6SearchInput(this.value)"
+            placeholder="🔍 ค้นหาชื่อผู้รับ, เลขบัญชี/อ้างอิง, ข้อความแชท, หรือชื่อไฟล์ในคดีนี้..."
+            style="flex:1; background:#0f172a; border:1px solid #38bdf8; color:#fff; padding:8px 14px; border-radius:8px; font-size:13px;" />
+          <button type="button" class="a6-spine-btn" onclick="onA6SearchInput('')">ล้างค้นหา</button>
+        </div>` : '';
+      let mainHtml = '';
+      if (ag === 'ssot') mainHtml = renderSsotStreamView(live, state);
+      else if (ag === 'agent1') mainHtml = renderAgent1TargetView(live, state);
+      else if (ag === 'agent2') mainHtml = renderAgent2NetworkView(live, state);
+      else if (ag === 'agent3') mainHtml = renderAgent3MatrixView(live, state);
+      else if (ag === 'agent4') mainHtml = renderAgent4IndictmentView(live, state);
+      else if (ag === 'agent5') mainHtml = renderTask5PureSlipView(live, state, dims);
+      else {
+        let tabHtml = '';
+        if (currentTask4Tab === 'sim') tabHtml = renderA6SimulatorTab(live, activeItem);
+        else if (currentTask4Tab === 'flip') tabHtml = renderA6FlipTab(live, activeItem);
+        else if (currentTask4Tab === 'heatmap') tabHtml = renderA6HeatmapTab(state);
+        else if (currentTask4Tab === 'defense') tabHtml = renderA6DefenseTab(live, activeItem);
+        else if (currentTask4Tab === 'exhibit') tabHtml = renderA6ExhibitTab(state);
+        else if (currentTask4Tab === 'deep') tabHtml = renderTask5PureSlipView(live, state, dims);
+        else if (currentTask4Tab === 'dual') tabHtml = renderA6DualStudioView(live, state);
+        else tabHtml = renderA6TrialBinderView(live, state);
+        mainHtml = `${renderA6BossTabs(state.allItems.length)}${tabHtml}`;
+      }
+
+      body.innerHTML = `
+        ${renderA6CrownHeader(live, state)}
+        <div class="a6-container">
+          ${searchBoxHtml}
+          ${mainHtml}
+        </div>
+      `;
+      if (footerCount) footerCount.innerText = `Agent 6 Cockpit [${ag.toUpperCase()}] • สถานะ: ${live.workflow_lock_status} • โฟกัส: ${activeItem.label} (${activeItem.receiver}) • ฿${live.netAmt.toLocaleString('th-TH', { minimumFractionDigits: 2 })}`;
     }
 
     function closeTimelineModal() {

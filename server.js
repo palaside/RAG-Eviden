@@ -41,6 +41,10 @@ function getGoogleApiKey() {
   return getEnvValue(['GEMINI_API_KEY', 'GOOGLE_API_KEY']);
 }
 
+function getTyphoonApiKey() {
+  return getEnvValue(['TYPHOON_API_KEY', 'OPENTYPHOON_API_KEY', 'Typhoon OCR API Key']);
+}
+
 function getAdminPin() {
   return getEnvValue(['ADMIN_ACCESS_PIN', 'ADMIN_PIN']);
 }
@@ -84,7 +88,7 @@ function getAiSwitchSnapshot() {
     lastUsedAt: aiSwitchState.lastUsedAt || null,
     cutoffReason: aiSwitchState.cutoffReason,
     pinRequired: Boolean(getAdminPin()),
-    apiKeyConfigured: Boolean(getGoogleApiKey())
+    apiKeyConfigured: Boolean(getGoogleApiKey() || getTyphoonApiKey())
   };
 }
 
@@ -176,7 +180,11 @@ function runPythonFlow(action, caseDir, args = []) {
     execFile(
       pyBin,
       [script, action, '--case-dir', caseDir, ...args],
-      { cwd: __dirname, maxBuffer: 50 * 1024 * 1024 },
+      {
+        cwd: __dirname,
+        maxBuffer: 50 * 1024 * 1024,
+        env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' }
+      },
       (err, stdout, stderr) => {
         if (err) {
           reject(new Error((stderr || err.message || 'PYTHON_FLOW_ERROR').trim()));

@@ -19,17 +19,26 @@ import threading
 import time
 import urllib.error
 import urllib.request
+import uuid
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
 import cv2
-import fitz
+import pymupdf as fitz
 import numpy as np
 import pytesseract
 from PIL import Image, ImageDraw
 from pypdf import PdfReader, PdfWriter
+
+try:
+    if sys.stdout and hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if sys.stderr and hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 
 from build_knowledge_chat1_dicut import dicut_slice_strip, find_overlap
 from place_chat1_on_a4_canvas import (
@@ -182,6 +191,148 @@ def call_gemini_ocr_structured(raw_bytes, mime_type, sha256, api_key):
                 continue
             sys.stderr.write(f"[Gemini OCR] Error: {e}\n")
             break
+    return None, False
+
+
+def load_typhoon_api_keys():
+    """Collect candidate OpenTyphoon API keys from environment and .env (stripping quotes/parens)."""
+    keys = []
+    for env_name in ("TYPHOON_API_KEY", "OPENTYPHOON_API_KEY", "Typhoon OCR API Key"):
+        val = (os.environ.get(env_name) or "").strip().strip("\"'() ")
+        if val and val not in keys:
+            keys.append(val)
+    env_path = os.path.join(REPO_ROOT, ".env")
+    if os.path.exists(env_path):
+        try:
+            with open(env_path, "r", encoding="utf-8") as f:
+                for ln in f:
+                    s = ln.strip()
+                    if not s or s.startswith("#") or "=" not in s:
+                        continue
+                    k, v = s.split("=", 1)
+                    if "typhoon" in k.lower():
+                        val = v.strip().strip("\"'() ")
+                        if val and val not in keys:
+                            keys.append(val)
+        except Exception:
+            pass
+    # Prefer standard ~51-char Typhoon keys first before longer malformed lines
+    return sorted(keys, key=lambda s: (0 if 30 <= len(s) <= 75 else 1, len(s)))
+
+
+def call_typhoon_ocr_structured(raw_bytes, mime_type, sha256, api_keys):
+    cache_key = f"typhoon-ocr-v1:{sha256}"
+    cached = _read_gemini_cache().get(cache_key)
+    if isinstance(cached, dict) and cached.get("evidence_type"):
+        return cached, True
+
+    ext_map = {"image/png": ("slip.png", "image/png"), "image/webp": ("slip.webp", "image/webp")}
+    fname_part, ctype = ext_map.get(mime_type, ("slip.jpg", "image/jpeg"))
+
+    for tk in api_keys:
+        boundary = "----WebKitFormBoundary" + uuid.uuid4().hex
+        mp_body = b"".join([
+            f'--{boundary}\r\nContent-Disposition: form-data; name="model"\r\n\r\ntyphoon-ocr\r\n'.encode(),
+            f'--{boundary}\r\nContent-Disposition: form-data; name="task_type"\r\n\r\ndefault\r\n'.encode(),
+            f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{fname_part}"\r\nContent-Type: {ctype}\r\n\r\n'.encode()
+            + raw_bytes + b"\r\n",
+            f'--{boundary}--\r\n'.encode(),
+        ])
+        req = urllib.request.Request(
+            "https://api.opentyphoon.ai/v1/ocr",
+            data=mp_body,
+            headers={
+                "Authorization": f"Bearer {tk}",
+                "Content-Type": f"multipart/form-data; boundary={boundary}",
+                "User-Agent": "curl/8.0",
+            },
+            method="POST",
+        )
+        raw_md = ""
+        try:
+            with urllib.request.urlopen(req, timeout=35) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                raw_md = (
+                    data.get("results", [{}])[0]
+                    .get("message", {})
+                    .get("choices", [{}])[0]
+                    .get("message", {})
+                    .get("content", "")
+                    .strip()
+                )
+        except urllib.error.HTTPError as e:
+            if e.code == 401:
+                continue
+            sys.stderr.write(f"[Typhoon OCR] HTTP {e.code}: {e.reason}\n")
+            if e.code == 429:
+                time.sleep(2)
+            continue
+        except Exception as e:
+            sys.stderr.write(f"[Typhoon OCR] Error: {e}\n")
+            continue
+
+        if not raw_md:
+            continue
+
+        # Parse Typhoon Markdown cleanly via typhoon-v2.5-30b-a3b-instruct Judge
+        clean_md = raw_md.replace("**", "")
+        judge_prompt = (
+            "คุณคือผู้เชี่ยวชาญตรวจสอบพยานหลักฐานดิจิทัลไทย แปลงข้อความ OCR ดิบด้านล่างเป็น JSON เท่านั้น ห้ามเดาตัวอักษร:\n"
+            "กฎสำคัญ:\n"
+            "- คงตัวสะกดชื่อ-นามสกุลและคำนำหน้าไทยตามข้อความ OCR (ตัดเลขบัญชี/วงเล็บออก ถ้ามีดอกจัน * ให้คงไว้)\n"
+            "- tx_date: วันที่ทำรายการสลิปในรูปแบบ YYYY-MM-DD (พ.ศ. เช่น 2568-01-23)\n"
+            "- tx_time: เวลาทำรายการบนสลิป HH:MM (24 ชม.) ห้ามเอานาฬิกาแถบสถานะมือถือมาใส่ถ้ามีเวลาสลิป\n"
+            "- dialogue_lines: เฉพาะประโยคแชทของคนคุยกันจริง (ตัดคำว่า อ่านแล้ว, ชื่อห้องแชท, และป้ายสลิปธนาคารออก)\n"
+            "- memo: ข้อความหลัง บันทึกช่วยจำ (ถ้ามี)\n"
+            "คืนค่า JSON Object รูปแบบนี้เท่านั้น:\n"
+            '{"evidence_type":"TYPE_CHAT|TYPE_SLIP_SOLO|TYPE_CHAT_WITH_SLIP","bank":"KTB / กรุงไทย|KBANK / กสิกรไทย|SCB / ไทยพาณิชย์|ttb / ทีเอ็มบีธนชาต|BAY / กรุงศรี|GSB / ออมสิน|BBL / กรุงเทพ|พร้อมเพย์ (PromptPay)|null","sender_name":null,"receiver_name":null,"amount":0,"ref_id":null,"tx_date":null,"tx_time":null,"memo":null,"dialogue_lines":[]}'
+        )
+        j_body = json.dumps({
+            "model": "typhoon-v2.5-30b-a3b-instruct",
+            "messages": [
+                {"role": "system", "content": judge_prompt},
+                {"role": "user", "content": clean_md[:4000]},
+            ],
+            "temperature": 0.0,
+            "max_tokens": 900,
+        }).encode("utf-8")
+        j_req = urllib.request.Request(
+            "https://api.opentyphoon.ai/v1/chat/completions",
+            data=j_body,
+            headers={
+                "Authorization": f"Bearer {tk}",
+                "Content-Type": "application/json",
+                "User-Agent": "curl/8.0",
+            },
+            method="POST",
+        )
+        parsed = None
+        try:
+            with urllib.request.urlopen(j_req, timeout=30) as jr:
+                jd = json.loads(jr.read().decode("utf-8"))
+                jtxt = jd.get("choices", [{}])[0].get("message", {}).get("content", "").strip()
+                jtxt = re.sub(r"^```(?:json)?\s*|\s*```$", "", jtxt, flags=re.I | re.S).strip()
+                parsed = json.loads(jtxt)
+        except Exception as je:
+            sys.stderr.write(f"[Typhoon Judge] Fallback regex parse: {je}\n")
+
+        if not isinstance(parsed, dict) or not parsed.get("evidence_type"):
+            pf = parse_slip_fields(clean_md)
+            parsed = {
+                "evidence_type": "TYPE_CHAT_WITH_SLIP" if (pf["has_slip_kw"] and pf["amount"] > 0) else "TYPE_CHAT",
+                "bank": pf["bank"] or None,
+                "sender_name": pf["sender_name"] or None,
+                "receiver_name": pf["receiver_name"] or None,
+                "amount": pf["amount"],
+                "ref_id": pf["ref_id"] or None,
+                "tx_date": pf["norm_date"] or None,
+                "tx_time": pf["time"] or None,
+                "memo": None,
+                "dialogue_lines": pf["dialogue_lines"],
+            }
+        parsed["ocr_text"] = clean_md
+        _write_gemini_cache_entry(cache_key, parsed)
+        return parsed, False
     return None, False
 
 MONTH_MAP = [
@@ -373,14 +524,26 @@ def ocr_single_raw_file(fp, engine="gemini"):
     aspect = h / max(1, w)
     is_chat_name = any(k in fname.lower() for k in ("chat", "line", "แชท"))
 
-    # Primary Standardized AI Vision Path: Google Gemini 2.5 Flash (GEMINI_API_KEY)
+    # Primary AI Vision + Sovereign Thai Fallback Chain (Gemini -> OpenTyphoon -> Tesseract)
     gemini_data = None
     ocr_provider = "tesseract-offline"
     api_key = load_gemini_api_key()
-    if engine != "tesseract" and api_key:
-        gemini_data, from_cache = call_gemini_ocr_structured(raw_bytes, mime_type, sha256, api_key)
-        if gemini_data:
-            ocr_provider = "gemini-2.5-flash (cached)" if from_cache else "gemini-2.5-flash"
+    typhoon_keys = load_typhoon_api_keys()
+
+    prefer_typhoon = engine in ("typhoon", "openthai-text", "openthai-markdown")
+    if engine != "tesseract":
+        if prefer_typhoon and typhoon_keys:
+            gemini_data, from_cache = call_typhoon_ocr_structured(raw_bytes, mime_type, sha256, typhoon_keys)
+            if gemini_data:
+                ocr_provider = "typhoon-ocr-v1.5 (cached)" if from_cache else "typhoon-ocr-v1.5"
+        if not gemini_data and api_key:
+            gemini_data, from_cache = call_gemini_ocr_structured(raw_bytes, mime_type, sha256, api_key)
+            if gemini_data:
+                ocr_provider = "gemini-2.5-flash (cached)" if from_cache else "gemini-2.5-flash"
+        if not gemini_data and not prefer_typhoon and typhoon_keys:
+            gemini_data, from_cache = call_typhoon_ocr_structured(raw_bytes, mime_type, sha256, typhoon_keys)
+            if gemini_data:
+                ocr_provider = "typhoon-ocr-v1.5 (cached)" if from_cache else "typhoon-ocr-v1.5"
 
     if gemini_data:
         ev_type = gemini_data.get("evidence_type") or "TYPE_CHAT"
@@ -1540,7 +1703,7 @@ def main():
     else:
         res = cmd_export_sfx(args.case_dir, payload)
 
-    print(json.dumps(res, ensure_ascii=False))
+    print(json.dumps(res, ensure_ascii=True))
 
 
 if __name__ == "__main__":
