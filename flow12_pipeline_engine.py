@@ -1983,7 +1983,7 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
             </section>""")
         dicut_summary_page = "\n".join(dicut_chunks)
 
-    # Build 0. Mind Map + 2. Hash Manifest + 3. Executive Summary + 4. TOC + 7..12 Work 4 Agents 1-6 Pages for Full Printed PDF
+    # Build 0..12 Contiguous Chapters (Starter: 0–4 | Standard: 0–8 | Forensic Pro / Full Suite: 0–12)
     recs_all = processed.get("records") or []
     rec_list = processed.get("recipients") or []
     lt = processed.get("legal_triggers") or {"hits": [], "category_counts": {}}
@@ -2028,12 +2028,16 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
     spec_overview_head = (
         f"โครงสร้างแฟ้มหลักฐานตามใบสเป็ค [{spec_badge}]"
         if processed.get("job_spec")
-        else "โครงสร้างแฟ้มหลักฐานทั้งเล่ม (Universal 1–6 + งานที่ 4 Agents 1–6)"
+        else "โครงสร้างแฟ้มหลักฐานทั้งเล่ม (หมวด 0–12 ครบชุด)"
     )
-    work4_bullet_html = (
-        f"<div>• <strong>7–12. ชุดวิเคราะห์งานที่ 4 ({'SSOT &amp; Agents 1–6 + Deep Forensic + ปปง.' if show_pro else 'SSOT &amp; Agents 1–6'}):</strong> วิเคราะห์เส้นทางเงิน นิติภาษา สำนวนฟ้องรายบุคคล และชุดคำถามซักค้าน</div>"
+    std_bullet_html = (
+        "<div>• <strong>5–8. ชุดวิเคราะห์การเงิน &amp; SSOT (Standard):</strong> 5.ใบสรุปเส้นทางการเงิน • 6.บัญชีคุมแฮช SHA-256 • 7.สายพาน SSOT &amp; Dicut • 8.คลังบุคคล &amp; ผังเงิน 4 เลน</div>"
         if show_work4
-        else f"<div>• <strong>ขอบเขตแพ็กเกจ ({spec_badge}):</strong> รวมเล่มหลักฐาน + จัดหน้าแชท A4 + แผนผังคดีออฟไลน์ + ฐานข้อมูล MarkItDown/JSON 30 วัน</div>"
+        else f"<div>• <strong>ขอบเขตแพ็กเกจ ({spec_badge}):</strong> รวมหมวด 0–4 ครบชุด (MindMap + ปก + สารบัญสลิป + ข้อกฎหมาย + ภาพคู่ 2 หน้า) + แชท Dicut_Chat</div>"
+    )
+    pro_bullet_html = (
+        "<div>• <strong>9–12. ชุดอาวุธชั้นศาลเต็มรูปแบบ (Forensic Pro):</strong> 9.Smoking Gun คำต่อคำ • 10.แฟ้มแยกฟ้อง/หมายเรียก/ปปง. • 11.Pure Slip 6 มิติ • 12.ซักค้าน 4 จังหวะ &amp; Deep Forensic</div>"
+        if show_pro else ""
     )
 
     mindmap_overview_page = f"""
@@ -2047,9 +2051,9 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
         <div class="sec-head dark"><span>{spec_overview_head}</span><span>{m.get('total_files',0)} ไฟล์ดิบ</span></div>
         <div class="sec-content" style="font-size:11px; line-height:1.42;">
           <div>• <strong>0. แผนผังสรุปคดี (Lawyer Case Mind Map):</strong> ภาพรวมกิ่งเหตุการณ์ รายชื่อบุคคล และไฟล์ <code>LAWYER_CASE_MINDMAP.html</code></div>
-          <div>• <strong>1–3. ส่วนปกและตรวจพิสูจน์:</strong> 1.รายงานสรุปแฟ้มพยาน • 2.บัญชีคุม SHA-256 • 3.ใบสรุปเส้นทางเงิน</div>
-          <div>• <strong>4–6. ชุดสำนวนหลัก (Universal):</strong> 4.สารบัญสืบค้นเร็ว SOT • 5.แฟ้มสำนวนสืบพยานและซักค้าน • 6.รายการธุรกรรม จ.1–จ.{max(1, len(txs))}</div>
-          {work4_bullet_html}
+          <div>• <strong>1–4. ชุดหลักฐานเบื้องต้น (Core Booklet):</strong> 1.รายงานสรุปแฟ้มพยาน (ปก) • 2.สารบัญสืบค้นเร็ว SOT • 3.แฟ้มสำนวนสืบพยานและข้อกฎหมาย • 4.รายการธุรกรรม จ.1–จ.{max(1, len(txs))} (2 หน้าคู่)</div>
+          {std_bullet_html}
+          {pro_bullet_html}
         </div>
       </div>
       <div class="sec-block">
@@ -2068,19 +2072,33 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
         </div>
       </div>
     </div>
-    <div class="page-footer"><span>กางดูแบบ Interactive Accordion Offline ได้จากไฟล์แนบ LAWYER_CASE_MINDMAP.html</span><span>Mind Map 0</span></div>
+    <div class="page-footer"><span>กางดูแบบ Interactive Accordion Offline ได้จากไฟล์แนบ LAWYER_CASE_MINDMAP.html</span><span>หมวด 0 (Mind Map)</span></div>
   </section>"""
 
-    manifest_exec_toc_pages = f"""
-  <section class="a4-page" id="manifest-pdf">
-    <div class="page-header"><div class="ph-left">2. บัญชีคุมพยานหลักฐานดิจิทัล (Forensic Hash Manifest)</div><div class="ph-right">ISO/IEC 27037</div></div>
+    core_toc_laws_pages = f"""
+  <section class="a4-page" id="toc-fast">
+    <div class="page-header"><div class="ph-left">2. สารบัญสืบค้นเร็ว — ธุรกรรมที่สอดคล้องกับ SOT ({len(txs)} รายการ)</div><div class="ph-right">{net_amt_str}</div></div>
     <div class="page-body">
       <div class="sec-block">
-        <div class="sec-head dark"><span>บัญชีลายนิ้วมือดิจิทัล SHA-256 ครบทุกไฟล์ ({len(recs_all)} ไฟล์)</span><span>Verified Integrity</span></div>
-        <div class="sec-content"><table class="court-table"><thead><tr><th>ลำดับ</th><th>ชื่อไฟล์</th><th>หมวด</th><th>ขนาด</th><th>SHA-256 Checksum</th></tr></thead><tbody>{manifest_rows}</tbody></table></div>
+        <div class="sec-head dark"><span>รายการธุรกรรมยืนยันทั้งหมด (หมวด 2)</span><span>จ.1–จ.{max(1, len(txs))}</span></div>
+        <div class="sec-content"><table class="court-table"><thead><tr><th>หมาย</th><th>วัน / เวลา</th><th>ผู้รับโอน</th><th style="text-align:right;">จำนวนเงิน</th><th>ไฟล์หลักฐาน</th></tr></thead><tbody>{toc_fast_rows}</tbody></table></div>
       </div>
       <div class="sec-block" style="margin-top:6px;">
-        <div class="sec-head"><span>3. ใบสรุปข้อมูลและเส้นทางการเงินที่ตรวจพบ (Executive Summary Sheet)</span><span>{net_amt_str}</span></div>
+        <div class="sec-head"><span>3. แฟ้มสำนวนสืบพยานและซักค้าน (สรุปข้อกฎหมายตาม Checklist — หมวด 3)</span><span>{len(laws)} ฐาน</span></div>
+        <div class="sec-content" style="font-size:11px;">{law_list_html}</div>
+      </div>
+    </div>
+    <div class="page-footer"><span>สารบัญสืบค้นเร็ว SOT &amp; แฟ้มสำนวนสืบพยาน</span><span>หมวด 2–3</span></div>
+  </section>"""
+
+    standard_exec_sha_pages = ""
+    if show_work4:
+        standard_exec_sha_pages = f"""
+  <section class="a4-page" id="exec-manifest-pdf">
+    <div class="page-header"><div class="ph-left">5–6. ใบสรุปเส้นทางการเงิน &amp; บัญชีคุมพยานหลักฐานดิจิทัล (SHA-256)</div><div class="ph-right">ISO/IEC 27037</div></div>
+    <div class="page-body">
+      <div class="sec-block">
+        <div class="sec-head dark"><span>5. ใบสรุปข้อมูลและเส้นทางการเงินที่ตรวจพบ (Executive Summary Sheet)</span><span>{net_amt_str}</span></div>
         <div class="sec-content">
           <table class="court-table">
             <tr><th>ยอดรวมสุทธิ (Net Principal Loss)</th><td><strong>{net_amt_str}</strong></td><th>รายการสลิปยืนยัน</th><td>{len(txs)} รายการ (คัดซ้ำ {m.get('slips_duplicate',0)})</td></tr>
@@ -2088,72 +2106,58 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
           </table>
         </div>
       </div>
-    </div>
-    <div class="page-footer"><span>บัญชีคุมแฮช &amp; ใบสรุปเส้นทางการเงิน</span><span>หมวด 2–3</span></div>
-  </section>
-  <section class="a4-page" id="toc-fast">
-    <div class="page-header"><div class="ph-left">4. สารบัญสืบค้นเร็ว — ธุรกรรมที่สอดคล้องกับ SOT ({len(txs)} รายการ)</div><div class="ph-right">{net_amt_str}</div></div>
-    <div class="page-body">
-      <div class="sec-block">
-        <div class="sec-head dark"><span>รายการธุรกรรมยืนยันทั้งหมด</span><span>จ.1–จ.{max(1, len(txs))}</span></div>
-        <div class="sec-content"><table class="court-table"><thead><tr><th>หมาย</th><th>วัน / เวลา</th><th>ผู้รับโอน</th><th style="text-align:right;">จำนวนเงิน</th><th>ไฟล์หลักฐาน</th></tr></thead><tbody>{toc_fast_rows}</tbody></table></div>
-      </div>
       <div class="sec-block" style="margin-top:6px;">
-        <div class="sec-head"><span>5. แฟ้มสำนวนสืบพยานและซักค้าน (สรุปข้อกฎหมายตาม Checklist)</span><span>{len(laws)} ฐาน</span></div>
-        <div class="sec-content" style="font-size:11px;">{law_list_html}</div>
+        <div class="sec-head"><span>6. บัญชีคุมพยานหลักฐานดิจิทัล — SHA-256 ครบทุกไฟล์ ({len(recs_all)} ไฟล์)</span><span>Verified Integrity</span></div>
+        <div class="sec-content"><table class="court-table"><thead><tr><th>ลำดับ</th><th>ชื่อไฟล์</th><th>หมวด</th><th>ขนาด</th><th>SHA-256 Checksum</th></tr></thead><tbody>{manifest_rows}</tbody></table></div>
       </div>
     </div>
-    <div class="page-footer"><span>สารบัญสืบค้นเร็ว SOT &amp; แฟ้มสำนวนสืบพยาน</span><span>หมวด 4–5</span></div>
-  </section>"""
-
-    work4_agent_pages = ""
-    if show_work4:
-        pro_block_html = ""
-        if show_pro:
-            pro_block_html = f"""
-      <div class="sec-block">
-        <div class="sec-head dark"><span>แถบ ๖ Deep Forensic: จุดพิรุธข้ามไฟล์ + ดัชนีคำกฎหมาย (.json/.md) + สรุปหมายเรียก (Forensic Pro)</span><span>{len(lt_hits)} คำสำคัญ</span></div>
-        <div class="sec-content" style="font-size:10.4px; line-height:1.34;">
-          <div><strong>ก. จุดพิรุธข้ามไฟล์:</strong> {html.escape(' | '.join(cross_file_flags))}</div>
-          <div><strong>ข. ดัชนีคำกฎหมาย (legal_triggers.json / MarkItDown .md):</strong> {', '.join(f"{html.escape(k)} ({v})" for k, v in (lt.get('category_counts') or {}).items()) or 'ไม่มีคำสำคัญเพิ่มเติม'}</div>
-          <div><strong>ค. สรุปหมายเรียก Statement:</strong> {', '.join(f"{html.escape(r['name'])} ({r['count']} รายการ: {r['total_amount']:,.2f} บ.)" for r in rec_list) or '-'}</div>
-        </div>
-      </div>"""
-
-        agent4_extra = (
-            f"<div><strong>ข. คำขอออกหมายเรียกพยานเอกสาร (ป.วิ.อ. ม.๒๒๖, ๒๒๗):</strong> ขอหมายเรียก Statement ย้อนหลัง, KYC, Audit Log/IP และ CCTV ไปยังธนาคาร: <strong>{html.escape(', '.join(banks_unique) or 'ธนาคารปลายทางตามสลิป')}</strong></div>"
-            f"<div><strong>ค. ร่างหนังสือคำร้อง ปปง. (พ.ร.บ.ฟอกเงิน ม.๓(๑๘), ม.๔๘):</strong> ขอให้อายัดทรัพย์สินในบัญชีของ {html.escape(processed['defendant_name'])} กับพวก ยอดความเสียหายสุทธิ <strong>{net_amt_str}</strong></div>"
-        ) if show_pro else "<div style='color:#475569;'><em>* โมดูลร่างคำขอหมายเรียก &amp; คำร้อง ปปง. เปิดใช้งานในแพ็กเกจ Forensic Pro</em></div>"
-
-        work4_agent_pages = f"""
-  <section class="a4-page" id="work4-agents-1-4">
-    <div class="page-header"><div class="ph-left">7–10. รายงานงานที่ 4: SSOT Stream &amp; Agents 1 ถึง 4 ({spec_badge})</div><div class="ph-right">WORK 4 SUITE</div></div>
+    <div class="page-footer"><span>ใบสรุปเส้นทางการเงิน &amp; บัญชีคุมแฮช SHA-256</span><span>หมวด 5–6</span></div>
+  </section>
+  <section class="a4-page" id="work4-ssot-agents12">
+    <div class="page-header"><div class="ph-left">7–8. สายพาน SSOT Stream &amp; คลังบุคคลเป้าหมาย + ผังเงิน 4 เลน ({spec_badge})</div><div class="ph-right">STANDARD &amp; PRO</div></div>
     <div class="page-body" style="gap:6px;">
       <div class="sec-block">
-        <div class="sec-head dark"><span>7–8. [SSOT Stream] &amp; [Agent 1 คลังบุคคล] &amp; [Agent 2 ผังเงิน 4 เลน]</span><span>{len(rec_list)} รายเป้าหมาย</span></div>
+        <div class="sec-head dark"><span>7. [SSOT Stream] สตรีมหลักฐาน &amp; แชทต่อเนื่อง Dicut_Chat</span><span>{m.get('dicut_pages',0)} หน้า A4</span></div>
+        <div class="sec-content" style="font-size:10.8px;">
+          <div>• สถานะสายพาน: <strong>{html.escape(processed.get('workflow_lock_status','LOCKED'))}</strong> • ไฟล์นำเข้า {m.get('total_files',0)} ไฟล์ • สลิปซ้ำที่ตัดออก {m.get('slips_duplicate',0)} รายการ</div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-head"><span>8. [Agent 1 &amp; Agent 2] คลังบุคคลเป้าหมาย ({len(rec_list)} ราย) &amp; ผังเส้นทางเงิน 4 เลน</span><span>{net_amt_str}</span></div>
         <div class="sec-content" style="font-size:10.8px;">
           <div><strong>ผังเงิน 4 เลน:</strong> Lane 1 ต้นทาง ({html.escape(processed['plaintiff_name'])}) ➔ Lane 2 แชท {m.get('dicut_pages',0)} หน้า / สลิป {len(txs)} รายการ ➔ Lane 3 ปลายทาง {len(rec_list)} บัญชี ➔ Lane 4 ยอดสุทธิ <strong>{net_amt_str}</strong></div>
           <table class="court-table" style="margin-top:4px;"><thead><tr><th>ผู้รับโอน</th><th>สลิป</th><th style="text-align:right;">ยอดเงินรวม</th><th>หมายพยาน</th></tr></thead><tbody>{rec_rows}</tbody></table>
         </div>
       </div>
+    </div>
+    <div class="page-footer"><span>SSOT Stream &amp; Agents 1–2 ({spec_badge})</span><span>หมวด 7–8</span></div>
+  </section>"""
+
+    pro_trial_pages = ""
+    if show_pro:
+        pro_trial_pages = f"""
+  <section class="a4-page" id="work4-agents-3-4">
+    <div class="page-header"><div class="ph-left">9–10. นิติวิทยาศาสตร์ภาษา (Smoking Gun) &amp; แฟ้มแยกฟ้อง + หมายเรียก/ปปง.</div><div class="ph-right">FORENSIC PRO</div></div>
+    <div class="page-body" style="gap:6px;">
       <div class="sec-block">
-        <div class="sec-head"><span>9. [Agent 3] นิติวิทยาศาสตร์ภาษา คำพูดแชทคำต่อคำ &amp; จุดตาย Smoking Gun</span><span>{len(txs)} ประเด็น</span></div>
+        <div class="sec-head dark"><span>9. [Agent 3] นิติวิทยาศาสตร์ภาษา คำพูดแชทคำต่อคำ &amp; จุดตาย Smoking Gun</span><span>{len(txs)} ประเด็น</span></div>
         <div class="sec-content" style="font-size:10.5px; line-height:1.34;">
           {''.join(f"<div>• <strong>[{html.escape(tx['exhibit_label'])}]</strong> “{html.escape(tx['profile']['verbatim_quote'])}” — <em>Smoking Gun:</em> {html.escape(tx['profile']['smoking_gun'])}</div>" for tx in txs) or '<div>ไม่มีข้อมูล</div>'}
         </div>
       </div>
       <div class="sec-block">
-        <div class="sec-head"><span>10. [Agent 4] สำนวนฟ้องแยกประเด็น ({spec_badge})</span><span>{'ครบ 4 แถบ' if show_pro else 'Standard Scope'}</span></div>
+        <div class="sec-head"><span>10. [Agent 4] สำนวนฟ้องร้องครบทั้ง ๔ แถบย่อย (แยกบุคคล • กระทง • หมายเรียก • ปปง.)</span><span>FULL SUITE</span></div>
         <div class="sec-content" style="font-size:10.5px; line-height:1.36;">
           <div><strong>ก. ฟ้องแยกบุคคล &amp; กระทง:</strong> {len(rec_list)} ราย / {len(txs)} กระทง (จ.1–จ.{max(1, len(txs))})</div>
-          {agent4_extra}
+          <div><strong>ข. คำขอออกหมายเรียกพยานเอกสาร (ป.วิ.อ. ม.๒๒๖, ๒๒๗):</strong> ขอหมายเรียก Statement ย้อนหลัง, KYC, Audit Log/IP และ CCTV ไปยังธนาคาร: <strong>{html.escape(', '.join(banks_unique) or 'ธนาคารปลายทางตามสลิป')}</strong></div>
+          <div><strong>ค. ร่างหนังสือคำร้อง ปปง. (พ.ร.บ.ฟอกเงิน ม.๓(๑๘), ม.๔๘):</strong> ขอให้อายัดทรัพย์สินในบัญชีของ {html.escape(processed['defendant_name'])} กับพวก ยอดความเสียหายสุทธิ <strong>{net_amt_str}</strong></div>
         </div>
       </div>
     </div>
-    <div class="page-footer"><span>งานที่ 4 — SSOT Stream &amp; Agents 1–4</span><span>หมวด 7–10</span></div>
+    <div class="page-footer"><span>Agents 3–4 (Smoking Gun &amp; แฟ้มแยกฟ้อง/ปปง.)</span><span>หมวด 9–10</span></div>
   </section>
   <section class="a4-page" id="work4-agents-5-6">
-    <div class="page-header"><div class="ph-left">11–12. รายงานงานที่ 4: Agent 5 (Pure Slip SOT) &amp; Agent 6</div><div class="ph-right">SUPREME COURT COCKPIT</div></div>
+    <div class="page-header"><div class="ph-left">11–12. Pure Slip SOT (6 มิติ) &amp; ประธานศาลฎีกา (ซักค้าน 4 จังหวะ + Deep Forensic)</div><div class="ph-right">SUPREME COURT COCKPIT</div></div>
     <div class="page-body" style="gap:6px;">
       <div class="sec-block">
         <div class="sec-head dark"><span>11. [Agent 5] Pure Slip SOT 4 การ์ด &amp; 6 มิติแห่งคดี</span><span>LOCKED</span></div>
@@ -2165,16 +2169,23 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
         </div>
       </div>
       <div class="sec-block">
-        <div class="sec-head"><span>12. [Agent 6] Cross-Exam • Civil-to-Criminal Flip • Defense-Buster • Heatmap • Dual-Buffer</span><span>ครบทุกแถบ</span></div>
+        <div class="sec-head"><span>12. [Agent 6] Cross-Exam • Civil-to-Criminal Flip • Defense-Buster • Deep Forensic</span><span>ครบทุกแถบ</span></div>
         <div class="sec-content" style="font-size:10.4px; line-height:1.34;">
           <div><strong>แถบ ๑ Cross-Exam Simulator:</strong> {''.join(f"<div>• <strong>[{html.escape(tx['exhibit_label'])}]</strong> " + ' | '.join(f"{html.escape(st[0])}: “{html.escape(st[1])}” ➔ [{html.escape(st[2])}]" for st in tx['profile']['steps']) + "</div>" for tx in txs)}</div>
           <div style="margin-top:3px;"><strong>แถบ ๒ &amp; ๔ Flip Engine &amp; Defense-Buster:</strong> จำเลยอ้างเรื่องแพ่ง/กู้ยืม ➔ หักล้างด้วย Ref ID + SHA-256 + แชทคำต่อคำพิสูจน์เจตนาทุจริต และรองรับลาภมิควรได้ ป.พ.พ. ม.๔๑๒, ๔๒๐</div>
           <div style="margin-top:3px;"><strong>แถบ ๓ &amp; ๗ Urgency Heatmap &amp; Dual-Mode:</strong> สลิปผูกแชท {sum(1 for t in txs if t.get('evidence_mode') != 'TYPE_SLIP_SOLO')} รายการ • สลิปเดี่ยว {sum(1 for t in txs if t.get('evidence_mode') == 'TYPE_SLIP_SOLO')} รายการ</div>
         </div>
       </div>
-      {pro_block_html}
+      <div class="sec-block">
+        <div class="sec-head dark"><span>แถบ ๖ Deep Forensic: จุดพิรุธข้ามไฟล์ + ดัชนีคำกฎหมาย (.json/.md) + สรุปหมายเรียก</span><span>{len(lt_hits)} คำสำคัญ</span></div>
+        <div class="sec-content" style="font-size:10.4px; line-height:1.34;">
+          <div><strong>ก. จุดพิรุธข้ามไฟล์:</strong> {html.escape(' | '.join(cross_file_flags))}</div>
+          <div><strong>ข. ดัชนีคำกฎหมาย (legal_triggers.json / MarkItDown .md):</strong> {', '.join(f"{html.escape(k)} ({v})" for k, v in (lt.get('category_counts') or {}).items()) or 'ไม่มีคำสำคัญเพิ่มเติม'}</div>
+          <div><strong>ค. สรุปหมายเรียก Statement:</strong> {', '.join(f"{html.escape(r['name'])} ({r['count']} รายการ: {r['total_amount']:,.2f} บ.)" for r in rec_list) or '-'}</div>
+        </div>
+      </div>
     </div>
-    <div class="page-footer"><span>งานที่ 4 — Agents 5 &amp; 6 ({spec_badge})</span><span>หมวด 11–12</span></div>
+    <div class="page-footer"><span>Agents 5 &amp; 6 ({spec_badge})</span><span>หมวด 11–12</span></div>
   </section>"""
 
     out_html = os.path.join(case_dir, "court_dossier.html")
@@ -2223,12 +2234,13 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
         </div>
       </div>
     </div>
-    <div class="page-footer"><span>สำนวนพยานหลักฐานดิจิทัล เรื่องที่ {html.escape(processed['case_no'])}</span><span>หน้า 1 / {total_pages}</span></div>
+    <div class="page-footer"><span>สำนวนพยานหลักฐานดิจิทัล เรื่องที่ {html.escape(processed['case_no'])}</span><span>หมวด 1 (หน้า 1 / {total_pages})</span></div>
   </section>
-  {manifest_exec_toc_pages}
-  {ledger_page}
+  {core_toc_laws_pages}
   {"".join(spreads)}
-  {work4_agent_pages}
+  {standard_exec_sha_pages}
+  {ledger_page}
+  {pro_trial_pages}
   {dicut_summary_page}
 </body>
 </html>"""

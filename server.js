@@ -2176,7 +2176,11 @@ const server = http.createServer((req, res) => {
     lowerRel.startsWith('knowledge/backups/') ||
     lowerRel === 'knowledge/backups' ||
     lowerRel.startsWith('knowledge/contracts/') ||
-    lowerRel === 'knowledge/contracts'
+    lowerRel === 'knowledge/contracts' ||
+    lowerRel.startsWith('edok_nui/') ||
+    lowerRel === 'edok_nui' ||
+    lowerRel.startsWith('compatibility_handoff/') ||
+    lowerRel === 'compatibility_handoff'
   ) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Forbidden');

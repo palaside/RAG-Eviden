@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ตัวอย่างแผนผังคดีออฟไลน์ (LAWYER_CASE_MINDMAP.html — PDPA Sanitized Demo)</title>
+  <style>
+    :root { --zinc-950:#09090b; --zinc-900:#18181b; --zinc-800:#27272a; --zinc-700:#3f3f46; --zinc-400:#a1a1aa; --zinc-200:#e4e4e7; --zinc-100:#f4f4f5; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--zinc-950); color:var(--zinc-100); font-family:"Sarabun","Tahoma",sans-serif; line-height:1.55; padding:16px; }
+    .wrap { max-width:920px; margin:0 auto; }
+    .hero { background:var(--zinc-900); border:1px solid var(--zinc-700); border-radius:14px; padding:16px; margin-bottom:14px; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:8px; margin-top:10px; }
+    .stat { background:var(--zinc-950); border:1px solid var(--zinc-800); border-radius:10px; padding:8px 10px; }
+    .stat-k { font-size:11px; color:var(--zinc-400); }
+    .stat-v { font-size:14.5px; font-weight:800; color:#fbbf24; }
+    .acc-item { background:var(--zinc-900); border:1px solid var(--zinc-800); border-radius:12px; margin-bottom:10px; overflow:hidden; }
+    .acc-btn { width:100%; background:transparent; border:0; color:var(--zinc-100); padding:13px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; text-align:left; font-family:inherit; }
+    .acc-btn:hover { background:rgba(255,255,255,0.03); }
+    .chev { transition:transform 0.25s ease; font-size:12px; color:#38bdf8; }
+    .acc-item.open > .acc-btn .chev { transform:rotate(180deg); }
+    .acc-panel { display:none; padding:0 16px 14px 16px; border-top:1px solid var(--zinc-800); }
+    .acc-item.open > .acc-panel { display:block; }
+    .sub-card { background:var(--zinc-950); border:1px solid var(--zinc-800); border-radius:10px; padding:10px 12px; margin-top:9px; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.4); color:#7dd3fc; }
+    .btn-open { padding:5px 10px; border-radius:7px; border:1px solid #38bdf8; background:#0284c7; color:#fff; font-size:11.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+    .btn-vec { padding:5px 10px; border-radius:7px; border:1px solid #f59e0b; background:rgba(245,158,11,0.18); color:#fde68a; font-size:11.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+    .viewer-modal { position:fixed; inset:0; background:rgba(0,0,0,0.88); display:none; align-items:center; justify-content:center; padding:16px; z-index:50; }
+    .viewer-modal.open { display:flex; }
+    .viewer-box { width:100%; max-width:900px; height:86vh; background:#18181b; border:1px solid #52525b; border-radius:12px; display:flex; flex-direction:column; overflow:hidden; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;font-size:17px;color:#fafafa;">🗺️ ตัวอย่าง LAWYER_CASE_MINDMAP.html (เปิดดูออฟไลน์ 100%)</h2>
+        <span class="pill">ผู้ร้อง: นายณัฐชัย รักษาวงษ์ • จำลอง 5 ชื่อกัน PDPA</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--zinc-400);margin-top:4px;">
+        ทดลองคลิกกางหัวข้อแต่ละช่วงเวลาและบุคคลเป้าหมายได้เลย — ทุกลิงก์เปิดดูตัวอย่าง 1 หน้า (ไฟล์จริงในเคสมี 2,630 หน้า A4_CANVAS + 30–114 กระทง)
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-k">ภาพหลักฐานดิบ ➔ A4_CANVAS</div><div class="stat-v">1,261 ไฟล์ ➔ 2,630 หน้า</div></div>
+        <div class="stat"><div class="stat-k">กระทงหลักฐานโอนเงิน</div><div class="stat-v">จ.1 – จ.114 (114 รายการ)</div></div>
+        <div class="stat"><div class="stat-k">ยอดรวม / สุทธิหลังหักคืน</div><div class="stat-v">610,063 / 577,653 บ.</div></div>
+        <div class="stat"><div class="stat-k">บุคคลเป้าหมายฟ้องร่วม</div><div class="stat-v">5 รายชื่อจำลอง (PDPA)</div></div>
+      </div>
+    </div>
+
+    <div id="accRoot"></div>
+  </div>
+
+  <div id="previewModal" class="viewer-modal" role="dialog" aria-modal="true">
+    <div class="viewer-box">
+      <div style="padding:10px 14px;background:#09090b;border-bottom:1px solid #27272a;display:flex;justify-content:space-between;align-items:center;">
+        <strong id="previewTitle" style="font-size:13.5px;color:#fde68a;">ตัวอย่างเอกสาร 1 หน้า</strong>
+        <button type="button" class="btn-open" style="background:#27272a;border-color:#52525b;" onclick="closePreview()">✕ ปิด</button>
+      </div>
+      <div id="previewStage" style="flex:1;overflow:auto;background:#0f172a;"></div>
+    </div>
+  </div>
+
+  <script>
+    const urlPkg = (new URLSearchParams(location.search)).get('pkg') || 'forensic_pro';
+    const docPath = `/showcase_demo/court_document_${urlPkg}.html`;
+    let openIdx = 0;
+
+    const SECTIONS = [
+      {
+        title: "1. การคุยครั้งที่ 1 (19 ม.ค. 68 – 20 พ.ย. 68 • 3 โปรไฟล์ไลน์)",
+        badge: "V1 – V3 • 114 กระทง (610,063 บ.)",
+        bodyHtml: `
+          <div style="font-size:12.5px;color:#d4d4d8;margin-top:8px;">
+            “การคุยครั้งที่ 1 เป็นระยะเวลาค่อนข้างนาน และช่วงนั้นได้สร้างไลน์ส่วนตัวไว้คุยกัน 3 โปรไฟล์ (อยู่ในห้วง 19 ม.ค. 68 - 20 พ.ย. 68 ทั้งหมด)”
+          </div>
+          <div class="sub-card">
+            <div style="font-weight:800;color:#7dd3fc;">📱 โปรไฟล์ที่ 1 — แยกการคุย 3 ไฟล์ (V1 Set 1–3 • คู่สนทนา: นายณัฐชัย รักษาวงษ์ ⇄ น.ส.จิณห์ เขตการ)</div>
+            <div style="margin-top:6px;font-size:12px;">
+              <div>• <strong>19 ม.ค. 68 – 19 ก.พ. 68 (V1_Set1_1-100):</strong> 609 หน้า A4 • จ.1–จ.20 (48,130 บ.)</div>
+              <div style="margin:5px 0 8px 0;display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-open" onclick="openPreview('ตัวอย่าง A4_CANVAS 1:1 (หน้า 1/609 — โมเสก PDPA)','img','/showcase_demo/a4_canvas_sample.webp')">🖼️ เปิดดูตัวอย่าง A4_CANVAS</button>
+                <button type="button" class="btn-vec" onclick="openPreview('ตัวอย่าง COURT_DOCUMENT (V1_Set1)','html',docPath)">📑 เปิดดูตัวอย่าง COURT_DOCUMENT</button>
+              </div>
+              <div>• <strong>20 ก.พ. 68 – 25 มี.ค. 68 (V1_Set2_101-200):</strong> 655 หน้า A4 • จ.21–จ.36 (39,740 บ.)</div>
+              <div>• <strong>28 มี.ค. 68 – 2 ต.ค. 68 (V1_Set3_201-323):</strong> 808 หน้า A4 • จ.37–จ.59 (178,183 บ.)</div>
+            </div>
+          </div>
+          <div class="sub-card">
+            <div style="font-weight:800;color:#7dd3fc;">📱 โปรไฟล์ที่ 2 (V2_Chat2 • 4 มี.ค. 68 – 16 มี.ค. 68)</div>
+            <div style="font-size:12px;color:#d4d4d8;">34 หน้า A4 • หลักฐานจำเลยโอนคืน 5,000 บ. + ทวงนัดโอน + ออกจากแชท</div>
+          </div>
+          <div class="sub-card">
+            <div style="font-weight:800;color:#7dd3fc;">📱 โปรไฟล์ที่ 3 (V3_Chat3 • 12 พ.ค. 68 – 20 พ.ย. 68)</div>
+            <div style="font-size:12px;color:#d4d4d8;">521 หน้า A4 • 55 กระทง (จ.60–จ.114 • 344,010 บ.) รวมรายการโอนเข้าบัญชีเครือข่าย 4 รายชื่อจำลอง</div>
+          </div>`
+      },
+      {
+        title: "2. การคุยครั้งที่ 2 (16 ธ.ค. 68 • วันเดียวและวันสุดท้าย)",
+        badge: "V4_Chat4 • รับสภาพหนี้ 700,000 บ.",
+        bodyHtml: `
+          <div class="sub-card">
+            <div style="font-weight:800;color:#fbbf24;">V4_Chat4 — เจรจาเซ็นรับสภาพหนี้ 700,000 บาท &amp; ท้าให้ฟ้องศาล</div>
+            <div style="font-size:12px;color:#d4d4d8;margin:4px 0 8px 0;">3 หน้า A4_CANVAS • น.ส.จิณห์ เขตการ ไม่โต้แย้งยอดหนี้ 700,000 บ. และกล่าวท้าทาย (“เดี๋ยวไปประนีประนอมในศาลเอา”)</div>
+            <button type="button" class="btn-vec" onclick="openPreview('ตัวอย่าง COURT_DOCUMENT (หมวด 9/12)','html',docPath)">📑 เปิดดูสรุปคำพูดลวง</button>
+          </div>`
+      },
+      {
+        title: "3. ส่วนตัวบุคคลที่ต้องการให้ฟ้องร้อง (5 รายชื่อจำลองกัน PDPA)",
+        badge: "4 รายร่วม + 1 ตัวการหลัก",
+        bodyHtml: `
+          <div class="sub-card" style="font-size:12.5px;">
+            <div>• <strong>01 นางสาวปรี พลี:</strong> ผู้ร่วมกระทำผิด/บัญชีรับโอน (2 กรรม • 9,000.00 บ.)</div>
+            <div>• <strong>02 น.ส.วัน เขตการ:</strong> ผู้ร่วมกระทำผิด/เครือข่ายพี่น้อง (1 กรรม)</div>
+            <div>• <strong>03 น.ส.ทัศ เขตการ:</strong> ผู้ร่วมกระทำผิด/เครือข่ายพี่น้อง (1 กรรม)</div>
+            <div>• <strong>06 ณัช กสิกรรม:</strong> ผู้มีส่วนร่วมในการรับ–โยกเงิน</div>
+            <div>• <strong>ตัวการหลัก — น.ส.จิณห์ เขตการ:</strong> 26 กรรมหลัก (183,300.00 บ.) + สลิปนอกแชท</div>
+            <div style="margin-top:8px;">
+              <button type="button" class="btn-open" onclick="openPreview('ตัวอย่าง Individual Dossier (แฟ้มแยกฟ้องรายบุคคล)','html','/showcase_demo/individual_binder_sample.html')">📘 เปิดดูตัวอย่าง COURT_DOCUMENT รายบุคคล</button>
+            </div>
+          </div>`
+      }
+    ];
+
+    function renderAcc() {
+      const root = document.getElementById('accRoot');
+      root.innerHTML = SECTIONS.map((s, i) => `
+        <div class="acc-item ${openIdx === i ? 'open' : ''}">
+          <button type="button" class="acc-btn" aria-expanded="${openIdx === i}" onclick="toggleAcc(${i})">
+            <div>
+              <div style="font-weight:800;font-size:14px;">${s.title}</div>
+              <div style="font-size:11.5px;color:#a1a1aa;">${s.badge}</div>
+            </div>
+            <span class="chev">▼</span>
+          </button>
+          <div class="acc-panel">${s.bodyHtml}</div>
+        </div>`).join('');
+    }
+    function toggleAcc(i) { openIdx = (openIdx === i) ? -1 : i; renderAcc(); }
+    function openPreview(title, kind, src) {
+      document.getElementById('previewTitle').innerText = title;
+      const st = document.getElementById('previewStage');
+      if (kind === 'img') {
+        st.innerHTML = `<div style="padding:14px;text-align:center;"><img src="${src}" style="max-width:100%;border-radius:6px;border:1px solid #334155;" /></div>`;
+      } else {
+        st.innerHTML = `<iframe src="${src}" style="width:100%;height:100%;border:0;background:#fff;"></iframe>`;
+      }
+      document.getElementById('previewModal').classList.add('open');
+    }
+    function closePreview() { document.getElementById('previewModal').classList.remove('open'); }
+    renderAcc();
+  </script>
+</body>
+</html>
