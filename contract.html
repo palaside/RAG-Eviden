@@ -912,8 +912,9 @@
         </details>
 
         <div style="margin-top:12px;margin-bottom:12px;">
-          <label class="lbl">บัญชีผู้รับค่าจ้างปลายทาง</label>
-          <div id="bankTargetBox" class="status-box" style="margin-top:0;font-size:12.5px;color:#e2e8f0;">
+          <label class="lbl">บัญชีผู้รับค่าจ้างปลายทาง (โอนเงินค่าบริการเข้าบัญชีนี้เท่านั้น)</label>
+          <div id="bankTargetBox"
+            style="margin-top:0;padding:13px 15px;border-radius:12px;border:1.5px solid rgba(56,189,248,0.55);background:linear-gradient(135deg,rgba(2,132,199,0.22) 0%,rgba(15,23,42,0.95) 70%);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
             กำลังโหลดข้อมูลบัญชีรับชำระ...
           </div>
         </div>
@@ -1359,7 +1360,54 @@
       updateDueDates(Boolean(document.getElementById('chkRush48h')?.checked));
     }
 
+    function copyBankAcct(acctNo, btnEl) {
+      const clean = String(acctNo || '').replace(/[^0-9]/g, '');
+      const done = () => {
+        if (!btnEl) return;
+        const old = btnEl.innerText;
+        btnEl.innerText = '✅ คัดลอกเลขบัญชีแล้ว';
+        setTimeout(() => { btnEl.innerText = old; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(clean).then(done).catch(() => { });
+      } else {
+        done();
+      }
+    }
+
+    function formatThaiAcctNo(raw) {
+      const d = String(raw || '').replace(/[^0-9]/g, '');
+      if (d.length === 10) return `${d.slice(0, 3)}-${d.slice(3, 4)}-${d.slice(4, 9)}-${d.slice(9)}`;
+      return raw || '-';
+    }
+
+    const KTB_LOGO_SRC = 'data:image/webp;base64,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';
+
+    function renderBankTargetBox(bankName, acctName, acctRaw) {
+      const box = document.getElementById('bankTargetBox');
+      if (!box) return;
+      const bName = bankName || 'ธนาคารกรุงไทย (Krungthai Bank)';
+      const aName = acctName || 'นายณัฐชัย รักษาวงษ์';
+      const aDigits = String(acctRaw || '6053004529').replace(/[^0-9]/g, '') || '6053004529';
+      const aFmt = formatThaiAcctNo(aDigits);
+      box.innerHTML = `
+        <div style="display:flex;align-items:center;gap:13px;">
+          <img src="${KTB_LOGO_SRC}" alt="โลโก้ธนาคารกรุงไทย"
+            style="width:58px;height:58px;border-radius:12px;object-fit:cover;flex-shrink:0;box-shadow:0 6px 18px rgba(0,166,230,0.42);border:1.5px solid rgba(186,230,253,0.75);background:#00a6e6;" />
+          <div>
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:2px;">
+              <span style="font-size:15px;font-weight:900;color:#38bdf8;">${esc(bName)}</span>
+              <span style="font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:9999px;background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.45);color:#bae6fd;">KTB</span>
+            </div>
+            <div style="font-size:13.5px;color:#f8fafc;">ชื่อบัญชี: <strong>${esc(aName)}</strong></div>
+            <div style="font-size:14.5px;color:#fde047;font-weight:800;letter-spacing:0.5px;">เลขบัญชี: <code style="font-size:15.5px;color:#fef08a;">${esc(aFmt)}</code> <span style="font-size:12px;color:#cbd5e1;font-weight:600;">(${esc(aDigits)})</span></div>
+          </div>
+        </div>
+        <button type="button" class="btn-sm" id="btnCopyKtbAcct" style="background:#0284c7;border-color:#38bdf8;color:#fff;padding:8px 13px;" onclick="copyBankAcct('${esc(aDigits)}', this)">📋 คัดลอกเลขบัญชี</button>`;
+    }
+
     async function loadConfig() {
+      renderBankTargetBox();
       try {
         const res = await fetch('/api/contract/config');
         const cfg = await res.json();
@@ -1369,10 +1417,7 @@
           : '🟡 Local BOT Mini-QR + OCR + กันสลิปซ้ำ';
         const mailMode = cfg.gmail_configured ? '📧 Gmail แจ้งเตือนพร้อม' : '📝 บันทึกแจ้งเตือนเข้าคิว';
         document.getElementById('cfgBadge').innerText = `${apiMode} • ${mailMode}`;
-        const bankText = cfg.expected_receiver_name || cfg.expected_receiver_acct
-          ? `<strong>${esc(cfg.expected_bank_name || 'บัญชีรับเงิน')}</strong> • ชื่อบัญชี: ${esc(cfg.expected_receiver_name || '-')} • เลขบัญชี: <code>${esc(cfg.expected_receiver_acct || '-')}</code>`
-          : 'ตรวจสอบยอดเงิน + ถอดรหัส QR Code + กันสลิปซ้ำอัตโนมัติ (ตั้งค่าบัญชีปลายทางเพิ่มได้ในระบบหลัก)';
-        document.getElementById('bankTargetBox').innerHTML = bankText;
+        renderBankTargetBox(cfg.expected_bank_name, cfg.expected_receiver_name, cfg.expected_receiver_acct);
       } catch (_) {
         document.getElementById('cfgBadge').innerText = '⚠️ ไม่สามารถติดต่อเซิร์ฟเวอร์';
       }

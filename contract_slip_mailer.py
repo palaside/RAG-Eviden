@@ -203,6 +203,7 @@ def extract_slip_fields_from_ocr(ocr_text):
         "bank": bank,
         "is_slip_doc": is_slip_doc,
         "ocr_preview": flat[:350],
+        "ocr_full": flat,
     }
 
 
@@ -342,22 +343,43 @@ def verify_slip(slip_path, expected_amount, ledger_path, record_to_ledger=False,
 
     receiver_ok = True
     receiver_note = "ตรวจพบข้อมูลผู้รับโอนบนสลิป"
-    if exp_rec_name:
-        norm_ocr = re.sub(r"\s+", "", ocr_info.get("ocr_preview", "")).lower()
-        norm_exp = re.sub(r"\s+", "", exp_rec_name).lower()
-        if norm_exp not in norm_ocr:
-            receiver_ok = False
-            receiver_note = f"ชื่อบัญชีผู้รับบนสลิปไม่ตรงกับ '{exp_rec_name}'"
+    ocr_all_txt = (ocr_info.get("ocr_full") or ocr_info.get("ocr_preview") or "") + " " + (ocr_info.get("receiver") or "")
+    norm_ocr = re.sub(r"\s+", "", ocr_all_txt).lower()
+    digits_ocr = re.sub(r"[^0-9]", "", ocr_all_txt)
+    tail4 = exp_rec_acct[-4:] if len(exp_rec_acct) >= 4 else exp_rec_acct
+
+    if exp_rec_name or exp_rec_acct:
+        name_matched = False
+        acct_matched = False
+        if exp_rec_name:
+            clean_exp = re.sub(r"^(?:นางสาว|น\.ส\.|นาย|นาง|mr\.|mrs\.|ms\.)\s*", "", exp_rec_name, flags=re.IGNORECASE).strip()
+            name_tokens = [t.lower() for t in re.split(r"\s+", clean_exp) if t]
+            first_tok = name_tokens[0] if name_tokens else re.sub(r"\s+", "", exp_rec_name).lower()
+            last_tok = name_tokens[1] if len(name_tokens) > 1 else ""
+            norm_exp = re.sub(r"\s+", "", exp_rec_name).lower()
+            if norm_exp in norm_ocr or (first_tok and first_tok in norm_ocr and (not last_tok or last_tok in norm_ocr or f"{first_tok}{last_tok[0]}" in norm_ocr)):
+                name_matched = True
+        if tail4 and tail4 in digits_ocr:
+            acct_matched = True
+
+        if exp_rec_name and exp_rec_acct:
+            if name_matched or acct_matched:
+                receiver_note = f"ผู้รับตรงกับบัญชี '{exp_rec_name}' (...{tail4})"
+            else:
+                receiver_ok = False
+                receiver_note = f"ชื่อ/เลขบัญชีผู้รับบนสลิปไม่ตรงกับ '{exp_rec_name}' (...{tail4})"
+        elif exp_rec_name:
+            if name_matched:
+                receiver_note = f"ชื่อผู้รับตรงกับบัญชี '{exp_rec_name}'"
+            else:
+                receiver_ok = False
+                receiver_note = f"ชื่อบัญชีผู้รับบนสลิปไม่ตรงกับ '{exp_rec_name}'"
         else:
-            receiver_note = f"ชื่อผู้รับตรงกับบัญชีรับเงิน '{exp_rec_name}'"
-    elif exp_rec_acct:
-        digits_ocr = re.sub(r"[^0-9]", "", ocr_info.get("ocr_preview", ""))
-        tail4 = exp_rec_acct[-4:] if len(exp_rec_acct) >= 4 else exp_rec_acct
-        if tail4 and tail4 not in digits_ocr:
-            receiver_ok = False
-            receiver_note = f"เลขท้ายบัญชีผู้รับไม่ตรงกับ '...{tail4}'"
-        else:
-            receiver_note = f"เลขท้ายบัญชีผู้รับตรงกับ '...{tail4}'"
+            if acct_matched:
+                receiver_note = f"เลขท้ายบัญชีผู้รับตรงกับ '...{tail4}'"
+            else:
+                receiver_ok = False
+                receiver_note = f"เลขท้ายบัญชีผู้รับไม่ตรงกับ '...{tail4}'"
     else:
         receiver_note = "ยังไม่ล็อกบัญชีรับปลายทางใน .env (ตรวจแบบเปิด)"
 
