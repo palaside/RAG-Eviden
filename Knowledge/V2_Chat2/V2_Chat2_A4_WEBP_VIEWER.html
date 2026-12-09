@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A4 WebP Viewer — V2 โปรไฟล์ที่ 2 (4 มี.ค. – 2 ต.ค. 68) (34 หน้า)</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 14px; background: #18181b; color: #f4f4f5; font-family: "Sarabun", "Tahoma", sans-serif; }
+    .bar { position: sticky; top: 8px; z-index: 50; max-width: 210mm; margin: 0 auto 14px auto; padding: 10px 14px; background: rgba(9,9,11,0.96); border: 1px solid #3f3f46; border-radius: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; box-shadow: 0 10px 25px rgba(0,0,0,0.45); }
+    .ctrl { display: flex; align-items: center; gap: 6px; }
+    .inp { width: 76px; padding: 5px 8px; border-radius: 6px; border: 1px solid #52525b; background: #18181b; color: #f4f4f5; font-size: 12.5px; }
+    .btn { padding: 6px 12px; border-radius: 6px; border: 0; background: #10b981; color: #052e16; font-weight: 700; cursor: pointer; font-size: 12.5px; }
+    .btn-sec { background: #27272a; color: #e4e4e7; border: 1px solid #52525b; }
+    .a4-sheet { position: relative; width: 210mm; max-width: 100%; aspect-ratio: 210 / 297; margin: 0 auto 14px auto; background: #fff; box-shadow: 0 12px 30px rgba(0,0,0,0.45); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .a4-sheet img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .pg-tag { position: absolute; top: 8px; right: 10px; background: rgba(9,9,11,0.72); color: #f4f4f5; font-size: 11px; padding: 2px 8px; border-radius: 999px; font-family: monospace; }
+    @media print { body { background: #fff; padding: 0; } .bar, .pg-tag { display: none; } .a4-sheet { margin: 0; box-shadow: none; width: 210mm; height: 297mm; page-break-after: always; break-after: page; } }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div>⚡ <strong>WebP Lightweight A4</strong> • V2 โปรไฟล์ที่ 2 (4 มี.ค. – 2 ต.ค. 68) <span style="color:#34d399;font-weight:700;">(34 หน้า • 1.4 MB vs PDF 4.8 MB)</span></div>
+    <div class="ctrl">
+      <input id="pgJump" class="inp" type="number" min="1" max="34" placeholder="หน้า 1-34" onkeydown="if(event.key==='Enter')goPg()" />
+      <button type="button" class="btn btn-sec" onclick="goPg()">ไปหน้า</button>
+      <button type="button" class="btn" onclick="printAll()">🖨️ พิมพ์ A4</button>
+    </div>
+  </div>
+  <section class="a4-sheet" id="p-1"><div class="pg-tag">หน้า 1 / 34</div><img src="a4_webp/p0001.webp" alt="หน้า 1" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-2"><div class="pg-tag">หน้า 2 / 34</div><img src="a4_webp/p0002.webp" alt="หน้า 2" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-3"><div class="pg-tag">หน้า 3 / 34</div><img src="a4_webp/p0003.webp" alt="หน้า 3" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-4"><div class="pg-tag">หน้า 4 / 34</div><img src="a4_webp/p0004.webp" alt="หน้า 4" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-5"><div class="pg-tag">หน้า 5 / 34</div><img src="a4_webp/p0005.webp" alt="หน้า 5" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-6"><div class="pg-tag">หน้า 6 / 34</div><img src="a4_webp/p0006.webp" alt="หน้า 6" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-7"><div class="pg-tag">หน้า 7 / 34</div><img src="a4_webp/p0007.webp" alt="หน้า 7" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-8"><div class="pg-tag">หน้า 8 / 34</div><img src="a4_webp/p0008.webp" alt="หน้า 8" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-9"><div class="pg-tag">หน้า 9 / 34</div><img src="a4_webp/p0009.webp" alt="หน้า 9" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-10"><div class="pg-tag">หน้า 10 / 34</div><img src="a4_webp/p0010.webp" alt="หน้า 10" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-11"><div class="pg-tag">หน้า 11 / 34</div><img src="a4_webp/p0011.webp" alt="หน้า 11" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-12"><div class="pg-tag">หน้า 12 / 34</div><img src="a4_webp/p0012.webp" alt="หน้า 12" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-13"><div class="pg-tag">หน้า 13 / 34</div><img src="a4_webp/p0013.webp" alt="หน้า 13" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-14"><div class="pg-tag">หน้า 14 / 34</div><img src="a4_webp/p0014.webp" alt="หน้า 14" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-15"><div class="pg-tag">หน้า 15 / 34</div><img src="a4_webp/p0015.webp" alt="หน้า 15" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-16"><div class="pg-tag">หน้า 16 / 34</div><img src="a4_webp/p0016.webp" alt="หน้า 16" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-17"><div class="pg-tag">หน้า 17 / 34</div><img src="a4_webp/p0017.webp" alt="หน้า 17" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-18"><div class="pg-tag">หน้า 18 / 34</div><img src="a4_webp/p0018.webp" alt="หน้า 18" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-19"><div class="pg-tag">หน้า 19 / 34</div><img src="a4_webp/p0019.webp" alt="หน้า 19" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-20"><div class="pg-tag">หน้า 20 / 34</div><img src="a4_webp/p0020.webp" alt="หน้า 20" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-21"><div class="pg-tag">หน้า 21 / 34</div><img src="a4_webp/p0021.webp" alt="หน้า 21" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-22"><div class="pg-tag">หน้า 22 / 34</div><img src="a4_webp/p0022.webp" alt="หน้า 22" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-23"><div class="pg-tag">หน้า 23 / 34</div><img src="a4_webp/p0023.webp" alt="หน้า 23" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-24"><div class="pg-tag">หน้า 24 / 34</div><img src="a4_webp/p0024.webp" alt="หน้า 24" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-25"><div class="pg-tag">หน้า 25 / 34</div><img src="a4_webp/p0025.webp" alt="หน้า 25" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-26"><div class="pg-tag">หน้า 26 / 34</div><img src="a4_webp/p0026.webp" alt="หน้า 26" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-27"><div class="pg-tag">หน้า 27 / 34</div><img src="a4_webp/p0027.webp" alt="หน้า 27" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-28"><div class="pg-tag">หน้า 28 / 34</div><img src="a4_webp/p0028.webp" alt="หน้า 28" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-29"><div class="pg-tag">หน้า 29 / 34</div><img src="a4_webp/p0029.webp" alt="หน้า 29" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-30"><div class="pg-tag">หน้า 30 / 34</div><img src="a4_webp/p0030.webp" alt="หน้า 30" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-31"><div class="pg-tag">หน้า 31 / 34</div><img src="a4_webp/p0031.webp" alt="หน้า 31" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-32"><div class="pg-tag">หน้า 32 / 34</div><img src="a4_webp/p0032.webp" alt="หน้า 32" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-33"><div class="pg-tag">หน้า 33 / 34</div><img src="a4_webp/p0033.webp" alt="หน้า 33" loading="lazy" decoding="async" /></section>
+  <section class="a4-sheet" id="p-34"><div class="pg-tag">หน้า 34 / 34</div><img src="a4_webp/p0034.webp" alt="หน้า 34" loading="lazy" decoding="async" /></section>
+  <script>
+    function goPg(){
+      var n = parseInt(document.getElementById('pgJump').value, 10);
+      if(!n || n < 1 || n > 34) return;
+      var el = document.getElementById('p-' + n);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    function printAll(){
+      document.querySelectorAll('img[loading="lazy"]').forEach(function(im){ im.loading = 'eager'; });
+      setTimeout(function(){ window.print(); }, 350);
+    }
+  </script>
+</body>
+</html>
