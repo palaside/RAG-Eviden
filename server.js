@@ -1229,6 +1229,21 @@ const server = http.createServer((req, res) => {
           res.end(JSON.stringify({ ok: false, error: 'INVALID_LOCK_PASSWORD', error_detail: 'รหัสผ่านล็อคไฟล์อนุญาตเฉพาะตัวเลขและภาษาอังกฤษเท่านั้น' }));
           return;
         }
+        const rawTargets = Array.isArray(body.target_persons) ? body.target_persons : [];
+        const targetPersons = rawTargets
+          .map(t => ({
+            name: String((t && t.name) || '').trim(),
+            role: String((t && t.role) || 'auto').trim() || 'auto',
+            role_label: String((t && t.role_label) || 'ให้ระบบวิเคราะห์อัตโนมัติ').trim()
+          }))
+          .filter(t => t.name.length > 0);
+        const pkgIdNorm = String(body.package_id || 'standard');
+        const targetCap = pkgIdNorm === 'starter' ? 1 : pkgIdNorm === 'standard' ? 3 : Infinity;
+        if (targetPersons.length > targetCap) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'TARGET_LIMIT_EXCEEDED', error_detail: `แพ็กเกจที่เลือกระบุบุคคลเป้าหมายได้สูงสุด ${targetCap} คน` }));
+          return;
+        }
         const evFiles = Array.isArray(body.evidence_files) ? body.evidence_files : [];
         if (evFiles.length === 0) {
           res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -1321,6 +1336,7 @@ const server = http.createServer((req, res) => {
           accepted_at: null,
           accepted_at_th: null,
           client_signature: String(body.client_signature || '').trim(),
+          target_persons: targetPersons,
           notes: String(body.notes || '').trim(),
           consents: cons,
           consent_timestamp: now.toISOString(),
@@ -1476,6 +1492,13 @@ const server = http.createServer((req, res) => {
         fs.mkdirSync(rawDir, { recursive: true });
         const filesDir = path.join(contractDir, 'files');
         if (fs.existsSync(filesDir)) copyDirRecursiveSync(filesDir, rawDir);
+        if (Array.isArray(meta.target_persons) && meta.target_persons.length > 0) {
+          writeJsonAtomic(path.join(caseDir, 'contract_targets.json'), {
+            contract_id: meta.contract_id,
+            queue_no: meta.queue_no || '',
+            target_persons: meta.target_persons
+          });
+        }
 
         const intake = await runPythonFlow('intake_ocr', caseDir, ['--engine', 'auto']);
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });

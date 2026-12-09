@@ -535,6 +535,15 @@ def send_contract_email_alert(contract_meta, contract_dir):
     deliv_items = contract_meta.get("package_deliverables") or []
     deliv_plain = "\n".join(f"  ✓ {d}" for d in deliv_items) or "  -"
     deliv_html = "".join(f"<li>{html_lib.escape(str(d))}</li>" for d in deliv_items)
+    targets = contract_meta.get("target_persons") or []
+    targets_plain = "\n".join(
+        f"  {i+1}. {t.get('name', '-')} [{t.get('role_label') or t.get('role') or 'อัตโนมัติ'}]"
+        for i, t in enumerate(targets)
+    ) or "  (ให้ระบบคัดแยกอัตโนมัติจากไฟล์)"
+    targets_html = "<br>".join(
+        f"{i+1}. <strong>{html_lib.escape(str(t.get('name', '-')))}</strong> ({html_lib.escape(str(t.get('role_label') or t.get('role') or 'อัตโนมัติ'))})"
+        for i, t in enumerate(targets)
+    ) or "ให้ระบบคัดแยกอัตโนมัติจากไฟล์"
     sent_date = contract_meta.get("submitted_date_th", "-")
     slip = contract_meta.get("slip_verification") or {}
     files = contract_meta.get("evidence_files") or []
@@ -564,6 +573,7 @@ def send_contract_email_alert(contract_meta, contract_dir):
         f"วันที่ส่งเข้าคิว: {sent_date} (กำหนดส่งยังไม่เริ่มนับ — เริ่มนับเมื่อผู้จัดทำกดยืนยันรับงาน)\n"
         f"ผลตรวจสลิปเบื้องต้น: {slip.get('mode', '-')} | ผ่าน={slip.get('passed')} | ยอด={slip.get('amount', 0):,.2f} บ. | Ref={slip.get('ref_id') or '-'}\n"
         f"ติ๊กยืนยันท้ายสัญญาครบทั้ง 3 ข้อ: YES (เวลา: {contract_meta.get('consent_timestamp', '-')})\n"
+        f"\nบุคคลเป้าหมายที่ลูกค้าระบุ ({len(targets)} รายชื่อ):\n{targets_plain}\n"
         f"\nขอบเขตงานที่ต้องส่งมอบตามแพ็กเกจ:\n{deliv_plain}\n"
         f"\nรายการไฟล์หลักฐานต้นฉบับ ({len(files)} ไฟล์):\n{files_text}\n"
     )
@@ -576,6 +586,7 @@ def send_contract_email_alert(contract_meta, contract_dir):
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ลำดับคิว / รหัสสัญญา</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(str(queue_no))}</strong> | {html_lib.escape(cid)}</td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ผู้ว่าจ้าง / ผู้แจ้ง</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(client_name)}</strong> (โทร/Line: {html_lib.escape(client_phone)} • อีเมล: {html_lib.escape(client_email)})</td></tr>
       <tr><th style="text-align:left;padding:6px;background:#fef3c7;border:1px solid #cbd5e1;">🔑 รหัสผ่านล็อคไฟล์ (เฉพาะหลังบ้าน)</th><td style="padding:6px;background:#fffbeb;border:1px solid #cbd5e1;"><code style="font-size:14px;font-weight:800;color:#991b1b;">{html_lib.escape(pw_owner_txt)}</code></td></tr>
+      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">🎯 บุคคลเป้าหมาย ({len(targets)} รายชื่อ)</th><td style="padding:6px;border:1px solid #cbd5e1;">{targets_html}</td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">แพ็กเกจที่เลือก</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(str(pkg_name))}</strong>{html_lib.escape(bk_txt)} • {html_lib.escape(rush_txt)}</td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ค่าสัญญาจ้างสุทธิ</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{fee:,.2f} บาท</strong> <span style="font-size:11.5px;color:#475569;">({html_lib.escape(str(fee_bd))})</span></td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ผลตรวจสลิปเบื้องต้น</th><td style="padding:6px;border:1px solid #cbd5e1;">โหมด: <strong>{html_lib.escape(str(slip.get('mode', '-')))}</strong> | ยอดบนสลิป: {float(slip.get('amount') or 0):,.2f} บ. | Ref: <code>{html_lib.escape(str(slip.get('ref_id') or '-'))}</code> | ผู้รับ: {html_lib.escape(str(slip.get('receiver_note') or '-'))}</td></tr>
