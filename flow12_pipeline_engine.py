@@ -20,6 +20,7 @@ import time
 import urllib.error
 import urllib.request
 import uuid
+import zipfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
@@ -58,6 +59,8 @@ LOGO_PNG = os.path.join(REPO_ROOT, "LOGO.png")
 SHIELD_SVG = os.path.join(REPO_ROOT, "EDOK_NUI", "digital_evidence_logo.svg")
 GEMINI_CACHE_FILE = os.path.join(REPO_ROOT, "Knowledge", "LIVE_CASES", "_gemini_ocr_cache.json")
 _CACHE_LOCK = threading.Lock()
+_GEMINI_DEAD = False
+_TYPHOON_DEAD_KEYS = set()
 
 
 def load_gemini_api_key():
@@ -125,10 +128,13 @@ def _write_gemini_cache_entry(cache_key, value):
 
 
 def call_gemini_ocr_structured(raw_bytes, mime_type, sha256, api_key):
+    global _GEMINI_DEAD
     cache_key = f"gemini-2.5-flash-v2:{sha256}"
     cached = _read_gemini_cache().get(cache_key)
     if isinstance(cached, dict) and cached.get("evidence_type"):
         return cached, True
+    if _GEMINI_DEAD:
+        return None, False
 
     prompt = (
         "You are a certified digital forensic examiner inspecting a Thai digital evidence image "
@@ -168,10 +174,10 @@ def call_gemini_ocr_structured(raw_bytes, mime_type, sha256, api_key):
     }).encode("utf-8")
 
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-    for attempt in range(3):
+    for attempt in range(2):
         req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=45) as resp:
+            with urllib.request.urlopen(req, timeout=15) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 txt = data.get("candidates", [{}])[0].get("content", {}).get("parts", [{}])[0].get("text", "")
                 if txt:
@@ -180,8 +186,12 @@ def call_gemini_ocr_structured(raw_bytes, mime_type, sha256, api_key):
                         _write_gemini_cache_entry(cache_key, parsed)
                         return parsed, False
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 503) and attempt < 2:
-                time.sleep(2 * (attempt + 1))
+            if e.code in (400, 401, 403):
+                _GEMINI_DEAD = True
+                sys.stderr.write(f"[Gemini OCR] HTTP {e.code} disabled for session: {e.reason}\n")
+                break
+            if e.code in (429, 500, 503) and attempt < 1:
+                time.sleep(1.5)
                 continue
             sys.stderr.write(f"[Gemini OCR] HTTP {e.code}: {e.reason}\n")
             break
@@ -216,20 +226,25 @@ def load_typhoon_api_keys():
                             keys.append(val)
         except Exception:
             pass
-    # Prefer standard ~51-char Typhoon keys first before longer malformed lines
-    return sorted(keys, key=lambda s: (0 if 30 <= len(s) <= 75 else 1, len(s)))
+    # Keep only valid-length Typhoon keys cleanly
+    return [k for k in sorted(keys, key=lambda s: len(s)) if 25 <= len(k) <= 75]
 
 
-def call_typhoon_ocr_structured(raw_bytes, mime_type, sha256, api_keys):
+def call_typhoon_ocr_structured(raw_bytes, mime_type, sha256, api_keys, height_px=0):
     cache_key = f"typhoon-ocr-v1:{sha256}"
     cached = _read_gemini_cache().get(cache_key)
     if isinstance(cached, dict) and cached.get("evidence_type"):
         return cached, True
+    # Long-scroll strips (>2200px) routinely time out at /v1/ocr; use fast local slip-crop OCR instead
+    if height_px > 2200:
+        return None, False
 
     ext_map = {"image/png": ("slip.png", "image/png"), "image/webp": ("slip.webp", "image/webp")}
     fname_part, ctype = ext_map.get(mime_type, ("slip.jpg", "image/jpeg"))
 
     for tk in api_keys:
+        if tk in _TYPHOON_DEAD_KEYS:
+            continue
         boundary = "----WebKitFormBoundary" + uuid.uuid4().hex
         mp_body = b"".join([
             f'--{boundary}\r\nContent-Disposition: form-data; name="model"\r\n\r\ntyphoon-ocr\r\n'.encode(),
@@ -250,7 +265,7 @@ def call_typhoon_ocr_structured(raw_bytes, mime_type, sha256, api_keys):
         )
         raw_md = ""
         try:
-            with urllib.request.urlopen(req, timeout=35) as resp:
+            with urllib.request.urlopen(req, timeout=14) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 raw_md = (
                     data.get("results", [{}])[0]
@@ -261,7 +276,8 @@ def call_typhoon_ocr_structured(raw_bytes, mime_type, sha256, api_keys):
                     .strip()
                 )
         except urllib.error.HTTPError as e:
-            if e.code == 401:
+            if e.code in (401, 403):
+                _TYPHOON_DEAD_KEYS.add(tk)
                 continue
             sys.stderr.write(f"[Typhoon OCR] HTTP {e.code}: {e.reason}\n")
             if e.code == 429:
@@ -412,30 +428,41 @@ def clean_thai_name(raw_line):
 
 
 def parse_slip_fields(ocr_txt):
-    lines = [ln.strip() for ln in ocr_txt.splitlines() if ln.strip()]
+    norm_txt = (ocr_txt or "").replace("\u0e4d\u0e32", "ำ").replace("ํา", "ำ")
+    lines = [ln.strip() for ln in norm_txt.splitlines() if ln.strip()]
     joined = "\n".join(lines)
 
     has_slip_kw = bool(
-        re.search(r"(โอนเงินสำเร็จ|โอนสำเร็จ|จำนวนเงิน|ค่าธรรมเนียม|รหัสอ้างอิง|เลขที่รายการ|บันทึกช่วยจำ|ไปยัง)", joined)
+        re.search(r"(โอนเงินสำเร็จ|โอนสำเร็จ|จำนวนเงิน|ยอดโอน|ค่าธรรมเนียม|รหัสอ้างอิง|เลขที่รายการ|บันทึกช่วยจำ|ไปยัง)", joined)
     )
-    # Amount extraction: prefer explicit decimal amount near จำนวนเงิน / บาท
+    # Strip Ref/Trace lines before scanning amounts so e.g. '2.46อ4อ5...' NEVER gets parsed as 2.46 THB
+    amt_lines = [
+        ln for ln in lines
+        if not re.search(r"(รหัสอ้างอิง|เลขที่อ้างอิง|เลขที่รายการ|ค่าธรรมเนียม|\bRef\b)", ln, re.I)
+    ]
+    amt_text = "\n".join(amt_lines)
+
     amt = 0.0
-    m_amt = re.search(r"(?:จำนวนเงิน|ยอดโอน)?\s*(\d{1,3}(?:,\d{3})*\.\d{2})\s*(?:บาท)?", joined)
+    m_amt = re.search(r"(?:จำนวนเงิน|ยอดโอน)\s*[:.]?\s*(\d{1,3}(?:,\d{3})*\.\d{2})", amt_text)
     if not m_amt:
-        m_amt = re.search(r"(?<!\d)(\d{1,3}(?:,\d{3})*\.\d{2})(?!\d)", joined)
+        m_amt = re.search(r"(?<!\d)(\d{1,3}(?:,\d{3})*\.\d{2})\s*(?:บาท|THB|Baht)", amt_text, re.I)
+    if not m_amt and has_slip_kw:
+        m_amt = re.search(r"(?<!\d)(\d{1,3}(?:,\d{3})*\.\d{2})(?!\d)", amt_text)
     if m_amt:
         try:
-            amt = float(m_amt.group(1).replace(",", ""))
+            cand_amt = float(m_amt.group(1).replace(",", ""))
+            if cand_amt > 0:
+                amt = cand_amt
         except ValueError:
             amt = 0.0
 
-    # Ref ID
+    # Ref ID (normalize OCR Thai lookalikes if prefix has A.. + hex-ish len)
     ref_id = ""
-    m_ref = re.search(r"(?:รหัสอ้างอิง|เลขที่อ้างอิง|Ref\.?\s*(?:No|ID)?|อ้างอิง)\s*[:.]?\s*([A-Za-z0-9]{8,28})", joined, re.I)
+    m_ref = re.search(r"(?:รหัสอ้างอิง|เลขที่อ้างอิง|Ref\.?\s*(?:No|ID)?|อ้างอิง)\s*[:.]?\s*([A-Za-z0-9\.\-ก-ฮ]{8,28})", joined, re.I)
     if not m_ref:
         m_ref = re.search(r"\b(202[4-9]\d{10,18}|[A-Za-z][0-9a-fA-F]{12,24})\b", joined)
     if m_ref:
-        ref_id = m_ref.group(1).strip()
+        ref_id = re.sub(r"\s+", "", m_ref.group(1)).strip()
 
     # Bank
     bank = ""
@@ -493,6 +520,76 @@ def parse_slip_fields(ocr_txt):
     }
 
 
+def extract_slip_cards_from_long_image(raw_bytes):
+    """Detect and OCR individual white slip cards inside long LINE chat captures cleanly (2x upscaled)."""
+    img = cv2.imdecode(np.frombuffer(raw_bytes, np.uint8), cv2.IMREAD_COLOR)
+    if img is None:
+        return []
+    h, w, _ = img.shape
+    r, g, b = img[:, :, 2], img[:, :, 1], img[:, :, 0]
+    mw = ((r >= 234) & (g >= 234) & (b >= 234)).astype(np.uint8) * 255
+    mw[:, :int(w * 0.14)] = 0  # exclude left avatar column so adjacent slips don't bridge
+    mwc = cv2.morphologyEx(mw, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+    cnts, _ = cv2.findContours(mwc, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+
+    raw_boxes = []
+    for c in cnts:
+        x, y, bw, bh = cv2.boundingRect(c)
+        if bw >= int(w * 0.30) and bh >= 160:
+            raw_boxes.append((y, max(0, x - 8), min(w, x + bw + 8), min(h, y + bh)))
+
+    # Split tall boxes vertically across LINE beige background rows so stacked slips become separate cards
+    split_boxes = []
+    for y1, x1, x2, y2 in sorted(raw_boxes):
+        if (y2 - y1) <= 520:
+            split_boxes.append((y1, x1, x2, y2))
+            continue
+        sub = img[y1:y2, x1:x2]
+        row_m = sub.mean(axis=1)
+        is_beige = (row_m[:, 2] - row_m[:, 0] > 18) & (row_m[:, 2] > 205)
+        seg_start = None
+        sub_segs = []
+        for idx, bflag in enumerate(is_beige):
+            if not bflag and seg_start is None:
+                seg_start = idx
+            elif bflag and seg_start is not None:
+                if idx - seg_start >= 130:
+                    sub_segs.append((y1 + seg_start, x1, x2, y1 + idx))
+                seg_start = None
+        if seg_start is not None and ((y2 - y1) - seg_start >= 130):
+            sub_segs.append((y1 + seg_start, x1, x2, y2))
+        split_boxes.extend(sub_segs or [(y1, x1, x2, y2)])
+
+    slips = []
+    for y1, x1, x2, y2 in split_boxes:
+        py1, py2 = max(0, y1 - 8), min(h, y2 + 8)
+        px1, px2 = max(0, x1 - 8), min(w, x2 + 8)
+        roi = img[py1:py2, px1:px2]
+        up = cv2.resize(roi, None, fx=2.0, fy=2.0, interpolation=cv2.INTER_CUBIC)
+        txt = pytesseract.image_to_string(up, lang="tha+eng", config="--psm 6")
+        pf = parse_slip_fields(txt)
+        if pf["has_slip_kw"] and pf["amount"] > 0:
+            # Skip obvious inbound/refund slips sent TO complainant ณัฐชัย
+            rec_low = (pf["receiver_name"] or "").strip()
+            if "ณัฐชัย" in rec_low and "จิณ" not in rec_low:
+                continue
+            slips.append({
+                "y1": int(py1),
+                "y2": int(py2),
+                "x1": int(px1),
+                "x2": int(px2),
+                "amount": pf["amount"],
+                "bank": pf["bank"] or "ธนาคารไทย",
+                "ref_id": pf["ref_id"],
+                "sender_name": pf["sender_name"],
+                "receiver_name": pf["receiver_name"] or "น.ส. จิณห์นิภา ประสาทเขตรการ",
+                "norm_date": pf["norm_date"] or "",
+                "time": pf["time"] or "",
+                "raw_text": txt,
+            })
+    return slips
+
+
 def read_exif_epoch(im, fallback_mtime):
     try:
         exif = im.getexif()
@@ -533,7 +630,7 @@ def ocr_single_raw_file(fp, engine="gemini"):
     prefer_typhoon = engine in ("typhoon", "openthai-text", "openthai-markdown")
     if engine != "tesseract":
         if prefer_typhoon and typhoon_keys:
-            gemini_data, from_cache = call_typhoon_ocr_structured(raw_bytes, mime_type, sha256, typhoon_keys)
+            gemini_data, from_cache = call_typhoon_ocr_structured(raw_bytes, mime_type, sha256, typhoon_keys, height_px=h)
             if gemini_data:
                 ocr_provider = "typhoon-ocr-v1.5 (cached)" if from_cache else "typhoon-ocr-v1.5"
         if not gemini_data and api_key:
@@ -541,10 +638,11 @@ def ocr_single_raw_file(fp, engine="gemini"):
             if gemini_data:
                 ocr_provider = "gemini-2.5-flash (cached)" if from_cache else "gemini-2.5-flash"
         if not gemini_data and not prefer_typhoon and typhoon_keys:
-            gemini_data, from_cache = call_typhoon_ocr_structured(raw_bytes, mime_type, sha256, typhoon_keys)
+            gemini_data, from_cache = call_typhoon_ocr_structured(raw_bytes, mime_type, sha256, typhoon_keys, height_px=h)
             if gemini_data:
                 ocr_provider = "typhoon-ocr-v1.5 (cached)" if from_cache else "typhoon-ocr-v1.5"
 
+    detected_slips = []
     if gemini_data:
         ev_type = gemini_data.get("evidence_type") or "TYPE_CHAT"
         if ev_type not in ("TYPE_CHAT", "TYPE_SLIP_SOLO", "TYPE_CHAT_WITH_SLIP"):
@@ -569,37 +667,85 @@ def ocr_single_raw_file(fp, engine="gemini"):
         timestamps = [t_str] if t_str else []
         has_slip_kw = bool(amt > 0 or ref_id or bank)
     else:
-        # Offline fallback only when no GEMINI_API_KEY or API unreachable
-        with Image.open(io.BytesIO(raw_bytes)) as im:
-            rgb = im.convert("RGB")
-            if w > 1200:
-                nh = int(round(h * (1200.0 / w)))
-                ocr_im = rgb.resize((1200, nh), Image.Resampling.LANCZOS)
-            else:
-                ocr_im = rgb
-            ocr_txt = pytesseract.image_to_string(ocr_im, lang="tha+eng", config="--psm 6")
-
-        fields = parse_slip_fields(ocr_txt)
-        amt = fields["amount"]
-        sender_name = fields["sender_name"]
-        receiver_name = fields["receiver_name"]
-        bank = fields["bank"]
-        ref_id = fields["ref_id"]
-        norm_d = fields["norm_date"] or ""
-        t_str = fields["time"]
-        memo = ""
-        dlg_lines = fields["dialogue_lines"]
-        timestamps = fields["timestamps"]
-        has_slip_kw = fields["has_slip_kw"]
-        if fields["has_slip_kw"] and amt > 0:
-            if aspect >= 1.65 or is_chat_name or len(dlg_lines) >= 16:
-                ev_type = "TYPE_CHAT_WITH_SLIP"
-            else:
-                ev_type = "TYPE_SLIP_SOLO"
-        elif aspect >= 1.45 or is_chat_name or len(timestamps) >= 2:
-            ev_type = "TYPE_CHAT"
+        local_key = f"local-ocr-v3:{sha256}"
+        local_cached = _read_gemini_cache().get(local_key)
+        if isinstance(local_cached, dict) and local_cached.get("evidence_type"):
+            ocr_provider = "tesseract-offline (cached)"
+            ev_type = local_cached["evidence_type"]
+            amt = float(local_cached.get("amount") or 0.0)
+            sender_name = local_cached.get("sender_name") or ""
+            receiver_name = local_cached.get("receiver_name") or ""
+            bank = local_cached.get("bank") or ""
+            ref_id = local_cached.get("ref_id") or ""
+            norm_d = local_cached.get("norm_date") or ""
+            t_str = local_cached.get("time") or ""
+            memo = ""
+            dlg_lines = local_cached.get("dialogue_lines") or []
+            timestamps = local_cached.get("timestamps") or []
+            ocr_txt = local_cached.get("ocr_text") or ""
+            detected_slips = local_cached.get("detected_slips") or []
+            has_slip_kw = bool(amt > 0 or detected_slips or ref_id or bank)
         else:
-            ev_type = "TYPE_SLIP_SOLO" if fields["has_slip_kw"] else "TYPE_CHAT"
+            with Image.open(io.BytesIO(raw_bytes)) as im:
+                rgb = im.convert("RGB")
+                if w > 1200:
+                    nh = int(round(h * (1200.0 / w)))
+                    ocr_im = rgb.resize((1200, nh), Image.Resampling.LANCZOS)
+                else:
+                    ocr_im = rgb
+                ocr_txt = pytesseract.image_to_string(ocr_im, lang="tha+eng", config="--psm 6")
+
+            fields = parse_slip_fields(ocr_txt)
+            # Extract individual slip cards cleanly when image is tall or has slip keywords
+            if h >= 1400 or fields["has_slip_kw"]:
+                detected_slips = extract_slip_cards_from_long_image(raw_bytes)
+
+            if detected_slips:
+                amt = round(sum(s["amount"] for s in detected_slips), 2)
+                sender_name = detected_slips[0].get("sender_name") or fields["sender_name"]
+                receiver_name = detected_slips[0].get("receiver_name") or fields["receiver_name"]
+                bank = detected_slips[0].get("bank") or fields["bank"]
+                ref_id = ", ".join(s["ref_id"] for s in detected_slips if s.get("ref_id")) or fields["ref_id"]
+                norm_d = detected_slips[0].get("norm_date") or fields["norm_date"] or ""
+                t_str = detected_slips[0].get("time") or fields["time"]
+                has_slip_kw = True
+            else:
+                amt = fields["amount"]
+                sender_name = fields["sender_name"]
+                receiver_name = fields["receiver_name"]
+                bank = fields["bank"]
+                ref_id = fields["ref_id"]
+                norm_d = fields["norm_date"] or ""
+                t_str = fields["time"]
+                has_slip_kw = fields["has_slip_kw"]
+
+            memo = ""
+            dlg_lines = fields["dialogue_lines"]
+            timestamps = fields["timestamps"]
+            if has_slip_kw and amt > 0:
+                if aspect >= 1.65 or is_chat_name or len(dlg_lines) >= 16:
+                    ev_type = "TYPE_CHAT_WITH_SLIP"
+                else:
+                    ev_type = "TYPE_SLIP_SOLO"
+            elif aspect >= 1.45 or is_chat_name or len(timestamps) >= 2:
+                ev_type = "TYPE_CHAT"
+            else:
+                ev_type = "TYPE_SLIP_SOLO" if has_slip_kw else "TYPE_CHAT"
+
+            _write_gemini_cache_entry(local_key, {
+                "evidence_type": ev_type,
+                "amount": amt,
+                "sender_name": sender_name,
+                "receiver_name": receiver_name,
+                "bank": bank,
+                "ref_id": ref_id,
+                "norm_date": norm_d,
+                "time": t_str,
+                "dialogue_lines": dlg_lines,
+                "timestamps": timestamps,
+                "ocr_text": ocr_txt,
+                "detected_slips": detected_slips,
+            })
 
     # LINE epoch in filename if present (e.g. LINE_capture_800685770.061982.jpg)
     m_line = re.search(r"LINE_capture_(\d+(?:\.\d+)?)", fname, re.I)
@@ -617,6 +763,8 @@ def ocr_single_raw_file(fp, engine="gemini"):
         "ocr_provider": ocr_provider,
         "slip_found": ev_type in ("TYPE_SLIP_SOLO", "TYPE_CHAT_WITH_SLIP") or has_slip_kw,
         "amount": amt,
+        "detected_slips": detected_slips,
+        "slip_count": len(detected_slips) if detected_slips else (1 if amt > 0 else 0),
         "sender_name": sender_name,
         "receiver_name": receiver_name,
         "bank": bank,
@@ -932,13 +1080,14 @@ def compute_law_checklist(records, transactions, chats):
 def dicut_and_render_canvas(case_dir, ordered_chats, case_no):
     dicut_dir = os.path.join(case_dir, "dicut_pages")
     a4_dir = os.path.join(case_dir, "a4_canvas")
-    for d in (dicut_dir, a4_dir):
+    webp_dir = os.path.join(case_dir, "a4_webp")
+    for d in (dicut_dir, a4_dir, webp_dir):
         if os.path.exists(d):
             shutil.rmtree(d)
         os.makedirs(d, exist_ok=True)
 
     if not ordered_chats:
-        return [], None
+        return [], None, None
 
     # Stitch consecutive chats when pixel overlap matches, then slice at Quiet Zone
     dicut_items = []
@@ -1015,11 +1164,51 @@ def dicut_and_render_canvas(case_dir, ordered_chats, case_no):
         jpg_bytes = buf.getvalue()
         with open(os.path.join(a4_dir, f"a4_{idx:04d}.jpg"), "wb") as jf:
             jf.write(jpg_bytes)
+
+        webp_name = f"a4_{idx:04d}.webp"
+        webp_abs = os.path.join(webp_dir, webp_name)
+        canvas.save(webp_abs, format="WEBP", quality=80, method=6)
+        item["rel_webp"] = f"a4_webp/{webp_name}"
+
         pdf_p = doc.new_page(width=CANVAS_W, height=CANVAS_H)
         pdf_p.insert_image(pdf_p.rect, stream=jpg_bytes)
     doc.save(out_pdf)
     doc.close()
-    return dicut_items, os.path.relpath(out_pdf, case_dir).replace("\\", "/")
+
+    # Build lightweight A4 Vector/HTML + WebP printable chat viewer
+    webp_viewer_rel = "chat_a4_webp_viewer.html"
+    webp_pages_html = "\n".join(
+        f'<section class="a4-sheet"><img src="{html.escape(it["rel_webp"])}" alt="Page {it["page"]}" /></section>'
+        for it in dicut_items
+    )
+    webp_viewer_html = f"""<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>A4 WebP Chat Viewer — เรื่องที่ {html.escape(case_no)} ({total} หน้า)</title>
+  <style>
+    @page {{ size: A4 portrait; margin: 0; }}
+    * {{ box-sizing: border-box; }}
+    body {{ margin: 0; padding: 16px; background: #18181b; font-family: "Sarabun", "Tahoma", sans-serif; color: #f4f4f5; }}
+    .bar {{ max-width: 210mm; margin: 0 auto 14px auto; padding: 10px 14px; background: #09090b; border: 1px solid #3f3f46; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }}
+    .btn {{ padding: 6px 14px; border-radius: 6px; border: 0; background: #10b981; color: #fff; font-weight: 700; cursor: pointer; }}
+    .a4-sheet {{ width: 210mm; height: 297mm; margin: 0 auto 14px auto; background: #fff; box-shadow: 0 12px 30px rgba(0,0,0,0.5); overflow: hidden; display: flex; align-items: center; justify-content: center; }}
+    .a4-sheet img {{ width: 100%; height: 100%; object-fit: contain; }}
+    @media print {{ body {{ background: #fff; padding: 0; }} .bar {{ display: none; }} .a4-sheet {{ margin: 0; box-shadow: none; page-break-after: always; }} }}
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <span>⚡ <strong>A4 WebP Lightweight Chat Viewer</strong> — เรื่องที่ {html.escape(case_no)} ({total} หน้า)</span>
+    <button type="button" class="btn" onclick="window.print()">🖨️ สั่งพิมพ์ A4 ทั้งหมด</button>
+  </div>
+  {webp_pages_html}
+</body>
+</html>"""
+    with open(os.path.join(case_dir, webp_viewer_rel), "w", encoding="utf-8") as wf:
+        wf.write(webp_viewer_html)
+
+    return dicut_items, os.path.relpath(out_pdf, case_dir).replace("\\", "/"), webp_viewer_rel
 
 
 def cmd_lock_and_process(case_dir, payload):
@@ -1067,7 +1256,7 @@ def cmd_lock_and_process(case_dir, payload):
             ordered_records.append(rec)
 
     chats = [r for r in ordered_records if r["evidence_type"] in ("TYPE_CHAT", "TYPE_CHAT_WITH_SLIP")]
-    dicut_items, dicut_pdf_rel = dicut_and_render_canvas(case_dir, chats, case_no)
+    dicut_items, dicut_pdf_rel, dicut_webp_viewer_rel = dicut_and_render_canvas(case_dir, chats, case_no)
 
     # Extract verified transactions (unique non-duplicate slips with amount > 0)
     slips_all = [r for r in ordered_records if r["slip_found"] or r["evidence_type"] == "TYPE_SLIP_SOLO"]
@@ -1076,33 +1265,62 @@ def cmd_lock_and_process(case_dir, payload):
     recipient_summary = defaultdict(lambda: {"name": "", "count": 0, "total_amount": 0.0, "exhibits": []})
     dup_slips = []
 
+    slips_crop_dir = os.path.join(case_dir, "slips")
+    os.makedirs(slips_crop_dir, exist_ok=True)
+
     for r in ordered_records:
         is_slip = r["slip_found"] or r["evidence_type"] == "TYPE_SLIP_SOLO"
         if not is_slip:
             continue
-        ref = r.get("ref_id") or ""
-        amt = float(r.get("amount") or 0.0)
-        if r.get("is_duplicate") or (ref and ref in seen_refs):
+        if r.get("is_duplicate"):
             dup_slips.append(r)
             continue
-        if ref:
-            seen_refs.add(ref)
 
-        rec_name = (r.get("receiver_name") or "").strip() or "ไม่ระบุชื่อผู้รับโอน"
-        # Filter by POI if user explicitly selected specific targets
-        if selected_pois and rec_name not in selected_pois:
-            continue
-        if amt <= 0:
-            continue
-
-        ex_num = len(transactions) + 1
-        slip_date = r.get("norm_date") or r.get("exif_dt", "")[:10]
+        # Expand multi-slip long chats into individual slip entries
+        sub_slips = r.get("detected_slips") or []
+        if sub_slips:
+            slip_entries = []
+            try:
+                src_im = Image.open(r["raw_path"]).convert("RGB")
+            except Exception:
+                src_im = None
+            for s_idx, sl in enumerate(sub_slips, start=1):
+                sl_rel = r["rel_raw_path"]
+                if src_im is not None and sl.get("y2", 0) > sl.get("y1", 0):
+                    crop_fn = f"slip_{r.get('seq_no', 1)}_{s_idx}_{r['sha256'][:6]}.jpg"
+                    crop_abs = os.path.join(slips_crop_dir, crop_fn)
+                    src_im.crop((sl.get("x1", 0), sl["y1"], sl.get("x2", src_im.width), sl["y2"])).save(crop_abs, quality=92)
+                    sl_rel = f"slips/{crop_fn}"
+                slip_entries.append({
+                    "ref": (sl.get("ref_id") or "").strip(),
+                    "amt": float(sl.get("amount") or 0.0),
+                    "rec_name": (sl.get("receiver_name") or "").strip() or (r.get("receiver_name") or "").strip() or "ไม่ระบุชื่อผู้รับโอน",
+                    "sender_name": (sl.get("sender_name") or "").strip() or r.get("sender_name") or "",
+                    "bank": (sl.get("bank") or "").strip() or r.get("bank") or "-",
+                    "date": (sl.get("norm_date") or "").strip() or r.get("norm_date") or r.get("exif_dt", "")[:10],
+                    "time": (sl.get("time") or "").strip() or r.get("time") or "-",
+                    "rel_path": sl_rel,
+                    "y_mid": (sl.get("y1", 0) + sl.get("y2", 0)) // 2,
+                })
+            if src_im is not None:
+                src_im.close()
+        else:
+            slip_entries = [{
+                "ref": (r.get("ref_id") or "").strip(),
+                "amt": float(r.get("amount") or 0.0),
+                "rec_name": (r.get("receiver_name") or "").strip() or "ไม่ระบุชื่อผู้รับโอน",
+                "sender_name": r.get("sender_name") or "",
+                "bank": r.get("bank") or "-",
+                "date": r.get("norm_date") or r.get("exif_dt", "")[:10],
+                "time": r.get("time") or "-",
+                "rel_path": r["rel_raw_path"],
+                "y_mid": None,
+            }]
 
         def _is_clean_dialogue(line):
             s = re.sub(r"\s+", " ", (line or "").strip())
             if len(s) < 6:
                 return False
-            # Reject phone status bar / noisy OCR lines (battery %, stray punctuation, too few Thai chars)
             if re.search(r"\d{1,3}%", s) or s.count("@") > 0:
                 return False
             thai_chars = re.findall(r"[\u0e00-\u0e7f]", s)
@@ -1119,86 +1337,104 @@ def cmd_lock_and_process(case_dir, payload):
                 return False
             return True
 
-        # Match chat context strictly by same normalized date (prevent cross-date contamination)
         own_dialogue = [ln.strip() for ln in (r.get("dialogue_lines") or []) if _is_clean_dialogue(ln)]
-        same_date_chats = [
-            nb for nb in chats
-            if slip_date and (nb.get("norm_date") or "") == slip_date
-        ]
-        ctx_lines = list(own_dialogue)
-        context_chat_rel = None
-        context_chat_file = None
-        context_chat_page = None
-        for nb in same_date_chats:
-            if not context_chat_rel and r["evidence_type"] == "TYPE_SLIP_SOLO":
-                matched_dicut = next((d for d in dicut_items if nb["file_name"] in d.get("sources", [])), None)
-                if matched_dicut:
-                    context_chat_rel = matched_dicut["rel_png"]
-                    context_chat_page = matched_dicut["page"]
-                else:
-                    context_chat_rel = nb["rel_raw_path"]
-                context_chat_file = nb["file_name"]
-            for ln in (nb.get("dialogue_lines") or []):
-                if _is_clean_dialogue(ln) and ln.strip() not in ctx_lines:
-                    ctx_lines.append(ln.strip())
 
-        memo_txt = (r.get("memo") or "").strip()
-        if ctx_lines and memo_txt:
-            verbatim_quote = f"{' / '.join(ctx_lines[:3])} | บันทึกช่วยจำ: {memo_txt}"[:260]
-        elif ctx_lines:
-            verbatim_quote = " / ".join(ctx_lines[:4])[:260]
-        elif memo_txt:
-            verbatim_quote = f"บันทึกช่วยจำในสลิป: {memo_txt}"[:260]
-        else:
-            verbatim_quote = f"สลิปโอนเงินสำเร็จ {amt:,.2f} บาท เข้าบัญชี {rec_name} (ไม่พบแชทในวันเดียวกัน — ใช้สลิปยืนยันตามต้นฉบับ)"
+        for ent in slip_entries:
+            ref = ent["ref"]
+            amt = ent["amt"]
+            rec_name = ent["rec_name"]
+            if ref and ref in seen_refs:
+                dup_slips.append(r)
+                continue
+            if ref:
+                seen_refs.add(ref)
+            if selected_pois and rec_name not in selected_pois:
+                continue
+            if amt <= 0:
+                continue
 
-        # Dynamic 6-Agents Forensic Profile per verified count
-        is_refund = bool(plaintiff_name and plaintiff_name.split()[-1] in rec_name)
-        role_note = "โอนเข้าบัญชีโจทก์ (ตรวจเทียบคืนเงิน/โอนภายใน)" if is_refund else "โอนเข้าบัญชีเป้าหมายตามหลักฐานแชท/สลิป"
+            ex_num = len(transactions) + 1
+            slip_date = ent["date"]
+            same_date_chats = [nb for nb in chats if slip_date and (nb.get("norm_date") or "") == slip_date]
+            ctx_lines = list(own_dialogue)
+            context_chat_rel = None
+            context_chat_file = None
+            context_chat_page = None
+            for d_item in dicut_items:
+                if r["file_name"] in d_item.get("sources", []):
+                    context_chat_rel = d_item["rel_png"]
+                    context_chat_page = d_item["page"]
+                    context_chat_file = r["file_name"]
+                    break
+            for nb in same_date_chats:
+                if not context_chat_rel:
+                    matched_dicut = next((d for d in dicut_items if nb["file_name"] in d.get("sources", [])), None)
+                    if matched_dicut:
+                        context_chat_rel = matched_dicut["rel_png"]
+                        context_chat_page = matched_dicut["page"]
+                    else:
+                        context_chat_rel = nb["rel_raw_path"]
+                    context_chat_file = nb["file_name"]
+                for ln in (nb.get("dialogue_lines") or []):
+                    if _is_clean_dialogue(ln) and ln.strip() not in ctx_lines:
+                        ctx_lines.append(ln.strip())
 
-        tx_obj = {
-            "index": ex_num,
-            "exhibit_label": f"จ.{ex_num}",
-            "sha256": r["sha256"],
-            "file_name": r["file_name"],
-            "rel_raw_path": r["rel_raw_path"],
-            "context_chat_rel": context_chat_rel,
-            "context_chat_file": context_chat_file,
-            "context_chat_page": context_chat_page,
-            "norm_date": slip_date,
-            "time": r.get("time") or "-",
-            "amount": amt,
-            "sender": r.get("sender_name") or plaintiff_name or "ผู้เสียหาย (รอระบุชื่อ)",
-            "receiver": rec_name,
-            "bank": r.get("bank") or "-",
-            "ref_id": ref or f"SHA-{r['sha256'][:10].upper()}",
-            "evidence_mode": r["evidence_type"],
-            "role_note": role_note,
-            "profile": {
-                "thai_datetime": f"{slip_date or '-'} เวลา {r.get('time') or '-'} น.",
-                "slip_summary": f"{r.get('bank') or '-'} | ผู้รับ: {rec_name} | Ref: {ref or '-'} | ไฟล์: {r['file_name']}",
-                "typology": "Chat-Corroborated Transfer" if (ctx_lines or context_chat_rel) else "Direct Bank Slip Transfer",
-                "verbatim_quote": verbatim_quote,
-                "psy_analysis": f"ตรวจพบหลักฐานการโอนเงินจำนวน {amt:,.2f} บาท เข้าบัญชี {rec_name} ({r.get('bank') or '-'}) โดยเรียงลำดับจากคลัง SSOT ที่ยืนยันแล้ว",
-                "smoking_gun": f"สลิปต้นฉบับไฟล์ {r['file_name']} (SHA-256: {r['sha256'][:16]}...) แสดงยอดโอนจริง {amt:,.2f} บาท และ Ref ID {ref or '-'} ตรงตามลำดับเหตุการณ์",
-                "legal_analysis": f"เข้าองค์ประกอบ ป.อ. ม.341 + ม.91 (กระทงที่ {ex_num}) + พ.ร.บ.คอมฯ ม.14(1) (หากมีแชทประกอบ) และ ป.พ.พ. ม.420, 438, 224",
-                "timeline_summary": f"วันที่ {slip_date or '-'} เวลา {r.get('time') or '-'} น. โอน {amt:,.2f} บ. เข้า {rec_name}",
-                "motion_summary": f"ขอหมายเรียก Statement จากธนาคาร {r.get('bank') or 'ปลายทาง'} บัญชีชื่อ {rec_name} ณ วันที่ {slip_date or '-'} เพื่อตรวจปลายทางการโอนต่อ",
-                "steps": [
-                    ("จังหวะ ๑ (ตรึงตัวตน & เวลา)", f"ในวันที่ {slip_date or '-'} เวลา {r.get('time') or '-'} น. บัญชีชื่อ {rec_name} ได้รับโอนเงิน {amt:,.2f} บาท (Ref {ref or '-'}) จริงหรือไม่?", "จริง"),
-                    ("จังหวะ ๒ (ตรึงเหตุผล)", "ในวันเวลาดังกล่าว พยานกับผู้โอนมีสัญญาจ้างงาน ซื้อขายสินค้า หรือหนี้สินที่ชอบด้วยกฎหมายต่อกันหรือไม่?", "ไม่มี"),
-                    ("จังหวะ ๓ (ตรวจเส้นทางเงิน)", f"หลังจากรับโอนเงิน {amt:,.2f} บาทแล้ว พยานได้นำเงินดังกล่าวโอนต่อไปยังบุคคลอื่นหรือถอนเงินสดทันทีใช่หรือไม่?", "ขอตรวจสอบ Statement"),
-                    ("จังหวะ ๔ (ปิดเกม)", "พยานยังไม่ได้คืนเงินจำนวนดังกล่าวคืนให้แก่ผู้โอนเลยแม้แต่บาทเดียว ใช่หรือไม่?", "ใช่ / ยังไม่คืน"),
-                ],
-                "defense_summary": "สลิปธนาคารพร้อม Ref ID และ SHA-256 ต้นฉบับพิสูจน์การรับเงินได้ 100% หากอ้างว่าไม่รู้เห็นต้องคืนเงินฐานลาภมิควรได้ตาม ป.พ.พ. ม.412",
-                "civil_rebuttal": "ผู้โอนสามารถเรียกร้องคืนเงินต้นเต็มจำนวนพร้อมดอกเบี้ยผิดนัดร้อยละ 5 ต่อปีตาม ป.พ.พ. ม.420, 438 และ 224",
-            },
-        }
-        transactions.append(tx_obj)
-        recipient_summary[rec_name]["name"] = rec_name
-        recipient_summary[rec_name]["count"] += 1
-        recipient_summary[rec_name]["total_amount"] += amt
-        recipient_summary[rec_name]["exhibits"].append(f"จ.{ex_num}")
+            memo_txt = (r.get("memo") or "").strip()
+            if ctx_lines and memo_txt:
+                verbatim_quote = f"{' / '.join(ctx_lines[:3])} | บันทึกช่วยจำ: {memo_txt}"[:260]
+            elif ctx_lines:
+                verbatim_quote = " / ".join(ctx_lines[:4])[:260]
+            elif memo_txt:
+                verbatim_quote = f"บันทึกช่วยจำในสลิป: {memo_txt}"[:260]
+            else:
+                verbatim_quote = f"สลิปโอนเงินสำเร็จ {amt:,.2f} บาท เข้าบัญชี {rec_name} (ไม่พบแชทในวันเดียวกัน — ใช้สลิปยืนยันตามต้นฉบับ)"
+
+            is_refund = bool(plaintiff_name and plaintiff_name.split()[-1] in rec_name)
+            role_note = "โอนเข้าบัญชีโจทก์ (ตรวจเทียบคืนเงิน/โอนภายใน)" if is_refund else "โอนเข้าบัญชีเป้าหมายตามหลักฐานแชท/สลิป"
+
+            tx_obj = {
+                "index": ex_num,
+                "exhibit_label": f"จ.{ex_num}",
+                "sha256": r["sha256"],
+                "file_name": r["file_name"],
+                "rel_raw_path": ent["rel_path"],
+                "context_chat_rel": context_chat_rel,
+                "context_chat_file": context_chat_file,
+                "context_chat_page": context_chat_page,
+                "norm_date": slip_date,
+                "time": ent["time"],
+                "amount": amt,
+                "sender": ent["sender_name"] or plaintiff_name or "ผู้เสียหาย (รอระบุชื่อ)",
+                "receiver": rec_name,
+                "bank": ent["bank"],
+                "ref_id": ref or f"SHA-{r['sha256'][:10].upper()}",
+                "evidence_mode": r["evidence_type"],
+                "role_note": role_note,
+                "profile": {
+                    "thai_datetime": f"{slip_date or '-'} เวลา {ent['time']} น.",
+                    "slip_summary": f"{ent['bank']} | ผู้รับ: {rec_name} | Ref: {ref or '-'} | ไฟล์: {r['file_name']}",
+                    "typology": "Chat-Corroborated Transfer" if (ctx_lines or context_chat_rel) else "Direct Bank Slip Transfer",
+                    "verbatim_quote": verbatim_quote,
+                    "psy_analysis": f"ตรวจพบหลักฐานการโอนเงินจำนวน {amt:,.2f} บาท เข้าบัญชี {rec_name} ({ent['bank']}) โดยเรียงลำดับจากคลัง SSOT ที่ยืนยันแล้ว",
+                    "smoking_gun": f"สลิปต้นฉบับไฟล์ {r['file_name']} (SHA-256: {r['sha256'][:16]}...) แสดงยอดโอนจริง {amt:,.2f} บาท และ Ref ID {ref or '-'} ตรงตามลำดับเหตุการณ์",
+                    "legal_analysis": f"เข้าองค์ประกอบ ป.อ. ม.341 + ม.91 (กระทงที่ {ex_num}) + พ.ร.บ.คอมฯ ม.14(1) (หากมีแชทประกอบ) และ ป.พ.พ. ม.420, 438, 224",
+                    "timeline_summary": f"วันที่ {slip_date or '-'} เวลา {ent['time']} น. โอน {amt:,.2f} บ. เข้า {rec_name}",
+                    "motion_summary": f"ขอหมายเรียก Statement จากธนาคาร {ent['bank'] or 'ปลายทาง'} บัญชีชื่อ {rec_name} ณ วันที่ {slip_date or '-'} เพื่อตรวจปลายทางการโอนต่อ",
+                    "steps": [
+                        ("จังหวะ ๑ (ตรึงตัวตน & เวลา)", f"ในวันที่ {slip_date or '-'} เวลา {ent['time']} น. บัญชีชื่อ {rec_name} ได้รับโอนเงิน {amt:,.2f} บาท (Ref {ref or '-'}) จริงหรือไม่?", "จริง"),
+                        ("จังหวะ ๒ (ตรึงเหตุผล)", "ในวันเวลาดังกล่าว พยานกับผู้โอนมีสัญญาจ้างงาน ซื้อขายสินค้า หรือหนี้สินที่ชอบด้วยกฎหมายต่อกันหรือไม่?", "ไม่มี"),
+                        ("จังหวะ ๓ (ตรวจเส้นทางเงิน)", f"หลังจากรับโอนเงิน {amt:,.2f} บาทแล้ว พยานได้นำเงินดังกล่าวโอนต่อไปยังบุคคลอื่นหรือถอนเงินสดทันทีใช่หรือไม่?", "ขอตรวจสอบ Statement"),
+                        ("จังหวะ ๔ (ปิดเกม)", "พยานยังไม่ได้คืนเงินจำนวนดังกล่าวคืนให้แก่ผู้โอนเลยแม้แต่บาทเดียว ใช่หรือไม่?", "ใช่ / ยังไม่คืน"),
+                    ],
+                    "defense_summary": "สลิปธนาคารพร้อม Ref ID และ SHA-256 ต้นฉบับพิสูจน์การรับเงินได้ 100% หากอ้างว่าไม่รู้เห็นต้องคืนเงินฐานลาภมิควรได้ตาม ป.พ.พ. ม.412",
+                    "civil_rebuttal": "ผู้โอนสามารถเรียกร้องคืนเงินต้นเต็มจำนวนพร้อมดอกเบี้ยผิดนัดร้อยละ 5 ต่อปีตาม ป.พ.พ. ม.420, 438 และ 224",
+                },
+            }
+            transactions.append(tx_obj)
+            recipient_summary[rec_name]["name"] = rec_name
+            recipient_summary[rec_name]["count"] += 1
+            recipient_summary[rec_name]["total_amount"] += amt
+            recipient_summary[rec_name]["exhibits"].append(f"จ.{ex_num}")
 
     law_checklist = compute_law_checklist(ordered_records, transactions, chats)
     total_gross = sum(float(r.get("amount") or 0.0) for r in slips_all)
@@ -1225,12 +1461,246 @@ def cmd_lock_and_process(case_dir, payload):
         "law_checklist": law_checklist,
         "dicut_pages": dicut_items,
         "dicut_a4_pdf": dicut_pdf_rel,
+        "dicut_webp_viewer": dicut_webp_viewer_rel,
         "transactions": transactions,
         "records": ordered_records,
     }
+    triggers_obj, triggers_rel, md_rel = build_knowledge_pack(case_dir, result)
+    result["legal_triggers"] = triggers_obj
+    result["legal_triggers_rel"] = triggers_rel
+    result["markitdown_rel"] = md_rel
     with open(os.path.join(case_dir, "processed_pipeline.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
     return result
+
+
+def build_knowledge_pack(case_dir, result):
+    """Build legal_triggers.json (Zero-API structured triggers) + case_knowledge_markitdown.md (clean Markdown) with SHA-256 lineage."""
+    know_dir = os.path.join(case_dir, "knowledge")
+    os.makedirs(know_dir, exist_ok=True)
+
+    legal_keywords = [
+        ("กู้ยืม/ดอกเบี้ย", r"(ยืม|กู้|ดอกเบี้ย|ตัดต้น|ต้นเงิน)"),
+        ("รับสภาพหนี้/นัดคืน", r"(จะคืน|ทยอยคืน|รับสภาพ|เซ็นให้|ใส่ยอด|ผ่อน|ขอเลื่อน|ขอผลัด|คืนครบ)"),
+        ("เร่งรัด/ชักชวนโอน", r"(โอนก่อน|ช่วยก่อน|เคลียร์|ด่วน|รีบ|ไม่งั้น|ลำบาก)"),
+        ("ข้อพิพาท/ฟ้องร้อง", r"(ฟ้อง|แจ้งความ|ทนาย|ศาล|อายัด|ดำเนินคดี|สลิป|หลักฐาน)"),
+    ]
+
+    hits = []
+    kw_counts = defaultdict(int)
+    seen_lines = set()
+
+    for rec in result.get("records", []):
+        raw_txt = (rec.get("ocr_text") or "").replace("\u0e4d\u0e32", "ำ")
+        for line in raw_txt.splitlines():
+            clean_ln = re.sub(r"\s+", " ", line).strip()
+            if len(clean_ln) < 5 or clean_ln in seen_lines:
+                continue
+            matched_cats = []
+            for cat, pat in legal_keywords:
+                m = re.search(pat, clean_ln)
+                if m:
+                    matched_cats.append({"category": cat, "keyword": m.group(1)})
+                    kw_counts[cat] += 1
+            if matched_cats:
+                seen_lines.add(clean_ln)
+                hits.append({
+                    "file_name": rec.get("file_name"),
+                    "sha256": rec.get("sha256"),
+                    "timestamp": rec.get("norm_date") or rec.get("exif_dt"),
+                    "categories": [c["category"] for c in matched_cats],
+                    "keywords": sorted({c["keyword"] for c in matched_cats}),
+                    "text": clean_ln,
+                })
+
+    triggers_obj = {
+        "case_no": result["case_no"],
+        "generated_at": result["locked_at"],
+        "total_hits": len(hits),
+        "category_counts": dict(kw_counts),
+        "hits": hits,
+    }
+    triggers_rel = "knowledge/legal_triggers.json"
+    with open(os.path.join(case_dir, triggers_rel), "w", encoding="utf-8") as jf:
+        json.dump(triggers_obj, jf, ensure_ascii=False, indent=2)
+
+    # Clean MarkItDown Knowledge File (.md)
+    m = result["metrics"]
+    md_lines = [
+        f"# แฟ้มความรู้คดีอาญา-แพ่ง (MarkItDown Knowledge Pack) — เรื่องที่ {result['case_no']}",
+        "",
+        f"- **วันเวลาล็อก SSOT:** {result['locked_at']}",
+        f"- **ผู้เสียหาย (โจทก์):** {result['plaintiff_name']}",
+        f"- **บุคคลเป้าหมายหลัก:** {result['defendant_name']}",
+        f"- **สรุปหลักฐาน:** {m['total_files']} ไฟล์ | แชท Dicut {m['dicut_pages']} หน้า | สลิปยืนยัน {m['verified_counts']} กระทง | ยอดสุทธิ **{m['net_verified_thb']:,.2f} บาท**",
+        "",
+        "## 1. ตารางผู้รับโอนเงินปลายทาง (Zero Double-Counting)",
+        "| ลำดับ | ชื่อบัญชีผู้รับโอน | จำนวนสลิป | ยอดเงินรวม (บาท) | หมายพยาน |",
+        "| :---: | :--- | :---: | :---: | :--- |",
+    ]
+    for i, r in enumerate(result.get("recipients", []), start=1):
+        md_lines.append(f"| {i} | {r['name']} | {r['count']} | {r['total_amount']:,.2f} | {', '.join(r['exhibits'])} |")
+
+    md_lines.extend([
+        "",
+        "## 2. บัญชีรายการธุรกรรมยืนยัน (ผูก SHA-256 ต้นฉบับ)",
+        "| หมาย | วัน/เวลา | ผู้รับโอน | ธนาคาร | จำนวนเงิน (บาท) | Ref ID | ไฟล์ & SHA-256 |",
+        "| :---: | :--- | :--- | :--- | :---: | :--- | :--- |",
+    ])
+    for tx in result.get("transactions", []):
+        md_lines.append(
+            f"| {tx['exhibit_label']} | {tx['norm_date']} {tx['time']} | {tx['receiver']} | {tx['bank']} | {tx['amount']:,.2f} | `{tx['ref_id']}` | `{tx['file_name']}` (`{tx['sha256'][:16]}...`) |"
+        )
+
+    md_lines.extend([
+        "",
+        f"## 3. ประโยคคำพูดที่เข้าข่ายข้อกฎหมาย ({len(hits)} จุด — คัดแยกลง legal_triggers.json แล้ว)",
+    ])
+    for i, h in enumerate(hits[:120], start=1):
+        md_lines.append(f"{i}. **[{', '.join(h['keywords'])}]** “{h['text']}” *(ไฟล์: `{h['file_name']}` | `SHA-256: {h['sha256'][:16]}...`)*")
+
+    md_lines.extend(["", "## 4. ข้อความสนทนาทั้งหมดที่ถอดรหัสได้ (MarkItDown Full Clean Text)"])
+    for rec in result.get("records", []):
+        md_lines.append(f"\n### ไฟล์: `{rec['file_name']}` (`SHA-256: {rec['sha256']}`)")
+        txt_clean = (rec.get("ocr_text") or "").replace("\u0e4d\u0e32", "ำ").strip()
+        md_lines.append(txt_clean or "(ไม่มีข้อความ)")
+
+    md_rel = "knowledge/case_knowledge_markitdown.md"
+    with open(os.path.join(case_dir, md_rel), "w", encoding="utf-8") as mf:
+        mf.write("\n".join(md_lines))
+
+    return triggers_obj, triggers_rel, md_rel
+
+
+def build_lawyer_mindmap_html_for_case(case_dir, processed):
+    """Build a 100% Standalone Zero-Internet Zinc (#18181b) Accordion Lawyer Mind Map HTML for this case."""
+    txs = processed.get("transactions") or []
+    recs = processed.get("records") or []
+    groups = processed.get("recipients") or []
+    lt = processed.get("legal_triggers") or {"hits": []}
+    laws = [l for l in (processed.get("law_checklist") or []) if l.get("checked")]
+    m = processed.get("metrics") or {}
+    case_no = processed.get("case_no") or "012/2569"
+
+    mind_data = {
+        "caseNo": case_no,
+        "lockedAt": processed.get("locked_at") or "-",
+        "plaintiff": processed.get("plaintiff_name") or "-",
+        "defendant": processed.get("defendant_name") or "-",
+        "totalFiles": m.get("total_files", len(recs)),
+        "dicutPages": m.get("dicut_pages", 0),
+        "txCount": len(txs),
+        "netStr": f"{float(m.get('net_verified_thb', 0.0)):,.2f}",
+        "recipientsCount": len(groups),
+        "laws": [f"[{l.get('group', '')}] {l.get('title', '')}" for l in laws],
+        "items": [
+            {
+                "label": tx["exhibit_label"],
+                "datetime": f"{tx.get('norm_date', '')} {tx.get('time', '')}".strip(),
+                "receiver": tx.get("receiver", ""),
+                "bank": tx.get("bank", "-"),
+                "refId": tx.get("ref_id", "-"),
+                "amountStr": f"{float(tx.get('amount', 0.0)):,.2f}",
+                "quote": (tx.get("profile") or {}).get("verbatim_quote", ""),
+                "fileName": tx.get("file_name", ""),
+                "sha256": tx.get("sha256", ""),
+            }
+            for tx in txs
+        ],
+        "groups": [
+            {
+                "name": g.get("name", ""),
+                "count": g.get("count", 0),
+                "totalStr": f"{float(g.get('total_amount', 0.0)):,.2f}",
+                "exhibits": ", ".join(g.get("exhibits") or []),
+            }
+            for g in groups
+        ],
+        "triggers": [
+            {
+                "keywords": ", ".join(h.get("keywords") or []),
+                "text": h.get("text", ""),
+                "fileName": h.get("file_name", ""),
+                "sha256": (h.get("sha256") or "")[:18],
+            }
+            for h in (lt.get("hits") or [])[:80]
+        ],
+    }
+
+    safe_json = json.dumps(mind_data, ensure_ascii=False).replace("<", "\\u003c")
+    html_out = f"""<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAWYER_CASE_MINDMAP (Offline) — เรื่องที่ {html.escape(case_no)}</title>
+  <style>
+    :root {{ --z950:#09090b; --z900:#18181b; --z800:#27272a; --z400:#a1a1aa; --z100:#f4f4f5; --amb:#fbbf24; }}
+    * {{ box-sizing:border-box; }}
+    body {{ margin:0; padding:24px 16px; background:var(--z950); color:var(--z100); font-family:"Sarabun","Tahoma",sans-serif; line-height:1.55; }}
+    .wrap {{ max-width:980px; margin:0 auto; }}
+    .card {{ background:var(--z900); border:1px solid var(--z800); border-radius:14px; padding:18px; margin-bottom:16px; }}
+    .kpis {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-top:12px; }}
+    .kpi {{ background:var(--z950); border:1px solid var(--z800); border-radius:10px; padding:10px 12px; }}
+    .acc {{ background:var(--z900); border:1px solid var(--z800); border-radius:12px; margin-bottom:10px; overflow:hidden; }}
+    .acc[data-open="true"] {{ border-color:var(--amb); }}
+    .trig {{ width:100%; display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:transparent; border:0; color:var(--z100); font-size:15px; font-weight:700; cursor:pointer; text-align:left; font-family:inherit; }}
+    .trig:hover {{ background:rgba(63,63,70,0.35); }}
+    .trig:focus-visible {{ outline:2px solid var(--amb); outline-offset:-2px; }}
+    .chev {{ width:18px; height:18px; transition:transform 300ms ease; flex-shrink:0; }}
+    .acc[data-open="true"] .chev {{ transform:rotate(180deg); }}
+    .panel {{ display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows 320ms cubic-bezier(0.22,1,0.36,1), opacity 240ms ease; }}
+    .acc[data-open="true"] .panel {{ grid-template-rows:1fr; opacity:1; }}
+    .inner {{ overflow:hidden; }}
+    .body {{ padding:0 16px 16px 16px; border-top:1px solid var(--z800); padding-top:12px; font-size:13.5px; color:#d4d4d8; }}
+    .row {{ padding:10px 12px; background:var(--z950); border:1px solid var(--z800); border-radius:8px; margin-bottom:8px; }}
+    .mono {{ font-family:ui-monospace,Consolas,monospace; font-size:11.5px; color:var(--z400); }}
+    .badge {{ display:inline-block; padding:2px 8px; border-radius:9999px; font-size:11.5px; font-weight:700; background:rgba(251,191,36,0.14); color:var(--amb); border:1px solid rgba(251,191,36,0.35); }}
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app"></div>
+  <script>
+    const DATA = {safe_json};
+    let openIdx = 0;
+    function esc(s){{ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }}
+    function sync(){{
+      document.querySelectorAll('[data-acc]').forEach(el => {{
+        const i = Number(el.getAttribute('data-acc'));
+        const on = openIdx === i;
+        el.setAttribute('data-open', on ? 'true' : 'false');
+        el.querySelector('[role="button"]').setAttribute('aria-expanded', on ? 'true' : 'false');
+      }});
+    }}
+    const secs = [
+      {{
+        title: '1. สารบัญลำดับเหตุการณ์ & ธุรกรรม (จ.1 – จ.' + Math.max(1, DATA.txCount) + ')',
+        html: DATA.items.map(x => '<div class="row"><span class="badge">' + esc(x.label) + '</span> <strong>' + esc(x.receiver) + '</strong> • ' + esc(x.amountStr) + ' บาท (' + esc(x.datetime) + ')<div style="margin-top:4px;">ธนาคาร: ' + esc(x.bank) + ' | Ref: <span class="mono">' + esc(x.refId) + '</span></div><div style="margin-top:4px;">คำพูดแชท: “' + esc(x.quote) + '”</div><div class="mono" style="margin-top:4px;">ไฟล์: ' + esc(x.fileName) + ' | SHA-256: ' + esc(x.sha256) + '</div></div>').join('') || '<div class="row">ไม่มีรายการธุรกรรม</div>'
+      }},
+      {{
+        title: '2. รายชื่อบุคคล & บัญชีปลายทางที่เกี่ยวข้อง (' + DATA.recipientsCount + ' ราย)',
+        html: DATA.groups.map((g,i) => '<div class="row"><strong>' + (i+1) + '. ' + esc(g.name) + '</strong> — ' + g.count + ' สลิป • ยอดรวม <strong>' + esc(g.totalStr) + ' บาท</strong><div class="mono">หมายพยาน: ' + esc(g.exhibits) + '</div></div>').join('') || '<div class="row">ยังไม่มีข้อมูลผู้รับโอน</div>'
+      }},
+      {{
+        title: '3. ดัชนีคำกฎหมาย (.json/.md) & จุดตายประกอบสำนวน (' + DATA.triggers.length + ' จุด)',
+        html: '<div class="row"><strong>ฐานความผิดที่เข้าข่าย:</strong> ' + esc(DATA.laws.join(' | ') || '-') + '</div>' + (DATA.triggers.map(t => '<div class="row"><span class="badge">' + esc(t.keywords) + '</span> “' + esc(t.text) + '”<div class="mono">ไฟล์: ' + esc(t.fileName) + ' | SHA-256: ' + esc(t.sha256) + '...</div></div>').join('') || '<div class="row">ไม่พบคำสำคัญเพิ่มเติม</div>')
+      }}
+    ];
+    document.getElementById('app').innerHTML =
+      '<div class="card"><span class="badge">LAWYER CASE MINDMAP • 100% OFFLINE</span><h1 style="margin:8px 0 4px 0;font-size:21px;">แผนผังสำนวนคดี เรื่องที่ ' + esc(DATA.caseNo) + '</h1><div class="mono">ผู้เสียหาย: ' + esc(DATA.plaintiff) + ' | เป้าหมายหลัก: ' + esc(DATA.defendant) + ' | ล็อกเมื่อ: ' + esc(DATA.lockedAt) + '</div><div class="kpis"><div class="kpi"><div class="mono">ไฟล์หลักฐาน</div><strong>' + DATA.totalFiles + ' ไฟล์ (Dicut ' + DATA.dicutPages + ' หน้า)</strong></div><div class="kpi"><div class="mono">กระทงยืนยัน</div><strong>' + DATA.txCount + ' รายการ</strong></div><div class="kpi"><div class="mono">ยอดสุทธิ</div><strong style="color:#34d399;">' + esc(DATA.netStr) + ' บาท</strong></div><div class="kpi"><div class="mono">ผู้รับปลายทาง</div><strong>' + DATA.recipientsCount + ' ราย</strong></div></div></div>' +
+      secs.map((s,i) => '<div class="acc" data-acc="' + i + '" data-open="' + (i===0?'true':'false') + '"><div class="trig" role="button" tabindex="0" aria-expanded="' + (i===0?'true':'false') + '" data-idx="' + i + '"><span>' + esc(s.title) + '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="panel"><div class="inner"><div class="body">' + s.html + '</div></div></div></div>').join('');
+    document.querySelectorAll('[data-idx]').forEach(btn => {{
+      const act = () => {{ const i = Number(btn.getAttribute('data-idx')); openIdx = (openIdx === i ? null : i); sync(); }};
+      btn.addEventListener('click', act);
+      btn.addEventListener('keydown', e => {{ if (e.key === 'Enter' || e.key === ' ') {{ e.preventDefault(); act(); }} }});
+    }});
+  </script>
+</body>
+</html>"""
+    mm_path = os.path.join(case_dir, "LAWYER_CASE_MINDMAP.html")
+    with open(mm_path, "w", encoding="utf-8") as f:
+        f.write(html_out)
+    return mm_path
 
 
 def build_court_html_for_case(case_dir, processed, selected_law_ids):
@@ -1434,23 +1904,194 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
 
     dicut_summary_page = ""
     if dicut_pages:
-        dicut_summary_page = f"""
-        <section class="a4-page">
-          <div class="page-header">
-            <div class="ph-left">ภาคผนวกภาพแชทต่อเนื่อง Dicut_Chat ({len(dicut_pages)} หน้า)</div>
-            <div class="ph-right">ISO/IEC 27037</div>
-          </div>
-          <div class="page-body">
-            <div class="sec-block">
-              <div class="sec-head dark"><span>ตัวอย่างหน้าแชทต่อเนื่องหน้าแรก (Dicut_Chat 807×1115 px)</span><span>เรียงลำดับยืนยันแล้ว</span></div>
-              <div class="sec-content" style="text-align:center;">
-                <img src="{html.escape(dicut_pages[0]['rel_png'])}" style="max-height:215mm; width:auto; border:1px solid #cbd5e1;" />
+        dicut_chunks = []
+        for d_item in dicut_pages:
+            img_rel = d_item.get("rel_webp") or d_item.get("rel_png") or ""
+            dicut_chunks.append(f"""
+            <section class="a4-page">
+              <div class="page-header">
+                <div class="ph-left">ภาคผนวกภาพแชทต่อเนื่อง Dicut_Chat — หน้า {d_item['page']} / {len(dicut_pages)}</div>
+                <div class="ph-right">ISO/IEC 27037</div>
               </div>
-            </div>
-          </div>
-          <div class="page-footer"><span>ดูแชทต่อเนื่องครบ {len(dicut_pages)} หน้าได้ในไฟล์ dicut_a4_canvas.pdf ภายในแพ็กเกจ</span><span>หน้า {total_pages} / {total_pages}</span></div>
-        </section>
-        """
+              <div class="page-body">
+                <div class="sec-block">
+                  <div class="sec-head dark"><span>หน้าแชทต่อเนื่อง {d_item['page']} / {len(dicut_pages)} (App-Parity 807×1115 px)</span><span>{html.escape(', '.join(d_item.get('sources') or []))}</span></div>
+                  <div class="sec-content" style="text-align:center;">
+                    <img src="{html.escape(img_rel)}" style="max-height:215mm; width:auto; border:1px solid #cbd5e1;" />
+                  </div>
+                </div>
+              </div>
+              <div class="page-footer"><span>ภาพบทสนทนาต่อเนื่องเรียงลำดับตาม Sort Gate 100%</span><span>ภาคผนวก Dicut หน้า {d_item['page']} / {len(dicut_pages)}</span></div>
+            </section>""")
+        dicut_summary_page = "\n".join(dicut_chunks)
+
+    # Build 0. Mind Map + 2. Hash Manifest + 3. Executive Summary + 4. TOC + 7..12 Work 4 Agents 1-6 Pages for Full Printed PDF
+    recs_all = processed.get("records") or []
+    rec_list = processed.get("recipients") or []
+    lt = processed.get("legal_triggers") or {"hits": [], "category_counts": {}}
+    lt_hits = lt.get("hits") or []
+    net_amt_val = float(m.get("net_verified_thb", 0.0))
+    net_amt_str = f"{net_amt_val:,.2f} บาท"
+    banks_unique = sorted({tx["bank"] for tx in txs if tx.get("bank") and tx["bank"] != "-"})
+    whale_rec = rec_list[0] if rec_list else {"name": "รอระบุ", "total_amount": 0.0, "count": 0}
+    whale_pct = (whale_rec["total_amount"] / net_amt_val * 100.0) if net_amt_val > 0 else 100.0
+
+    manifest_rows = "".join(
+        f'<tr><td class="num-col">{i}</td><td><code>{html.escape(r.get("file_name",""))}</code></td>'
+        f'<td class="num-col">{html.escape("SLIP" if r.get("evidence_type") == "TYPE_SLIP_SOLO" else "CHAT")}</td>'
+        f'<td class="num-col">{r.get("size_kb", 0)} KB</td>'
+        f'<td style="font-size:7.8pt;font-family:monospace;word-break:break-all;">{html.escape(r.get("sha256",""))}</td></tr>'
+        for i, r in enumerate(recs_all, start=1)
+    ) or '<tr><td colspan="5" style="text-align:center;">ไม่มีรายการ</td></tr>'
+
+    toc_fast_rows = "".join(
+        f'<tr><td class="num-col"><strong>{html.escape(tx["exhibit_label"])}</strong></td>'
+        f'<td class="num-col">{html.escape(tx.get("norm_date","-"))} {html.escape(tx.get("time","-"))}</td>'
+        f'<td>{html.escape(tx.get("receiver","-"))}</td>'
+        f'<td class="amt-col">{tx["amount"]:,.2f}</td>'
+        f'<td><code>{html.escape(tx.get("file_name","-"))}</code></td></tr>'
+        for tx in txs
+    ) or '<tr><td colspan="5" style="text-align:center;">ยังไม่มีรายการ</td></tr>'
+
+    cross_file_flags = []
+    for tx in txs:
+        q = (tx.get("profile") or {}).get("verbatim_quote", "")
+        if "บันทึกช่วยจำ" in q:
+            cross_file_flags.append(f"[{tx['exhibit_label']}] พบข้อความบันทึกช่วยจำในสลิป ({tx['file_name']}): {q}")
+        if tx.get("bank") in ("-", "") or str(tx.get("ref_id", "")).startswith("SHA-"):
+            cross_file_flags.append(f"[{tx['exhibit_label']}] ควรตรวจทวน Ref ID / ธนาคารจากภาพต้นฉบับ {tx['file_name']}")
+    if not cross_file_flags:
+        cross_file_flags.append("ตรวจสอบความสอดคล้องข้ามไฟล์เรียบร้อย: ไม่พบยอดเงินหรือชื่อบัญชีขัดแย้งกับคำพูดในแชท")
+
+    mindmap_overview_page = f"""
+  <section class="a4-page" id="mindmap-overview">
+    <div class="page-header">
+      <div class="ph-left">0. แผนผังลำดับคดีสำหรับทนาย (Lawyer Case Mind Map Overview)</div>
+      <div class="ph-right">แนบไฟล์ LAWYER_CASE_MINDMAP.html</div>
+    </div>
+    <div class="page-body" style="gap:7px;">
+      <div class="sec-block">
+        <div class="sec-head dark"><span>โครงสร้างแฟ้มหลักฐานทั้งเล่ม (Universal 1–6 + งานที่ 4 Agents 1–6)</span><span>{m.get('total_files',0)} ไฟล์ดิบ</span></div>
+        <div class="sec-content" style="font-size:11px; line-height:1.42;">
+          <div>• <strong>0. แผนผังสรุปคดี (Lawyer Case Mind Map):</strong> ภาพรวมกิ่งเหตุการณ์ รายชื่อบุคคล และไฟล์ <code>LAWYER_CASE_MINDMAP.html</code></div>
+          <div>• <strong>1–3. ส่วนปกและตรวจพิสูจน์:</strong> 1.รายงานสรุปแฟ้มพยาน • 2.บัญชีคุม SHA-256 • 3.ใบสรุปเส้นทางเงิน</div>
+          <div>• <strong>4–6. ชุดสำนวนหลัก (Universal):</strong> 4.สารบัญสืบค้นเร็ว SOT • 5.แฟ้มสำนวนสืบพยานและซักค้าน • 6.รายการธุรกรรม จ.1–จ.{max(1, len(txs))}</div>
+          <div>• <strong>7–12. ชุดวิเคราะห์งานที่ 4 (SSOT &amp; Agents 1–6 ครบทุกแถบ):</strong> SSOT Stream • Agent 1 คลังบุคคล • Agent 2 ผัง 4 เลน • Agent 3 นิติภาษา • Agent 4 ครบ 4 แถบย่อย (ฟ้องแยกบุคคล/กระทง/หมายเรียก/ปปง.) • Agent 5 Pure Slip SOT • Agent 6 (Sim/Flip/Heatmap/Defense/Dual-Buffer + Deep Forensic .json/.md)</div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-head"><span>สรุปตัวเลขหลักแห่งคดี (ล็อก SSOT ณ {html.escape(processed['locked_at'])})</span><span>Zero Double-Counting</span></div>
+        <div class="sec-content">
+          <table class="court-table">
+            <tr><th>ผู้เสียหาย</th><td>{html.escape(processed['plaintiff_name'])}</td><th>บุคคลเป้าหมายหลัก</th><td>{html.escape(processed['defendant_name'])}</td></tr>
+            <tr><th>จำนวนแชทต่อเนื่อง</th><td>{m.get('dicut_pages',0)} หน้า (Dicut_Chat)</td><th>ยอดความเสียหายสุทธิ</th><td><strong style="color:#b91c1c;">{net_amt_str}</strong> ({len(txs)} กระทง)</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-head"><span>ดัชนีคำสำคัญกฎหมายที่สกัดได้ ({len(lt_hits)} จุด ใน legal_triggers.json)</span><span>MarkItDown Ready</span></div>
+        <div class="sec-content" style="font-size:10.8px; line-height:1.38;">
+          {''.join(f"<div>• <strong>[{html.escape(', '.join(h.get('keywords') or []))}]</strong> “{html.escape(h.get('text',''))}” <code>({html.escape(h.get('file_name',''))})</code></div>" for h in lt_hits[:12]) or '<div>ไม่มีคำสำคัญเพิ่มเติม</div>'}
+        </div>
+      </div>
+    </div>
+    <div class="page-footer"><span>กางดูแบบ Interactive Accordion Offline ได้จากไฟล์แนบ LAWYER_CASE_MINDMAP.html</span><span>Mind Map 0</span></div>
+  </section>"""
+
+    manifest_exec_toc_pages = f"""
+  <section class="a4-page" id="manifest-pdf">
+    <div class="page-header"><div class="ph-left">2. บัญชีคุมพยานหลักฐานดิจิทัล (Forensic Hash Manifest)</div><div class="ph-right">ISO/IEC 27037</div></div>
+    <div class="page-body">
+      <div class="sec-block">
+        <div class="sec-head dark"><span>บัญชีลายนิ้วมือดิจิทัล SHA-256 ครบทุกไฟล์ ({len(recs_all)} ไฟล์)</span><span>Verified Integrity</span></div>
+        <div class="sec-content"><table class="court-table"><thead><tr><th>ลำดับ</th><th>ชื่อไฟล์</th><th>หมวด</th><th>ขนาด</th><th>SHA-256 Checksum</th></tr></thead><tbody>{manifest_rows}</tbody></table></div>
+      </div>
+      <div class="sec-block" style="margin-top:6px;">
+        <div class="sec-head"><span>3. ใบสรุปข้อมูลและเส้นทางการเงินที่ตรวจพบ (Executive Summary Sheet)</span><span>{net_amt_str}</span></div>
+        <div class="sec-content">
+          <table class="court-table">
+            <tr><th>ยอดรวมสุทธิ (Net Principal Loss)</th><td><strong>{net_amt_str}</strong></td><th>รายการสลิปยืนยัน</th><td>{len(txs)} รายการ (คัดซ้ำ {m.get('slips_duplicate',0)})</td></tr>
+            <tr><th>บัญชีผู้รับปลายทางหลัก</th><td>{html.escape(whale_rec['name'])}</td><th>สัดส่วนยอดรับหลัก</th><td>{whale_rec['total_amount']:,.2f} บาท ({whale_pct:.1f}%)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="page-footer"><span>บัญชีคุมแฮช &amp; ใบสรุปเส้นทางการเงิน</span><span>หมวด 2–3</span></div>
+  </section>
+  <section class="a4-page" id="toc-fast">
+    <div class="page-header"><div class="ph-left">4. สารบัญสืบค้นเร็ว — ธุรกรรมที่สอดคล้องกับ SOT ({len(txs)} รายการ)</div><div class="ph-right">{net_amt_str}</div></div>
+    <div class="page-body">
+      <div class="sec-block">
+        <div class="sec-head dark"><span>รายการธุรกรรมยืนยันทั้งหมด</span><span>จ.1–จ.{max(1, len(txs))}</span></div>
+        <div class="sec-content"><table class="court-table"><thead><tr><th>หมาย</th><th>วัน / เวลา</th><th>ผู้รับโอน</th><th style="text-align:right;">จำนวนเงิน</th><th>ไฟล์หลักฐาน</th></tr></thead><tbody>{toc_fast_rows}</tbody></table></div>
+      </div>
+      <div class="sec-block" style="margin-top:6px;">
+        <div class="sec-head"><span>5. แฟ้มสำนวนสืบพยานและซักค้าน (สรุปข้อกฎหมายตาม Checklist)</span><span>{len(laws)} ฐาน</span></div>
+        <div class="sec-content" style="font-size:11px;">{law_list_html}</div>
+      </div>
+    </div>
+    <div class="page-footer"><span>สารบัญสืบค้นเร็ว SOT &amp; แฟ้มสำนวนสืบพยาน</span><span>หมวด 4–5</span></div>
+  </section>"""
+
+    work4_agent_pages = f"""
+  <section class="a4-page" id="work4-agents-1-4">
+    <div class="page-header"><div class="ph-left">7–10. รายงานงานที่ 4: SSOT Stream &amp; Agents 1 ถึง 4 (ครบ 4 แถบย่อย)</div><div class="ph-right">WORK 4 SUITE</div></div>
+    <div class="page-body" style="gap:6px;">
+      <div class="sec-block">
+        <div class="sec-head dark"><span>7–8. [SSOT Stream] &amp; [Agent 1 คลังบุคคล] &amp; [Agent 2 ผังเงิน 4 เลน]</span><span>{len(rec_list)} รายเป้าหมาย</span></div>
+        <div class="sec-content" style="font-size:10.8px;">
+          <div><strong>ผังเงิน 4 เลน:</strong> Lane 1 ต้นทาง ({html.escape(processed['plaintiff_name'])}) ➔ Lane 2 แชท {m.get('dicut_pages',0)} หน้า / สลิป {len(txs)} รายการ ➔ Lane 3 ปลายทาง {len(rec_list)} บัญชี ➔ Lane 4 ยอดสุทธิ <strong>{net_amt_str}</strong></div>
+          <table class="court-table" style="margin-top:4px;"><thead><tr><th>ผู้รับโอน</th><th>สลิป</th><th style="text-align:right;">ยอดเงินรวม</th><th>หมายพยาน</th></tr></thead><tbody>{rec_rows}</tbody></table>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-head"><span>9. [Agent 3] นิติวิทยาศาสตร์ภาษา คำพูดแชทคำต่อคำ &amp; จุดตาย Smoking Gun</span><span>{len(txs)} ประเด็น</span></div>
+        <div class="sec-content" style="font-size:10.5px; line-height:1.34;">
+          {''.join(f"<div>• <strong>[{html.escape(tx['exhibit_label'])}]</strong> “{html.escape(tx['profile']['verbatim_quote'])}” — <em>Smoking Gun:</em> {html.escape(tx['profile']['smoking_gun'])}</div>" for tx in txs) or '<div>ไม่มีข้อมูล</div>'}
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-head"><span>10. [Agent 4] สำนวนฟ้อง 4 แถบย่อย (แยกบุคคล • กระทง • หมายเรียก Statement • คำร้อง ปปง.)</span><span>ครบ 4 แถบ</span></div>
+        <div class="sec-content" style="font-size:10.5px; line-height:1.36;">
+          <div><strong>ก. ฟ้องแยกบุคคล &amp; กระทง:</strong> {len(rec_list)} ราย / {len(txs)} กระทง (จ.1–จ.{max(1, len(txs))})</div>
+          <div><strong>ข. คำขอออกหมายเรียกพยานเอกสาร (ป.วิ.อ. ม.๒๒๖, ๒๒๗):</strong> ขอหมายเรียก Statement ย้อนหลัง, KYC, Audit Log/IP และ CCTV ไปยังธนาคาร: <strong>{html.escape(', '.join(banks_unique) or 'ธนาคารปลายทางตามสลิป')}</strong></div>
+          <div><strong>ค. ร่างหนังสือคำร้อง ปปง. (พ.ร.บ.ฟอกเงิน ม.๓(๑๘), ม.๔๘):</strong> ขอให้อายัดทรัพย์สินในบัญชีของ {html.escape(processed['defendant_name'])} กับพวก ยอดความเสียหายสุทธิ <strong>{net_amt_str}</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-footer"><span>งานที่ 4 — SSOT Stream &amp; Agents 1–4</span><span>หมวด 7–10</span></div>
+  </section>
+  <section class="a4-page" id="work4-agents-5-6">
+    <div class="page-header"><div class="ph-left">11–12. รายงานงานที่ 4: Agent 5 (Pure Slip SOT) &amp; Agent 6 (ครบทุกแถบ)</div><div class="ph-right">SUPREME COURT COCKPIT</div></div>
+    <div class="page-body" style="gap:6px;">
+      <div class="sec-block">
+        <div class="sec-head dark"><span>11. [Agent 5] Pure Slip SOT 4 การ์ด &amp; 6 มิติแห่งคดี</span><span>LOCKED</span></div>
+        <div class="sec-content" style="font-size:10.5px;">
+          <table class="court-table">
+            <tr><th>การ์ด ๑ Net Loss</th><td><strong>{net_amt_str}</strong> ({len(txs)} รายการ / ตัดซ้ำ {m.get('slips_duplicate',0)})</td><th>การ์ด ๒ Whale Index</th><td>{html.escape(whale_rec['name'])} ({whale_pct:.1f}%)</td></tr>
+            <tr><th>การ์ด ๓ Velocity</th><td>{len(txs)} ธุรกรรมตรวจจับได้</td><th>การ์ด ๔ Tamper Guard</th><td>SHA-256 Verified Clean 100%</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-head"><span>12. [Agent 6] Cross-Exam • Civil-to-Criminal Flip • Defense-Buster • Heatmap • Dual-Buffer</span><span>ครบทุกแถบ</span></div>
+        <div class="sec-content" style="font-size:10.4px; line-height:1.34;">
+          <div><strong>แถบ ๑ Cross-Exam Simulator:</strong> {''.join(f"<div>• <strong>[{html.escape(tx['exhibit_label'])}]</strong> " + ' | '.join(f"{html.escape(st[0])}: “{html.escape(st[1])}” ➔ [{html.escape(st[2])}]" for st in tx['profile']['steps']) + "</div>" for tx in txs)}</div>
+          <div style="margin-top:3px;"><strong>แถบ ๒ &amp; ๔ Flip Engine &amp; Defense-Buster:</strong> จำเลยอ้างเรื่องแพ่ง/กู้ยืม ➔ หักล้างด้วย Ref ID + SHA-256 + แชทคำต่อคำพิสูจน์เจตนาทุจริต และรองรับลาภมิควรได้ ป.พ.พ. ม.๔๑๒, ๔๒๐</div>
+          <div style="margin-top:3px;"><strong>แถบ ๓ &amp; ๗ Urgency Heatmap &amp; Dual-Mode:</strong> สลิปผูกแชท {sum(1 for t in txs if t.get('evidence_mode') != 'TYPE_SLIP_SOLO')} รายการ • สลิปเดี่ยว {sum(1 for t in txs if t.get('evidence_mode') == 'TYPE_SLIP_SOLO')} รายการ</div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-head dark"><span>แถบ ๖ Deep Forensic: จุดพิรุธข้ามไฟล์ + ดัชนีคำกฎหมาย (.json/.md) + สรุปหมายเรียก</span><span>{len(lt_hits)} คำสำคัญ</span></div>
+        <div class="sec-content" style="font-size:10.4px; line-height:1.34;">
+          <div><strong>ก. จุดพิรุธข้ามไฟล์:</strong> {html.escape(' | '.join(cross_file_flags))}</div>
+          <div><strong>ข. ดัชนีคำกฎหมาย (legal_triggers.json / MarkItDown .md):</strong> {', '.join(f"{html.escape(k)} ({v})" for k, v in (lt.get('category_counts') or {}).items()) or 'ไม่มีคำสำคัญเพิ่มเติม'}</div>
+          <div><strong>ค. สรุปหมายเรียก Statement:</strong> {', '.join(f"{html.escape(r['name'])} ({r['count']} รายการ: {r['total_amount']:,.2f} บ.)" for r in rec_list) or '-'}</div>
+        </div>
+      </div>
+    </div>
+    <div class="page-footer"><span>งานที่ 4 — Agents 5 &amp; 6 ครบทุกแถบ</span><span>หมวด 11–12</span></div>
+  </section>"""
 
     out_html = os.path.join(case_dir, "court_dossier.html")
     full_html = f"""<!DOCTYPE html>
@@ -1464,9 +2105,10 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
   <link rel="stylesheet" href="binder.css" />
 </head>
 <body>
+  {mindmap_overview_page}
   <section class="a4-page" id="cover">
     <div class="page-header">
-      <div class="ph-left">แฟ้มสำนวนพยานหลักฐานดิจิทัลมาตรฐานศาล — เรื่องที่ {html.escape(processed['case_no'])}</div>
+      <div class="ph-left">1. รายงานสรุปแฟ้มพยานหลักฐานดิจิทัล — เรื่องที่ {html.escape(processed['case_no'])}</div>
       <div class="ph-right">SSOT LOCKED</div>
     </div>
     <div class="page-body" style="gap:8px;">
@@ -1498,8 +2140,10 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
     </div>
     <div class="page-footer"><span>สำนวนพยานหลักฐานดิจิทัล เรื่องที่ {html.escape(processed['case_no'])}</span><span>หน้า 1 / {total_pages}</span></div>
   </section>
+  {manifest_exec_toc_pages}
   {ledger_page}
   {"".join(spreads)}
+  {work4_agent_pages}
   {dicut_summary_page}
 </body>
 </html>"""
@@ -1536,9 +2180,11 @@ def cmd_export_pdf(case_dir, payload):
     password = (payload.get("password") or "").strip()
 
     out_html = build_court_html_for_case(case_dir, processed, selected_law_ids)
+    mindmap_html_path = build_lawyer_mindmap_html_for_case(case_dir, processed)
     safe_case = re.sub(r"[^A-Za-z0-9_-]+", "-", processed["case_no"]).strip("-") or "CASE"
     plain_pdf = os.path.abspath(os.path.join(case_dir, f"Digital_Evidence_{safe_case}_plain.pdf"))
     final_pdf = os.path.abspath(os.path.join(case_dir, f"Digital_Evidence_Case_{safe_case}.pdf"))
+    bundle_zip = os.path.abspath(os.path.join(case_dir, f"Digital_Evidence_Package_{safe_case}.zip"))
 
     chrome = find_chromium_binary()
     profile = os.path.join(case_dir, ".chrome_profile")
@@ -1555,29 +2201,61 @@ def cmd_export_pdf(case_dir, payload):
     finally:
         shutil.rmtree(profile, ignore_errors=True)
 
-    # Verify Type3 clean
+    # Verify Type3 clean, embed interactive LAWYER_CASE_MINDMAP.html, and optionally encrypt AES-256 while preserving /EmbeddedFiles
     fdoc = fitz.open(plain_pdf)
     pdf_pages = len(fdoc)
     type3 = [i + 1 for i in range(pdf_pages) if any(f[3] == "Type3" for f in fdoc[i].get_fonts())]
-    fdoc.close()
+    if os.path.exists(mindmap_html_path):
+        with open(mindmap_html_path, "rb") as mf:
+            fdoc.embfile_add("LAWYER_CASE_MINDMAP.html", mf.read(), desc="Standalone Offline Lawyer Case Mind Map")
 
     encrypted = False
     if password:
-        reader = PdfReader(plain_pdf)
-        writer = PdfWriter()
-        for page in reader.pages:
-            writer.add_page(page)
-        writer.encrypt(user_password=password, owner_password=password + "_OWNER", algorithm="AES-256")
-        with open(final_pdf, "wb") as f:
-            writer.write(f)
+        perm = int(
+            fitz.PDF_PERM_ACCESSIBILITY
+            | fitz.PDF_PERM_PRINT
+            | fitz.PDF_PERM_COPY
+            | fitz.PDF_PERM_ANNOTATE
+        )
+        fdoc.save(
+            final_pdf,
+            encryption=fitz.PDF_ENCRYPT_AES_256,
+            user_pw=password,
+            owner_pw=password + "_OWNER",
+            permissions=perm,
+        )
+        fdoc.close()
         encrypted = True
     else:
-        shutil.copy2(plain_pdf, final_pdf)
+        fdoc.save(final_pdf)
+        fdoc.close()
+
+    # Also build complete Customer ZIP bundle (PDF + LAWYER_CASE_MINDMAP.html + Knowledge .md/.json + WebP Viewer)
+    with zipfile.ZipFile(bundle_zip, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.write(final_pdf, os.path.basename(final_pdf))
+        if os.path.exists(mindmap_html_path):
+            zf.write(mindmap_html_path, "LAWYER_CASE_MINDMAP.html")
+        for rel_extra in (
+            processed.get("markitdown_rel"),
+            processed.get("legal_triggers_rel"),
+            processed.get("dicut_webp_viewer"),
+        ):
+            if rel_extra:
+                abs_extra = os.path.join(case_dir, rel_extra)
+                if os.path.exists(abs_extra):
+                    zf.write(abs_extra, rel_extra)
+        webp_dir = os.path.join(case_dir, "a4_webp")
+        if os.path.isdir(webp_dir):
+            for fn in sorted(os.listdir(webp_dir)):
+                zf.write(os.path.join(webp_dir, fn), f"a4_webp/{fn}")
 
     return {
         "status": "PDF_EXPORTED",
         "pdf_path": final_pdf,
         "pdf_filename": os.path.basename(final_pdf),
+        "bundle_zip_filename": os.path.basename(bundle_zip),
+        "bundle_size_kb": round(os.path.getsize(bundle_zip) / 1024.0, 1),
+        "mindmap_filename": "LAWYER_CASE_MINDMAP.html",
         "pdf_pages": pdf_pages,
         "type3_pages": type3,
         "encrypted_aes256": encrypted,

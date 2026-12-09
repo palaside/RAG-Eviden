@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แผนผังลำดับพยานหลักฐานแห่งคดี (Case Mind Map สำหรับทนายความ • 100% Offline)</title>
+  <style>
+    /* =========================================================================
+       ZINC DESIGN TOKENS & TAILWIND-COMPATIBLE UTILITY LAYER (ZERO INTERNET)
+       Primary Surface: #18181b (zinc-900) | Canvas: #09090b (zinc-950)
+    ========================================================================= */
+    :root {
+      --zinc-950: #09090b;
+      --zinc-900: #18181b;
+      --zinc-800: #27272a;
+      --zinc-700: #3f3f46;
+      --zinc-600: #52525b;
+      --zinc-500: #71717a;
+      --zinc-400: #a1a1aa;
+      --zinc-300: #d4d4d8;
+      --zinc-200: #e4e4e7;
+      --zinc-100: #f4f4f5;
+      --zinc-50:  #fafafa;
+      --emerald-400: #34d399;
+      --emerald-500: #10b981;
+      --amber-400: #fbbf24;
+      --amber-500: #f59e0b;
+      --sky-400: #38bdf8;
+      --rose-400: #fb7185;
+      --radius-xl: 0.875rem;
+      --radius-lg: 0.625rem;
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: "Sarabun", "Noto Sans Thai", "Leelawadee UI", "Tahoma", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--zinc-950);
+      color: var(--zinc-100);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 420px at 15% -5%, rgba(245, 158, 11, 0.08), transparent 60%),
+        radial-gradient(800px 420px at 85% 0%, rgba(56, 189, 248, 0.07), transparent 60%),
+        var(--zinc-950);
+      line-height: 1.6;
+    }
+
+    /* Tailwind Utility Equivalents */
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .max-w-5xl { max-width: 64rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-col { flex-direction: column; }
+    .w-full { width: 100%; }
+    .text-xs { font-size: 0.75rem; line-height: 1.1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.35rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.65rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .tracking-tight { letter-spacing: -0.015em; }
+    .rounded-lg { border-radius: var(--radius-lg); }
+    .rounded-xl { border-radius: var(--radius-xl); }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; border-style: solid; }
+    .bg-zinc-950 { background-color: var(--zinc-950); }
+    .bg-zinc-900 { background-color: var(--zinc-900); }
+    .bg-zinc-800 { background-color: var(--zinc-800); }
+    .border-zinc-800 { border-color: var(--zinc-800); }
+    .border-zinc-700 { border-color: var(--zinc-700); }
+    .text-zinc-100 { color: var(--zinc-100); }
+    .text-zinc-200 { color: var(--zinc-200); }
+    .text-zinc-300 { color: var(--zinc-300); }
+    .text-zinc-400 { color: var(--zinc-400); }
+    .text-zinc-500 { color: var(--zinc-500); }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Badges & Chips */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--zinc-700);
+      background-color: rgba(39, 39, 42, 0.85);
+      color: var(--zinc-200);
+      white-space: nowrap;
+    }
+    .badge-amber { border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.12); color: #fcd34d; }
+    .badge-emerald { border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.12); color: #6ee7b7; }
+    .badge-sky { border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.12); color: #7dd3fc; }
+    .badge-rose { border-color: rgba(251, 113, 133, 0.4); background: rgba(251, 113, 133, 0.12); color: #fda4af; }
+
+    /* Accordion Core Component Styling (Header/Trigger + Smooth Panel + 180deg Icon) */
+    .acc-item {
+      background-color: var(--zinc-900);
+      border: 1px solid var(--zinc-800);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: border-color 220ms ease, box-shadow 220ms ease;
+    }
+    .acc-item[data-open="true"] {
+      border-color: var(--zinc-600);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .acc-item.level-2 {
+      background-color: rgba(24, 24, 27, 0.92);
+      border-color: var(--zinc-700);
+      border-radius: var(--radius-lg);
+    }
+    .acc-item.level-2[data-open="true"] {
+      border-color: var(--amber-500);
+      box-shadow: 0 8px 20px -10px rgba(245, 158, 11, 0.2);
+    }
+
+    .acc-item.level-3 {
+      background-color: var(--zinc-950);
+      border-color: var(--zinc-800);
+      border-radius: var(--radius-lg);
+    }
+    .acc-item.level-3[data-open="true"] {
+      border-color: var(--sky-400);
+    }
+
+    .acc-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: transparent;
+      border: 0;
+      color: var(--zinc-100);
+      text-align: left;
+      cursor: pointer;
+      user-select: none;
+      font-family: inherit;
+      transition: background-color 180ms ease;
+    }
+    .acc-trigger:hover {
+      background-color: rgba(63, 63, 70, 0.35);
+    }
+    .acc-trigger:focus-visible {
+      outline: 2px solid var(--amber-400);
+      outline-offset: -2px;
+      background-color: rgba(63, 63, 70, 0.45);
+    }
+
+    .acc-chevron {
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      color: var(--zinc-400);
+      transform: rotate(0deg);
+      transition: transform 320ms var(--ease-out-expo), color 200ms ease;
+    }
+    .acc-item[data-open="true"] > .acc-trigger .acc-chevron {
+      transform: rotate(180deg);
+      color: var(--zinc-100);
+    }
+
+    /* Smooth CSS Grid Accordion Panel Animation */
+    .acc-panel-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 340ms var(--ease-out-expo),
+        opacity 260ms ease;
+    }
+    .acc-item[data-open="true"] > .acc-panel-wrap {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .acc-panel-inner {
+      overflow: hidden;
+    }
+    .acc-panel-body {
+      padding: 0 1.25rem 1.25rem 1.25rem;
+      border-top: 1px solid rgba(63, 63, 70, 0.5);
+      padding-top: 1rem;
+    }
+
+    /* Mind Map Node Interactive Cards */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    @media (max-width: 820px) {
+      .mindmap-grid { grid-template-columns: 1fr; }
+    }
+    .mm-node {
+      background: var(--zinc-900);
+      border: 1px solid var(--zinc-800);
+      border-radius: var(--radius-lg);
+      padding: 0.875rem 1rem;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      font-family: inherit;
+      transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+    }
+    .mm-node:hover {
+      transform: translateY(-2px);
+      border-color: var(--zinc-500);
+      background: #1f1f23;
+    }
+    .mm-node.active {
+      border-color: var(--amber-400);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .mm-subchip {
+      display: inline-block;
+      margin-top: 0.35rem;
+      margin-right: 0.35rem;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.72rem;
+      border-radius: 0.375rem;
+      background: var(--zinc-800);
+      border: 1px solid var(--zinc-700);
+      color: var(--zinc-300);
+      cursor: pointer;
+    }
+    .mm-subchip:hover {
+      border-color: var(--sky-400);
+      color: #fff;
+    }
+
+    /* File Cards */
+    .files-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    @media (max-width: 680px) {
+      .files-grid { grid-template-columns: 1fr; }
+    }
+    .file-card {
+      background: var(--zinc-900);
+      border: 1px solid var(--zinc-700);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--zinc-700);
+      background: var(--zinc-800);
+      color: var(--zinc-100);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+    .btn:hover { background: var(--zinc-700); border-color: var(--zinc-500); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: #f4f4f5;
+      color: #09090b;
+      border-color: #f4f4f5;
+    }
+    .btn-primary:hover { background: #ffffff; border-color: #ffffff; }
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+    .btn-amber:hover { background: rgba(245, 158, 11, 0.25); }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--zinc-800);
+      color: var(--zinc-100);
+      border: 1px solid var(--zinc-600);
+      padding: 0.65rem 1rem;
+      border-radius: 0.625rem;
+      font-size: 0.82rem;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.6);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Modal Document Viewer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-shell {
+      width: 100%;
+      max-width: 72rem;
+      height: 88vh;
+      background: var(--zinc-900);
+      border: 1px solid var(--zinc-700);
+      border-radius: var(--radius-xl);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background: var(--zinc-950);
+      border-bottom: 1px solid var(--zinc-800);
+      gap: 0.75rem;
+    }
+    .modal-frame {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      background: #fff;
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .acc-panel-wrap { grid-template-rows: 1fr !important; opacity: 1 !important; }
+      .btn, .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Embedded Offline Document Preview Modal -->
+  <div id="doc-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <div>
+          <div id="modal-title" class="text-sm font-bold text-zinc-100">ตัวอย่างเอกสาร</div>
+          <div id="modal-sub" class="text-xs font-mono text-zinc-400"></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="modal-newtab" href="#" target="_blank" class="btn btn-amber">เปิดหน้าต่างใหม่</a>
+          <button type="button" id="modal-close" class="btn">ปิดหน้าต่าง (Esc)</button>
+        </div>
+      </div>
+      <iframe id="modal-iframe" class="modal-frame" title="Document Viewer"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STANDALONE CASE DATA MODEL (100% VERIFIED REAL PATHS & COURT METRICS)
+    // =========================================================================
+    const CASE_DATA = {
+      overview: {
+        title: "แผนผังลำดับเหตุการณ์ & พยานหลักฐานคดี (สำหรับทนายความ)",
+        subtitle: "โครงสร้างการสนทนาแบ่งเป็น 2 ครั้ง (19 ม.ค. 68 – 20 พ.ย. 68 และ 16 ธ.ค. 68) พร้อมแฟ้มฟ้องร้องรายบุคคล 4 รายชื่อ • ใช้งานแบบ Offline 100%",
+        summaryNotes: [
+          "ครั้งที่ 1 เริ่มคุยหรือรู้จักกันวันแรก คือ วันที่ 19 ม.ค. 68 – 20 พ.ย. 68 คือวันสุดท้ายที่คุยกัน (3 โปรไฟล์ไลน์)",
+          "ครั้งที่ 2 คือวันที่ 16 ธ.ค. 68 (วันเดียวและวันสุดท้าย — เจรจาเซ็นรับสภาพหนี้ 700,000 บาท และท้าให้ฟ้องศาล)"
+        ],
+        metrics: [
+          { label: "กระทงหลักฐานโอนเงิน", value: "จ.1 – จ.114 (114 รายการ)" },
+          { label: "ยอดโอนเงินรวมทั้งคดี", value: "610,063.00 บาท" },
+          { label: "สุทธิหลังหักโอนคืน", value: "577,653.00 บาท" },
+          { label: "บุคคลเป้าหมายฟ้องร่วม", value: "4 รายชื่อ (+ตัวการหลัก)" }
+        ]
+      },
+
+      // Main Section 1: การคุยครั้งที่ 1
+      session1: {
+        id: "main-0",
+        title: "1. การคุยครั้งที่ 1",
+        period: "19 ม.ค. 68 – 20 พ.ย. 68 (3 โปรไฟล์ไลน์ส่วนตัว)",
+        badge: "V1 – V3 • 114 กระทง (610,063 บ.)",
+        explanation:
+          "การคุยครั้งที่ 1 เป็นระยะเวลาค่อนข้างนาน และช่วงนั้นได้สร้างไลน์ส่วนตัว ที่ไว้คุยกัน 3 โปรไฟล์ (ส่วนตัว) แต่ใน 3 โปรไฟล์นี้ จะอยู่ในห้วง 19 ม.ค. 68 - 20 พ.ย. 68 ทั้งหมด โดยผมจะแยกให้พร้อมกับห้วงเวลาให้ครับ",
+        profiles: [
+          {
+            id: "prof-0",
+            label: "โปรไฟล์ที่ 1",
+            subtitle: "แยกการคุย 3 ไฟล์ (V1 Set 1–3) • 19 ม.ค. 68 – 2 ต.ค. 68",
+            badge: "59 กระทง (266,053.00 บ.)",
+            note: "แชทยาวต่อเนื่อง 3 ช่วงเวลา (เซ็นเซอร์บับเบิ้ลคำไม่สุภาพแบบโมเสกครบทั้ง 25 จุดในชุด V1 แล้ว โดยคงหลักฐานการโอนเงินครบถ้วน)",
+            ranges: [
+              {
+                id: "v1-set1",
+                dateRange: "วันที่ 19 ม.ค. 68 – 19 ก.พ. 68",
+                tag: "V1_Set1_1-100",
+                stats: "20 รายการ (จ.1–จ.20) • 48,130.00 บาท",
+                files: [
+                  {
+                    kind: "1. บทสนทนารูปแบบเต็ม",
+                    name: "V1_Set1_1-100_A4_CANVAS_REDACTED.pdf",
+                    path: "V1_Set1_1-100/V1_Set1_1-100_A4_CANVAS_REDACTED.pdf",
+                    meta: "609 หน้า A4 • 90.08 MB (ฉบับเซ็นเซอร์โมเสกคำไม่สุภาพ)",
+                    primary: true
+                  },
+                  {
+                    kind: "2. สรุปในการดำเนินคดี",
+                    name: "V1_Set1_1-100_COURT_DOCUMENT.pdf",
+                    path: "V1_Set1_1-100/V1_Set1_1-100_COURT_DOCUMENT.pdf",
+                    htmlPath: "V1_Set1_1-100/V1_Set1_1-100_COURT_DOCUMENT.html",
+                    meta: "44 หน้า A4 • 74.70 MB (คำร้อง/หมายพยาน จ.1–จ.20)",
+                    primary: false
+                  }
+                ]
+              },
+              {
+                id: "v1-set2",
+                dateRange: "วันที่ 20 ก.พ. 68 – 25 มี.ค. 68",
+                tag: "V1_Set2_101-200",
+                stats: "16 รายการ (จ.21–จ.36) • 39,740.00 บาท",
+                files: [
+                  {
+                    kind: "1. บทสนทนารูปแบบเต็ม",
+                    name: "V1_Set2_101-200_A4_CANVAS_REDACTED.pdf",
+                    path: "V1_Set2_101-200/V1_Set2_101-200_A4_CANVAS_REDACTED.pdf",
+                    meta: "655 หน้า A4 • 93.46 MB (ฉบับเซ็นเซอร์โมเสกคำไม่สุภาพ)",
+                    primary: true
+                  },
+                  {
+                    kind: "2. สรุปในการดำเนินคดี",
+                    name: "V1_Set2_101-200_COURT_DOCUMENT.pdf",
+                    path: "V1_Set2_101-200/V1_Set2_101-200_COURT_DOCUMENT.pdf",
+                    htmlPath: "V1_Set2_101-200/V1_Set2_101-200_COURT_DOCUMENT.html",
+                    meta: "36 หน้า A4 • 51.76 MB (คำร้อง/หมายพยาน จ.21–จ.36)",
+                    primary: false
+                  }
+                ]
+              },
+              {
+                id: "v1-set3",
+                dateRange: "วันที่ 28 มี.ค. 68 – 2 ต.ค. 68",
+                tag: "V1_Set3_201-323",
+                stats: "23 รายการ (จ.37–จ.59) • 178,183.00 บาท",
+                files: [
+                  {
+                    kind: "1. บทสนทนารูปแบบเต็ม",
+                    name: "V1_Set3_201-323_A4_CANVAS_REDACTED.pdf",
+                    path: "V1_Set3_201-323/V1_Set3_201-323_A4_CANVAS_REDACTED.pdf",
+                    meta: "808 หน้า A4 • 113.97 MB (ฉบับเซ็นเซอร์โมเสกคำไม่สุภาพ)",
+                    primary: true
+                  },
+                  {
+                    kind: "2. สรุปในการดำเนินคดี",
+                    name: "V1_Set3_201-323_COURT_DOCUMENT.pdf",
+                    path: "V1_Set3_201-323/V1_Set3_201-323_COURT_DOCUMENT.pdf",
+                    htmlPath: "V1_Set3_201-323/V1_Set3_201-323_COURT_DOCUMENT.html",
+                    meta: "50 หน้า A4 • 52.43 MB (คำร้อง/หมายพยาน จ.37–จ.59)",
+                    primary: false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: "prof-1",
+            label: "โปรไฟล์ที่ 2",
+            subtitle: "วันที่ 4 มี.ค. 68 – 16 มี.ค. 68 (ต่อเนื่องเหตุการณ์ถึง 2 ต.ค. 68)",
+            badge: "V2_Chat2 • โอนคืน 5,000 บ. + ออกจากแชท",
+            note: "ไม่พบสลิปโอนออกใหม่ แต่มีหลักฐานจำเลยโอนคืน 5,000.00 บาท (4 มี.ค. 68), คำรับสภาพหนี้ ทวงนัดโอน และหลักฐาน Nui กดออกจากแชท (2 ต.ค. 68)",
+            files: [
+              {
+                kind: "1. บทสนทนารูปแบบเต็ม",
+                name: "V2_Chat2_A4_CANVAS.pdf",
+                path: "V2_Chat2/V2_Chat2_A4_CANVAS.pdf",
+                meta: "34 หน้า A4 • 4.76 MB",
+                primary: true
+              },
+              {
+                kind: "2. สรุปในการดำเนินคดี",
+                name: "V2_Chat2_COURT_DOCUMENT.pdf",
+                path: "V2_Chat2/V2_Chat2_COURT_DOCUMENT.pdf",
+                htmlPath: "V2_Chat2/V2_Chat2_COURT_DOCUMENT.html",
+                meta: "6 หน้า A4 • 3.24 MB (V2-REF-01 ถึง V2-REF-02)",
+                primary: false
+              }
+            ]
+          },
+          {
+            id: "prof-2",
+            label: "โปรไฟล์ที่ 3",
+            subtitle: "วันที่ 12 พ.ค. 68 – 20 พ.ย. 68",
+            badge: "V3_Chat3 • 55 กระทง (344,010.00 บ.)",
+            note: "ช่วงสำคัญที่มีการโอนเข้าบัญชีจำเลยโดยตรง 46 รายการ และโอนเข้าบัญชีเครือข่ายตัวกลาง 9 รายการ (อลงกรณ์, ปรียชาติ, วันวิศา, ทัศติการ, กนกวรรณ, พัฒนะ)",
+            files: [
+              {
+                kind: "1. บทสนทนารูปแบบเต็ม",
+                name: "V3_Chat3_A4_CANVAS.pdf",
+                path: "V3_Chat3/V3_Chat3_A4_CANVAS.pdf",
+                meta: "521 หน้า A4 • 74.27 MB",
+                primary: true
+              },
+              {
+                kind: "2. สรุปในการดำเนินคดี",
+                name: "V3_Chat3_COURT_DOCUMENT.pdf",
+                path: "V3_Chat3/V3_Chat3_COURT_DOCUMENT.pdf",
+                htmlPath: "V3_Chat3/V3_Chat3_COURT_DOCUMENT.html",
+                meta: "115 หน้า A4 • 85.99 MB (คำร้อง/หมายพยาน จ.60–จ.114)",
+                primary: false
+              }
+            ]
+          }
+        ]
+      },
+
+      // Main Section 2: การคุยครั้งที่ 2
+      session2: {
+        id: "main-1",
+        title: "2. การคุยครั้งที่ 2 (วันเดียวและวันสุดท้าย)",
+        period: "วันที่ 16 ธ.ค. 68 (เวลา 16:50 – 17:12 น.)",
+        badge: "V4_Chat4 • หลักฐานรับสภาพหนี้ 700,000 บ.",
+        explanation:
+          "การสนทนาครั้งสุดท้ายเพื่อทวงถามและเจรจาเซ็นหนังสือรับสภาพหนี้ — จำเลยไม่โต้แย้งยอด 700,000 บาท ยินยอมเซ็นรับสภาพหนี้ทางไปรษณีย์ เสนอผ่อน 3,000 บ./เดือน และท้าให้ฟ้องศาล ('เดี๋ยวไปปรานอมในศาลเอา' สะท้อนเจตนาบิดผันคดีอาญาเป็นคดีแพ่ง)",
+        files: [
+          {
+            kind: "1. บทสนทนารูปแบบเต็ม",
+            name: "V4_Chat4_A4_CANVAS.pdf",
+            path: "V4_Chat4/V4_Chat4_A4_CANVAS.pdf",
+            meta: "3 หน้า A4 • 0.44 MB",
+            primary: true
+          },
+          {
+            kind: "2. สรุปในการดำเนินคดี",
+            name: "V4_Chat4_COURT_DOCUMENT.pdf",
+            path: "V4_Chat4/V4_Chat4_COURT_DOCUMENT.pdf",
+            htmlPath: "V4_Chat4/V4_Chat4_COURT_DOCUMENT.html",
+            meta: "6 หน้า A4 • 1.42 MB (Smoking Gun V4-REF-01 & V4-REF-02)",
+            primary: false
+          }
+        ]
+      },
+
+      // Main Section 3: ส่วนตัวบุคคลที่ผมต้องการให้ฟ้องร้อง (4 รายชื่อ)
+      targets: {
+        id: "main-2",
+        title: "3. ส่วนตัวบุคคลที่ผมต้องการให้ฟ้องร้อง",
+        period: "แฟ้มสำนวนฟ้องร้องรายบุคคล 4 รายชื่อ (Individual COURT_DOCUMENT)",
+        badge: "4 รายชื่อเป้าหมาย • 75,000.00 บ.",
+        explanation:
+          "รายชื่อบุคคลที่ผู้เสียหายระบุให้ดำเนินคดีร่วมกับตัวการหลัก (ตัวการร่วม ป.อ. ม.83 / ผู้สนับสนุน ม.86 / เจ้าของบัญชีรับโอน พ.ร.ก.บัญชีม้า ม.9) คลิกที่แต่ละรายชื่อเพื่อเปิดดู COURT DOCUMENT เฉพาะบุคคล",
+        people: [
+          {
+            id: "person-0",
+            code: "IND-01",
+            name: "01 ปรียชาติ ฉิมพลี",
+            displayFile: "01 ปรียชาติ ฉิมพลี.pdf",
+            userNote: "คนชื่อ แมว เป็นพี่สาวคนสนิทมัน ที่ผมคาดว่าน่าจะเตรียมการในการใช้ชื่อเพื่อโอนเงินช่วย",
+            counts: "3 กระทง (จ.69, จ.77, จ.78)",
+            amount: "31,500.00 บาท",
+            account: "ธนาคารกสิกรไทย (KBANK) 2812484551",
+            dates: "26 พ.ค. 68, 2 มิ.ย. 68, 8 มิ.ย. 68",
+            pdfPath: "Individual_Dossiers/01_ปรียชาติ_ฉิมพลี.pdf",
+            pdfMeta: "7 หน้า A4 • 3.88 MB",
+            htmlPath: "Individual_Dossiers/01_ปรียชาติ_ฉิมพลี.html"
+          },
+          {
+            id: "person-1",
+            code: "IND-02",
+            name: "02 วันวิศา ประสาทเขตรการ",
+            displayFile: "02 วันวิศา ประสาทเขตรการ.pdf",
+            userNote: "คนนี้คือ น้องสาว ชื่อเล่นชื่อ ส้ม คนที่มีส่วนร่วมในการโยกเงิน",
+            counts: "1 กระทง (จ.71)",
+            amount: "21,000.00 บาท",
+            account: "ธนาคารออมสิน (GSB) 020333988630",
+            dates: "27 พ.ค. 68",
+            pdfPath: "Individual_Dossiers/02_วันวิศา_ประสาทเขตรการ.pdf",
+            pdfMeta: "3 หน้า A4 • 2.14 MB",
+            htmlPath: "Individual_Dossiers/02_วันวิศา_ประสาทเขตรการ.html"
+          },
+          {
+            id: "person-2",
+            code: "IND-03",
+            name: "03 ทัศติการ ประสาทเขตรการ",
+            displayFile: "03 ทัศติการ ประสาทเขตรการ.pdf",
+            userNote: "คนนี้คือ พี่สาว ชื่อเล่นผมจำไม่ได้ คนที่มีส่วนร่วมในการโยกเงิน",
+            counts: "2 กระทง (จ.72, จ.74)",
+            amount: "18,500.00 บาท",
+            account: "พร้อมเพย์ (PromptPay) 091-263-4123",
+            dates: "27 พ.ค. 68",
+            pdfPath: "Individual_Dossiers/03_ทัศติการ_ประสาทเขตรการ.pdf",
+            pdfMeta: "5 หน้า A4 • 4.72 MB",
+            htmlPath: "Individual_Dossiers/03_ทัศติการ_ประสาทเขตรการ.html"
+          },
+          {
+            id: "person-3",
+            code: "IND-06",
+            name: "06 ณัชชา ขันกสิกรรม",
+            displayFile: "06 ณัชชา ขันกสิกรรม.pdf",
+            userNote: "เพื่อนสนิท ชื่อ แม็ก ผมคาดว่าเป็น 1 ใน คนที่มีส่วนร่วมในการโยกเงิน",
+            counts: "2 กระทง (จ.17, จ.22)",
+            amount: "4,000.00 บาท",
+            account: "พร้อมเพย์ (PromptPay) 088-153-2327",
+            dates: "16 ก.พ. 68, 21 ก.พ. 68",
+            pdfPath: "Individual_Dossiers/06_ณัชชา_ขันกสิกรรม.pdf",
+            pdfMeta: "5 หน้า A4 • 7.47 MB",
+            htmlPath: "Individual_Dossiers/06_ณัชชา_ขันกสิกรรม.html"
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. REACT-STYLE SINGLE-OPEN STATE CONTROLLER (ZERO EXTERNAL RUNTIME NEEDED)
+    // =========================================================================
+    const state = {
+      openMainIndex: 0,      // Level 1 Single-Open: 0 | 1 | 2 | null
+      openProfileIndex: 0,   // Level 2 (Session 1) Single-Open: 0 | 1 | 2 | null
+      openRangeIndex: 0,     // Level 3 (Profile 1) Single-Open: 0 | 1 | 2 | null
+      openPersonIndex: null  // Level 2 (Targets) Single-Open: 0 | 1 | 2 | 3 | null
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function chevronSvg() {
+      return `<svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function openPreviewModal(title, path) {
+      const modal = document.getElementById("doc-modal");
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-sub").textContent = path;
+      document.getElementById("modal-newtab").href = path;
+      document.getElementById("modal-iframe").src = path;
+      modal.classList.add("open");
+    }
+
+    function closePreviewModal() {
+      const modal = document.getElementById("doc-modal");
+      modal.classList.remove("open");
+      document.getElementById("modal-iframe").src = "about:blank";
+    }
+
+    function renderFileCards(files) {
+      return `
+        <div class="files-grid">
+          ${files.map((f) => `
+            <div class="file-card">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="badge ${f.primary ? "badge-amber" : "badge-sky"}">${escapeHtml(f.kind)}</span>
+                </div>
+                <div class="font-mono text-sm font-semibold text-zinc-100" style="word-break: break-all;">${escapeHtml(f.name)}</div>
+                <div class="text-xs text-zinc-400 mt-2">${escapeHtml(f.meta)}</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-2">
+                <a class="btn btn-primary" href="${escapeHtml(f.path)}" target="_blank" rel="noopener">เปิดไฟล์ PDF</a>
+                <button type="button" class="btn" data-preview-title="${escapeHtml(f.kind + " — " + f.name)}" data-preview-path="${escapeHtml(f.path)}">ดูตัวอย่างในหน้า</button>
+                ${f.htmlPath ? `<a class="btn btn-amber" href="${escapeHtml(f.htmlPath)}" target="_blank" rel="noopener">ฉบับ HTML</a>` : ""}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderAccordionItem({ id, levelClass, isOpen, groupName, index, titleHtml, subHtml, badgeHtml, bodyHtml }) {
+      const triggerId = `${id}-trigger`;
+      const panelId = `${id}-panel`;
+      return `
+        <div class="acc-item ${levelClass || ""}" data-open="${isOpen ? "true" : "false"}" id="${id}">
+          <div
+            id="${triggerId}"
+            class="acc-trigger"
+            role="button"
+            tabindex="0"
+            aria-expanded="${isOpen ? "true" : "false"}"
+            aria-controls="${panelId}"
+            data-acc-group="${groupName}"
+            data-acc-index="${index}"
+          >
+            <div class="flex flex-col gap-1" style="min-width: 0; flex: 1;">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-base font-bold text-zinc-100">${titleHtml}</span>
+                ${badgeHtml || ""}
+              </div>
+              ${subHtml ? `<div class="text-xs text-zinc-400">${subHtml}</div>` : ""}
+            </div>
+            ${chevronSvg()}
+          </div>
+          <div id="${panelId}" class="acc-panel-wrap" role="region" aria-labelledby="${triggerId}">
+            <div class="acc-panel-inner">
+              <div class="acc-panel-body">
+                ${bodyHtml}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProfileContent(prof) {
+      if (prof.ranges) {
+        const rangeItems = prof.ranges.map((rng, rIdx) => {
+          const isOpen = state.openRangeIndex === rIdx;
+          return renderAccordionItem({
+            id: rng.id,
+            levelClass: "level-3",
+            isOpen,
+            groupName: "range",
+            index: rIdx,
+            titleHtml: escapeHtml(rng.dateRange),
+            badgeHtml: `<span class="badge badge-sky font-mono">${escapeHtml(rng.tag)}</span>`,
+            subHtml: escapeHtml(rng.stats),
+            bodyHtml: renderFileCards(rng.files)
+          });
+        }).join("");
+
+        return `
+          <p class="text-xs text-zinc-400 mb-3">${escapeHtml(prof.note)}</p>
+          <div class="flex flex-col gap-2">
+            ${rangeItems}
+          </div>
+        `;
+      }
+
+      return `
+        <p class="text-xs text-zinc-400 mb-3">${escapeHtml(prof.note)}</p>
+        ${renderFileCards(prof.files)}
+      `;
+    }
+
+    function renderApp() {
+      const ov = CASE_DATA.overview;
+      const s1 = CASE_DATA.session1;
+      const s2 = CASE_DATA.session2;
+      const tg = CASE_DATA.targets;
+
+      // Build Section 1 Body
+      const profilesHtml = s1.profiles.map((prof, pIdx) => {
+        const isOpen = state.openProfileIndex === pIdx;
+        return renderAccordionItem({
+          id: prof.id,
+          levelClass: "level-2",
+          isOpen,
+          groupName: "profile",
+          index: pIdx,
+          titleHtml: escapeHtml(prof.label),
+          badgeHtml: `<span class="badge badge-amber">${escapeHtml(prof.badge)}</span>`,
+          subHtml: escapeHtml(prof.subtitle),
+          bodyHtml: renderProfileContent(prof)
+        });
+      }).join("");
+
+      const s1Body = `
+        <div class="p-4 rounded-lg border border-zinc-800 bg-zinc-950 mb-4">
+          <div class="text-xs font-bold text-amber-400 mb-1" style="color: var(--amber-400);">คำอธิบายจากผู้เสียหาย (บริบทการคุยครั้งที่ 1)</div>
+          <p class="text-sm text-zinc-200" style="margin:0;">"${escapeHtml(s1.explanation)}"</p>
+        </div>
+        <div class="text-xs text-zinc-400 mb-2 font-semibold">เลือกโปรไฟล์ไลน์ที่ต้องการตรวจสอบ (Single-Open Accordion — เปิดได้ทีละ 1 โปรไฟล์):</div>
+        <div class="flex flex-col gap-3">
+          ${profilesHtml}
+        </div>
+      `;
+
+      // Build Section 2 Body
+      const s2Body = `
+        <div class="p-4 rounded-lg border border-zinc-800 bg-zinc-950 mb-4">
+          <p class="text-sm text-zinc-200" style="margin:0;">${escapeHtml(s2.explanation)}</p>
+        </div>
+        ${renderFileCards(s2.files)}
+      `;
+
+      // Build Section 3 Body (4 People Single-Open Accordion)
+      const peopleHtml = tg.people.map((p, idx) => {
+        const isOpen = state.openPersonIndex === idx;
+        const pBody = `
+          <div class="p-3 rounded-lg border border-zinc-800 bg-zinc-900 mb-3 text-xs text-zinc-300">
+            <div class="mb-1"><strong class="text-zinc-100">ข้อมูลเบาะแสจากผู้เสียหาย:</strong> "${escapeHtml(p.userNote)}"</div>
+            <div class="flex flex-wrap gap-3 mt-2 text-zinc-400">
+              <span><strong>บัญชีปลายทาง:</strong> <span class="font-mono text-zinc-200">${escapeHtml(p.account)}</span></span>
+              <span><strong>ช่วงวันที่โอน:</strong> ${escapeHtml(p.dates)}</span>
+            </div>
+          </div>
+          ${renderFileCards([
+            {
+              kind: `COURT DOCUMENT — ${p.code}`,
+              name: p.displayFile + ` (${p.pdfPath})`,
+              path: p.pdfPath,
+              htmlPath: p.htmlPath,
+              meta: `${p.counts} • ยอดเฉพาะบุคคล ${p.amount} • ${p.pdfMeta}`,
+              primary: true
+            }
+          ])}
+        `;
+        return renderAccordionItem({
+          id: p.id,
+          levelClass: "level-2",
+          isOpen,
+          groupName: "person",
+          index: idx,
+          titleHtml: escapeHtml(p.displayFile),
+          badgeHtml: `<span class="badge badge-rose">${escapeHtml(p.counts)} • ${escapeHtml(p.amount)}</span>`,
+          subHtml: escapeHtml(p.userNote),
+          bodyHtml: pBody
+        });
+      }).join("");
+
+      const s3Body = `
+        <div class="p-4 rounded-lg border border-zinc-800 bg-zinc-950 mb-4">
+          <p class="text-sm text-zinc-200" style="margin:0;">${escapeHtml(tg.explanation)}</p>
+        </div>
+        <div class="flex flex-col gap-3">
+          ${peopleHtml}
+        </div>
+      `;
+
+      // Render Full Page
+      document.getElementById("app").innerHTML = `
+        <main class="mx-auto max-w-5xl px-4 py-8">
+          <!-- Header Hero -->
+          <header class="p-6 rounded-xl border border-zinc-800 bg-zinc-900 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="badge badge-emerald">STANDALONE CASE MIND MAP • OFFLINE 100%</span>
+              <span class="badge font-mono">Design Token: Zinc (#18181b) • WAI-ARIA Button</span>
+            </div>
+            <h1 class="text-2xl font-bold tracking-tight text-zinc-100 mb-2" style="margin-top:0;">${escapeHtml(ov.title)}</h1>
+            <p class="text-sm text-zinc-400 mb-4" style="margin-top:0;">${escapeHtml(ov.subtitle)}</p>
+
+            <!-- Summary Notes (from user's outline) -->
+            <div class="p-4 rounded-lg border border-zinc-800 bg-zinc-950 mb-4 text-sm text-zinc-300">
+              <div class="font-bold text-zinc-100 mb-1">ก่อนอื่นขออธิบาย การคุยแบบเต็มๆ แบ่งเป็น 2 ครั้ง:</div>
+              <ul style="margin: 0; padding-left: 1.25rem;">
+                ${ov.summaryNotes.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}
+              </ul>
+            </div>
+
+            <!-- Verified Metrics -->
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem;">
+              ${ov.metrics.map((m) => `
+                <div class="p-3 rounded-lg border border-zinc-800 bg-zinc-950">
+                  <div class="text-xs text-zinc-400">${escapeHtml(m.label)}</div>
+                  <div class="text-base font-bold text-zinc-100 mt-1">${escapeHtml(m.value)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </header>
+
+          <!-- Interactive Mind Map Quick Navigator -->
+          <section aria-label="โครงสร้าง Mind Map แบบโต้ตอบ" class="mb-6">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-sm font-bold text-zinc-300" style="margin:0;">มายแมพโครงสร้างคดี (คลิกหัวข้อเพื่อกระโดดและกางรายการอัตโนมัติ)</h2>
+              <span class="text-xs text-zinc-500">Single-Open Mode: เปิดดูได้ทีละ 1 กิ่ง</span>
+            </div>
+            <div class="mindmap-grid">
+              <div class="mm-node ${state.openMainIndex === 0 ? "active" : ""}" data-jump-main="0">
+                <div class="text-xs text-amber-400 font-bold" style="color: var(--amber-400);">กิ่งที่ 1 • 19 ม.ค. – 20 พ.ย. 68</div>
+                <div class="text-base font-bold text-zinc-100 mt-1">การคุยครั้งที่ 1 (3 โปรไฟล์ไลน์)</div>
+                <div class="mt-2">
+                  <span class="mm-subchip" data-jump-main="0" data-jump-profile="0">โปรไฟล์ 1 (V1: 3 ชุด)</span>
+                  <span class="mm-subchip" data-jump-main="0" data-jump-profile="1">โปรไฟล์ 2 (V2)</span>
+                  <span class="mm-subchip" data-jump-main="0" data-jump-profile="2">โปรไฟล์ 3 (V3)</span>
+                </div>
+              </div>
+
+              <div class="mm-node ${state.openMainIndex === 1 ? "active" : ""}" data-jump-main="1">
+                <div class="text-xs font-bold" style="color: var(--sky-400);">กิ่งที่ 2 • 16 ธ.ค. 68</div>
+                <div class="text-base font-bold text-zinc-100 mt-1">การคุยครั้งที่ 2 (วันสุดท้าย)</div>
+                <div class="mt-2">
+                  <span class="mm-subchip" data-jump-main="1">V4_Chat4 • รับสภาพหนี้ 7 แสน</span>
+                </div>
+              </div>
+
+              <div class="mm-node ${state.openMainIndex === 2 ? "active" : ""}" data-jump-main="2">
+                <div class="text-xs font-bold" style="color: var(--rose-400);">กิ่งที่ 3 • บัญชีร่วมเครือข่าย</div>
+                <div class="text-base font-bold text-zinc-100 mt-1">บุคคลที่ต้องการให้ฟ้องร้อง (4 ราย)</div>
+                <div class="mt-2">
+                  <span class="mm-subchip" data-jump-main="2" data-jump-person="0">01 ปรียชาติ (แมว)</span>
+                  <span class="mm-subchip" data-jump-main="2" data-jump-person="1">02 วันวิศา (ส้ม)</span>
+                  <span class="mm-subchip" data-jump-main="2" data-jump-person="2">03 ทัศติการ</span>
+                  <span class="mm-subchip" data-jump-main="2" data-jump-person="3">06 ณัชชา (แม็ก)</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Main 3-Section Single-Open Accordion -->
+          <section aria-label="สารบัญหลักฐานแบบ Accordion">
+            <div class="flex flex-col gap-4">
+              ${renderAccordionItem({
+                id: s1.id,
+                levelClass: "",
+                isOpen: state.openMainIndex === 0,
+                groupName: "main",
+                index: 0,
+                titleHtml: escapeHtml(s1.title),
+                badgeHtml: `<span class="badge badge-amber">${escapeHtml(s1.badge)}</span>`,
+                subHtml: escapeHtml(s1.period),
+                bodyHtml: s1Body
+              })}
+
+              ${renderAccordionItem({
+                id: s2.id,
+                levelClass: "",
+                isOpen: state.openMainIndex === 1,
+                groupName: "main",
+                index: 1,
+                titleHtml: escapeHtml(s2.title),
+                badgeHtml: `<span class="badge badge-sky">${escapeHtml(s2.badge)}</span>`,
+                subHtml: escapeHtml(s2.period),
+                bodyHtml: s2Body
+              })}
+
+              ${renderAccordionItem({
+                id: tg.id,
+                levelClass: "",
+                isOpen: state.openMainIndex === 2,
+                groupName: "main",
+                index: 2,
+                titleHtml: escapeHtml(tg.title),
+                badgeHtml: `<span class="badge badge-rose">${escapeHtml(tg.badge)}</span>`,
+                subHtml: escapeHtml(tg.period),
+                bodyHtml: s3Body
+              })}
+            </div>
+          </section>
+
+          <!-- Footer Guide -->
+          <footer class="mt-6 p-4 rounded-xl border border-zinc-800 bg-zinc-900 text-xs text-zinc-400 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <strong class="text-zinc-200">คำแนะนำการใช้งานแบบออฟไลน์:</strong>
+              ไฟล์นี้ทำงานได้ทันทีโดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต รองรับคีย์บอร์ด (<span class="font-mono">Tab / Enter / Space / ArrowUp / ArrowDown</span>) • หากส่งโฟลเดอร์ <span class="font-mono">Knowledge</span> ให้ทนาย จะกดเปิดดู PDF/HTML สำนวนได้ครบทุกไฟล์
+            </div>
+            <button type="button" class="btn no-print" id="btn-print">พิมพ์หน้านี้ (Print)</button>
+          </footer>
+        </main>
+      `;
+
+      bindEvents();
+    }
+
+    function syncAccordionDom() {
+      const groupToStateKey = {
+        main: "openMainIndex",
+        profile: "openProfileIndex",
+        range: "openRangeIndex",
+        person: "openPersonIndex"
+      };
+      document.querySelectorAll("[data-acc-group]").forEach((trigger) => {
+        const group = trigger.getAttribute("data-acc-group");
+        const idx = Number(trigger.getAttribute("data-acc-index"));
+        const isOpen = state[groupToStateKey[group]] === idx;
+        const item = trigger.closest(".acc-item");
+        if (item) item.setAttribute("data-open", isOpen ? "true" : "false");
+        trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+      document.querySelectorAll(".mm-node[data-jump-main]").forEach((node) => {
+        const m = Number(node.getAttribute("data-jump-main"));
+        node.classList.toggle("active", state.openMainIndex === m);
+      });
+    }
+
+    function toggleGroup(groupName, idx) {
+      if (groupName === "main") {
+        state.openMainIndex = state.openMainIndex === idx ? null : idx;
+      } else if (groupName === "profile") {
+        state.openProfileIndex = state.openProfileIndex === idx ? null : idx;
+      } else if (groupName === "range") {
+        state.openRangeIndex = state.openRangeIndex === idx ? null : idx;
+      } else if (groupName === "person") {
+        state.openPersonIndex = state.openPersonIndex === idx ? null : idx;
+      }
+      syncAccordionDom();
+    }
+
+    function bindEvents() {
+      // Accordion trigger clicks & full keyboard navigation (Enter, Space, Arrows, Home, End)
+      document.querySelectorAll("[data-acc-group]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const group = el.getAttribute("data-acc-group");
+          const idx = Number(el.getAttribute("data-acc-index"));
+          toggleGroup(group, idx);
+        });
+
+        el.addEventListener("keydown", (e) => {
+          const group = el.getAttribute("data-acc-group");
+          const idx = Number(el.getAttribute("data-acc-index"));
+          const peers = Array.from(document.querySelectorAll(`[data-acc-group="${group}"]`));
+
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleGroup(group, idx);
+          } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            const nextPeer = peers[(idx + 1) % peers.length];
+            if (nextPeer) nextPeer.focus();
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            const prevPeer = peers[(idx - 1 + peers.length) % peers.length];
+            if (prevPeer) prevPeer.focus();
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            if (peers[0]) peers[0].focus();
+          } else if (e.key === "End") {
+            e.preventDefault();
+            if (peers[peers.length - 1]) peers[peers.length - 1].focus();
+          }
+        });
+      });
+
+      // Mind Map Jump Shortcuts
+      document.querySelectorAll("[data-jump-main]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const m = Number(el.getAttribute("data-jump-main"));
+          state.openMainIndex = m;
+          if (el.hasAttribute("data-jump-profile")) {
+            state.openProfileIndex = Number(el.getAttribute("data-jump-profile"));
+          }
+          if (el.hasAttribute("data-jump-person")) {
+            state.openPersonIndex = Number(el.getAttribute("data-jump-person"));
+          }
+          syncAccordionDom();
+          const targetId = el.hasAttribute("data-jump-profile")
+            ? `prof-${el.getAttribute("data-jump-profile")}`
+            : el.hasAttribute("data-jump-person")
+              ? `person-${el.getAttribute("data-jump-person")}`
+              : `main-${m}`;
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+
+      // Preview buttons
+      document.querySelectorAll("[data-preview-path]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openPreviewModal(btn.getAttribute("data-preview-title"), btn.getAttribute("data-preview-path"));
+        });
+      });
+
+      const printBtn = document.getElementById("btn-print");
+      if (printBtn) printBtn.addEventListener("click", () => window.print());
+    }
+
+    // Modal Listeners
+    document.getElementById("modal-close").addEventListener("click", closePreviewModal);
+    document.getElementById("doc-modal").addEventListener("click", (e) => {
+      if (e.target.id === "doc-modal") closePreviewModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closePreviewModal();
+    });
+
+    // Boot
+    renderApp();
+  </script>
+</body>
+</html>

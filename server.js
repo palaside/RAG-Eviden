@@ -130,6 +130,7 @@ setInterval(cleanupExpiredLiveCases, 30 * 60 * 1000).unref();
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
@@ -140,6 +141,7 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.pdf': 'application/pdf',
+  '.zip': 'application/zip',
   '.exe': 'application/octet-stream'
 };
 
@@ -533,6 +535,12 @@ const server = http.createServer((req, res) => {
         const out = await runPythonFlow('export_pdf', caseDir, ['--payload-file', payloadFile]);
         out.caseId = cid;
         out.download_url = `/api/flow/download?caseId=${encodeURIComponent(cid)}&file=${encodeURIComponent(out.pdf_filename)}`;
+        if (out.bundle_zip_filename) {
+          out.bundle_download_url = `/api/flow/download?caseId=${encodeURIComponent(cid)}&file=${encodeURIComponent(out.bundle_zip_filename)}`;
+        }
+        if (out.mindmap_filename) {
+          out.mindmap_download_url = `/api/flow/download?caseId=${encodeURIComponent(cid)}&file=${encodeURIComponent(out.mindmap_filename)}`;
+        }
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify(out));
       } catch (err) {

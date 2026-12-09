@@ -5058,6 +5058,29 @@
         page-break-inside: avoid !important;
         page-break-after: avoid !important;
       }
+
+      #viewMasterDossier.active {
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+
+      #viewMasterDossier.active .master-a4-sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 268mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        page-break-after: always !important;
+        break-inside: avoid !important;
+      }
+
+      #viewMasterDossier.active .master-a4-sheet:last-child {
+        page-break-after: auto !important;
+      }
+
+      #viewMasterDossier.active>div:first-child {
+        display: none !important;
+      }
     }
 
     /* Active Tab indicator */
@@ -5109,6 +5132,38 @@
 
     #viewWorkflowNodes.court-doc-view.active {
       display: flex !important;
+    }
+
+    #viewMasterDossier.court-doc-view {
+      width: 100% !important;
+      height: 100% !important;
+      aspect-ratio: auto !important;
+      max-height: 100% !important;
+      flex-direction: column !important;
+      overflow-y: auto !important;
+      padding: 8px 12px 24px 12px !important;
+      gap: 18px !important;
+    }
+
+    #viewMasterDossier.court-doc-view.active {
+      display: flex !important;
+    }
+
+    .master-a4-sheet {
+      width: 100%;
+      max-width: 794px;
+      min-height: 1060px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 36px 42px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      font-family: 'Sarabun', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
     }
 
     #viewWorkflowNodes.wf-fullscreen-active {
@@ -5316,133 +5371,520 @@
       inset: 0 !important;
       z-index: 9500 !important;
     }
-    #timelineModal { background-color: #090d16 !important; color: #f1f5f9 !important; }
-    #timelineModalBody { background-color: #090d16 !important; color: #e2e8f0 !important; }
-    #timelineModalFooterCount { background-color: #070b14 !important; border-top: 1px solid #1e293b !important; }
+
+    #timelineModal {
+      background-color: #090d16 !important;
+      color: #f1f5f9 !important;
+    }
+
+    #timelineModalBody {
+      background-color: #090d16 !important;
+      color: #e2e8f0 !important;
+    }
+
+    #timelineModalFooterCount {
+      background-color: #070b14 !important;
+      border-top: 1px solid #1e293b !important;
+    }
+
     #sortGateModal,
     #ledgerModal,
-    #legalContextModal { background-color: rgba(2, 6, 23, 0.88) !important; backdrop-filter: blur(8px); }
+    #legalContextModal {
+      background-color: rgba(2, 6, 23, 0.88) !important;
+      backdrop-filter: blur(8px);
+    }
 
-    .bg-\[\#070b14\] { background-color: #070b14 !important; }
-    .bg-\[\#090d16\] { background-color: #090d16 !important; }
-    .bg-\[\#0f172a\] { background-color: #0f172a !important; }
-    .border-\[\#1e293b\] { border-color: #1e293b !important; }
-    .bg-black\/85 { background-color: rgba(0, 0, 0, 0.85) !important; }
-    .bg-black\/70 { background-color: rgba(0, 0, 0, 0.70) !important; }
-    .bg-black\/50 { background-color: rgba(0, 0, 0, 0.50) !important; }
-    .bg-black\/40 { background-color: rgba(0, 0, 0, 0.40) !important; }
-    .bg-black\/35 { background-color: rgba(0, 0, 0, 0.35) !important; }
-    .bg-black\/30 { background-color: rgba(0, 0, 0, 0.30) !important; }
-    .bg-black\/20 { background-color: rgba(0, 0, 0, 0.20) !important; }
-    .bg-white\/5 { background-color: rgba(255, 255, 255, 0.05) !important; }
-    .bg-slate-800 { background-color: #1e293b !important; }
-    .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.90) !important; }
-    .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.90) !important; }
-    .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.60) !important; }
-    .bg-slate-950\/90 { background-color: rgba(2, 6, 23, 0.92) !important; }
-    .bg-slate-950\/80 { background-color: rgba(2, 6, 23, 0.80) !important; }
-    .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.70) !important; }
-    .bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.60) !important; }
-    .bg-rose-600 { background-color: #e11d48 !important; }
-    .bg-rose-500\/25 { background-color: rgba(244, 63, 94, 0.25) !important; }
-    .bg-emerald-950\/60 { background-color: rgba(2, 44, 34, 0.60) !important; }
-    .bg-emerald-950\/30 { background-color: rgba(2, 44, 34, 0.30) !important; }
-    .bg-emerald-950\/25 { background-color: rgba(2, 44, 34, 0.25) !important; }
-    .bg-emerald-950\/20 { background-color: rgba(2, 44, 34, 0.20) !important; }
-    .bg-emerald-950\/15 { background-color: rgba(2, 44, 34, 0.15) !important; }
-    .bg-emerald-500\/25 { background-color: rgba(16, 185, 129, 0.25) !important; }
-    .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.20) !important; }
-    .bg-emerald-500\/10 { background-color: rgba(16, 185, 129, 0.10) !important; }
-    .bg-sky-950\/60 { background-color: rgba(8, 47, 73, 0.60) !important; }
-    .bg-sky-950\/40 { background-color: rgba(8, 47, 73, 0.40) !important; }
-    .bg-sky-950\/35 { background-color: rgba(8, 47, 73, 0.35) !important; }
-    .bg-sky-950\/30 { background-color: rgba(8, 47, 73, 0.30) !important; }
-    .bg-sky-500\/30 { background-color: rgba(14, 165, 233, 0.30) !important; }
-    .bg-sky-500\/20 { background-color: rgba(14, 165, 233, 0.20) !important; }
-    .bg-sky-500\/10 { background-color: rgba(14, 165, 233, 0.10) !important; }
-    .bg-amber-950\/60 { background-color: rgba(69, 26, 3, 0.65) !important; }
-    .bg-amber-950\/30 { background-color: rgba(69, 26, 3, 0.35) !important; }
-    .bg-amber-500\/25 { background-color: rgba(245, 158, 11, 0.25) !important; }
-    .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.20) !important; }
-    .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.10) !important; }
-    .bg-indigo-950\/40 { background-color: rgba(30, 27, 75, 0.40) !important; }
-    .bg-indigo-950\/20 { background-color: rgba(30, 27, 75, 0.20) !important; }
-    .bg-red-950\/70 { background-color: rgba(69, 10, 10, 0.70) !important; }
-    .border-white\/5 { border-color: rgba(255, 255, 255, 0.05) !important; }
-    .border-white\/10 { border-color: rgba(255, 255, 255, 0.10) !important; }
-    .border-white\/15 { border-color: rgba(255, 255, 255, 0.15) !important; }
-    .border-white\/20 { border-color: rgba(255, 255, 255, 0.20) !important; }
-    .border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.45) !important; }
-    .border-red-500\/50 { border-color: rgba(239, 68, 68, 0.50) !important; }
-    .border-emerald-400\/20 { border-color: rgba(52, 211, 153, 0.20) !important; }
-    .border-emerald-400\/30 { border-color: rgba(52, 211, 153, 0.30) !important; }
-    .border-emerald-400\/40 { border-color: rgba(52, 211, 153, 0.40) !important; }
-    .border-emerald-400\/50 { border-color: rgba(52, 211, 153, 0.50) !important; }
-    .border-emerald-400\/60 { border-color: rgba(52, 211, 153, 0.60) !important; }
-    .border-emerald-500\/30 { border-color: rgba(16, 185, 129, 0.30) !important; }
-    .border-emerald-500\/40 { border-color: rgba(16, 185, 129, 0.40) !important; }
-    .border-emerald-500\/50 { border-color: rgba(16, 185, 129, 0.50) !important; }
-    .border-sky-400\/20 { border-color: rgba(56, 189, 248, 0.20) !important; }
-    .border-sky-400\/30 { border-color: rgba(56, 189, 248, 0.30) !important; }
-    .border-sky-400\/40 { border-color: rgba(56, 189, 248, 0.40) !important; }
-    .border-sky-400\/50 { border-color: rgba(56, 189, 248, 0.50) !important; }
-    .border-sky-400\/60 { border-color: rgba(56, 189, 248, 0.60) !important; }
-    .border-amber-400\/20 { border-color: rgba(251, 191, 36, 0.20) !important; }
-    .border-amber-400\/30 { border-color: rgba(251, 191, 36, 0.30) !important; }
-    .border-amber-400\/40 { border-color: rgba(251, 191, 36, 0.40) !important; }
-    .border-amber-400\/50 { border-color: rgba(251, 191, 36, 0.50) !important; }
-    .border-amber-400\/60 { border-color: rgba(251, 191, 36, 0.60) !important; }
-    .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.40) !important; }
-    .border-indigo-400\/30 { border-color: rgba(129, 140, 248, 0.30) !important; }
-    .border-indigo-400\/40 { border-color: rgba(129, 140, 248, 0.40) !important; }
-    .border-slate-800 { border-color: #1e293b !important; }
-    .border-l-2 { border-left-width: 2px !important; border-left-style: solid; }
-    .text-rose-300 { color: #fda4af !important; }
-    .text-sky-200\/90 { color: rgba(186, 230, 253, 0.90) !important; }
-    .ring-2 { box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.85) !important; }
-    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
-    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
-    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
-    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
-    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
-    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
-    .p-0\.5 { padding: 0.125rem; }
-    .p-1\.5 { padding: 0.375rem; }
-    .p-2\.5 { padding: 0.625rem; }
-    .p-3\.5 { padding: 0.875rem; }
-    .gap-1\.5 { gap: 0.375rem; }
-    .gap-2\.5 { gap: 0.625rem; }
-    .space-y-1\.5 > :not(:last-child) { margin-bottom: 0.375rem; }
-    .space-y-2\.5 > :not(:last-child) { margin-bottom: 0.625rem; }
-    .max-h-\[90vh\] { max-height: 90vh !important; }
-    .max-w-\[95vw\] { max-width: 95vw !important; }
-    .max-w-md { max-width: 28rem !important; }
-    .bg-rose-950\/25 { background-color: rgba(76, 5, 25, 0.28) !important; }
-    .border-rose-500\/50 { border-color: rgba(244, 63, 94, 0.50) !important; }
-    .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.30) !important; }
-    .border-emerald-500\/25 { border-color: rgba(16, 185, 129, 0.25) !important; }
-    .bg-emerald-950\/10 { background-color: rgba(2, 44, 34, 0.10) !important; }
-    .hover\:bg-red-900:hover { background-color: #7f1d1d !important; }
-    .hover\:bg-slate-700:hover { background-color: #334155 !important; }
-    .min-w-\[74px\] { min-width: 74px; }
-    .w-28 { width: 7rem; }
-    .w-6 { width: 1.5rem; }
-    .ml-1\.5 { margin-left: 0.375rem; }
-    .ml-4 { margin-left: 1rem; }
-    .pl-4 { padding-left: 1rem; }
-    .pb-2\.5 { padding-bottom: 0.625rem; }
-    .pt-1\.5 { padding-top: 0.375rem; }
-    .mb-0\.5 { margin-bottom: 0.125rem; }
-    .mb-1\.5 { margin-bottom: 0.375rem; }
-    .mt-0\.5 { margin-top: 0.125rem; }
-    .mt-2\.5 { margin-top: 0.625rem; }
-    .text-\[10px\] { font-size: 10px; }
-    .text-\[10\.5px\] { font-size: 10.5px; }
-    .text-\[11px\] { font-size: 11px; }
-    .text-\[9px\] { font-size: 9px; }
-    .text-\[8\.5px\] { font-size: 8.5px; }
-    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    @media (min-width: 768px) { .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .bg-\[\#070b14\] {
+      background-color: #070b14 !important;
+    }
+
+    .bg-\[\#090d16\] {
+      background-color: #090d16 !important;
+    }
+
+    .bg-\[\#0f172a\] {
+      background-color: #0f172a !important;
+    }
+
+    .border-\[\#1e293b\] {
+      border-color: #1e293b !important;
+    }
+
+    .bg-black\/85 {
+      background-color: rgba(0, 0, 0, 0.85) !important;
+    }
+
+    .bg-black\/70 {
+      background-color: rgba(0, 0, 0, 0.70) !important;
+    }
+
+    .bg-black\/50 {
+      background-color: rgba(0, 0, 0, 0.50) !important;
+    }
+
+    .bg-black\/40 {
+      background-color: rgba(0, 0, 0, 0.40) !important;
+    }
+
+    .bg-black\/35 {
+      background-color: rgba(0, 0, 0, 0.35) !important;
+    }
+
+    .bg-black\/30 {
+      background-color: rgba(0, 0, 0, 0.30) !important;
+    }
+
+    .bg-black\/20 {
+      background-color: rgba(0, 0, 0, 0.20) !important;
+    }
+
+    .bg-white\/5 {
+      background-color: rgba(255, 255, 255, 0.05) !important;
+    }
+
+    .bg-slate-800 {
+      background-color: #1e293b !important;
+    }
+
+    .bg-slate-800\/90 {
+      background-color: rgba(30, 41, 59, 0.90) !important;
+    }
+
+    .bg-slate-900\/90 {
+      background-color: rgba(15, 23, 42, 0.90) !important;
+    }
+
+    .bg-slate-900\/60 {
+      background-color: rgba(15, 23, 42, 0.60) !important;
+    }
+
+    .bg-slate-950\/90 {
+      background-color: rgba(2, 6, 23, 0.92) !important;
+    }
+
+    .bg-slate-950\/80 {
+      background-color: rgba(2, 6, 23, 0.80) !important;
+    }
+
+    .bg-slate-950\/70 {
+      background-color: rgba(2, 6, 23, 0.70) !important;
+    }
+
+    .bg-slate-950\/60 {
+      background-color: rgba(2, 6, 23, 0.60) !important;
+    }
+
+    .bg-rose-600 {
+      background-color: #e11d48 !important;
+    }
+
+    .bg-rose-500\/25 {
+      background-color: rgba(244, 63, 94, 0.25) !important;
+    }
+
+    .bg-emerald-950\/60 {
+      background-color: rgba(2, 44, 34, 0.60) !important;
+    }
+
+    .bg-emerald-950\/30 {
+      background-color: rgba(2, 44, 34, 0.30) !important;
+    }
+
+    .bg-emerald-950\/25 {
+      background-color: rgba(2, 44, 34, 0.25) !important;
+    }
+
+    .bg-emerald-950\/20 {
+      background-color: rgba(2, 44, 34, 0.20) !important;
+    }
+
+    .bg-emerald-950\/15 {
+      background-color: rgba(2, 44, 34, 0.15) !important;
+    }
+
+    .bg-emerald-500\/25 {
+      background-color: rgba(16, 185, 129, 0.25) !important;
+    }
+
+    .bg-emerald-500\/20 {
+      background-color: rgba(16, 185, 129, 0.20) !important;
+    }
+
+    .bg-emerald-500\/10 {
+      background-color: rgba(16, 185, 129, 0.10) !important;
+    }
+
+    .bg-sky-950\/60 {
+      background-color: rgba(8, 47, 73, 0.60) !important;
+    }
+
+    .bg-sky-950\/40 {
+      background-color: rgba(8, 47, 73, 0.40) !important;
+    }
+
+    .bg-sky-950\/35 {
+      background-color: rgba(8, 47, 73, 0.35) !important;
+    }
+
+    .bg-sky-950\/30 {
+      background-color: rgba(8, 47, 73, 0.30) !important;
+    }
+
+    .bg-sky-500\/30 {
+      background-color: rgba(14, 165, 233, 0.30) !important;
+    }
+
+    .bg-sky-500\/20 {
+      background-color: rgba(14, 165, 233, 0.20) !important;
+    }
+
+    .bg-sky-500\/10 {
+      background-color: rgba(14, 165, 233, 0.10) !important;
+    }
+
+    .bg-amber-950\/60 {
+      background-color: rgba(69, 26, 3, 0.65) !important;
+    }
+
+    .bg-amber-950\/30 {
+      background-color: rgba(69, 26, 3, 0.35) !important;
+    }
+
+    .bg-amber-500\/25 {
+      background-color: rgba(245, 158, 11, 0.25) !important;
+    }
+
+    .bg-amber-500\/20 {
+      background-color: rgba(245, 158, 11, 0.20) !important;
+    }
+
+    .bg-amber-500\/10 {
+      background-color: rgba(245, 158, 11, 0.10) !important;
+    }
+
+    .bg-indigo-950\/40 {
+      background-color: rgba(30, 27, 75, 0.40) !important;
+    }
+
+    .bg-indigo-950\/20 {
+      background-color: rgba(30, 27, 75, 0.20) !important;
+    }
+
+    .bg-red-950\/70 {
+      background-color: rgba(69, 10, 10, 0.70) !important;
+    }
+
+    .border-white\/5 {
+      border-color: rgba(255, 255, 255, 0.05) !important;
+    }
+
+    .border-white\/10 {
+      border-color: rgba(255, 255, 255, 0.10) !important;
+    }
+
+    .border-white\/15 {
+      border-color: rgba(255, 255, 255, 0.15) !important;
+    }
+
+    .border-white\/20 {
+      border-color: rgba(255, 255, 255, 0.20) !important;
+    }
+
+    .border-rose-500\/40 {
+      border-color: rgba(244, 63, 94, 0.45) !important;
+    }
+
+    .border-red-500\/50 {
+      border-color: rgba(239, 68, 68, 0.50) !important;
+    }
+
+    .border-emerald-400\/20 {
+      border-color: rgba(52, 211, 153, 0.20) !important;
+    }
+
+    .border-emerald-400\/30 {
+      border-color: rgba(52, 211, 153, 0.30) !important;
+    }
+
+    .border-emerald-400\/40 {
+      border-color: rgba(52, 211, 153, 0.40) !important;
+    }
+
+    .border-emerald-400\/50 {
+      border-color: rgba(52, 211, 153, 0.50) !important;
+    }
+
+    .border-emerald-400\/60 {
+      border-color: rgba(52, 211, 153, 0.60) !important;
+    }
+
+    .border-emerald-500\/30 {
+      border-color: rgba(16, 185, 129, 0.30) !important;
+    }
+
+    .border-emerald-500\/40 {
+      border-color: rgba(16, 185, 129, 0.40) !important;
+    }
+
+    .border-emerald-500\/50 {
+      border-color: rgba(16, 185, 129, 0.50) !important;
+    }
+
+    .border-sky-400\/20 {
+      border-color: rgba(56, 189, 248, 0.20) !important;
+    }
+
+    .border-sky-400\/30 {
+      border-color: rgba(56, 189, 248, 0.30) !important;
+    }
+
+    .border-sky-400\/40 {
+      border-color: rgba(56, 189, 248, 0.40) !important;
+    }
+
+    .border-sky-400\/50 {
+      border-color: rgba(56, 189, 248, 0.50) !important;
+    }
+
+    .border-sky-400\/60 {
+      border-color: rgba(56, 189, 248, 0.60) !important;
+    }
+
+    .border-amber-400\/20 {
+      border-color: rgba(251, 191, 36, 0.20) !important;
+    }
+
+    .border-amber-400\/30 {
+      border-color: rgba(251, 191, 36, 0.30) !important;
+    }
+
+    .border-amber-400\/40 {
+      border-color: rgba(251, 191, 36, 0.40) !important;
+    }
+
+    .border-amber-400\/50 {
+      border-color: rgba(251, 191, 36, 0.50) !important;
+    }
+
+    .border-amber-400\/60 {
+      border-color: rgba(251, 191, 36, 0.60) !important;
+    }
+
+    .border-amber-500\/40 {
+      border-color: rgba(245, 158, 11, 0.40) !important;
+    }
+
+    .border-indigo-400\/30 {
+      border-color: rgba(129, 140, 248, 0.30) !important;
+    }
+
+    .border-indigo-400\/40 {
+      border-color: rgba(129, 140, 248, 0.40) !important;
+    }
+
+    .border-slate-800 {
+      border-color: #1e293b !important;
+    }
+
+    .border-l-2 {
+      border-left-width: 2px !important;
+      border-left-style: solid;
+    }
+
+    .text-rose-300 {
+      color: #fda4af !important;
+    }
+
+    .text-sky-200\/90 {
+      color: rgba(186, 230, 253, 0.90) !important;
+    }
+
+    .ring-2 {
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.85) !important;
+    }
+
+    .px-1\.5 {
+      padding-left: 0.375rem;
+      padding-right: 0.375rem;
+    }
+
+    .px-2\.5 {
+      padding-left: 0.625rem;
+      padding-right: 0.625rem;
+    }
+
+    .px-3\.5 {
+      padding-left: 0.875rem;
+      padding-right: 0.875rem;
+    }
+
+    .py-0\.5 {
+      padding-top: 0.125rem;
+      padding-bottom: 0.125rem;
+    }
+
+    .py-1\.5 {
+      padding-top: 0.375rem;
+      padding-bottom: 0.375rem;
+    }
+
+    .py-2\.5 {
+      padding-top: 0.625rem;
+      padding-bottom: 0.625rem;
+    }
+
+    .p-0\.5 {
+      padding: 0.125rem;
+    }
+
+    .p-1\.5 {
+      padding: 0.375rem;
+    }
+
+    .p-2\.5 {
+      padding: 0.625rem;
+    }
+
+    .p-3\.5 {
+      padding: 0.875rem;
+    }
+
+    .gap-1\.5 {
+      gap: 0.375rem;
+    }
+
+    .gap-2\.5 {
+      gap: 0.625rem;
+    }
+
+    .space-y-1\.5> :not(:last-child) {
+      margin-bottom: 0.375rem;
+    }
+
+    .space-y-2\.5> :not(:last-child) {
+      margin-bottom: 0.625rem;
+    }
+
+    .max-h-\[90vh\] {
+      max-height: 90vh !important;
+    }
+
+    .max-w-\[95vw\] {
+      max-width: 95vw !important;
+    }
+
+    .max-w-md {
+      max-width: 28rem !important;
+    }
+
+    .bg-rose-950\/25 {
+      background-color: rgba(76, 5, 25, 0.28) !important;
+    }
+
+    .border-rose-500\/50 {
+      border-color: rgba(244, 63, 94, 0.50) !important;
+    }
+
+    .border-amber-500\/30 {
+      border-color: rgba(245, 158, 11, 0.30) !important;
+    }
+
+    .border-emerald-500\/25 {
+      border-color: rgba(16, 185, 129, 0.25) !important;
+    }
+
+    .bg-emerald-950\/10 {
+      background-color: rgba(2, 44, 34, 0.10) !important;
+    }
+
+    .hover\:bg-red-900:hover {
+      background-color: #7f1d1d !important;
+    }
+
+    .hover\:bg-slate-700:hover {
+      background-color: #334155 !important;
+    }
+
+    .min-w-\[74px\] {
+      min-width: 74px;
+    }
+
+    .w-28 {
+      width: 7rem;
+    }
+
+    .w-6 {
+      width: 1.5rem;
+    }
+
+    .ml-1\.5 {
+      margin-left: 0.375rem;
+    }
+
+    .ml-4 {
+      margin-left: 1rem;
+    }
+
+    .pl-4 {
+      padding-left: 1rem;
+    }
+
+    .pb-2\.5 {
+      padding-bottom: 0.625rem;
+    }
+
+    .pt-1\.5 {
+      padding-top: 0.375rem;
+    }
+
+    .mb-0\.5 {
+      margin-bottom: 0.125rem;
+    }
+
+    .mb-1\.5 {
+      margin-bottom: 0.375rem;
+    }
+
+    .mt-0\.5 {
+      margin-top: 0.125rem;
+    }
+
+    .mt-2\.5 {
+      margin-top: 0.625rem;
+    }
+
+    .text-\[10px\] {
+      font-size: 10px;
+    }
+
+    .text-\[10\.5px\] {
+      font-size: 10.5px;
+    }
+
+    .text-\[11px\] {
+      font-size: 11px;
+    }
+
+    .text-\[9px\] {
+      font-size: 9px;
+    }
+
+    .text-\[8\.5px\] {
+      font-size: 8.5px;
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .md\:grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
 
     /* =========================================================================
        AGENT 6: PRESIDENT OF THE SUPREME COURT COCKPIT (Scoped to #timelineModal)
@@ -5463,7 +5905,11 @@
       color: #f8fafc;
       font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
     }
-    #timelineModal * { box-sizing: border-box; }
+
+    #timelineModal * {
+      box-sizing: border-box;
+    }
+
     #timelineModal .a6-spine-bar {
       background: linear-gradient(90deg, #0b1222 0%, #111c33 50%, #0b1222 100%);
       border-bottom: 1.5px solid #0284c7;
@@ -5478,6 +5924,7 @@
       flex-shrink: 0;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
     }
+
     #timelineModal .a6-spine-left,
     #timelineModal .a6-spine-right {
       display: flex;
@@ -5485,6 +5932,7 @@
       gap: 6px;
       flex-wrap: wrap;
     }
+
     #timelineModal .a6-stage-pill {
       background: #0284c7;
       color: #ffffff;
@@ -5494,6 +5942,7 @@
       font-size: 11.5px;
       white-space: nowrap;
     }
+
     #timelineModal .a6-select {
       background: #0f172a;
       color: #f8fafc;
@@ -5505,6 +5954,7 @@
       max-width: 240px;
       cursor: pointer;
     }
+
     #timelineModal .a6-spine-btn {
       background: #1e293b;
       color: #e2e8f0;
@@ -5520,22 +5970,49 @@
       transition: all 0.15s;
       white-space: nowrap;
     }
-    #timelineModal .a6-spine-btn:hover { background: #334155; border-color: #38bdf8; color: #fff; }
-    #timelineModal .a6-spine-btn.a6-search { border-color: #38bdf8; color: #38bdf8; background: rgba(56, 189, 248, 0.1); }
-    #timelineModal .a6-spine-btn.a6-export { background: #0369a1; border-color: #38bdf8; color: #fff; }
-    #timelineModal .a6-spine-btn.a6-close { background: rgba(127, 29, 29, 0.75); border-color: rgba(239, 68, 68, 0.6); color: #fecaca; }
-    #timelineModal .a6-spine-btn.a6-close:hover { background: #991b1b; color: #fff; }
+
+    #timelineModal .a6-spine-btn:hover {
+      background: #334155;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    #timelineModal .a6-spine-btn.a6-search {
+      border-color: #38bdf8;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    #timelineModal .a6-spine-btn.a6-export {
+      background: #0369a1;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    #timelineModal .a6-spine-btn.a6-close {
+      background: rgba(127, 29, 29, 0.75);
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #fecaca;
+    }
+
+    #timelineModal .a6-spine-btn.a6-close:hover {
+      background: #991b1b;
+      color: #fff;
+    }
+
     #timelineModal .a6-scroll-body {
       flex: 1;
       overflow-y: auto;
       background: #050811;
       padding: 0 0 48px 0;
     }
+
     #timelineModal .a6-crown-shell {
       background: linear-gradient(135deg, #090e1c 0%, #151d33 50%, #1a1505 100%);
       border-bottom: 2px solid var(--a6-gold-dark);
       box-shadow: 0 6px 25px rgba(0, 0, 0, 0.65);
     }
+
     #timelineModal .a6-crown-meta {
       display: flex;
       justify-content: space-between;
@@ -5544,6 +6021,7 @@
       gap: 12px;
       padding: 14px 24px 10px;
     }
+
     #timelineModal .a6-crown-title-group {
       display: flex;
       align-items: center;
@@ -5551,6 +6029,7 @@
       flex: 1;
       min-width: 260px;
     }
+
     #timelineModal .a6-crown-icon {
       font-size: 26px;
       background: rgba(234, 179, 8, 0.15);
@@ -5560,6 +6039,7 @@
       box-shadow: 0 0 15px rgba(234, 179, 8, 0.3);
       flex-shrink: 0;
     }
+
     #timelineModal .a6-crown-title {
       font-size: 19px;
       font-weight: 700;
@@ -5569,7 +6049,13 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    #timelineModal .a6-crown-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
+
+    #timelineModal .a6-crown-sub {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
     #timelineModal .a6-badge-gold {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
@@ -5580,6 +6066,7 @@
       border-radius: 6px;
       font-weight: 700;
     }
+
     #timelineModal .a6-badge-blue {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
@@ -5590,6 +6077,7 @@
       border-radius: 6px;
       font-weight: 700;
     }
+
     #timelineModal .a6-btn-gold {
       background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
       color: #000;
@@ -5605,7 +6093,12 @@
       white-space: nowrap;
       transition: all 0.2s;
     }
-    #timelineModal .a6-btn-gold:hover { box-shadow: 0 0 15px rgba(234, 179, 8, 0.45); transform: translateY(-1px); }
+
+    #timelineModal .a6-btn-gold:hover {
+      box-shadow: 0 0 15px rgba(234, 179, 8, 0.45);
+      transform: translateY(-1px);
+    }
+
     #timelineModal .a6-btn-blue {
       background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
       color: #fff;
@@ -5621,6 +6114,7 @@
       white-space: nowrap;
       transition: all 0.2s;
     }
+
     #timelineModal .a6-btn-green {
       background: linear-gradient(135deg, #059669 0%, #10b981 100%);
       color: #fff;
@@ -5636,6 +6130,7 @@
       white-space: nowrap;
       transition: all 0.2s;
     }
+
     #timelineModal .a6-agent-nav-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -5643,6 +6138,7 @@
       padding: 0 24px 10px;
       width: 100%;
     }
+
     #timelineModal .a6-agent-card-nav {
       background: rgba(16, 26, 48, 0.65);
       border: 1px solid var(--a6-border);
@@ -5659,23 +6155,43 @@
       transition: all 0.2s;
       min-width: 0;
     }
+
     #timelineModal .a6-agent-card-nav:hover {
       background: rgba(56, 189, 248, 0.15);
       border-color: var(--a6-primary);
       color: #fff;
     }
+
     #timelineModal .a6-agent-card-nav.a6-boss-active {
       background: linear-gradient(135deg, rgba(234, 179, 8, 0.25) 0%, rgba(202, 138, 4, 0.35) 100%);
       border-color: var(--a6-gold);
       color: var(--a6-gold);
       box-shadow: 0 0 12px rgba(234, 179, 8, 0.25);
     }
-    #timelineModal .a6-ac-title { font-weight: 700; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-    #timelineModal .a6-ac-desc { font-size: 10px; color: var(--a6-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+    #timelineModal .a6-ac-title {
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    #timelineModal .a6-ac-desc {
+      font-size: 10px;
+      color: var(--a6-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
     #timelineModal .a6-tier2-bar {
       padding: 10px 24px 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.05);
     }
+
     #timelineModal .a6-kpi-row {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -5683,6 +6199,7 @@
       max-width: 1360px;
       margin: 0 auto;
     }
+
     #timelineModal .a6-kpi-box {
       background: var(--a6-bg-panel);
       border: 1px solid var(--a6-border);
@@ -5691,13 +6208,50 @@
       position: relative;
       overflow: hidden;
     }
-    #timelineModal .a6-kpi-box.a6-kpi-gold { border-left: 4px solid var(--a6-gold); border-color: rgba(234, 179, 8, 0.35); background: rgba(234, 179, 8, 0.05); }
-    #timelineModal .a6-kpi-box.a6-kpi-blue { border-left: 4px solid var(--a6-primary); border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.05); }
-    #timelineModal .a6-kpi-box.a6-kpi-green { border-left: 4px solid var(--a6-success); border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.05); }
-    #timelineModal .a6-kpi-box.a6-kpi-red { border-left: 4px solid var(--a6-danger); border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.05); }
-    #timelineModal .a6-kpi-val { font-size: 24px; font-weight: 800; line-height: 1.2; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    #timelineModal .a6-kpi-lbl { font-size: 12px; color: var(--a6-muted); margin-top: 3px; }
-    #timelineModal .a6-container { max-width: 1480px; margin: 18px auto; padding: 0 24px; }
+
+    #timelineModal .a6-kpi-box.a6-kpi-gold {
+      border-left: 4px solid var(--a6-gold);
+      border-color: rgba(234, 179, 8, 0.35);
+      background: rgba(234, 179, 8, 0.05);
+    }
+
+    #timelineModal .a6-kpi-box.a6-kpi-blue {
+      border-left: 4px solid var(--a6-primary);
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.05);
+    }
+
+    #timelineModal .a6-kpi-box.a6-kpi-green {
+      border-left: 4px solid var(--a6-success);
+      border-color: rgba(34, 197, 94, 0.35);
+      background: rgba(34, 197, 94, 0.05);
+    }
+
+    #timelineModal .a6-kpi-box.a6-kpi-red {
+      border-left: 4px solid var(--a6-danger);
+      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.05);
+    }
+
+    #timelineModal .a6-kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    #timelineModal .a6-kpi-lbl {
+      font-size: 12px;
+      color: var(--a6-muted);
+      margin-top: 3px;
+    }
+
+    #timelineModal .a6-container {
+      max-width: 1480px;
+      margin: 18px auto;
+      padding: 0 24px;
+    }
+
     #timelineModal .a6-boss-tabs {
       display: flex;
       justify-content: center;
@@ -5709,6 +6263,7 @@
       padding-bottom: 14px;
       flex-wrap: wrap;
     }
+
     #timelineModal .a6-btab-btn {
       background: var(--a6-bg-card);
       border: 1px solid var(--a6-border);
@@ -5724,23 +6279,70 @@
       transition: all 0.2s;
       min-width: 168px;
     }
-    #timelineModal .a6-btab-btn:hover { border-color: var(--a6-gold); color: #fff; }
+
+    #timelineModal .a6-btab-btn:hover {
+      border-color: var(--a6-gold);
+      color: #fff;
+    }
+
     #timelineModal .a6-btab-btn.active {
       background: linear-gradient(135deg, rgba(234, 179, 8, 0.2) 0%, rgba(202, 138, 4, 0.3) 100%);
       border-color: var(--a6-gold);
       color: var(--a6-gold);
       box-shadow: 0 0 15px rgba(234, 179, 8, 0.22);
     }
-    #timelineModal .a6-btab-btn.a6-tab-green { border-color: rgba(16, 185, 129, 0.45); background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 42, 0.75) 100%); }
-    #timelineModal .a6-btab-btn.a6-tab-green .a6-btab-main { color: #34d399; }
-    #timelineModal .a6-btab-btn.a6-tab-green.active { background: linear-gradient(135deg, rgba(16, 185, 129, 0.28) 0%, rgba(5, 150, 105, 0.38) 100%); border-color: #10b981; color: #fff; }
-    #timelineModal .a6-btab-btn.a6-tab-blue { border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.1); }
-    #timelineModal .a6-btab-btn.a6-tab-blue .a6-btab-main { color: #38bdf8; }
-    #timelineModal .a6-btab-btn.a6-tab-blue.active { background: rgba(56, 189, 248, 0.24); border-color: #38bdf8; color: #fff; }
-    #timelineModal .a6-btab-btn.a6-tab-white { border-color: rgba(226, 232, 240, 0.45); background: rgba(248, 250, 252, 0.08); }
-    #timelineModal .a6-btab-btn.a6-tab-white .a6-btab-main { color: #ffffff; }
-    #timelineModal .a6-btab-main { font-size: 13px; font-weight: 700; white-space: nowrap; }
-    #timelineModal .a6-btab-sub { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+
+    #timelineModal .a6-btab-btn.a6-tab-green {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 42, 0.75) 100%);
+    }
+
+    #timelineModal .a6-btab-btn.a6-tab-green .a6-btab-main {
+      color: #34d399;
+    }
+
+    #timelineModal .a6-btab-btn.a6-tab-green.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28) 0%, rgba(5, 150, 105, 0.38) 100%);
+      border-color: #10b981;
+      color: #fff;
+    }
+
+    #timelineModal .a6-btab-btn.a6-tab-blue {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    #timelineModal .a6-btab-btn.a6-tab-blue .a6-btab-main {
+      color: #38bdf8;
+    }
+
+    #timelineModal .a6-btab-btn.a6-tab-blue.active {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    #timelineModal .a6-btab-btn.a6-tab-white {
+      border-color: rgba(226, 232, 240, 0.45);
+      background: rgba(248, 250, 252, 0.08);
+    }
+
+    #timelineModal .a6-btab-btn.a6-tab-white .a6-btab-main {
+      color: #ffffff;
+    }
+
+    #timelineModal .a6-btab-main {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    #timelineModal .a6-btab-sub {
+      font-size: 11px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
     #timelineModal .a6-sim-card {
       background: var(--a6-bg-panel);
       border: 1px solid var(--a6-border);
@@ -5748,12 +6350,14 @@
       padding: 22px 24px;
       margin-bottom: 20px;
     }
+
     #timelineModal .a6-sim-steps {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       margin: 18px 0;
     }
+
     #timelineModal .a6-step-box {
       background: #080d1a;
       border: 1px solid var(--a6-gold);
@@ -5762,6 +6366,7 @@
       padding: 16px;
       box-shadow: 0 0 15px rgba(234, 179, 8, 0.12);
     }
+
     #timelineModal .a6-step-badge {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11.5px;
@@ -5773,8 +6378,20 @@
       display: inline-block;
       margin-bottom: 8px;
     }
-    #timelineModal .a6-step-name { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
-    #timelineModal .a6-step-detail { font-size: 13px; color: var(--a6-muted); line-height: 1.5; }
+
+    #timelineModal .a6-step-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    #timelineModal .a6-step-detail {
+      font-size: 13px;
+      color: var(--a6-muted);
+      line-height: 1.5;
+    }
+
     #timelineModal .a6-spotlight-bar {
       background: linear-gradient(135deg, rgba(2, 132, 199, 0.16) 0%, rgba(15, 23, 42, 0.95) 100%);
       border: 1.5px solid #38bdf8;
@@ -5788,6 +6405,7 @@
       flex-wrap: wrap;
       gap: 14px;
     }
+
     #timelineModal .a6-court-dialogue-box {
       background: #040711;
       border: 1px solid #1e293b;
@@ -5795,14 +6413,25 @@
       padding: 20px;
       margin-top: 16px;
     }
+
     #timelineModal .a6-dialogue-speaker {
       font-size: 13px;
       font-weight: 700;
       margin-bottom: 4px;
     }
-    #timelineModal .a6-speaker-lawyer { color: #38bdf8; }
-    #timelineModal .a6-speaker-witness { color: #f87171; }
-    #timelineModal .a6-speaker-judge { color: var(--a6-gold); }
+
+    #timelineModal .a6-speaker-lawyer {
+      color: #38bdf8;
+    }
+
+    #timelineModal .a6-speaker-witness {
+      color: #f87171;
+    }
+
+    #timelineModal .a6-speaker-judge {
+      color: var(--a6-gold);
+    }
+
     #timelineModal .a6-dialogue-bubble {
       background: #0f172a;
       padding: 12px 16px;
@@ -5812,108 +6441,598 @@
       line-height: 1.55;
       color: #f8fafc;
     }
+
     #timelineModal .a6-dialogue-bubble.witness {
       background: #1e1b18;
       border-left: 3px solid #f87171;
     }
+
     #timelineModal .a6-dialogue-bubble.judge {
       background: rgba(234, 179, 8, 0.1);
       border-left: 3px solid var(--a6-gold);
       color: #fef08a;
     }
-    #timelineModal .a6-flip-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
-    #timelineModal .a6-flip-box { border-radius: 10px; padding: 18px; border: 1px solid var(--a6-border); }
-    #timelineModal .a6-flip-civil { background: rgba(239, 68, 68, 0.06); border-color: rgba(239, 68, 68, 0.35); }
-    #timelineModal .a6-flip-criminal { background: rgba(34, 197, 94, 0.06); border-color: rgba(34, 197, 94, 0.35); }
-    #timelineModal .a6-wave-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
-    #timelineModal .a6-wave-card { background: var(--a6-bg-card); border: 1px solid var(--a6-border); border-radius: 10px; padding: 16px; }
-    #timelineModal .a6-wave-num { font-family: monospace; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 4px; color: #fff; display: inline-block; margin-bottom: 8px; }
-    #timelineModal .a6-exhibit-table { width: 100%; border-collapse: collapse; margin-top: 14px; }
-    #timelineModal .a6-exhibit-table th { background: #091224; padding: 10px 14px; border: 1px solid var(--a6-border); font-size: 13px; color: var(--a6-muted); text-align: left; }
-    #timelineModal .a6-exhibit-table td { padding: 10px 14px; border: 1px solid var(--a6-border); font-size: 13.5px; color: #e2e8f0; vertical-align: top; }
-    #timelineModal .a6-ex-badge { font-family: monospace; font-weight: 700; color: #fff; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); padding: 3px 10px; border-radius: 4px; display: inline-block; }
+
+    #timelineModal .a6-flip-comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    #timelineModal .a6-flip-box {
+      border-radius: 10px;
+      padding: 18px;
+      border: 1px solid var(--a6-border);
+    }
+
+    #timelineModal .a6-flip-civil {
+      background: rgba(239, 68, 68, 0.06);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    #timelineModal .a6-flip-criminal {
+      background: rgba(34, 197, 94, 0.06);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    #timelineModal .a6-wave-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    #timelineModal .a6-wave-card {
+      background: var(--a6-bg-card);
+      border: 1px solid var(--a6-border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    #timelineModal .a6-wave-num {
+      font-family: monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      color: #fff;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    #timelineModal .a6-exhibit-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+    }
+
+    #timelineModal .a6-exhibit-table th {
+      background: #091224;
+      padding: 10px 14px;
+      border: 1px solid var(--a6-border);
+      font-size: 13px;
+      color: var(--a6-muted);
+      text-align: left;
+    }
+
+    #timelineModal .a6-exhibit-table td {
+      padding: 10px 14px;
+      border: 1px solid var(--a6-border);
+      font-size: 13.5px;
+      color: #e2e8f0;
+      vertical-align: top;
+    }
+
+    #timelineModal .a6-ex-badge {
+      font-family: monospace;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      padding: 3px 10px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
     #timelineModal.a6-court-mode .a6-agent-nav-grid,
-    #timelineModal.a6-court-mode .a6-crown-actions { display: none !important; }
+    #timelineModal.a6-court-mode .a6-crown-actions {
+      display: none !important;
+    }
+
     @media (max-width: 1100px) {
-      #timelineModal .a6-agent-nav-grid { display: flex; overflow-x: auto; }
-      #timelineModal .a6-agent-card-nav { flex: 0 0 155px; }
-      #timelineModal .a6-kpi-row { grid-template-columns: repeat(2, 1fr); }
+      #timelineModal .a6-agent-nav-grid {
+        display: flex;
+        overflow-x: auto;
+      }
+
+      #timelineModal .a6-agent-card-nav {
+        flex: 0 0 155px;
+      }
+
+      #timelineModal .a6-kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
       #timelineModal .a6-sim-steps,
       #timelineModal .a6-flip-comparison,
       #timelineModal .a6-mode-toggle-group,
       #timelineModal .a6-spotlight-body,
       #timelineModal .a6-grid-4cards,
-      #timelineModal .a6-def-grid { grid-template-columns: 1fr; }
+      #timelineModal .a6-def-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* Screen 1: Dual-Mode Staging Buffer Studio (1:1 SLIP_INCIDENT_DUAL_BUFFER_STUDIO) */
-    #timelineModal .a6-mode-bar { background: rgba(15, 23, 42, 0.9); border: 1.5px solid rgba(56, 189, 248, 0.25); border-radius: 14px; padding: 18px 22px; margin-bottom: 18px; }
-    #timelineModal .a6-mode-toggle-group { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
-    #timelineModal .a6-mode-btn { background: #0b132b; border: 2px solid #1e293b; border-radius: 12px; padding: 14px 18px; cursor: pointer; text-align: left; color: #f1f5f9; display: flex; flex-direction: column; gap: 6px; transition: all 0.2s; }
-    #timelineModal .a6-mode-btn.active.mode-2 { border-color: #38bdf8; background: linear-gradient(135deg, rgba(56, 189, 248, 0.18) 0%, rgba(2, 132, 199, 0.28) 100%); box-shadow: 0 0 22px rgba(56, 189, 248, 0.25); }
-    #timelineModal .a6-mode-btn.active.mode-1 { border-color: #f59e0b; background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(180, 83, 9, 0.28) 100%); box-shadow: 0 0 22px rgba(245, 158, 11, 0.25); }
-    #timelineModal .a6-spotlight-card { background: linear-gradient(145deg, rgba(15, 23, 42, 0.96) 0%, rgba(10, 16, 30, 0.98) 100%); border: 2px solid #38bdf8; border-radius: 16px; padding: 22px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(56, 189, 248, 0.28); margin-bottom: 22px; }
-    #timelineModal .a6-spotlight-body { display: grid; grid-template-columns: 440px 1fr; gap: 22px; margin-top: 16px; }
-    #timelineModal .a6-visual-box { background: #050811; border: 1.5px solid #1e293b; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    #timelineModal .a6-visual-tabs { display: flex; gap: 6px; }
-    #timelineModal .a6-v-tab { flex: 1; padding: 8px 8px; font-size: 12px; font-weight: 700; background: #0f172a; border: 1px solid #334155; color: #94a3b8; border-radius: 6px; cursor: pointer; text-align: center; }
-    #timelineModal .a6-v-tab.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
-    #timelineModal .a6-slip-stage { position: relative; width: 100%; height: 480px; background: #000; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; border: 1px solid rgba(255, 255, 255, 0.08); }
-    #timelineModal .a6-slip-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    #timelineModal .a6-breakdown-row { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.06); border-left: 4px solid #38bdf8; border-radius: 0 8px 8px 0; padding: 12px 16px; }
-    #timelineModal .a6-breakdown-row.emerald { border-left-color: #10b981; background: rgba(16, 185, 129, 0.05); }
-    #timelineModal .a6-breakdown-row.rose { border-left-color: #f43f5e; background: rgba(244, 63, 94, 0.05); }
-    #timelineModal .a6-breakdown-row.gold { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.05); }
-    #timelineModal .a6-chat-quote { background: #0f172a; border: 1px solid #334155; border-left: 4px solid #38bdf8; border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 600; color: #38bdf8; margin-top: 6px; }
-    #timelineModal .a6-smoking-box { background: rgba(244, 63, 94, 0.1); border: 1.5px dashed #f43f5e; border-radius: 8px; padding: 12px 14px; font-size: 13px; color: #fecdd3; margin-top: 6px; line-height: 1.5; }
-    #timelineModal .a6-q-box { background: rgba(245, 158, 11, 0.08); border: 1px solid #b45309; border-radius: 8px; padding: 10px 14px; display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
-    #timelineModal .a6-q-num { background: #b45309; color: #fff; font-family: monospace; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; }
-    #timelineModal .a6-slips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 14px; margin-top: 14px; }
-    #timelineModal .a6-slip-card { background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: all 0.2s; }
-    #timelineModal .a6-slip-card:hover { border-color: #38bdf8; transform: translateY(-2px); }
-    #timelineModal .a6-slip-card.featured { border: 2px solid #f59e0b; box-shadow: 0 0 18px rgba(245, 158, 11, 0.35); }
-    #timelineModal .a6-card-thumb { width: 100%; height: 155px; background: #000; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    #timelineModal .a6-card-thumb img { max-width: 100%; max-height: 100%; object-fit: cover; }
-    #timelineModal .a6-card-badge { position: absolute; top: 8px; left: 8px; font-family: monospace; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: #0284c7; color: #fff; border: 1px solid #38bdf8; }
+    #timelineModal .a6-mode-bar {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+    }
+
+    #timelineModal .a6-mode-toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    #timelineModal .a6-mode-btn {
+      background: #0b132b;
+      border: 2px solid #1e293b;
+      border-radius: 12px;
+      padding: 14px 18px;
+      cursor: pointer;
+      text-align: left;
+      color: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    #timelineModal .a6-mode-btn.active.mode-2 {
+      border-color: #38bdf8;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18) 0%, rgba(2, 132, 199, 0.28) 100%);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.25);
+    }
+
+    #timelineModal .a6-mode-btn.active.mode-1 {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(180, 83, 9, 0.28) 100%);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.25);
+    }
+
+    #timelineModal .a6-spotlight-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96) 0%, rgba(10, 16, 30, 0.98) 100%);
+      border: 2px solid #38bdf8;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(56, 189, 248, 0.28);
+      margin-bottom: 22px;
+    }
+
+    #timelineModal .a6-spotlight-body {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 22px;
+      margin-top: 16px;
+    }
+
+    #timelineModal .a6-visual-box {
+      background: #050811;
+      border: 1.5px solid #1e293b;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #timelineModal .a6-visual-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    #timelineModal .a6-v-tab {
+      flex: 1;
+      padding: 8px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    #timelineModal .a6-v-tab.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    #timelineModal .a6-slip-stage {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #timelineModal .a6-slip-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    #timelineModal .a6-breakdown-row {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-left: 4px solid #38bdf8;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+    }
+
+    #timelineModal .a6-breakdown-row.emerald {
+      border-left-color: #10b981;
+      background: rgba(16, 185, 129, 0.05);
+    }
+
+    #timelineModal .a6-breakdown-row.rose {
+      border-left-color: #f43f5e;
+      background: rgba(244, 63, 94, 0.05);
+    }
+
+    #timelineModal .a6-breakdown-row.gold {
+      border-left-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.05);
+    }
+
+    #timelineModal .a6-chat-quote {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-left: 4px solid #38bdf8;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #38bdf8;
+      margin-top: 6px;
+    }
+
+    #timelineModal .a6-smoking-box {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1.5px dashed #f43f5e;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #fecdd3;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    #timelineModal .a6-q-box {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid #b45309;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    #timelineModal .a6-q-num {
+      background: #b45309;
+      color: #fff;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    #timelineModal .a6-slips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    #timelineModal .a6-slip-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.2s;
+    }
+
+    #timelineModal .a6-slip-card:hover {
+      border-color: #38bdf8;
+      transform: translateY(-2px);
+    }
+
+    #timelineModal .a6-slip-card.featured {
+      border: 2px solid #f59e0b;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
+    }
+
+    #timelineModal .a6-card-thumb {
+      width: 100%;
+      height: 155px;
+      background: #000;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #timelineModal .a6-card-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+    }
+
+    #timelineModal .a6-card-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-family: monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #0284c7;
+      color: #fff;
+      border: 1px solid #38bdf8;
+    }
 
     /* Screen 2: Task 5 Pure Slip SOT Engine (2x2 Bento Cards) */
-    #timelineModal .a6-grid-4cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    #timelineModal .a6-t5-card { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 22px; position: relative; overflow: hidden; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); }
-    #timelineModal .a6-t5-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
-    #timelineModal .a6-t5-card.c1::before { background: #10b981; }
-    #timelineModal .a6-t5-card.c2::before { background: #38bdf8; }
-    #timelineModal .a6-t5-card.c3::before { background: #f43f5e; }
-    #timelineModal .a6-t5-card.c4::before { background: #f59e0b; }
+    #timelineModal .a6-grid-4cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    #timelineModal .a6-t5-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    #timelineModal .a6-t5-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    #timelineModal .a6-t5-card.c1::before {
+      background: #10b981;
+    }
+
+    #timelineModal .a6-t5-card.c2::before {
+      background: #38bdf8;
+    }
+
+    #timelineModal .a6-t5-card.c3::before {
+      background: #f43f5e;
+    }
+
+    #timelineModal .a6-t5-card.c4::before {
+      background: #f59e0b;
+    }
 
     /* Screen 3: SSOT Stream */
-    #timelineModal .a6-stats6 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    #timelineModal .a6-stat-card { background: #060b18; border: 1px solid #1e293b; border-radius: 8px; padding: 12px 16px; }
-    #timelineModal .a6-node-stream { border-left: 3px solid #1e293b; margin-left: 22px; padding-left: 24px; }
-    #timelineModal .a6-node-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 18px 22px; margin-bottom: 18px; position: relative; }
-    #timelineModal .a6-node-card::before { content: ''; position: absolute; left: -34px; top: 24px; width: 16px; height: 16px; border-radius: 50%; background: #0284c7; border: 3px solid #050811; }
+    #timelineModal .a6-stats6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    #timelineModal .a6-stat-card {
+      background: #060b18;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+
+    #timelineModal .a6-node-stream {
+      border-left: 3px solid #1e293b;
+      margin-left: 22px;
+      padding-left: 24px;
+    }
+
+    #timelineModal .a6-node-card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    #timelineModal .a6-node-card::before {
+      content: '';
+      position: absolute;
+      left: -34px;
+      top: 24px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 3px solid #050811;
+    }
 
     /* Screen 4: Target Focus Selector (Agent 1) */
-    #timelineModal .a6-target-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; margin-top: 14px; }
-    #timelineModal .a6-target-card { background: #0b1329; border: 1.5px solid #1e293b; border-radius: 12px; padding: 18px 20px; cursor: pointer; display: flex; flex-direction: column; gap: 12px; transition: all 0.2s; }
-    #timelineModal .a6-target-card:hover { border-color: #38bdf8; transform: translateY(-2px); }
-    #timelineModal .a6-target-card.selected { border-color: #38bdf8; background: #0e1a38; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3); }
-    #timelineModal .a6-target-kpi { background: #060b18; border: 1px solid #162036; border-radius: 8px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+    #timelineModal .a6-target-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    #timelineModal .a6-target-card {
+      background: #0b1329;
+      border: 1.5px solid #1e293b;
+      border-radius: 12px;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.2s;
+    }
+
+    #timelineModal .a6-target-card:hover {
+      border-color: #38bdf8;
+      transform: translateY(-2px);
+    }
+
+    #timelineModal .a6-target-card.selected {
+      border-color: #38bdf8;
+      background: #0e1a38;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3);
+    }
+
+    #timelineModal .a6-target-kpi {
+      background: #060b18;
+      border: 1px solid #162036;
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
     /* Screens 7, 8, 9, 10: Agent 4 Indictment + Table + White A4 Papers */
-    #timelineModal .a6-subtabs { display: flex; justify-content: center; gap: 10px; border-bottom: 2px solid #1e293b; margin: 16px 0 20px; flex-wrap: wrap; }
-    #timelineModal .a6-subtab { background: #0f172a; border: 1px solid #1e293b; border-bottom: none; color: #94a3b8; padding: 10px 18px; border-radius: 8px 8px 0 0; cursor: pointer; font-size: 14px; font-weight: 700; }
-    #timelineModal .a6-subtab.active { background: #0284c7; color: #fff; border-color: #0284c7; }
-    #timelineModal .a6-def-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 18px; }
-    #timelineModal .a6-def-card { background: #0f172a; border: 1.5px solid #334155; border-radius: 10px; padding: 20px; }
-    #timelineModal .a6-def-card.c0 { border-color: #ef4444; background: linear-gradient(180deg, rgba(239, 68, 68, 0.06) 0%, #0f172a 100%); }
-    #timelineModal .a6-def-card.c1 { border-color: #f59e0b; background: linear-gradient(180deg, rgba(245, 158, 11, 0.06) 0%, #0f172a 100%); }
-    #timelineModal .a6-def-card.c2 { border-color: #8b5cf6; background: linear-gradient(180deg, rgba(139, 92, 246, 0.06) 0%, #0f172a 100%); }
-    #timelineModal .a6-def-card.c3 { border-color: #06b6d4; background: linear-gradient(180deg, rgba(6, 182, 212, 0.06) 0%, #0f172a 100%); }
-    #timelineModal .a6-def-accounts { background: #090d16; border: 1px solid #1e293b; border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-size: 13.5px; color: #cbd5e1; }
-    #timelineModal .a6-offense-box { background: rgba(15, 23, 42, 0.75); border-left: 3px solid #ef4444; padding: 8px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; }
-    #timelineModal .a6-court-doc { background: #ffffff; color: #0f172a; padding: 48px 56px; border-radius: 8px; box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6); max-width: 900px; margin: 0 auto; font-size: 15.5px; line-height: 1.75; }
-    #timelineModal .a6-nav-pill { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 5px 12px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-    #timelineModal .a6-nav-pill.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    #timelineModal .a6-subtabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      border-bottom: 2px solid #1e293b;
+      margin: 16px 0 20px;
+      flex-wrap: wrap;
+    }
+
+    #timelineModal .a6-subtab {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-bottom: none;
+      color: #94a3b8;
+      padding: 10px 18px;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    #timelineModal .a6-subtab.active {
+      background: #0284c7;
+      color: #fff;
+      border-color: #0284c7;
+    }
+
+    #timelineModal .a6-def-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+      gap: 18px;
+    }
+
+    #timelineModal .a6-def-card {
+      background: #0f172a;
+      border: 1.5px solid #334155;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    #timelineModal .a6-def-card.c0 {
+      border-color: #ef4444;
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.06) 0%, #0f172a 100%);
+    }
+
+    #timelineModal .a6-def-card.c1 {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.06) 0%, #0f172a 100%);
+    }
+
+    #timelineModal .a6-def-card.c2 {
+      border-color: #8b5cf6;
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.06) 0%, #0f172a 100%);
+    }
+
+    #timelineModal .a6-def-card.c3 {
+      border-color: #06b6d4;
+      background: linear-gradient(180deg, rgba(6, 182, 212, 0.06) 0%, #0f172a 100%);
+    }
+
+    #timelineModal .a6-def-accounts {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    #timelineModal .a6-offense-box {
+      background: rgba(15, 23, 42, 0.75);
+      border-left: 3px solid #ef4444;
+      padding: 8px 12px;
+      margin: 8px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    #timelineModal .a6-court-doc {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 48px 56px;
+      border-radius: 8px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+      max-width: 900px;
+      margin: 0 auto;
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+
+    #timelineModal .a6-nav-pill {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #timelineModal .a6-nav-pill.active {
+      background: #0284c7;
+      color: #fff;
+      border-color: #38bdf8;
+    }
   </style>
 </head>
 
@@ -6050,7 +7169,9 @@
             <option selected value="gemini">🤖 Gemini 2.5 Flash (Standard GEMINI_API_KEY)</option>
             <option value="typhoon">Typhoon 2 OCR (SCB 10X)</option>
           </select>
-          <span id="ocrDefaultBadge" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">DEFAULT: GEMINI 2.5</span>
+          <span id="ocrDefaultBadge"
+            class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">DEFAULT:
+            GEMINI 2.5</span>
         </label>
         <button type="button" onclick="openOcrVaultModal()"
           class="shrink-0 whitespace-nowrap rounded border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-xs text-sky-200 hover:bg-sky-500/20 focus-visible:outline-2 focus-visible:outline-sky-400">
@@ -6071,7 +7192,8 @@
               ON
             </button>
           </div>
-          <span id="aiSwitchCountdown" class="text-[10px] font-mono text-rose-300 font-semibold min-w-[74px] text-center">🔒 ปิดอยู่</span>
+          <span id="aiSwitchCountdown"
+            class="text-[10px] font-mono text-rose-300 font-semibold min-w-[74px] text-center">🔒 ปิดอยู่</span>
         </div>
         <span class="shrink-0 whitespace-nowrap">เลขเรื่องที่:</span>
         <input id="caseNoInput"
@@ -6118,9 +7240,24 @@
             </span>
           </label>
 
-          <!-- Auto-detection status badge -->
+          <!-- Live Upload & Processing Progress Bar -->
+          <div id="uploadProgressContainer"
+            class="hidden p-2.5 rounded-xl bg-slate-950/90 border border-sky-400/35 shadow-inner space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span id="uploadProgressLabel" class="font-semibold text-sky-300 truncate">กำลังเตรียมอัปโหลด...</span>
+              <span id="uploadProgressPct" class="font-mono font-bold text-emerald-300 ml-2 shrink-0">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden border border-white/10">
+              <div id="uploadProgressBar"
+                class="h-full rounded-full bg-gradient-to-r from-sky-500 via-emerald-400 to-teal-400 transition-all duration-300"
+                style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Auto-detection status badge (UI-less: kept hidden in DOM while still updated) -->
           <div id="dropzoneAutoDetectBadge"
-            class="p-2 rounded-lg bg-sky-950/40 border border-sky-400/30 text-[11px] text-sky-300 flex items-center justify-between hidden">
+            class="hidden p-2 rounded-lg bg-sky-950/40 border border-sky-400/30 text-[11px] text-sky-300 items-center justify-between"
+            style="display: none;">
             <span class="flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
               <span id="autoDetectText">ระบบตรวจจับอัตโนมัติพร้อมทำงาน</span>
@@ -6215,8 +7352,7 @@
               <span>🔀</span>
               <span id="tabBtnWorkflowLabel">สายพานโหนด</span>
             </button>
-            <button type="button" id="btnBackToRawCanvas" onclick="switchCourtTab('raw')"
-              style="display: none;"
+            <button type="button" id="btnBackToRawCanvas" onclick="switchCourtTab('raw')" style="display: none;"
               class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all bg-slate-800/90 text-slate-200 border border-white/15 hover:border-sky-400/50 hover:text-sky-300">
               ↩ กลับหน้าหลักฐาน
             </button>
@@ -6547,42 +7683,37 @@
             <!-- Top Live Data Pipe Control Bar (Single Compact Row) -->
             <div class="wf-toolbar z-20">
               <div style="display: inline-flex; align-items: center; gap: 5px;">
-                <button type="button" onclick="wfRunLivePipeline()"
-                  class="wf-ctrl-btn"
+                <button type="button" onclick="wfRunLivePipeline()" class="wf-ctrl-btn"
                   style="background: linear-gradient(90deg,#059669,#0284c7); border-color: rgba(255,255,255,0.28); color: #fff; font-weight: 700;">
                   <span>⚡</span><span>รันสายพานจริง</span>
                 </button>
-                <button type="button" onclick="wfPresetSlipOnly()"
-                  class="wf-ctrl-btn"
+                <button type="button" onclick="wfPresetSlipOnly()" class="wf-ctrl-btn"
                   style="background: rgba(6,78,59,0.55); border-color: rgba(52,211,153,0.45); color: #6ee7b7;"
                   title="ตัดสายแชท Dicut_Chat และ Agent 3 ออกสำหรับคดีที่มีแต่สลิปล้วน">
                   🧾 โหมดสลิปล้วน (Bypass แชท)
                 </button>
-                <button type="button" onclick="wfPresetSplitAiBrains()"
-                  class="wf-ctrl-btn"
+                <button type="button" onclick="wfPresetSplitAiBrains()" class="wf-ctrl-btn"
                   style="background: rgba(120,53,15,0.55); border-color: rgba(251,191,36,0.45); color: #fde68a;"
                   title="แยกสมอง AI: สลิปส่งเข้า Typhoon 2 OCR และแชทส่งเข้า Gemini 2.5 Flash">
                   🧠 แยกสมอง AI (สลิป➔Typhoon / แชท➔Gemini)
                 </button>
                 <button type="button" id="btnWfRequireAesToggle" onclick="wfToggleRequirePasswordGate()"
-                  class="wf-ctrl-btn"
-                  title="บังคับต้องตั้งรหัสผ่าน AES-256 ก่อนปลดล็อกโหนดส่งออกศาล Task 9">
+                  class="wf-ctrl-btn" title="บังคับต้องตั้งรหัสผ่าน AES-256 ก่อนปลดล็อกโหนดส่งออกศาล Task 9">
                   🔒 บังคับรหัส AES-256: OFF
                 </button>
-                <button type="button" onclick="wfResetDefaultPipes()"
-                  class="wf-ctrl-btn"
+                <button type="button" onclick="wfResetDefaultPipes()" class="wf-ctrl-btn"
                   style="border-color: rgba(56,189,248,0.4); color: #7dd3fc;">
                   ↺ คืนค่า 5 ช่วงมาตรฐาน
                 </button>
               </div>
 
-              <div style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px;">
+              <div
+                style="display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px;">
                 <button type="button" onclick="wfAdjustZoom(-0.08)" class="wf-ctrl-btn">−</button>
                 <span id="wfZoomReadout" style="color: #cbd5e1; min-width: 38px; text-align: center;">Fit</span>
                 <button type="button" onclick="wfAdjustZoom(0.08)" class="wf-ctrl-btn">+</button>
                 <button type="button" onclick="wfFitViewport()" class="wf-ctrl-btn" style="color: #7dd3fc;">Fit</button>
-                <button type="button" id="btnWfFullscreen" onclick="wfToggleFullscreen()"
-                  class="wf-ctrl-btn"
+                <button type="button" id="btnWfFullscreen" onclick="wfToggleFullscreen()" class="wf-ctrl-btn"
                   style="background: rgba(49,46,129,0.65); border-color: rgba(129,140,248,0.5); color: #e0e7ff;">
                   ⛶ ขยายเต็มจอ
                 </button>
@@ -6591,18 +7722,30 @@
 
             <!-- 5-Stage Header Legend Strip (True 5-Col CSS Grid) -->
             <div class="wf-stage-strip z-20">
-              <div class="wf-stage-chip" style="background: rgba(12,74,110,0.45); border: 1px solid rgba(56,189,248,0.3); color: #7dd3fc;">ช่วงที่ 1: RawPacket (SHA-256)</div>
-              <div class="wf-stage-chip" style="background: rgba(49,46,129,0.45); border: 1px solid rgba(129,140,248,0.3); color: #c7d2fe;">ช่วงที่ 2: แยกท่อ แชท/สลิป & AI</div>
-              <div class="wf-stage-chip" style="background: rgba(6,78,59,0.45); border: 1px solid rgba(52,211,153,0.3); color: #6ee7b7;">ช่วงที่ 3: Normalized & ตัดซ้ำ</div>
-              <div class="wf-stage-chip" style="background: rgba(120,53,15,0.45); border: 1px solid rgba(251,191,36,0.3); color: #fde68a;">ช่วงที่ 4: Graph ➔ 6 Agents</div>
-              <div class="wf-stage-chip" style="background: rgba(136,19,55,0.45); border: 1px solid rgba(244,63,94,0.35); color: #fda4af;">ช่วงที่ 5: Gatekeeper ➔ ศาล</div>
+              <div class="wf-stage-chip"
+                style="background: rgba(12,74,110,0.45); border: 1px solid rgba(56,189,248,0.3); color: #7dd3fc;">
+                ช่วงที่ 1: RawPacket (SHA-256)</div>
+              <div class="wf-stage-chip"
+                style="background: rgba(49,46,129,0.45); border: 1px solid rgba(129,140,248,0.3); color: #c7d2fe;">
+                ช่วงที่ 2: แยกท่อ แชท/สลิป & AI</div>
+              <div class="wf-stage-chip"
+                style="background: rgba(6,78,59,0.45); border: 1px solid rgba(52,211,153,0.3); color: #6ee7b7;">ช่วงที่
+                3: Normalized & ตัดซ้ำ</div>
+              <div class="wf-stage-chip"
+                style="background: rgba(120,53,15,0.45); border: 1px solid rgba(251,191,36,0.3); color: #fde68a;">
+                ช่วงที่ 4: Graph ➔ 6 Agents</div>
+              <div class="wf-stage-chip"
+                style="background: rgba(136,19,55,0.45); border: 1px solid rgba(244,63,94,0.35); color: #fda4af;">
+                ช่วงที่ 5: Gatekeeper ➔ ศาล</div>
             </div>
 
             <!-- Interactive Pan/Zoom Canvas Area -->
             <div id="wfViewportContainer" class="wf-viewport">
-              <div id="wfTransformStage" style="width: 1460px; height: 700px; transform-origin: 0 0; position: absolute; left: 0; top: 0;">
+              <div id="wfTransformStage"
+                style="width: 1460px; height: 700px; transform-origin: 0 0; position: absolute; left: 0; top: 0;">
                 <!-- SVG Bezier Wires Layer -->
-                <svg id="wfEdgesSvg" width="1460" height="700" class="absolute inset-0 pointer-events-auto" style="overflow: visible;"></svg>
+                <svg id="wfEdgesSvg" width="1460" height="700" class="absolute inset-0 pointer-events-auto"
+                  style="overflow: visible;"></svg>
                 <!-- HTML Draggable Nodes Layer -->
                 <div id="wfNodesLayer" class="absolute inset-0 pointer-events-none"></div>
               </div>
@@ -6618,11 +7761,15 @@
                   ✓ คลิกป้ายกลางเส้นเพื่อ ✂️ ตัด/ต่อท่อ หรือลากจุด ● ขวาไปซ้ายเพื่อย้ายสาย
                 </span>
               </div>
-              <div id="wfGatekeeperBadge" style="font-family: 'JetBrains Mono', monospace; font-weight: 700; padding: 2px 8px; border-radius: 5px; background: rgba(16,185,129,0.18); border: 1px solid rgba(52,211,153,0.45); color: #6ee7b7;">
+              <div id="wfGatekeeperBadge"
+                style="font-family: 'JetBrains Mono', monospace; font-weight: 700; padding: 2px 8px; border-radius: 5px; background: rgba(16,185,129,0.18); border: 1px solid rgba(52,211,153,0.45); color: #6ee7b7;">
                 🛡️ GATEKEEPER: READY
               </div>
             </div>
           </div>
+
+          <!-- 6. Full 6-Section Universal Master Dossier View -->
+          <div id="viewMasterDossier" class="court-doc-view" style="display: none;"></div>
         </div>
 
         <!-- Bottom Live Bar -->
@@ -6835,7 +7982,8 @@
                 NO PASSWORD SET
               </span>
             </div>
-            <input type="password" id="exportPasswordInput" placeholder="กรอกรหัสผ่านเปิดไฟล์ PDF (หรือเว้นว่างถ้าไม่ล็อก)"
+            <input type="password" id="exportPasswordInput"
+              placeholder="กรอกรหัสผ่านเปิดไฟล์ PDF (หรือเว้นว่างถ้าไม่ล็อก)"
               oninput="handlePasswordInputChange(this.value)"
               class="input-proportional glass-input font-mono text-xs py-1.5 w-full bg-black/40 border border-white/15 rounded-lg px-2.5 text-white" />
             <div class="text-[10px] text-slate-400 leading-tight mt-1">
@@ -6856,6 +8004,25 @@
               <span class="text-base group-hover:scale-110 transition-transform">📑</span>
               <span class="leading-tight">PDF เข้ารหัส (แบบสเตทเม้น • เปิดทุกอุปกรณ์)</span>
             </button>
+
+            <button type="button" id="btnTask9LawyerMindmap" onclick="exportLiveLawyerMindmapHtml()"
+              class="w-full py-2 px-3 rounded-xl font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-400/40 shadow-sm">
+              <span>🗺️</span>
+              <span>Mind Map ทนาย (.html ไฟล์เดียว • Offline)</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="downloadLiveKnowledgePack()"
+                class="py-1.5 px-2 rounded-lg text-[10.5px] font-semibold bg-slate-900/90 hover:bg-slate-800 text-sky-300 border border-sky-400/30 transition-all truncate"
+                title="ดาวน์โหลด MarkItDown (.md) และ Legal Triggers (.json)">
+                🧠 โนวเลจ .md/.json
+              </button>
+              <button type="button" onclick="openWebpChatViewer()"
+                class="py-1.5 px-2 rounded-lg text-[10.5px] font-semibold bg-slate-900/90 hover:bg-slate-800 text-emerald-300 border border-emerald-400/30 transition-all truncate"
+                title="เปิดแชทขนาด A4 แบบ WebP เบาพิเศษพร้อมสั่งปริ๊น">
+                ⚡ A4 แชทเบา (WebP)
+              </button>
+            </div>
 
             <div id="exportDownloadLinksBox" class="hidden flex flex-col gap-1.5 pt-1 text-[10.5px]"></div>
           </div>
@@ -7008,7 +8175,7 @@
         window.__toastHideTimer = setTimeout(() => {
           if (box) box.style.display = 'none';
         }, type === 'error' || type === 'warning' ? 6500 : 4000);
-      } catch (e) {}
+      } catch (e) { }
       console.log('[App Event ' + type + ']:', title, message);
     }
 
@@ -7570,10 +8737,29 @@
       const autoDetectBadge = document.getElementById('dropzoneAutoDetectBadge');
       const autoDetectText = document.getElementById('autoDetectText');
       if (autoDetectBadge && autoDetectText) {
-        autoDetectBadge.classList.remove('hidden');
         autoDetectText.innerText = `🤖 กำลังอัปโหลด SSOT + สแกน Gemini 2.5 Flash (${engine}) & เรียง 4 ชั้น (${imageFiles.length} ไฟล์)...`;
       }
       renderAiSwitchUi({ ...window.__aiSwitchState, enabled: true, ocrRunning: true });
+
+      function setUploadProgress(pct, label, done = false) {
+        const box = document.getElementById('uploadProgressContainer');
+        const lbl = document.getElementById('uploadProgressLabel');
+        const pctEl = document.getElementById('uploadProgressPct');
+        const bar = document.getElementById('uploadProgressBar');
+        if (!box || !bar) return;
+        box.classList.remove('hidden');
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        bar.style.width = clamped + '%';
+        if (lbl && label) lbl.innerText = label;
+        if (pctEl) pctEl.innerText = clamped + '%';
+        if (done) {
+          bar.className = 'h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400 transition-all duration-300';
+        } else {
+          bar.className = 'h-full rounded-full bg-gradient-to-r from-sky-500 via-emerald-400 to-teal-400 transition-all duration-300';
+        }
+      }
+      window.__setUploadProgress = setUploadProgress;
+      setUploadProgress(12, `กำลังอ่านไฟล์ภาพ (${imageFiles.length} ไฟล์)...`);
 
       const filePayloads = [];
       const blobUrls = {};
@@ -7584,6 +8770,7 @@
         filePayloads.push({ name: f.name, dataUrl, lastModified: f.lastModified || Date.now() });
       }
 
+      setUploadProgress(35, `กำลังสแกน OCR & แยกสลิปโอนเงิน (${imageFiles.length} ไฟล์)...`);
       try {
         const res = await fetch('/api/flow/intake', {
           method: 'POST',
@@ -7615,6 +8802,8 @@
           height: rec.height,
           slipFound: rec.slip_found,
           amount: rec.amount || 0,
+          slipCount: rec.slip_count || ((rec.detected_slips && rec.detected_slips.length) ? rec.detected_slips.length : (rec.amount > 0 ? 1 : 0)),
+          detectedSlips: rec.detected_slips || [],
           refId: rec.ref_id || '',
           receiver: rec.receiver_name || '',
           sender: rec.sender_name || '',
@@ -7630,24 +8819,26 @@
           timestamp: (rec.norm_date ? `${rec.norm_date} ${rec.time || ''}`.trim() : rec.exif_dt),
           ocrText: rec.ocr_text || '',
           chatSlices: null,
+          serverDicutUrls: null,
           currentSliceIndex: 0
         }));
         window.Task0EvidenceRegistry = Task0EvidenceRegistry;
         window.LiveSortGateRecords = Task0EvidenceRegistry.slice();
 
+        setUploadProgress(68, 'กำลังหั่นหน้าแชทยาวด้วย Dicut_Chat Quiet Zone...');
         // Slice chats locally for immediate canvas preview
         for (const record of Task0EvidenceRegistry) {
           if ((record.type === 'TYPE_CHAT' || record.type === 'TYPE_CHAT_WITH_SLIP') && record.file) {
             try {
               record.chatSlices = await sliceChatImageLocally(record.file);
-            } catch (err) {}
+            } catch (err) { }
           }
         }
 
         const sum = data.summary || {};
         if (autoDetectBadge && autoDetectText) {
           const chatCount = Task0EvidenceRegistry.filter(r => r.type === 'TYPE_CHAT' || r.type === 'TYPE_CHAT_WITH_SLIP').length;
-          const slipCount = Task0EvidenceRegistry.filter(r => r.slipFound).length;
+          const slipCount = Task0EvidenceRegistry.reduce((acc, r) => acc + (r.slipCount || (r.slipFound ? 1 : 0)), 0);
           autoDetectText.innerText = `⚡ ตรวจพบ: แชท ${chatCount} · สลิป ${slipCount} | Sort Gate 🟢${sum.green_count || 0} 🟡${sum.yellow_count || 0} 🔴${sum.red_count || 0}`;
         }
 
@@ -7657,21 +8848,22 @@
         switchCourtTab('raw');
         renderEvidenceCanvas(currentCanvasPage);
 
-        if ((sum.yellow_count || 0) > 0 || (sum.red_count || 0) > 0) {
+        if ((sum.red_count || 0) > 0) {
+          setUploadProgress(80, `รอตรวจ Sort Gate (พบ 🔴 ${sum.red_count || 0} จุด)...`);
           openSortGateModal();
           showEventToast(
             'Sort Gate: พบจุดควรตรวจลำดับ',
-            `ระบบเรียงลำดับ 4 ชั้นแล้ว พบ 🟡 ${sum.yellow_count || 0} และ 🔴 ${sum.red_count || 0} จุด — โปรดตรวจสอบแล้วกด [ยืนยันล็อก SSOT]`,
+            `ระบบเรียงลำดับ 4 ชั้นแล้ว พบ 🔴 ${sum.red_count || 0} จุด — โปรดตรวจสอบแล้วกด [ยืนยันล็อก SSOT]`,
             'warning'
           );
         } else {
-          showEventToast(
-            'สกัด SSOT & 6 ฟิลด์สำเร็จ',
-            `นำเข้า ${Task0EvidenceRegistry.length} ไฟล์เรียบร้อย (🟢 เขียวทั้งหมด) พร้อมกดประมวลผลเต็มรูปแบบ`,
-            'success'
-          );
+          setUploadProgress(86, 'กำลังล็อก SSOT & ประมวลผล 6 Agents + ข้อกฎหมาย...');
+          // Auto-lock SSOT & process full pipeline automatically on file upload
+          await triggerProcessEvidence(true);
+          setUploadProgress(100, `ประมวลผลและล็อก SSOT เสร็จสมบูรณ์ (${Task0EvidenceRegistry.length} ไฟล์)`, true);
         }
       } catch (err) {
+        if (window.__setUploadProgress) window.__setUploadProgress(100, 'เกิดข้อผิดพลาดในการสแกน', false);
         showEventToast('ข้อผิดพลาดขณะสแกนไฟล์', String(err.message || err), 'error');
       }
     }
@@ -7873,32 +9065,34 @@
       }).join('');
 
       slot.innerHTML = `
-          <div class="grid grid-cols-2 gap-1.5 mb-1.5">
+          <div class="hidden" aria-hidden="true">
+            <div class="grid grid-cols-2 gap-1.5 mb-1.5">
+              <button
+                type="button"
+                onclick="openSortGateModal()"
+                class="py-2 px-2.5 rounded-xl font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all border ${window.LiveSortGateLocked ? 'border-emerald-400/50 bg-emerald-950/30 text-emerald-300' : 'border-amber-400/50 bg-amber-950/30 text-amber-200 hover:bg-amber-900/40'}"
+              >
+                <span>🔀 ${window.LiveSortGateLocked ? 'SSOT ล็อกแล้ว ✓' : 'ตรวจลำดับ (Sort Gate)'}</span>
+              </button>
+              <button
+                type="button"
+                onclick="triggerProcessEvidence()"
+                class="py-2 px-2.5 rounded-xl font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all shadow-md bg-gradient-to-r from-emerald-600 to-sky-600 text-white hover:from-emerald-500 hover:to-sky-500 border border-white/20"
+              >
+                <span>⚡ ประมวลผล (${Task0EvidenceRegistry.length} ไฟล์)</span>
+              </button>
+            </div>
+
             <button
               type="button"
-              onclick="openSortGateModal()"
-              class="py-2 px-2.5 rounded-xl font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all border ${window.LiveSortGateLocked ? 'border-emerald-400/50 bg-emerald-950/30 text-emerald-300' : 'border-amber-400/50 bg-amber-950/30 text-amber-200 hover:bg-amber-900/40'}"
+              onclick="exportEvidenceJsonTrace()"
+              class="w-full rounded-lg border border-sky-400/30 bg-sky-950/40 px-3 py-1.5 text-[11px] font-semibold text-sky-200 hover:bg-sky-900/50 mb-2 transition-all"
             >
-              <span>🔀 ${window.LiveSortGateLocked ? 'SSOT ล็อกแล้ว ✓' : 'ตรวจลำดับ (Sort Gate)'}</span>
-            </button>
-            <button
-              type="button"
-              onclick="triggerProcessEvidence()"
-              class="py-2 px-2.5 rounded-xl font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all shadow-md bg-gradient-to-r from-emerald-600 to-sky-600 text-white hover:from-emerald-500 hover:to-sky-500 border border-white/20"
-            >
-              <span>⚡ ประมวลผล (${Task0EvidenceRegistry.length} ไฟล์)</span>
+              ดาวน์โหลด JSON Trace · ${Task0EvidenceRegistry.length} ภาพ
             </button>
           </div>
 
-          <button
-            type="button"
-            onclick="exportEvidenceJsonTrace()"
-            class="w-full rounded-lg border border-sky-400/30 bg-sky-950/40 px-3 py-1.5 text-[11px] font-semibold text-sky-200 hover:bg-sky-900/50 mb-2 transition-all"
-          >
-            ดาวน์โหลด JSON Trace · ${Task0EvidenceRegistry.length} ภาพ
-          </button>
-
-          <div class="max-h-48 overflow-y-auto space-y-1.5 pr-1 border-t border-white/10 pt-2 no-scrollbar">
+          <div class="max-h-48 overflow-y-auto space-y-1.5 pr-1 pt-1 no-scrollbar">
             ${itemsHtml}
           </div>
         `;
@@ -8016,6 +9210,19 @@
         window.LiveSortGateLocked = true;
         window.LiveProcessedPipeline = data;
 
+        // Bind server-rendered Dicut_Chat slices (807x1115 Quiet Zone) onto matching chat records
+        if (Array.isArray(data.dicut_pages) && data.dicut_pages.length > 0 && Array.isArray(Task0EvidenceRegistry)) {
+          Task0EvidenceRegistry.forEach(rec => {
+            const matched = data.dicut_pages.filter(dp => Array.isArray(dp.sources) && dp.sources.includes(rec.name));
+            if (matched.length > 0) {
+              rec.serverDicutUrls = matched.map(dp => `/api/flow/download?caseId=${encodeURIComponent(window.LiveCaseId)}&file=${encodeURIComponent(dp.rel_png)}`);
+            }
+          });
+        }
+        if (window.__setUploadProgress) {
+          window.__setUploadProgress(100, `ประมวลผลสำเร็จ (แชทหั่น ${data.metrics?.dicut_pages || 0} หน้า • ยืนยัน ${data.metrics?.verified_counts || 0} สลิป)`, true);
+        }
+
         // Sync law checklist auto-selection
         window.SelectedLawIds = new Set((data.law_checklist || []).filter(l => l.checked).map(l => l.id));
 
@@ -8112,7 +9319,32 @@
 
     function changeCanvasPage(delta) {
       if (!Task0EvidenceRegistry || Task0EvidenceRegistry.length === 0) return;
-      currentCanvasPage = Math.max(0, Math.min(Task0EvidenceRegistry.length - 1, currentCanvasPage + delta));
+      const activeItem = Task0EvidenceRegistry[currentCanvasPage];
+      const isChat = activeItem && (activeItem.type === 'TYPE_CHAT' || activeItem.type === 'TYPE_CHAT_WITH_SLIP');
+      const dicutUrls = isChat && Array.isArray(activeItem.serverDicutUrls) && activeItem.serverDicutUrls.length > 0 ? activeItem.serverDicutUrls : null;
+      const sliceCount = dicutUrls ? dicutUrls.length : ((isChat && activeItem.chatSlices && activeItem.chatSlices.length > 0) ? activeItem.chatSlices.length : 1);
+
+      if (sliceCount > 1) {
+        const curSlice = activeItem.currentSliceIndex || 0;
+        const nextSlice = curSlice + delta;
+        if (nextSlice >= 0 && nextSlice < sliceCount) {
+          activeItem.currentSliceIndex = nextSlice;
+          renderEvidenceCanvas(currentCanvasPage);
+          return;
+        }
+      }
+
+      const nextFile = Math.max(0, Math.min(Task0EvidenceRegistry.length - 1, currentCanvasPage + delta));
+      if (nextFile !== currentCanvasPage) {
+        currentCanvasPage = nextFile;
+        const nextItem = Task0EvidenceRegistry[currentCanvasPage];
+        if (nextItem) {
+          const nCount = (Array.isArray(nextItem.serverDicutUrls) && nextItem.serverDicutUrls.length > 0)
+            ? nextItem.serverDicutUrls.length
+            : (nextItem.chatSlices ? nextItem.chatSlices.length : 1);
+          nextItem.currentSliceIndex = delta < 0 ? Math.max(0, nCount - 1) : 0;
+        }
+      }
       renderEvidenceCanvas(currentCanvasPage);
     }
 
@@ -8291,10 +9523,11 @@
       const totalFiles = (Task0EvidenceRegistry && Task0EvidenceRegistry.length) || 0;
       const activeItem = (totalFiles > 0 && pageIndex < totalFiles) ? Task0EvidenceRegistry[pageIndex] : null;
 
-      const isChat = activeItem && activeItem.type === 'TYPE_CHAT';
-      const hasSlices = isChat && activeItem.chatSlices && activeItem.chatSlices.length > 0;
-      const totalSlices = hasSlices ? activeItem.chatSlices.length : 1;
-      const currentSliceIdx = hasSlices ? (activeItem.currentSliceIndex || 0) : 0;
+      const isChat = activeItem && (activeItem.type === 'TYPE_CHAT' || activeItem.type === 'TYPE_CHAT_WITH_SLIP');
+      const serverSlices = isChat && Array.isArray(activeItem.serverDicutUrls) && activeItem.serverDicutUrls.length > 0 ? activeItem.serverDicutUrls : null;
+      const hasSlices = Boolean(serverSlices || (isChat && activeItem.chatSlices && activeItem.chatSlices.length > 0));
+      const totalSlices = serverSlices ? serverSlices.length : ((isChat && activeItem.chatSlices) ? activeItem.chatSlices.length : 1);
+      const currentSliceIdx = hasSlices ? Math.min(totalSlices - 1, Math.max(0, activeItem.currentSliceIndex || 0)) : 0;
 
       // Official LOGO Shield in Ribbon
       const logo = new Image();
@@ -8320,7 +9553,7 @@
         const contentRight = ribbonLeft + ribbonWidth - 20;
 
         // Row 1 (Y = ribbonTop + 30 = 68): MODE (Left) | PAGE (Right)
-        const modeStr = activeItem ? (isChat ? 'CHAT' : 'SLIP') : '-';
+        const modeStr = activeItem ? (activeItem.type === 'TYPE_CHAT_WITH_SLIP' ? 'CHAT + SLIP' : (isChat ? 'CHAT' : 'SLIP')) : '-';
         ctx.textBaseline = 'alphabetic';
         ctx.font = "200 17pt 'Sarabun', sans-serif";
         ctx.fillStyle = '#111827';
@@ -8452,7 +9685,17 @@
           ctx.fillStyle = '#FFFFFF';
           ctx.fillRect(chatTopX, chatTopY, chatBlockW, chatBlockH);
 
-          if (hasSlices) {
+          if (serverSlices && serverSlices[currentSliceIdx]) {
+            const sImg = new Image();
+            sImg.src = serverSlices[currentSliceIdx];
+            const drawServerSlice = () => {
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = 'high';
+              ctx.drawImage(sImg, chatTopX, chatTopY, chatBlockW, chatBlockH);
+            };
+            if (sImg.complete && sImg.naturalWidth > 0) drawServerSlice();
+            else sImg.onload = () => { drawServerSlice(); drawRibbonContent(); drawFooter(); };
+          } else if (hasSlices) {
             const activeSlice = activeItem.chatSlices[currentSliceIdx];
             if (activeSlice && activeSlice.canvas) {
               ctx.drawImage(activeSlice.canvas, chatTopX, chatTopY, chatBlockW, chatBlockH);
@@ -8559,7 +9802,8 @@
         'cover': 'viewCourtCover',
         'manifest': 'viewHashManifest',
         'executive': 'viewExecutiveSummary',
-        'workflow': 'viewWorkflowNodes'
+        'workflow': 'viewWorkflowNodes',
+        'master': 'viewMasterDossier'
       };
 
       // Reset all views
@@ -8621,31 +9865,41 @@
     <div id="timelineModalTopBar" class="a6-spine-bar shrink-0"></div>
     <!-- Dynamic Agent 6 President of the Supreme Court Cockpit (100% synced with uploaded case files) -->
     <div id="timelineModalBody" class="a6-scroll-body flex-1"></div>
-    <div id="timelineModalFooterCount" class="px-4 py-1.5 bg-[#070b14] border-t border-[#1e293b] text-[11px] font-mono text-emerald-400 shrink-0"></div>
-    <iframe id="timelineIframe" src="about:blank"
-      class="w-full flex-1 border-0 bg-[#050811]"
+    <div id="timelineModalFooterCount"
+      class="px-4 py-1.5 bg-[#070b14] border-t border-[#1e293b] text-[11px] font-mono text-emerald-400 shrink-0"></div>
+    <iframe id="timelineIframe" src="about:blank" class="w-full flex-1 border-0 bg-[#050811]"
       style="display: none;"></iframe>
   </div>
 
   <!-- =========================================================================
          SORT GATE MODAL: ด่านตรวจรอยต่อ & ยืนยันลำดับเหตุการณ์ก่อนล็อก SSOT
          ========================================================================= -->
-  <div id="sortGateModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="display: none;">
-    <div class="bg-slate-900 border border-amber-400/40 rounded-2xl w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+  <div id="sortGateModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+    style="display: none;">
+    <div
+      class="bg-slate-900 border border-amber-400/40 rounded-2xl w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="p-4 border-b border-white/10 flex items-center justify-between bg-amber-950/30">
         <div>
           <h3 class="font-bold text-white text-base">🔀 Sort Gate : ด่านตรวจลำดับเหตุการณ์ ๔ ชั้น ก่อนล็อก SSOT</h3>
-          <p class="text-xs text-slate-300 mt-0.5">🟢 ชนพิกเซล/วันเวลาชัดเจน • 🟡 เรียงจาก EXIF/เวลา (ควรเช็กผ่านตา) • 🔴 ไม่พบวันที่/รอยต่อ (กรุณาลากสลับขึ้น-ลงก่อนยืนยัน)</p>
+          <p class="text-xs text-slate-300 mt-0.5">🟢 ชนพิกเซล/วันเวลาชัดเจน • 🟡 เรียงจาก EXIF/เวลา (ควรเช็กผ่านตา) •
+            🔴 ไม่พบวันที่/รอยต่อ (กรุณาลากสลับขึ้น-ลงก่อนยืนยัน)</p>
         </div>
-        <button type="button" onclick="closeSortGateModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2 py-1">✕</button>
+        <button type="button" onclick="closeSortGateModal()"
+          class="text-slate-400 hover:text-white text-xl font-bold px-2 py-1">✕</button>
       </div>
-      <div id="sortGateSummaryBar" class="px-5 py-2.5 bg-slate-950/80 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono"></div>
+      <div id="sortGateSummaryBar"
+        class="px-5 py-2.5 bg-slate-950/80 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+      </div>
       <div id="sortGateBody" class="p-4 overflow-y-auto flex-1 space-y-2 text-xs"></div>
       <div class="p-4 border-t border-white/10 flex items-center justify-between bg-black/50">
-        <span class="text-[11px] text-slate-400">เมื่อกดยืนยัน ระบบจะล็อก SHA-256 SSOT หั่นแชท Dicut_Chat และประมวลผล 6 Agents ทันที</span>
+        <span class="text-[11px] text-slate-400">เมื่อกดยืนยัน ระบบจะล็อก SHA-256 SSOT หั่นแชท Dicut_Chat และประมวลผล 6
+          Agents ทันที</span>
         <div class="flex gap-2">
-          <button type="button" onclick="closeSortGateModal()" class="px-3.5 py-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-white/10 text-xs">ปิดไว้ตรวจทีหลัง</button>
-          <button type="button" onclick="confirmSortGateAndLock()" class="px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-sky-600 text-white font-bold text-xs shadow hover:from-emerald-500 hover:to-sky-500">✔ ยืนยันลำดับถูกต้อง → ล็อก SSOT &amp; ประมวลผลเต็มรูปแบบ</button>
+          <button type="button" onclick="closeSortGateModal()"
+            class="px-3.5 py-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-white/10 text-xs">ปิดไว้ตรวจทีหลัง</button>
+          <button type="button" onclick="confirmSortGateAndLock()"
+            class="px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-sky-600 text-white font-bold text-xs shadow hover:from-emerald-500 hover:to-sky-500">✔
+            ยืนยันลำดับถูกต้อง → ล็อก SSOT &amp; ประมวลผลเต็มรูปแบบ</button>
         </div>
       </div>
     </div>
@@ -8657,7 +9911,7 @@
   <div id="ledgerModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
     style="display: none;">
     <div
-      class="bg-slate-900 border border-sky-400/40 rounded-2xl w-full max-w-[95vw] max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      class="bg-slate-900 border border-sky-400/40 rounded-2xl w-fit max-w-[95vw] max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <!-- Header -->
       <div class="p-4 border-b border-white/10 flex items-center justify-between bg-sky-950/40">
         <div class="flex items-center gap-2.5">
@@ -8683,20 +9937,20 @@
       </div>
       <!-- Table Area -->
       <div class="p-4 overflow-x-auto overflow-y-auto flex-1">
-        <table class="w-full text-left border-collapse text-xs">
+        <table class="w-auto text-left border-collapse text-xs">
           <thead>
             <tr class="bg-slate-950 border-b border-slate-700 text-sky-300 font-bold text-[11px]">
-              <th class="p-2 text-center w-12">ลำดับ</th>
-              <th class="p-2 w-28">วันที่-เวลา</th>
-              <th class="p-2 w-36">ชื่อไฟล์ต้นฉบับ</th>
-              <th class="p-2 text-center w-20">ประเภท</th>
-              <th class="p-2 w-32">ผู้โอน (ต้นทาง)</th>
-              <th class="p-2 w-32">ผู้รับโอน (ปลายทาง)</th>
-              <th class="p-2 text-right w-24">ยอดเงิน (฿)</th>
-              <th class="p-2 w-24">ธนาคาร</th>
-              <th class="p-2 w-28">เลขที่อ้างอิง</th>
-              <th class="p-2 text-center w-24">การตรวจซ้ำ</th>
-              <th class="p-2">SHA-256 Checksum (64 ตัวอักษร)</th>
+              <th class="p-2 text-center whitespace-nowrap">ลำดับ</th>
+              <th class="p-2 whitespace-nowrap">วันที่-เวลา</th>
+              <th class="p-2 whitespace-nowrap">ชื่อไฟล์ต้นฉบับ</th>
+              <th class="p-2 text-center whitespace-nowrap">ประเภท</th>
+              <th class="p-2 whitespace-nowrap">ผู้โอน (ต้นทาง)</th>
+              <th class="p-2 whitespace-nowrap">ผู้รับโอน (ปลายทาง)</th>
+              <th class="p-2 text-right whitespace-nowrap">ยอดเงิน (฿)</th>
+              <th class="p-2 whitespace-nowrap">ธนาคาร</th>
+              <th class="p-2 whitespace-nowrap">เลขที่อ้างอิง</th>
+              <th class="p-2 text-center whitespace-nowrap">การตรวจซ้ำ</th>
+              <th class="p-2 whitespace-nowrap">SHA-256 Checksum (64 ตัวอักษร)</th>
             </tr>
           </thead>
           <tbody id="ledgerModalTableBody">
@@ -8729,22 +9983,26 @@
           <span class="text-2xl">⚖️</span>
           <div>
             <h3 class="font-bold text-white text-base">เลือกปรับบทกฎหมายเข้าปกคำฟ้อง (Dynamic Law Checklist)</h3>
-            <p class="text-xs text-slate-400">ระบบติ๊กมาตราให้อัตโนมัติตามพฤติการณ์ที่ตรวจพบจริงในไฟล์คดี และสามารถปรับเลือกได้เอง</p>
+            <p class="text-xs text-slate-400">ระบบติ๊กมาตราให้อัตโนมัติตามพฤติการณ์ที่ตรวจพบจริงในไฟล์คดี
+              และสามารถปรับเลือกได้เอง</p>
           </div>
         </div>
         <button type="button" onclick="closeLegalContextModal()"
           class="text-slate-400 hover:text-white text-xl font-bold px-2 py-1">✕</button>
       </div>
       <!-- Content Cards -->
-      <div id="legalContextCardsContainer" class="p-5 overflow-y-auto flex-1 flex flex-col gap-2.5 text-xs leading-relaxed text-slate-300">
+      <div id="legalContextCardsContainer"
+        class="p-5 overflow-y-auto flex-1 flex flex-col gap-2.5 text-xs leading-relaxed text-slate-300">
         <div class="p-4 text-center text-slate-400 font-mono">กำลังโหลดรายการกฎหมายตามรูปคดี...</div>
       </div>
       <!-- Footer -->
       <div class="p-3 border-t border-white/10 flex items-center justify-between bg-black/40">
-        <span class="text-[11px] text-slate-400">มาตราที่เลือกจะถูกนำไปจัดพิมพ์บนหน้าปกแฟ้มคำฟ้องและไฟล์ PDF / SFX ทันที</span>
+        <span class="text-[11px] text-slate-400">มาตราที่เลือกจะถูกนำไปจัดพิมพ์บนหน้าปกแฟ้มคำฟ้องและไฟล์ PDF / SFX
+          ทันที</span>
         <div class="flex gap-2">
           <button type="button" onclick="saveLawChecklistSelection()"
-            class="px-4 py-1.5 rounded bg-emerald-600 text-white font-bold hover:bg-emerald-500 text-xs">✔ บันทึกลงปกคำฟ้อง</button>
+            class="px-4 py-1.5 rounded bg-emerald-600 text-white font-bold hover:bg-emerald-500 text-xs">✔
+            บันทึกลงปกคำฟ้อง</button>
           <button type="button" onclick="closeLegalContextModal()"
             class="px-3 py-1.5 rounded bg-slate-800 text-slate-300 hover:text-white border border-white/10 text-xs">ปิดหน้าต่าง</button>
         </div>
@@ -8766,27 +10024,54 @@
       const slips = pipedStreams.slips;
       const chats = pipedStreams.chats;
 
-      // Deduplication Check
+      // Deduplication Check (count individual detected slips when multi-slip long chats are expanded)
       const seenRefs = new Set();
       let grossAmount = 0;
       let netAmount = 0;
       let dedupAmount = 0;
       let uniqueSlips = 0;
 
-      slips.forEach(s => {
-        const amt = parseFloat(s.amount) || 0;
-        grossAmount += amt;
-        if (s.refId && !seenRefs.has(s.refId) && !s.isDuplicate) {
-          seenRefs.add(s.refId);
-          netAmount += amt;
-          uniqueSlips++;
-        } else if (!s.refId && !s.isDuplicate) {
-          netAmount += amt;
-          uniqueSlips++;
-        } else {
-          dedupAmount += amt;
-        }
-      });
+      const pipe = window.LiveProcessedPipeline;
+      if (pipe && Array.isArray(pipe.transactions) && pipe.transactions.length > 0) {
+        uniqueSlips = pipe.transactions.length;
+        netAmount = Number(pipe.metrics?.net_verified_thb || 0) || pipe.transactions.reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
+        grossAmount = Number(pipe.metrics?.gross_amount_thb || netAmount) || netAmount;
+        dedupAmount = Math.max(0, grossAmount - netAmount);
+      } else {
+        slips.forEach(s => {
+          const slList = Array.isArray(s.detectedSlips) && s.detectedSlips.length > 0 ? s.detectedSlips : null;
+          if (slList) {
+            slList.forEach(sl => {
+              const amt = parseFloat(sl.amount) || 0;
+              grossAmount += amt;
+              if (sl.ref_id && !seenRefs.has(sl.ref_id) && !s.isDuplicate) {
+                seenRefs.add(sl.ref_id);
+                netAmount += amt;
+                uniqueSlips++;
+              } else if (!sl.ref_id && !s.isDuplicate) {
+                netAmount += amt;
+                uniqueSlips++;
+              } else {
+                dedupAmount += amt;
+              }
+            });
+          } else {
+            const amt = parseFloat(s.amount) || 0;
+            const sc = Number(s.slipCount) || (amt > 0 ? 1 : 0);
+            grossAmount += amt;
+            if (s.refId && !seenRefs.has(s.refId) && !s.isDuplicate) {
+              seenRefs.add(s.refId);
+              netAmount += amt;
+              uniqueSlips += sc;
+            } else if (!s.refId && !s.isDuplicate) {
+              netAmount += amt;
+              uniqueSlips += sc;
+            } else {
+              dedupAmount += amt;
+            }
+          }
+        });
+      }
 
       // Task 3 Targets POI Calculation
       let poiAmount = 0;
@@ -8996,16 +10281,34 @@
         return;
       }
 
-      // Group by receiver name
+      // Group by receiver name (using individual expanded transactions / detected_slips when available)
       const receiverMap = {};
-      slips.forEach(s => {
-        const rec = s.receiver.trim();
-        if (!receiverMap[rec]) {
-          receiverMap[rec] = { count: 0, totalAmount: 0 };
-        }
-        receiverMap[rec].count += 1;
-        receiverMap[rec].totalAmount += (parseFloat(s.amount) || 0);
-      });
+      const pipeRec = window.LiveProcessedPipeline;
+      if (pipeRec && Array.isArray(pipeRec.recipients) && pipeRec.recipients.length > 0) {
+        pipeRec.recipients.forEach(r => {
+          const rec = (r.name || '').trim();
+          if (!rec) return;
+          receiverMap[rec] = { count: Number(r.count) || 0, totalAmount: Number(r.total_amount) || 0 };
+        });
+      } else {
+        slips.forEach(s => {
+          const slList = Array.isArray(s.detectedSlips) && s.detectedSlips.length > 0 ? s.detectedSlips : null;
+          if (slList) {
+            slList.forEach(sl => {
+              const rec = ((sl.receiver_name || s.receiver || '')).trim();
+              if (!rec) return;
+              if (!receiverMap[rec]) receiverMap[rec] = { count: 0, totalAmount: 0 };
+              receiverMap[rec].count += 1;
+              receiverMap[rec].totalAmount += (parseFloat(sl.amount) || 0);
+            });
+          } else {
+            const rec = s.receiver.trim();
+            if (!receiverMap[rec]) receiverMap[rec] = { count: 0, totalAmount: 0 };
+            receiverMap[rec].count += (Number(s.slipCount) || 1);
+            receiverMap[rec].totalAmount += (parseFloat(s.amount) || 0);
+          }
+        });
+      }
 
       const names = Object.keys(receiverMap);
       if (countEl) countEl.innerText = `${names.length} ราย`;
@@ -9014,17 +10317,19 @@
         const info = receiverMap[name];
         const isSelected = window.Task3SelectedTargets && window.Task3SelectedTargets.has(name);
         return `
-      <div class="p-2.5 rounded-xl border ${isSelected ? 'border-sky-400/60 bg-sky-950/30 shadow-[0_0_12px_rgba(56,189,248,0.2)]' : 'border-emerald-500/40 bg-emerald-950/20 shadow-[0_0_12px_rgba(16,185,129,0.15)]'} flex items-center justify-between transition-all">
-        <div class="flex items-center gap-2 min-w-0">
+      <div onclick="toggleTask3Target('${name}')" title="คลิกเพื่อเลือก/กรองรายชื่อบุคคลนี้"
+        class="p-2.5 rounded-xl border cursor-pointer ${isSelected ? 'border-sky-400/60 bg-sky-950/30 shadow-[0_0_12px_rgba(56,189,248,0.2)]' : 'border-emerald-500/40 bg-emerald-950/20 shadow-[0_0_12px_rgba(16,185,129,0.15)]'} flex items-center justify-between gap-2 transition-all hover:border-emerald-400/70">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
           <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-sky-400 shadow-[0_0_6px_#38bdf8]' : 'bg-emerald-400 shadow-[0_0_6px_#34d399]'} shrink-0"></span>
-          <span class="text-xs font-medium text-emerald-100 truncate">
-            ผู้รับโอน ${name} ${info.count} สลิป / ${info.totalAmount.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท
-          </span>
+          <div class="flex flex-col min-w-0 leading-tight">
+            <span class="text-xs font-semibold text-emerald-100 break-words">${name}</span>
+            <span class="text-[11px] font-mono text-emerald-300/90 mt-0.5">${info.count} สลิป / ${info.totalAmount.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</span>
+          </div>
         </div>
         <button
           type="button"
-          onclick="toggleTask3Target('${name}')"
-          class="px-2 py-0.5 rounded text-[10px] font-bold border transition-all shrink-0 ml-1.5 ${isSelected
+          onclick="event.stopPropagation(); toggleTask3Target('${name}')"
+          class="hidden px-2 py-0.5 rounded text-[10px] font-bold border transition-all shrink-0 ml-1.5 ${isSelected
             ? 'bg-sky-500/30 text-sky-200 border-sky-400/50 hover:bg-sky-500/50'
             : 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40 hover:bg-emerald-500/30'
           }"
@@ -9249,9 +10554,9 @@
 
       const statutesEvaluated = selLaws.length > 0
         ? selLaws.map(l => ({
-            statute: `[${l.group}] ${l.title}`,
-            elements_analysis: [l.desc, `เหตุผลอัตโนมัติ: ${l.auto_reason}`]
-          }))
+          statute: `[${l.group}] ${l.title}`,
+          elements_analysis: [l.desc, `เหตุผลอัตโนมัติ: ${l.auto_reason}`]
+        }))
         : [{ statute: 'รอประมวลผลหรือเลือกมาตราจาก Checklist', elements_analysis: ['กดปุ่ม "⚡ ประมวลผล" หรือเปิด "⚖️ เลือกปรับบทกฎหมายเข้าปกคำฟ้อง"'] }];
 
       const crossQuestions = [];
@@ -9327,10 +10632,10 @@
       ].join('');
       const countOpts = state.filteredItems.length > 0
         ? state.filteredItems.map((it, i) => {
-            const sel = i === state.activeIdx ? ' selected' : '';
-            const amt = it.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 });
-            return `<option value="${i}"${sel}>🔥 ${a6Esc(it.countTitle)} (${amt} บาท • ${a6Esc(it.label)})</option>`;
-          }).join('')
+          const sel = i === state.activeIdx ? ' selected' : '';
+          const amt = it.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+          return `<option value="${i}"${sel}>🔥 ${a6Esc(it.countTitle)} (${amt} บาท • ${a6Esc(it.label)})</option>`;
+        }).join('')
         : '<option value="0">⏳ ยังไม่มีรายการนำเข้า</option>';
 
       topBar.innerHTML = `
@@ -9383,8 +10688,6 @@
               </div>
             </div>
             <div class="a6-crown-actions" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="a6-btn-green" onclick="switchTask4Tab('dual')">🎛️ สตูดิโอสลิป ๒ โหมด &amp; ประเด็นเด่น</button>
-              <button type="button" class="a6-btn-gold" onclick="switchTask4Tab('binder')">📘 เปิดแฟ้มสำนวน A4 (ทนาย)</button>
               <button type="button" class="a6-btn-blue" onclick="closeTimelineModal()">📊 DASHBOARD</button>
             </div>
           </div>
@@ -9429,7 +10732,7 @@
         { id: 'heatmap', main: '🌊 ๓. Urgency Heatmap', sub: 'คลื่นจิตวิทยาล่อลวงจากแชทจริง', cls: '' },
         { id: 'defense', main: '🛡️ ๔. Defense-Buster Matrix', sub: 'ตารางทำลายข้อต่อสู้จำเลย', cls: '' },
         { id: 'exhibit', main: '📑 ๕. Court Exhibit Gen', sub: `สารบบพยานศาล จ.๑ - จ.${Math.max(1, actCount)}`, cls: '' },
-        { id: 'deep', main: '🛡️ ๖. 6-Agent Deep Forensic', sub: '[WORKFLOW LOCKED] Pure Slip & ๖ มิติ', cls: 'a6-tab-green' },
+        { id: 'deep', main: '🛡️ ๖. 6-Agent Deep Forensic', sub: 'คำสำคัญ .json • MarkItDown .md & หมายเรียก', cls: 'a6-tab-green' },
         { id: 'dual', main: '🎛️ ๗. Dual-Buffer & Spotlight', sub: 'สลิป ๒ ระบบ & ประเด็นเด่น', cls: 'a6-tab-blue' },
         { id: 'binder', main: '📘 ๘. แฟ้มสำนวน A4 (ทนาย)', sub: 'รายบุคคล ➔ รายกรรม (ข้อ ๒–๕)', cls: 'a6-tab-white' }
       ];
@@ -9546,8 +10849,8 @@
           </div>
           <div class="a6-target-cards">
             ${groups.map(g => {
-              const isSel = window.__a6Agent1Selected.has(g.name);
-              return `
+        const isSel = window.__a6Agent1Selected.has(g.name);
+        return `
                 <div class="a6-target-card ${isSel ? 'selected' : ''}" onclick="toggleA6TargetCard('${a6Esc(g.name)}')">
                   <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
                     <div style="font-size:18px; font-weight:800; color:#fff;">${a6Esc(g.name)}</div>
@@ -9559,7 +10862,7 @@
                   </div>
                 </div>
               `;
-            }).join('')}
+      }).join('')}
           </div>
         </div>
       `;
@@ -9688,9 +10991,9 @@
             </div>
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px;">
               ${groups.map((g, i) => {
-                const st = colors[i % colors.length];
-                const sample = g.items[0];
-                return `
+        const st = colors[i % colors.length];
+        const sample = g.items[0];
+        return `
                   <div style="background:rgba(15,23,42,0.85); border:1.5px solid ${st.b}; border-radius:8px; padding:14px;">
                     <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
                       <span style="font-size:20px;">${st.ico}</span>
@@ -9706,7 +11009,7 @@
                     </div>
                   </div>
                 `;
-              }).join('')}
+      }).join('')}
               <div style="background:rgba(15,23,42,0.85); border:1.5px solid rgba(56,189,248,0.5); border-radius:8px; padding:14px;">
                 <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
                   <span style="font-size:20px;">🎭</span>
@@ -10016,57 +11319,134 @@
       `;
     }
 
-    // SCREEN 11: แฟ้มสำนวน A4 (ทนาย) — Vector/Exhibit Pills + White Clean Court Sheet
+    // SCREEN 11: แฟ้มสำนวน A4 (ทนาย) — รูปแบบ Universal ครบทั้ง 1.สารบัญสืบค้นเร็ว 2.แฟ้มสำนวนสืบพยานและซักค้าน 3.รายการที่ 1..N ธุรกรรม
     function renderA6TrialBinderView(live, state) {
-      const it = state.activeItem;
-      const amtStr = it.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 });
-      const steps = it.steps.length > 0 ? it.steps : [['ข้อ ๕ (คำถามซักค้าน)', `ในวันที่ ${it.datetime} ได้มีการรับโอนยอด ${amtStr} บาท เข้าบัญชี ${it.receiver} Ref: ${it.refId} จริงหรือไม่?`, 'ใช่']];
+      const items = state.filteredItems || [];
+      const activeIt = state.activeItem;
+      const groups = buildA6RecipientGroups(items);
+      const filteredTotal = items.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      const totalAmtStr = filteredTotal.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+      const lawListHtml = (live.laws && live.laws.length > 0)
+        ? live.laws.map(l => `<div style="margin-bottom:3px;"><strong style="color:#1e3a8a;">[${a6Esc(l.group || 'กฎหมาย')}] ${a6Esc(l.title)}:</strong> ${a6Esc(l.auto_reason || l.desc || '')}</div>`).join('')
+        : '<div>• ประมวลกฎหมายอาญา มาตรา ๓๔๑ (ฉ้อโกง) และ ป.พ.พ. มาตรา ๔๒๐, ๔๓๘, ๒๒๔</div>';
+
+      const tocRows = items.map((x, idx) => {
+        const xAmt = x.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+        return `
+          <tr style="border-bottom:1px solid #cbd5e1;">
+            <td style="padding:6px 8px; text-align:center; font-weight:700;"><a href="#a6-univ-tx-${idx}" style="color:#1d4ed8; text-decoration:underline;">${a6Esc(x.label)}</a></td>
+            <td style="padding:6px 8px; font-family:monospace;">${a6Esc(x.datetime)}</td>
+            <td style="padding:6px 8px;">${a6Esc(x.receiver)}</td>
+            <td style="padding:6px 8px; text-align:right; font-weight:700;">${xAmt} บาท</td>
+            <td style="padding:6px 8px; font-family:monospace; font-size:12px;">${a6Esc(x.fileName)}</td>
+          </tr>`;
+      }).join('');
+
+      const recRows = groups.map(g => `
+        <tr style="border-bottom:1px solid #cbd5e1;">
+          <td style="padding:5px 8px; font-weight:700;">${a6Esc(g.name)}</td>
+          <td style="padding:5px 8px; text-align:center;">${g.count}</td>
+          <td style="padding:5px 8px; text-align:right; font-weight:700;">${g.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</td>
+          <td style="padding:5px 8px;">${a6Esc(g.items.map(z => z.label).join(', '))}</td>
+        </tr>`).join('');
+
+      const txSheetsHtml = items.map((x, idx) => {
+        const xAmt = x.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+        const steps = x.steps && x.steps.length > 0
+          ? x.steps
+          : [['คำถามซักค้าน', `ในวันที่ ${x.datetime} ได้มีการรับโอนยอด ${xAmt} บาท เข้าบัญชี ${x.receiver} Ref: ${x.refId} จริงหรือไม่?`, 'ใช่']];
+        const leftImg = x.rawSrc || x.thumbSrc;
+        return `
+          <div id="a6-univ-tx-${idx}" class="a6-court-doc" style="max-width:980px; margin-bottom:18px;">
+            <div style="display:flex; justify-content:space-between; border-bottom:2px solid #0f172a; padding-bottom:6px; margin-bottom:12px; font-weight:800;">
+              <span>3. รายการที่ ${idx + 1} : ธุรกรรมวันที่ ${a6Esc(x.datetime)} (${a6Esc(x.receiver)} • ${xAmt} บาท)</span>
+              <span>หมาย ${a6Esc(x.label)}</span>
+            </div>
+            <div style="display:grid; grid-template-columns:280px 1fr; gap:18px; align-items:start;">
+              <div style="border:1px solid #cbd5e1; padding:8px; text-align:center; background:#f8fafc;">
+                ${leftImg ? `<img src="${a6Esc(leftImg)}" style="max-width:100%; max-height:420px; object-fit:contain;" />` : '<span>ไม่มีภาพ</span>'}
+                <div style="font-size:11px; color:#475569; margin-top:6px;">ไฟล์: ${a6Esc(x.fileName)}</div>
+              </div>
+              <div style="font-size:13.5px; line-height:1.6;">
+                <div style="margin-bottom:8px;"><strong>ข้อ ๒ ข้อมูลการเงิน:</strong> ยอด <strong>${xAmt} บาท</strong> | ผู้รับ: <strong>${a6Esc(x.receiver)}</strong> | ธนาคาร ${a6Esc(x.bank)} | Ref: ${a6Esc(x.refId)} | เวลา ${a6Esc(x.datetime)}</div>
+                <div style="margin-bottom:8px;"><strong>ข้อ ๓ คำพูดแชทที่ตรวจพบ:</strong> "${a6Esc(x.quote)}"</div>
+                <div style="margin-bottom:8px;"><strong>ข้อ ๔ พฤติการณ์ &amp; ข้อกฎหมาย:</strong> ${a6Esc(x.smokingGun)} | ${a6Esc(x.legal || live.laws.map(l => l.title).join(', '))}</div>
+                <div><strong>ข้อ ๕ คำถามซักค้าน:</strong><ol style="padding-left:18px; margin-top:4px;">${steps.map(s => `<li>${a6Esc(s[1])} (คาดว่าตอบ: <strong>${a6Esc(s[2] || 'ใช่')}</strong>)</li>`).join('')}</ol></div>
+              </div>
+            </div>
+            <div style="margin-top:14px; padding-top:8px; border-top:1px solid #cbd5e1; font-size:10.5px; color:#64748b; text-align:center;">
+              DIGITAL EVIDENCE เป็นเพียงเครื่องมืออำนวยความสะดวกให้กับผู้ว่าจ้าง โดยไม่ได้ดัดแปลง แก้ไข เพิ่ม-ลบ เนื้อหาจากต้นฉบับใดๆ • SHA-256: ${a6Esc(x.sha256)}
+            </div>
+          </div>`;
+      }).join('');
+
       return `
         <div class="a6-sim-card" style="background:transparent; border:none; padding:0;">
           <div style="background:#070b14; border:1px solid #1e293b; border-radius:8px; padding:10px 16px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
             <span style="font-size:13px; font-weight:700; color:#94a3b8;">🎯 คัดกรองจำเลยตามพยานหลักฐาน:</span>
-            <button type="button" class="a6-nav-pill ${state.selectedReceiver === 'ALL' ? 'active' : ''}" onclick="onA6DefendantChange('ALL')">🌐 แสดงสารบบทั้งหมด (${state.allItems.length} แผ่น)</button>
+            <button type="button" class="a6-nav-pill ${state.selectedReceiver === 'ALL' ? 'active' : ''}" onclick="onA6DefendantChange('ALL')">🌐 แสดงสารบบทั้งหมด (${state.allItems.length} รายการ)</button>
             ${state.uniqueReceivers.map(r => `<button type="button" class="a6-nav-pill ${state.selectedReceiver === r ? 'active' : ''}" onclick="onA6DefendantChange('${a6Esc(r)}')">👤 ${a6Esc(r)}</button>`).join('')}
-          </div>
-
-          <div style="background:#0b1120; border:1px solid #1e293b; border-radius:8px; padding:12px 16px; margin-bottom:14px;">
-            <div style="font-size:13px; font-weight:700; color:#38bdf8; margin-bottom:8px;">⚡ สารบัญทางลัดพยานหลักฐาน (รวม ${state.filteredItems.length} แผ่น):</div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              ${state.filteredItems.map((x, idx) => `<button type="button" class="a6-nav-pill ${x.idx === it.idx ? 'active' : ''}" onclick="onA6CountChange(${idx})">${a6Esc(x.countTitle)} (${a6Esc(x.label)})</button>`).join('')}
-            </div>
           </div>
 
           <div style="background:#0f172a; border:1px solid #1e293b; border-radius:10px; overflow:hidden;">
             <div style="background:#162036; padding:10px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid #334155;">
-              <span style="font-size:13.5px; font-weight:700; color:#facc15;">📁 แผ่นที่ ${it.idx + 1}: ${a6Esc(it.countTitle)} — ${a6Esc(it.receiver)} (${amtStr} บาท)</span>
+              <span style="font-size:13.5px; font-weight:700; color:#facc15;">📘 แฟ้มสำนวนทนาย (Universal Standard) — รวม ${items.length} ธุรกรรม (${totalAmtStr} บาท)</span>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="a6-spine-btn" onclick="switchTask4Tab('sim')">⚖️ ซักค้าน ๓ สเต็ป</button>
                 <button type="button" class="a6-btn-blue" onclick="closeTimelineModal(); executeLockedTask9Pdf();">🖨️ ส่งออกแฟ้ม A4 PDF จริง</button>
-                ${it.sourceIdx >= 0 ? `<button type="button" class="a6-spine-btn" onclick="selectEvidenceFile(${it.sourceIdx}); closeTimelineModal();">🔍 เปิดบนแคนวาส</button>` : ''}
+                ${activeIt && activeIt.sourceIdx >= 0 ? `<button type="button" class="a6-spine-btn" onclick="selectEvidenceFile(${activeIt.sourceIdx}); closeTimelineModal();">🔍 เปิดบนแคนวาส</button>` : ''}
               </div>
             </div>
+
             <div style="padding:24px; background:#090d16;">
-              <div class="a6-court-doc" style="max-width:980px;">
-                <div style="display:flex; justify-content:space-between; border-bottom:2px solid #0f172a; padding-bottom:6px; margin-bottom:14px; font-weight:800;">
-                  <span>แฟ้มพยานเอกสารศาล (หมาย ${a6Esc(it.label)}) • ${a6Esc(it.countTitle)}</span>
+              <!-- Universal 1: สารบัญสืบค้นเร็ว — ธุรกรรมที่สอดคล้องกับ SOT -->
+              <div class="a6-court-doc" style="max-width:980px; margin-bottom:18px;">
+                <div style="display:flex; justify-content:space-between; border-bottom:2px solid #0f172a; padding-bottom:6px; margin-bottom:12px; font-weight:800;">
+                  <span>1. สารบัญสืบค้นเร็ว — ธุรกรรมที่สอดคล้องกับ SOT (${items.length} รายการ)</span>
+                  <span>ยอดโอนรวม ${totalAmtStr} บาท</span>
+                </div>
+                <table style="width:100%; border-collapse:collapse; font-size:13px; border:1px solid #cbd5e1;">
+                  <thead>
+                    <tr style="background:#f1f5f9; border-bottom:1px solid #94a3b8;">
+                      <th style="padding:6px 8px; text-align:center;">หมาย</th>
+                      <th style="padding:6px 8px; text-align:left;">วัน / เวลา</th>
+                      <th style="padding:6px 8px; text-align:left;">ผู้รับโอน</th>
+                      <th style="padding:6px 8px; text-align:right;">จำนวนเงิน</th>
+                      <th style="padding:6px 8px; text-align:left;">ไฟล์หลักฐาน</th>
+                    </tr>
+                  </thead>
+                  <tbody>${tocRows}</tbody>
+                </table>
+              </div>
+
+              <!-- Universal 2: แฟ้มสำนวนสืบพยานและซักค้าน -->
+              <div class="a6-court-doc" style="max-width:980px; margin-bottom:18px;">
+                <div style="display:flex; justify-content:space-between; border-bottom:2px solid #0f172a; padding-bottom:6px; margin-bottom:12px; font-weight:800;">
+                  <span>2. แฟ้มสำนวนสืบพยานและซักค้าน (สรุปบัญชีรับโอน &amp; ฐานความผิด)</span>
                   <span>รับรองตาม ป.วิ.อ. ม. ๒๒๖</span>
                 </div>
-                <div style="display:grid; grid-template-columns:280px 1fr; gap:18px; align-items:start;">
-                  <div style="border:1px solid #cbd5e1; padding:8px; text-align:center; background:#f8fafc;">
-                    ${it.thumbSrc ? `<img src="${a6Esc(it.thumbSrc)}" style="max-width:100%; max-height:420px; object-fit:contain;" />` : '<span>ไม่มีภาพ</span>'}
-                    <div style="font-size:11px; color:#475569; margin-top:6px;">ไฟล์: ${a6Esc(it.fileName)}</div>
-                  </div>
-                  <div style="font-size:14px; line-height:1.65;">
-                    <div style="margin-bottom:10px;"><strong>ข้อ ๒ ข้อมูลการเงิน:</strong> ยอด <strong>${amtStr} บาท</strong> | ผู้รับ: <strong>${a6Esc(it.receiver)}</strong> | ธนาคาร ${a6Esc(it.bank)} | Ref: ${a6Esc(it.refId)} | เวลา ${a6Esc(it.datetime)}</div>
-                    <div style="margin-bottom:10px;"><strong>ข้อ ๓ คำพูดแชทที่ตรวจพบ:</strong> "${a6Esc(it.quote)}"</div>
-                    <div style="margin-bottom:10px;"><strong>ข้อ ๔ พฤติการณ์ &amp; ข้อกฎหมาย:</strong> ${a6Esc(it.smokingGun)} | ${a6Esc(it.legal || live.laws.map(l => l.title).join(', '))}</div>
-                    <div><strong>ข้อ ๕ คำถามซักค้าน:</strong><ol style="padding-left:18px; margin-top:4px;">${steps.map(s => `<li>${a6Esc(s[1])} (คาดว่าตอบ: <strong>${a6Esc(s[2] || 'ใช่')}</strong>)</li>`).join('')}</ol></div>
-                  </div>
+                <div style="margin-bottom:12px; font-size:13.5px;">
+                  <strong>สรุปยอดตามบัญชีผู้รับโอน (${groups.length} ราย):</strong>
+                  <table style="width:100%; border-collapse:collapse; font-size:13px; border:1px solid #cbd5e1; margin-top:6px;">
+                    <thead>
+                      <tr style="background:#f1f5f9; border-bottom:1px solid #94a3b8;">
+                        <th style="padding:5px 8px; text-align:left;">ชื่อผู้รับโอน</th>
+                        <th style="padding:5px 8px; text-align:center;">จำนวนสลิป</th>
+                        <th style="padding:5px 8px; text-align:right;">ยอดเงินรวม</th>
+                        <th style="padding:5px 8px; text-align:left;">หมายพยาน</th>
+                      </tr>
+                    </thead>
+                    <tbody>${recRows}</tbody>
+                  </table>
                 </div>
-                <div style="margin-top:16px; padding-top:8px; border-top:1px solid #cbd5e1; font-size:10.5px; color:#64748b; text-align:center;">
-                  DIGITAL EVIDENCE เป็นเพียงเครื่องมืออำนวยความสะดวกให้กับผู้ว่าจ้าง โดยไม่ได้ดัดแปลง แก้ไข เพิ่ม-ลบ เนื้อหาจากต้นฉบับใดๆ • SHA-256: ${a6Esc(it.sha256)}
+                <div style="border:1px solid #cbd5e1; padding:10px 12px; background:#f8fafc; font-size:13px; line-height:1.5;">
+                  <div style="font-weight:700; margin-bottom:4px;">ฐานความผิดและองค์ประกอบทางกฎหมายในสำนวน:</div>
+                  ${lawListHtml}
                 </div>
               </div>
+
+              <!-- Universal 3: รายการที่ 1..N : ธุรกรรม -->
+              ${txSheetsHtml}
             </div>
           </div>
         </div>
@@ -10079,7 +11459,7 @@
       const steps = it.steps.length > 0 ? it.steps : [
         ['จังหวะที่ ๑ (ตรึงฐานบัญชี & การโอน)', `ในวันที่ ${it.datetime} บัญชีธนาคาร ${it.bank} ชื่อ "${it.receiver}" ได้รับเงินโอนยอด ${amtStr} บาท (Ref: ${it.refId}) จากพยานหลักฐานภาพ ${it.fileName} ใช่หรือไม่?`, 'ใช่ (จำนนต่อหลักฐานสลิปธนาคารและ SHA-256)'],
         ['จังหวะที่ ๒ (ต้อนคำพูดแชทจริง)', `พยานยอมรับหรือไม่ว่า ข้อความแชทที่ปรากฏคู่กับสลิปในไฟล์ ${it.fileName} ("${it.quote.slice(0, 90)}") เป็นข้อความที่สนทนากันจริงในวันเวลาดังกล่าว?`, 'รับ (ยืนยันจากไฟล์ภาพต้นฉบับและผล OCR)'],
-        ['จังหวะที่ ๓ (เผด็จศึกข้ออ้าง)', `หากพยานอ้างว่าเป็นเรื่องอื่นที่ไม่ใช่เหตุจูงใจให้โอนเงิน ${amtStr} บาท พยานมีเอกสารหักล้างบันทึกช่วยจำ/ข้อความแชทนี้หรือไม่?`, 'ไม่มี (กด "⚡ ประมวลผล" ทางซ้ายเพื่อ Lock SSOT เต็มรูปแบบ)']
+        ['จังหวะที่ ๓ (เผด็จศึกข้ออ้าง)', `หากพยานอ้างว่าเป็นเรื่องอื่นที่ไม่ใช่เหตุจูงใจให้โอนเงิน ${amtStr} บาท พยานมีเอกสารหักล้างบันทึกช่วยจำ/ข้อความแชทนี้หรือไม่?`, 'ไม่มี (จำนนต่อหลักฐานต้นฉบับและระบบ SSOT)']
       ];
 
       const qaHtml = steps.map(([badge, q, ans]) => `
@@ -10118,10 +11498,6 @@
                 <div style="font-size:12.5px; color:#cbd5e1; margin-top:2px;">บับเบิ้ลแชทจริง: <span style="color:#38bdf8;">"${a6Esc(it.quote.slice(0, 125))}"</span></div>
               </div>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              ${!live.isProcessed ? `<button type="button" class="a6-btn-gold" onclick="closeTimelineModal(); triggerProcessEvidence();">⚡ ประมวลผลและล็อก SSOT</button>` : ''}
-              <button type="button" class="a6-btn-blue" onclick="switchTask4Tab('dual')">🔍 ตรวจสลิปประเด็นนี้ในสตูดิโอ ➔</button>
-            </div>
           </div>
 
           <div class="a6-court-dialogue-box">
@@ -10152,6 +11528,94 @@
 
     function renderA6DefenseTab(live, it) {
       return `<div class="a6-sim-card"><h2 style="font-size:19px; font-weight:700; color:#fff;">🛡️ Defense-Buster Matrix (ตาม Checklist คดีนี้ ${live.laws.length} ฐาน)</h2><div style="margin-top:14px; display:flex; flex-direction:column; gap:12px;">${live.laws.length > 0 ? live.laws.map((l, i) => `<div style="background:#09101d; border:1px solid #1e293b; border-radius:10px; padding:16px;"><div style="font-weight:700; color:#facc15; margin-bottom:6px;">XC_0${i + 1}: ${a6Esc(l.title)} (อ้างอิง ${a6Esc(it.label)})</div><div style="background:rgba(239,68,68,0.08); border-left:3px solid #ef4444; padding:8px 12px; font-size:13px; color:#fca5a5;">${a6Esc(l.desc)} — ${a6Esc(l.auto_reason || '')}</div></div>`).join('') : '<div style="color:#94a3b8;">กรุณากด "⚡ ประมวลผล" หรือปรับบทกฎหมายจาก Checklist ด้านซ้าย</div>'}</div></div>`;
+    }
+
+    function renderA6DeepKnowledgeTab(live, state) {
+      const pipe = window.LiveProcessedPipeline || {};
+      const lt = pipe.legal_triggers || { total_hits: 0, category_counts: {}, hits: [] };
+      const cats = lt.category_counts || {};
+      const hits = lt.hits || [];
+      const items = state.allItems || [];
+      const groups = buildA6RecipientGroups(items);
+      const redFlags = [];
+      const refMap = new Map();
+      const shaMap = new Map();
+      items.forEach(it => {
+        if (it.refId && it.refId !== '-' && !it.refId.startsWith('SHA-')) {
+          if (!refMap.has(it.refId)) refMap.set(it.refId, []);
+          refMap.get(it.refId).push(it);
+        }
+        if (it.sha256 && it.sha256 !== '-') {
+          if (!shaMap.has(it.sha256)) shaMap.set(it.sha256, []);
+          shaMap.get(it.sha256).push(it);
+        }
+        if (it.isDuplicate) {
+          redFlags.push({ label: it.label, msg: `ไฟล์ซ้ำข้ามชุด (Duplicate Hash): ${it.fileName}`, level: 'warn' });
+        }
+        if (it.quote && it.quote.includes('บันทึกช่วยจำ:')) {
+          redFlags.push({ label: it.label, msg: `พบข้อความบันทึกช่วยจำในสลิป (${it.fileName}): ${it.quote}`, level: 'info' });
+        }
+        if (it.bank === '-' || !it.refId || it.refId === '-' || it.refId.startsWith('SHA-')) {
+          redFlags.push({ label: it.label, msg: `จุดควรตรวจสอบเพิ่มเติมข้ามไฟล์: Ref ID / ธนาคารในสลิป ${it.fileName}`, level: 'warn' });
+        }
+      });
+      refMap.forEach((list, refId) => {
+        if (list.length > 1) {
+          redFlags.push({ label: list.map(x => x.label).join(','), msg: `จุดพิรุธข้ามไฟล์: เลข Ref ${refId} ปรากฏซ้ำ ${list.length} ครั้ง (${list.map(x => x.fileName).join(', ')})`, level: 'warn' });
+        }
+      });
+      shaMap.forEach((list, sha) => {
+        if (list.length > 1) {
+          redFlags.push({ label: list.map(x => x.label).join(','), msg: `จุดพิรุธข้ามไฟล์: Hash ต้นฉบับซ้ำ (${sha.slice(0, 12)}...) ใน ${list.map(x => x.fileName).join(', ')}`, level: 'warn' });
+        }
+      });
+      return `
+        <div class="a6-sim-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <h2 style="font-size:19px; font-weight:700; color:#34d399;">🛡️ 6-Agent Deep Forensic: จุดพิรุธข้ามไฟล์ + ดัชนีคำกฎหมาย .json/.md + สรุปหมายเรียก</h2>
+              <p style="font-size:13px; color:#94a3b8;">สกัดจาก OCR รอบเดียว (Zero-API Reuse) • ผูก SHA-256 ต้นฉบับ 100%</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="a6-btn-gold" onclick="downloadLiveKnowledgePack()">🧠 โหลด MarkItDown (.md) + JSON</button>
+              <button type="button" class="a6-btn-blue" onclick="exportLiveLawyerMindmapHtml()">🗺️ สร้าง Mind Map ทนาย (.html)</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:14px;">
+            <div class="a6-stat-card"><div style="font-size:20px; font-weight:800; color:#f43f5e;">${redFlags.length} จุด</div><div style="font-size:12px; color:#94a3b8;">1. จุดพิรุธข้ามไฟล์ (Cross-File Red Flags)</div></div>
+            <div class="a6-stat-card"><div style="font-size:20px; font-weight:800; color:#38bdf8;">${hits.length} ประโยค</div><div style="font-size:12px; color:#94a3b8;">2. ดัชนีคำกฎหมาย legal_triggers.json / .md</div></div>
+            <div class="a6-stat-card"><div style="font-size:20px; font-weight:800; color:#fbbf24;">${groups.length} บัญชี</div><div style="font-size:12px; color:#94a3b8;">3. สรุปหมายเรียก Statement / KYC</div></div>
+          </div>
+
+          <div style="background:#09101d; border:1px solid #1e293b; border-radius:10px; padding:14px; margin-bottom:14px;">
+            <h3 style="font-size:15px; font-weight:700; color:#f87171; margin-bottom:8px;">🚨 1. จุดพิรุธข้ามไฟล์ (Cross-File Consistency &amp; Red Flags: ${redFlags.length} จุด)</h3>
+            ${redFlags.map(rf => `<div style="font-size:12.5px; color:${rf.level === 'warn' ? '#fecaca' : '#cbd5e1'}; margin-bottom:4px;">• <strong>[${a6Esc(rf.label)}]</strong> ${a6Esc(rf.msg)}</div>`).join('') || '<div style="font-size:12.5px; color:#34d399;">✅ ไม่พบสลิปซ้ำข้ามไฟล์หรือข้อมูลขัดแย้งในชุดหลักฐานนี้</div>'}
+          </div>
+
+          <div style="background:#09101d; border:1px solid #1e293b; border-radius:10px; padding:14px; margin-bottom:14px;">
+            <h3 style="font-size:15px; font-weight:700; color:#fbbf24; margin-bottom:8px;">⚖️ 2. ดัชนีคำกฎหมาย .json / .md (legal_triggers.json พบ ${hits.length} ประโยค)</h3>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+              ${Object.keys(cats).map(k => `<span style="font-size:11.5px; padding:2px 8px; border-radius:6px; background:rgba(56,189,248,0.15); border:1px solid rgba(56,189,248,0.35); color:#7dd3fc;">${a6Esc(k)}: ${cats[k]}</span>`).join('')}
+            </div>
+            <div style="max-height:240px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;">
+              ${hits.slice(0, 40).map(h => `
+                <div style="padding:8px 10px; background:#050811; border:1px solid #1e293b; border-radius:6px; font-size:12.5px;">
+                  <span style="color:#34d399; font-weight:700;">[${a6Esc((h.keywords || []).join(', '))}]</span>
+                  <span style="color:#f1f5f9;">“${a6Esc(h.text)}”</span>
+                  <div style="font-size:11px; color:#64748b; font-family:monospace; margin-top:2px;">ไฟล์: ${a6Esc(h.file_name)} | SHA-256: ${a6Esc((h.sha256 || '').slice(0, 20))}...</div>
+                </div>`).join('') || '<div style="color:#64748b; font-size:12.5px;">ยังไม่พบคำหลักเข้าข่ายเพิ่มเติมในข้อความที่สกัดได้</div>'}
+            </div>
+          </div>
+
+          <div style="background:#09101d; border:1px solid #1e293b; border-radius:10px; padding:14px;">
+            <h3 style="font-size:15px; font-weight:700; color:#38bdf8; margin-bottom:8px;">🏦 3. สรุปหมายเรียก Statement / KYC / CCTV (${groups.length} เป้าหมาย)</h3>
+            <div style="margin-top:8px; font-size:12.5px; color:#e2e8f0; display:flex; flex-direction:column; gap:4px;">
+              ${groups.map((g, i) => `<div>${i + 1}. <strong>${a6Esc(g.name)}</strong> — ธนาคาร: ${a6Esc(Array.from(g.banks).join(', ') || '-')} • บัญชี: ${a6Esc(Array.from(g.accounts).join(', ') || 'รอระบุ')} (${g.count} กระทง • ฿${g.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })}) • หมาย: ${a6Esc(g.items.map(x => x.label).join(', '))}</div>`).join('') || '<div style="color:#64748b;">ยังไม่มีรายชื่อบัญชีปลายทาง</div>'}
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function renderA6ExhibitTab(state) {
@@ -10209,7 +11673,7 @@
         else if (currentTask4Tab === 'heatmap') tabHtml = renderA6HeatmapTab(state);
         else if (currentTask4Tab === 'defense') tabHtml = renderA6DefenseTab(live, activeItem);
         else if (currentTask4Tab === 'exhibit') tabHtml = renderA6ExhibitTab(state);
-        else if (currentTask4Tab === 'deep') tabHtml = renderTask5PureSlipView(live, state, dims);
+        else if (currentTask4Tab === 'deep') tabHtml = renderA6DeepKnowledgeTab(live, state);
         else if (currentTask4Tab === 'dual') tabHtml = renderA6DualStudioView(live, state);
         else tabHtml = renderA6TrialBinderView(live, state);
         mainHtml = `${renderA6BossTabs(state.allItems.length)}${tabHtml}`;
@@ -10362,6 +11826,20 @@
               <p class="text-slate-400 text-[11px] mt-0.5">${l.desc}</p>
             </div>
           </label>
+
+          <!-- Live Upload & Processing Progress Bar -->
+          <div id="uploadProgressContainer"
+            class="hidden p-2.5 rounded-xl bg-slate-950/90 border border-sky-400/35 shadow-inner space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span id="uploadProgressLabel" class="font-semibold text-sky-300 truncate">กำลังเตรียมอัปโหลด...</span>
+              <span id="uploadProgressPct" class="font-mono font-bold text-emerald-300 ml-2 shrink-0">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden border border-white/10">
+              <div id="uploadProgressBar"
+                class="h-full rounded-full bg-gradient-to-r from-sky-500 via-emerald-400 to-teal-400 transition-all duration-300"
+                style="width: 0%;"></div>
+            </div>
+          </div>
         `;
       }).join('');
 
@@ -10400,12 +11878,596 @@
 
     function compileMasterPdfDossier() {
       if (window.wfAssertGatekeeperReady && !window.wfAssertGatekeeperReady('รวมเล่ม Master PDF')) return;
-      switchCourtTab('cover');
+      const host = document.getElementById('viewMasterDossier');
+      if (!host) { switchCourtTab('cover'); return; }
+
+      const live = buildLiveDimensionsFromCase();
+      const items = normalizeA6Items(live);
+      const groups = buildA6RecipientGroups(items);
+      const recs = live.recs || [];
+      const caseNo = getActiveCaseNo();
+      const netStr = live.netAmt.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+      const complainant = document.getElementById('coverComplainant')?.innerText || 'ยังไม่มีข้อมูล';
+      const suspect = document.getElementById('coverSuspect')?.innerText || (groups[0]?.name || 'ยังไม่มีข้อมูล');
+      const chatPages = recs.filter(r => r.type === 'TYPE_CHAT' || r.type === 'TYPE_CHAT_WITH_SLIP').length;
+      const slipCount = items.length;
+      const grandTotal = 5 + (items.length * 2);
+
+      const footerHtml = `<div class="text-[8px] text-slate-500 text-center leading-relaxed pt-2 border-t border-slate-200 shrink-0">DIGITAL EVIDENCE เป็นเพียงเครื่องมืออำนวยความสะดวกให้กับผู้ว่าจ้าง โดยไม่ได้ดัดแปลง แก้ไข เพิ่ม-ลบ เนื้อหาจากต้นฉบับใดๆ และไม่มีส่วนเกี่ยวข้องใดๆ กับเนื้อหาในเอกสาร</div>`;
+
+      // Sheet 0: 0. แผนผังลำดับคดีสำหรับทนาย (Mind Map Overview + โครงสร้างชุดไฟล์ส่งมอบ)
+      const ltHits = (window.LiveProcessedPipeline?.legal_triggers?.hits) || [];
+      const dicutTotal = (live.dicuts || []).length;
+      const s0 = `
+        <div class="master-a4-sheet">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-900">
+              <div>
+                <h1 class="text-base font-bold text-slate-900">0. แผนผังลำดับคดีสำหรับทนาย (LAWYER CASE MIND MAP OVERVIEW)</h1>
+                <p class="text-[11px] text-slate-600">ภาพรวมโครงสร้าง ๓ กลุ่มหลัก + ไฟล์แผนผังโต้ตอบ LAWYER_CASE_MINDMAP.html (เปิดดูแบบ Offline ได้ 100%)</p>
+              </div>
+              <span class="text-xs font-mono font-bold text-sky-800">${a6Esc(caseNo)}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 my-3 text-xs">
+              <div class="p-2.5 border border-slate-300 bg-slate-50 rounded"><div class="text-[10.5px] text-slate-500">กลุ่ม ๑: ชุดไฟล์ภาพ &amp; แชท Dicut_Chat</div><div class="font-bold text-slate-900 text-sm">${recs.length} ไฟล์ / ${dicutTotal} หน้า A4</div></div>
+              <div class="p-2.5 border border-emerald-300 bg-emerald-50 rounded"><div class="text-[10.5px] text-slate-600">กลุ่ม ๒: รายการธุรกรรม &amp; ยอดสุทธิ</div><div class="font-bold text-emerald-700 text-sm">${slipCount} กระทง • ฿${netStr}</div></div>
+              <div class="p-2.5 border border-sky-300 bg-sky-50 rounded"><div class="text-[10.5px] text-slate-600">กลุ่ม ๓: บุคคลเป้าหมาย &amp; คำกฎหมาย</div><div class="font-bold text-sky-800 text-sm">${groups.length} ราย • ${ltHits.length} จุดเข้าข่าย</div></div>
+            </div>
+            <div class="space-y-2 text-[11.5px]">
+              <div class="p-2.5 border border-slate-300 rounded">
+                <div class="font-bold text-slate-900">① ห้วงเวลา &amp; ไฟล์หลักฐานที่นำเข้า (${recs.length} ไฟล์)</div>
+                <div class="text-slate-700 mt-1">${recs.map((r, i) => `${i + 1}) ${a6Esc(r.name)} (${a6Esc(r.timestamp || '-')})`).join(' | ') || '-'}</div>
+              </div>
+              <div class="p-2.5 border border-slate-300 rounded bg-slate-50">
+                <div class="font-bold text-slate-900">② แผนผังรายชื่อบุคคลที่ต้องการดำเนินคดี / ขอหมายเรียก (${groups.length} ราย)</div>
+                <div class="text-slate-700 mt-1">${groups.map((g, i) => `<div>• รายที่ ${i + 1}: <strong>${a6Esc(g.name)}</strong> (${g.count} รายการ • ยอด ฿${g.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })} • ${a6Esc(Array.from(g.banks).join(', ') || '-')} • หมาย: ${a6Esc(g.items.map(x => x.label).join(', '))})</div>`).join('') || '<div>-</div>'}</div>
+              </div>
+              <div class="p-2.5 border border-sky-200 rounded bg-sky-50/70">
+                <div class="font-bold text-sky-950">③ แพ็กเกจไฟล์ส่งมอบลูกค้าเมื่อกดปุ่ม [📑 PDF]</div>
+                <div class="text-slate-700 mt-1">• <strong>PDF ฉบับสมบูรณ์:</strong> รวมครบหมวด 0–12 + หน้าแชท Dicut_Chat ทั้งหมด (ฝัง <code>LAWYER_CASE_MINDMAP.html</code> ไว้ภายในไฟล์ PDF)</div>
+                <div class="text-slate-700">• <strong>ZIP ฉบับเต็มส่งลูกค้า:</strong> รวม PDF + <code>LAWYER_CASE_MINDMAP.html</code> + <code>MarkItDown (.md)</code> + <code>legal_triggers.json</code> + ภาพ WebP เฟรม A4</div>
+              </div>
+            </div>
+          </div>
+          ${footerHtml}
+        </div>`;
+
+      // Sheet 1: 1. รายงานสรุปแฟ้มพยานหลักฐานดิจิทัล
+      const s1 = `
+        <div class="master-a4-sheet">
+          <div>
+            <div class="flex flex-col items-center text-center pb-4 border-b-2 border-slate-900">
+              <img src="LOGO.png" alt="Logo" class="h-14 w-auto object-contain mb-2" />
+              <h1 class="text-xl font-bold text-slate-900">1. รายงานสรุปแฟ้มพยานหลักฐานดิจิทัล</h1>
+              <p class="text-xs font-semibold text-slate-700 mt-0.5">มาตรฐานการตรวจพิสูจน์พยานหลักฐานดิจิทัล ISO/IEC 27037 &amp; พ.ร.บ.ธุรกรรมทางอิเล็กทรอนิกส์</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 py-3 border-b border-slate-300 text-xs">
+              <div><strong>เลขเรื่อง :</strong> <span class="font-mono font-semibold">${a6Esc(caseNo)}</span></div>
+              <div><strong>ผู้แจ้งข้อมูล :</strong> ${a6Esc(complainant)}</div>
+              <div><strong>บุคคลที่เกี่ยวข้อง :</strong> <span class="font-semibold">${a6Esc(suspect)}</span></div>
+              <div><strong>ยอดรวมยืนยันสุทธิ :</strong> <strong class="text-emerald-700">฿${netStr}</strong></div>
+            </div>
+            <div class="mt-4 bg-slate-50 border border-slate-300 rounded p-3 text-xs leading-relaxed">
+              <div class="font-bold text-slate-800 mb-1.5">📑 สารบัญชุดเอกสารฉบับสมบูรณ์ทั้ง 6 ส่วน (Universal Booklet)</div>
+              <div class="pl-2 space-y-1 text-slate-700">
+                <div>1. รายงานสรุปแฟ้มพยานหลักฐานดิจิทัล (หน้าปก &amp; คำรับรอง)</div>
+                <div>2. บัญชีคุมพยานหลักฐานดิจิทัล (${recs.length} ไฟล์ / SHA-256)</div>
+                <div>3. ใบสรุปข้อมูลและเส้นทางการเงินที่ตรวจพบ (ยอดสุทธิ ฿${netStr})</div>
+                <div>4. สารบัญสืบค้นเร็ว — ธุรกรรมที่สอดคล้องกับ SOT (${slipCount} รายการ)</div>
+                <div>5. แฟ้มสำนวนสืบพยานและซักค้าน (สรุปผู้รับโอน &amp; บทกฎหมาย ${live.laws.length} ฐาน)</div>
+                <div>6. รายการที่ 1–${Math.max(1, slipCount)} : ธุรกรรมและพยานหลักฐานรายกรรม</div>
+              </div>
+              <div class="mt-3 p-2.5 bg-sky-50 border border-sky-300 rounded flex justify-between font-bold text-sky-900 text-xs">
+                <span>จำนวนหน้ารวมทั้งสิ้น (ประมาณการ A4):</span><span>${grandTotal} แผ่น (แชท ${chatPages} • สลิป ${slipCount})</span>
+              </div>
+            </div>
+          </div>
+          ${footerHtml}
+        </div>`;
+
+      // Sheet 2: 2. บัญชีคุมพยานหลักฐานดิจิทัล
+      const manifestRows = recs.map((r, i) => `
+        <tr class="border-b border-slate-200">
+          <td class="p-1.5 text-center font-mono">${i + 1}</td>
+          <td class="p-1.5 font-medium">${a6Esc(r.name)}</td>
+          <td class="p-1.5 text-center">${a6Esc(r.type === 'TYPE_SLIP_SOLO' ? 'SLIP' : 'CHAT')}</td>
+          <td class="p-1.5 text-right font-mono">${a6Esc(r.size || '-')}</td>
+          <td class="p-1.5 font-mono text-[9.5px] break-all">${a6Esc(r.sha256 || '-')}</td>
+        </tr>`).join('') || '<tr><td colspan="5" class="p-4 text-center text-slate-400">ยังไม่มีรายการพยานหลักฐาน</td></tr>';
+      const s2 = `
+        <div class="master-a4-sheet">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-900">
+              <div>
+                <h1 class="text-base font-bold text-slate-900">2. บัญชีคุมพยานหลักฐานดิจิทัล (Forensic Hash Manifest)</h1>
+                <p class="text-[11px] text-slate-600">ตารางตรวจสอบความสมบูรณ์ของข้อมูลดิจิทัล (SHA-256 Checksum) มาตรฐาน ISO/IEC 27037</p>
+              </div>
+              <span class="text-xs font-mono">เรื่องที่ ${a6Esc(caseNo)}</span>
+            </div>
+            <table class="w-full text-left border-collapse text-[11px] mt-3 border border-slate-300">
+              <thead><tr class="bg-slate-100 border-b border-slate-300 font-bold"><th class="p-1.5 text-center">ลำดับ</th><th class="p-1.5">ชื่อไฟล์ต้นฉบับ</th><th class="p-1.5 text-center">หมวดหมู่</th><th class="p-1.5 text-right">ขนาด</th><th class="p-1.5">SHA-256 Checksum</th></tr></thead>
+              <tbody>${manifestRows}</tbody>
+            </table>
+          </div>
+          ${footerHtml}
+        </div>`;
+
+      // Sheet 3: 3. ใบสรุปข้อมูลและเส้นทางการเงินที่ตรวจพบ
+      const s3 = `
+        <div class="master-a4-sheet">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-900">
+              <div>
+                <h1 class="text-base font-bold text-slate-900">3. ใบสรุปข้อมูลและเส้นทางการเงินที่ตรวจพบ (Executive Summary Sheet)</h1>
+                <p class="text-[11px] text-slate-600">สรุปยอดความเสียหายสุทธิ ปลอดการนับซ้ำ (Zero Double-Counting)</p>
+              </div>
+              <span class="text-xs font-mono">เรื่องที่ ${a6Esc(caseNo)}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3 my-4">
+              <div class="p-3 bg-emerald-50 border border-emerald-300 rounded text-center"><div class="text-xs font-semibold text-emerald-800">ยอดรวมสุทธิ</div><div class="font-mono text-xl font-bold text-emerald-700 mt-1">฿${netStr}</div></div>
+              <div class="p-3 bg-sky-50 border border-sky-300 rounded text-center"><div class="text-xs font-semibold text-sky-800">รายการที่ตรวจพบ</div><div class="font-mono text-xl font-bold text-sky-700 mt-1">${slipCount} รายการ</div></div>
+              <div class="p-3 bg-purple-50 border border-purple-300 rounded text-center"><div class="text-xs font-semibold text-purple-800">บัญชีผู้รับปลายทาง</div><div class="font-mono text-xl font-bold text-purple-700 mt-1">${groups.length} ราย</div></div>
+            </div>
+            <div class="p-3 bg-slate-50 border border-slate-300 rounded text-xs">
+              <div class="font-bold text-slate-900 mb-2">สรุปเส้นทางการเงินแยกตามผู้รับโอน:</div>
+              <table class="w-full border-collapse text-[11px] border border-slate-300 bg-white">
+                <thead><tr class="bg-slate-100 border-b border-slate-300"><th class="p-1.5 text-left">ผู้รับโอน</th><th class="p-1.5 text-center">จำนวนสลิป</th><th class="p-1.5 text-right">ยอดรวม</th><th class="p-1.5 text-left">หมายพยาน</th></tr></thead>
+                <tbody>${groups.map(g => `<tr class="border-b border-slate-200"><td class="p-1.5 font-semibold">${a6Esc(g.name)}</td><td class="p-1.5 text-center">${g.count}</td><td class="p-1.5 text-right font-mono font-bold text-emerald-700">฿${g.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td><td class="p-1.5">${a6Esc(g.items.map(z => z.label).join(', '))}</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>
+          ${footerHtml}
+        </div>`;
+
+      // Sheet 4: 4. สารบัญสืบค้นเร็ว — ธุรกรรมที่สอดคล้องกับ SOT
+      const s4 = `
+        <div class="master-a4-sheet">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-900">
+              <h1 class="text-base font-bold text-slate-900">4. สารบัญสืบค้นเร็ว — ธุรกรรมที่สอดคล้องกับ SOT (${items.length} รายการ)</h1>
+              <span class="text-xs font-bold">ยอดรวม ฿${netStr}</span>
+            </div>
+            <table class="w-full text-left border-collapse text-[11.5px] mt-3 border border-slate-300">
+              <thead><tr class="bg-slate-100 border-b border-slate-300 font-bold"><th class="p-1.5 text-center">หมาย</th><th class="p-1.5">วัน / เวลา</th><th class="p-1.5">ผู้รับโอน</th><th class="p-1.5 text-right">จำนวนเงิน</th><th class="p-1.5">ไฟล์หลักฐาน</th></tr></thead>
+              <tbody>${items.map((x, idx) => `<tr class="border-b border-slate-200"><td class="p-1.5 text-center font-bold"><a href="#master-tx-${idx}" class="text-blue-700 underline">${a6Esc(x.label)}</a></td><td class="p-1.5 font-mono">${a6Esc(x.datetime)}</td><td class="p-1.5">${a6Esc(x.receiver)}</td><td class="p-1.5 text-right font-mono font-bold">${x.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</td><td class="p-1.5 font-mono text-[10px]">${a6Esc(x.fileName)}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+          ${footerHtml}
+        </div>`;
+
+      // Sheet 5: 5. แฟ้มสำนวนสืบพยานและซักค้าน
+      const lawsBlock = (live.laws && live.laws.length > 0)
+        ? live.laws.map((l, i) => `<div class="mb-2 p-2 bg-slate-50 border border-slate-200 rounded"><strong class="text-indigo-900">${i + 1}. [${a6Esc(l.group || 'กฎหมาย')}] ${a6Esc(l.title)}</strong><div class="text-slate-700 text-[11px] mt-0.5">${a6Esc(l.auto_reason || l.desc || '')}</div></div>`).join('')
+        : '<div class="p-2 bg-slate-50 border border-slate-200 rounded">• ป.อ. ม. ๓๔๑ (ฉ้อโกง) • พ.ร.บ.คอมพิวเตอร์ฯ ม. ๑๔(๑) • ป.พ.พ. ม. ๔๒๐, ๔๓๘, ๒๒๔</div>';
+      const s5 = `
+        <div class="master-a4-sheet">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-900">
+              <h1 class="text-base font-bold text-slate-900">5. แฟ้มสำนวนสืบพยานและซักค้าน (สรุปข้อกฎหมาย &amp; ยุทธศาสตร์คดี)</h1>
+              <span class="text-xs font-bold">ป.วิ.อ. ม. ๒๒๖</span>
+            </div>
+            <div class="mt-3 text-xs leading-relaxed">
+              <div class="font-bold text-slate-900 mb-2">ฐานความผิดและข้อกฎหมายที่ปรับใช้ในสำนวน (${live.laws.length || 1} ฐาน):</div>
+              ${lawsBlock}
+            </div>
+          </div>
+          ${footerHtml}
+        </div>`;
+
+      // Sheet 6+: 6. รายการที่ 1..N : ธุรกรรม
+      const s6 = items.map((x, idx) => {
+        const amtStr = x.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+        const steps = (x.steps && x.steps.length > 0) ? x.steps : [['คำถามซักค้าน', `ในวันที่ ${x.datetime} บัญชี ${x.receiver} รับโอนยอด ${amtStr} บาท Ref: ${x.refId} จริงหรือไม่?`, 'ใช่']];
+        const img = x.rawSrc || x.thumbSrc;
+        return `
+          <div id="master-tx-${idx}" class="master-a4-sheet">
+            <div>
+              <div class="flex items-center justify-between pb-2 border-b-2 border-slate-900 mb-3">
+                <h1 class="text-base font-bold text-slate-900">6. รายการที่ ${idx + 1} : ธุรกรรม (${a6Esc(x.receiver)} • ${amtStr} บาท)</h1>
+                <span class="px-2 py-0.5 rounded bg-slate-900 text-white text-xs font-bold">หมาย ${a6Esc(x.label)}</span>
+              </div>
+              <div style="display:grid; grid-template-columns:235px 1fr; gap:16px; align-items:start;">
+                <div class="border border-slate-300 p-2 bg-slate-50 text-center">
+                  ${img ? `<img src="${a6Esc(img)}" style="max-width:100%; max-height:380px; object-fit:contain; margin:0 auto;" />` : '<span>ไม่มีภาพ</span>'}
+                  <div class="text-[10px] text-slate-600 mt-1.5 font-mono">${a6Esc(x.fileName)}</div>
+                </div>
+                <div class="text-xs leading-relaxed space-y-2">
+                  <div><strong>ข้อ ๒ ข้อมูลการเงิน:</strong> ยอด <strong>${amtStr} บาท</strong> | ผู้รับ: <strong>${a6Esc(x.receiver)}</strong> | ธนาคาร ${a6Esc(x.bank)} | Ref: ${a6Esc(x.refId)} | เวลา ${a6Esc(x.datetime)}</div>
+                  <div><strong>ข้อ ๓ คำพูดแชทที่ตรวจพบ:</strong> "${a6Esc(x.quote)}"</div>
+                  <div><strong>ข้อ ๔ พฤติการณ์ &amp; ข้อกฎหมาย:</strong> ${a6Esc(x.smokingGun)} | ${a6Esc(x.legal || live.laws.map(l => l.title).join(', '))}</div>
+                  <div><strong>ข้อ ๕ คำถามซักค้าน:</strong><ol class="list-decimal pl-5 mt-1 space-y-1">${steps.map(s => `<li>${a6Esc(s[1])} (คาดว่าตอบ: <strong>${a6Esc(s[2] || 'ใช่')}</strong>)</li>`).join('')}</ol></div>
+                </div>
+              </div>
+            </div>
+            ${footerHtml}
+          </div>`;
+      }).join('');
+
+      // =========================================================================
+      // WORK 4 COMPLETE DOSSIER: SSOT STREAM + AGENTS 1–6 (EVERY TAB INCLUDED)
+      // =========================================================================
+      const dicuts = live.dicuts || [];
+      const dims = live.six_dimensions || {};
+      const d1 = dims.dimension_1 || {};
+      const d2 = dims.dimension_2 || {};
+      const d3 = dims.dimension_3 || {};
+      const d4 = dims.dimension_4 || {};
+      const d5 = dims.dimension_5 || {};
+      const d6 = dims.dimension_6 || {};
+      const mainDef = groups[0]?.name || suspect || 'ผู้ถูกกล่าวหา';
+      const banksSet = Array.from(new Set(items.map(it => it.bank).filter(b => b && b !== '-')));
+      const senderName = items[0]?.sender || complainant || 'ผู้เสียหาย';
+
+      // Sheet 7: [SSOT Stream] + Dicut_Chat 807x1115 Overview
+      const s7 = `
+        <div class="master-a4-sheet">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-900">
+              <h1 class="text-base font-bold text-slate-900">7. [งานที่ ๔ • SSOT Stream] สตรีมหลักฐาน &amp; แชทต่อเนื่อง Dicut_Chat</h1>
+              <span class="text-xs font-mono font-bold">SSOT: ${a6Esc(live.workflow_lock_status)}</span>
+            </div>
+            <div class="mt-3 p-3 bg-slate-50 border border-slate-300 rounded text-xs">
+              <div><strong>ไฟล์ดิบในคลัง SSOT:</strong> ${recs.length} ไฟล์ | <strong>หั่นหน้าแชท Dicut_Chat สำเร็จ:</strong> ${dicuts.length} หน้า (807×1115 px Quiet Zone) | <strong>รายการสลิปยืนยัน:</strong> ${items.length} รายการ</div>
+            </div>
+            <table class="w-full border-collapse text-[11px] mt-3 border border-slate-300">
+              <thead><tr class="bg-slate-100 border-b border-slate-300 font-bold"><th class="p-1.5 text-center">#</th><th class="p-1.5">ชื่อไฟล์</th><th class="p-1.5 text-center">ประเภท</th><th class="p-1.5">เวลา/ลำดับ</th><th class="p-1.5">สถานะ Sort Gate</th></tr></thead>
+              <tbody>${recs.map((r, i) => `<tr class="border-b border-slate-200"><td class="p-1.5 text-center">${i + 1}</td><td class="p-1.5 font-mono">${a6Esc(r.name)}</td><td class="p-1.5 text-center">${a6Esc(r.type)}</td><td class="p-1.5 font-mono">${a6Esc(r.timestamp || '-')}</td><td class="p-1.5">${a6Esc(r.sortConfidence || 'LOCKED')}</td></tr>`).join('')}</tbody>
+            </table>
+            ${dicuts.length > 0 ? `<div class="mt-3 text-xs"><strong>หน้าแชทที่หั่นแล้ว (Dicut_Chat):</strong> ${dicuts.map(d => `หน้า ${d.page} (${d.width}×${d.height} px)`).join(' · ')}</div>` : ''}
+          </div>
+          ${footerHtml}
+        </div>`;
+
+      // Sheet 8: [Agent 1] คลังบุคคล & [Agent 2] ผังเส้นทางการเงิน 4 เลน
+      const s8 = `
+        <div class="master-a4-sheet">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-900">
+              <h1 class="text-base font-bold text-slate-900">8. [Agent 1 &amp; Agent 2] คลังบุคคลเป้าหมาย &amp; ผังเส้นทางการเงิน 4 เลน</h1>
+              <span class="text-xs font-bold">ยอดรวมสุทธิ ฿${netStr}</span>
+            </div>
+            <div class="mt-3 text-xs">
+              <h2 class="font-bold text-slate-900 mb-1.5">Agent 1: บัญชีสรุปรายชื่อบุคคลที่เกี่ยวข้อง (${groups.length} ราย)</h2>
+              <table class="w-full border-collapse text-[11px] border border-slate-300">
+                <thead><tr class="bg-slate-100 border-b border-slate-300 font-bold"><th class="p-1.5">ลำดับ</th><th class="p-1.5">ชื่อบัญชี / ผู้รับโอน</th><th class="p-1.5">ธนาคาร</th><th class="p-1.5 text-center">จำนวนสลิป</th><th class="p-1.5 text-right">ยอดเงินรวม</th><th class="p-1.5">หมายพยาน</th></tr></thead>
+                <tbody>${groups.map((g, i) => `<tr class="border-b border-slate-200"><td class="p-1.5 text-center">${i + 1}</td><td class="p-1.5 font-bold">${a6Esc(g.name)}</td><td class="p-1.5">${a6Esc(Array.from(g.banks).join(', ') || '-')}</td><td class="p-1.5 text-center">${g.count}</td><td class="p-1.5 text-right font-mono font-bold text-emerald-700">฿${g.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td><td class="p-1.5">${a6Esc(g.items.map(z => z.label).join(', '))}</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+            <div class="mt-4 text-xs">
+              <h2 class="font-bold text-slate-900 mb-1.5">Agent 2: ผังเส้นทางไหลของเงิน 4 เลน (4-Lane Financial Flow)</h2>
+              <div class="grid grid-cols-4 gap-2 text-[11px]">
+                <div class="p-2.5 bg-slate-50 border border-slate-300 rounded"><div class="font-bold text-slate-900">Lane 1: ต้นทาง</div><div class="mt-1">${a6Esc(senderName)}</div></div>
+                <div class="p-2.5 bg-slate-50 border border-slate-300 rounded"><div class="font-bold text-slate-900">Lane 2: พยานหลักฐาน</div><div class="mt-1">สลิป ${items.length} รายการ + แชท ${dicuts.length || chatPages} หน้า</div></div>
+                <div class="p-2.5 bg-slate-50 border border-slate-300 rounded"><div class="font-bold text-slate-900">Lane 3: บัญชีปลายทาง</div><div class="mt-1">${groups.map(g => a6Esc(g.name)).join('<br>')}</div></div>
+                <div class="p-2.5 bg-emerald-50 border border-emerald-300 rounded"><div class="font-bold text-emerald-900">Lane 4: ความเสียหายสุทธิ</div><div class="mt-1 font-mono font-bold text-emerald-700">฿${netStr}</div></div>
+              </div>
+            </div>
+          </div>
+          ${footerHtml}
+        </div>`;
+
+      // Sheet 9: [Agent 3] นิติวิทยาศาสตร์ภาษา
+      const s9 = `
+        <div class="master-a4-sheet">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-900">
+              <h1 class="text-base font-bold text-slate-900">9. [Agent 3] นิติวิทยาศาสตร์ภาษา &amp; จุดตายหลักฐาน (Verbatim Smoking Gun)</h1>
+              <span class="text-xs font-bold">${items.length} ประเด็น</span>
+            </div>
+            <div class="mt-3 space-y-2.5 text-xs">
+              ${items.map(it => `
+                <div class="p-2.5 border border-slate-300 rounded bg-slate-50">
+                  <div class="font-bold text-slate-900">[${a6Esc(it.label)}] ${a6Esc(it.typology)} — ฿${it.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })} (${a6Esc(it.datetime)})</div>
+                  <div class="mt-1 italic text-slate-800">“${a6Esc(it.quote)}”</div>
+                  <div class="mt-1 text-slate-700"><strong>จุดตาย Smoking Gun:</strong> ${a6Esc(it.smokingGun)}</div>
+                </div>`).join('') || '<div class="text-slate-500">ไม่มีรายการธุรกรรม</div>'}
+            </div>
+          </div>
+          ${footerHtml}
+        </div>`;
+
+      // Sheet 10: [Agent 4] สำนวนฟ้องครบทั้ง 4 แถบย่อย (รูปที่ 4: แยกบุคคล + บัญชีกระทง + หมายเรียก Statement + คำร้อง ปปง.)
+      const s10 = `
+        <div class="master-a4-sheet">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-900">
+              <h1 class="text-base font-bold text-slate-900">10. [Agent 4] สำนวนฟ้องร้องครบทั้ง ๔ แถบย่อย (รายบุคคล • กระทง • หมายเรียก • ปปง.)</h1>
+              <span class="text-xs font-bold">ป.วิ.อ. &amp; พ.ร.บ.ฟอกเงิน</span>
+            </div>
+            <div class="mt-3 text-xs space-y-3">
+              <div class="p-2.5 border border-slate-300 rounded">
+                <div class="font-bold text-slate-900 mb-1">ก. แถบสำนวนฟ้องร้องแยกบุคคล (${groups.length} ราย) &amp; บัญชีกระทง (${items.length} กระทง)</div>
+                ${groups.map((g, i) => `<div>• <strong>จำเลย/ผู้รับที่ ${i + 1}: ${a6Esc(g.name)}</strong> — ${g.count} กระทง (${a6Esc(g.items.map(z => z.label).join(', '))}) ยอดรวม <strong>฿${g.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</strong></div>`).join('')}
+              </div>
+              <div class="p-2.5 border border-slate-300 rounded bg-slate-50">
+                <div class="font-bold text-slate-900 mb-1">ข. คำขอออกหมายเรียกพยานเอกสาร (Bank Statement / KYC / CCTV — ป.วิ.อ. ม.๒๒๖, ๒๒๗)</div>
+                <div>ผู้ร้อง (${a6Esc(senderName)}) ขอหมายเรียกพยานเอกสารไปยังธนาคาร: <strong>${banksSet.map(b => a6Esc(b)).join(', ') || 'สถาบันการเงินปลายทางตามสลิป'}</strong> รวม ${items.length} กระทง ยอด ฿${netStr} เพื่อส่ง Statement ย้อนหลัง, KYC, Audit Log/IP และ CCTV</div>
+              </div>
+              <div class="p-2.5 border border-slate-300 rounded">
+                <div class="font-bold text-slate-900 mb-1">ค. ร่างหนังสือคำร้องขออายัดทรัพย์สินชั่วคราวต่อเลขาธิการ ปปง. (พ.ร.บ.ฟอกเงิน ม.๓(๑๘), ม.๔๘, ม.๔๙)</div>
+                <div>ขอให้ตรวจสอบเส้นทางการเงินและอายัดทรัพย์ในบัญชีที่เกี่ยวข้องของ <strong>${a6Esc(mainDef)}</strong> กับพวก ยอดความเสียหายสุทธิ <strong>฿${netStr}</strong> (${items.length} กระทง) เป็นการเร่งด่วน</div>
+              </div>
+            </div>
+          </div>
+          ${footerHtml}
+        </div>`;
+
+      // Sheet 11: [Agent 5] Pure Slip SOT 4 การ์ด & 6 มิติแห่งคดี
+      const whale = groups[0] || { name: 'รอระบุ', total: 0, count: 0 };
+      const whalePct = live.netAmt > 0 ? ((whale.total / live.netAmt) * 100).toFixed(1) : '100.0';
+      const dupCnt = (window.LiveProcessedPipeline?.metrics?.slips_duplicate) || recs.filter(r => r.isDuplicate).length;
+      const dimBlocks = [d1, d2, d3, d4, d5, d6];
+      const s11 = `
+        <div class="master-a4-sheet">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-900">
+              <h1 class="text-base font-bold text-slate-900">11. [Agent 5] Pure Slip SOT Engine (๔ การ์ดหลัก &amp; วิเคราะห์ ๖ มิติ)</h1>
+              <span class="text-xs font-mono font-bold">ZERO DOUBLE-COUNTING</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 my-3 text-xs">
+              <div class="p-2.5 border border-emerald-300 bg-emerald-50 rounded"><div class="font-bold">การ์ด ๑: ยอดความเสียหายสุทธิจริง</div><div class="font-mono text-base font-bold text-emerald-700">฿${netStr}</div><div>ยืนยัน ${items.length} รายการ (ตัดซ้ำ ${dupCnt})</div></div>
+              <div class="p-2.5 border border-sky-300 bg-sky-50 rounded"><div class="font-bold">การ์ด ๒: บัญชีปลายทางหลัก (Whale)</div><div class="font-mono text-base font-bold text-sky-700">฿${whale.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })} (${whalePct}%)</div><div>${a6Esc(whale.name)}</div></div>
+              <div class="p-2.5 border border-rose-300 bg-rose-50 rounded"><div class="font-bold">การ์ด ๓: ดัชนีความถี่การโอน (Velocity)</div><div class="font-mono text-base font-bold text-rose-700">${items.length} ธุรกรรม</div><div>เริ่ม: ${a6Esc(items[0]?.datetime || '-')}</div></div>
+              <div class="p-2.5 border border-amber-300 bg-amber-50 rounded"><div class="font-bold">การ์ด ๔: ระบบคัดกรองซ้ำ &amp; Hash Guard</div><div class="font-mono text-base font-bold text-amber-700">${dupCnt} รายการซ้ำคัดออก</div><div>SHA-256 Verified Clean</div></div>
+            </div>
+            <div class="space-y-1.5 text-[11px]">
+              ${dimBlocks.map((db, idx) => `<div class="p-2 bg-slate-50 border border-slate-200 rounded"><strong>มิติที่ ${idx + 1}: ${a6Esc(db.dimension || '')}</strong><div>${a6Esc(db.narrative_summary || db.civil_rebuttal_strategy || db.discretion_mandate || db.matched_slip_ref || (db.linguistic_patterns && db.linguistic_patterns.join(' | ')) || (db.statutes_evaluated && db.statutes_evaluated.map(x => x.statute).join(', ')) || '-')}</div></div>`).join('')}
+            </div>
+          </div>
+          ${footerHtml}
+        </div>`;
+
+      // Sheet 12: [Agent 6] ศูนย์บัญชาการประธานศาลฎีกา — ครบทุกแถบ (Sim, Flip, Heatmap, Defense, Deep Forensic, Dual)
+      const corrCnt = items.filter(it => it.evidenceMode !== 'TYPE_SLIP_SOLO').length;
+      const looseCnt = items.filter(it => it.evidenceMode === 'TYPE_SLIP_SOLO').length;
+      const crossFlags = [];
+      const masterRefMap = new Map();
+      items.forEach(it => {
+        if (it.refId && it.refId !== '-' && !it.refId.startsWith('SHA-')) {
+          if (!masterRefMap.has(it.refId)) masterRefMap.set(it.refId, []);
+          masterRefMap.get(it.refId).push(it);
+        }
+        if (it.isDuplicate) crossFlags.push(`[${it.label}] ไฟล์ซ้ำ: ${it.fileName}`);
+      });
+      masterRefMap.forEach((list, ref) => {
+        if (list.length > 1) crossFlags.push(`Ref ${ref} ซ้ำข้ามไฟล์ ${list.length} จุด`);
+      });
+      const s12 = `
+        <div class="master-a4-sheet">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-900">
+              <h1 class="text-base font-bold text-slate-900">12. [Agent 6] ประธานศาลฎีกา — ครบทุกแถบ (Sim • Flip • Heatmap • Defense • Deep Forensic • Dual)</h1>
+              <span class="text-xs font-bold">COURTROOM READY</span>
+            </div>
+            <div class="mt-2.5 space-y-2 text-[11px]">
+              <div class="p-2.5 border border-slate-300 rounded">
+                <div class="font-bold text-slate-900 mb-1">แถบ ๑. Cross-Exam Simulator (คำถามซักค้านชี้นำทุกกระทง)</div>
+                ${items.map(it => `<div class="mb-1.5"><strong>[${a6Esc(it.label)}] ${a6Esc(it.receiver)}:</strong> ${(it.steps || []).map(st => `${a6Esc(st[0])}: “${a6Esc(st[1])}” ➔ [${a6Esc(st[2] || 'ใช่')}]`).join(' | ')}</div>`).join('')}
+              </div>
+              <div class="p-2.5 border border-slate-300 rounded bg-slate-50">
+                <div class="font-bold text-slate-900 mb-1">แถบ ๒ &amp; ๔. Civil-to-Criminal Flip &amp; Defense-Buster Matrix</div>
+                <div><strong>ข้ออ้างแพ่งของจำเลย:</strong> อ้างเป็นการยืมเงิน/โอนทั่วไป • <strong>ยุทธศาสตร์พลิกเป็นคดีอาญา:</strong> ผูก Ref ID + SHA-256 + ข้อความแชทคำต่อคำพิสูจน์เจตนาทุจริต และไม่มีมูลหนี้ชอบด้วยกฎหมาย + รองรับฐานลาภมิควรได้ ป.พ.พ. ม.๔๑๒, ๔๒๐</div>
+                <div class="mt-1"><strong>Defense-Buster (${live.laws.length} ฐาน):</strong> ${live.laws.map(l => a6Esc(l.title)).join(' | ') || 'ป.อ. ม.๓๔๑, พ.ร.บ.คอมฯ ม.๑๔(๑)'}</div>
+              </div>
+              <div class="p-2.5 border border-slate-300 rounded">
+                <div class="font-bold text-slate-900 mb-1">แถบ ๓ &amp; ๗. Urgency Heatmap &amp; Dual-Mode Staging Buffer</div>
+                <div><strong>Dual-Mode:</strong> สลิปผูกแชท (Corroborated) ${corrCnt} กรรม • สลิปเดี่ยว (Loose) ${looseCnt} ฉบับ</div>
+                <div class="mt-1">${items.map(it => `• <strong>${a6Esc(it.label)} (${a6Esc(it.datetime)}):</strong> ${a6Esc(it.typology)} ฿${it.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })} — ${a6Esc(it.psy || '-')}`).join('<br>')}</div>
+              </div>
+              <div class="p-2.5 border border-emerald-300 bg-emerald-50/70 rounded">
+                <div class="font-bold text-emerald-950 mb-1">แถบ ๖. Deep Forensic (จุดพิรุธข้ามไฟล์ + ดัชนีคำกฎหมาย .json/.md + สรุปหมายเรียก)</div>
+                <div><strong>• จุดพิรุธข้ามไฟล์:</strong> ${crossFlags.length ? a6Esc(crossFlags.join(' | ')) : 'ไม่พบ Ref หรือ Hash ซ้ำข้ามไฟล์'}</div>
+                <div><strong>• ดัชนีคำกฎหมาย (.json/.md):</strong> พบ ${ltHits.length} ประโยค (${ltHits.slice(0, 6).map(h => `[${a6Esc((h.keywords || []).join(','))}] “${a6Esc((h.text || '').slice(0, 48))}”`).join(' • ') || 'รอข้อความแชทเพิ่มเติม'})</div>
+                <div><strong>• สรุปหมายเรียก Statement/KYC:</strong> ${groups.map((g, i) => `${i + 1}) ${a6Esc(g.name)} (${a6Esc(Array.from(g.banks).join(',') || '-')} • ฿${g.total.toLocaleString('th-TH', { minimumFractionDigits: 2 })})`).join(' | ') || '-'}</div>
+              </div>
+            </div>
+          </div>
+          ${footerHtml}
+        </div>`;
+
+      host.innerHTML = `
+        <div class="w-full max-w-[794px] mx-auto flex items-center justify-between gap-2 bg-slate-900/95 border border-sky-400/40 rounded-lg px-3 py-2 sticky top-0 z-20 shrink-0 shadow-lg">
+          <span class="text-xs font-bold text-sky-200">👁️ Visual Inspection — รวมเล่มรีเช็คก่อนส่งลูกค้า (MindMap 0 + Universal 1–6 + งานที่ 4 Agents 1–6 • ${items.length} ธุรกรรม)</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="window.print()" class="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">🖨️ พิมพ์ชุดนี้</button>
+            <button type="button" onclick="exportMasterBookHtml()" class="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">🌐 โหลดไฟล์ HTML</button>
+            <button type="button" onclick="executeLockedTask9Pdf()" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">📑 แพ็ค PDF + MindMap ส่งลูกค้า</button>
+          </div>
+        </div>
+        ${s0}${s1}${s2}${s3}${s4}${s5}${s6}${s7}${s8}${s9}${s10}${s11}${s12}
+      `;
+
+      switchCourtTab('master');
       showEventToast(
-        'เตรียมพร้อมจัดทำเอกสารประกอบหลักฐาน (Master PDF)',
-        'ระบบได้สลับหน้าไปยัง [หน้าปกแฟ้มหลักฐาน (Cover Page)] เรียบร้อยแล้ว\nท่านสามารถกดปุ่ม [📑 PDF] เพื่อสั่งพิมพ์หรือบันทึกเป็น Master PDF มาตรฐานศาลได้ทันที',
+        'รวมเล่มเอกสารฉบับสมบูรณ์ครบทุกหน้างานที่ 4 แล้ว',
+        'รวมครบ: 6 หมวด Universal + SSOT Stream + Agents 1 ถึง 6 ครบทุกแถบ พร้อมพิมพ์และส่งต่อทนาย',
         'success'
       );
+    }
+
+    function exportMasterBookHtml() {
+      const host = document.getElementById('viewMasterDossier');
+      if (!host || !host.innerHTML.trim()) {
+        showEventToast('แจ้งเตือน', 'กรุณากดรวมเล่มเอกสารก่อนดาวน์โหลด', 'warning');
+        return;
+      }
+      const sheets = Array.from(host.querySelectorAll('.master-a4-sheet')).map(el => el.outerHTML).join('\n');
+      const fullDoc = `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>Master Court Dossier — Work 4 & Agents 1-6</title><style>body{margin:0;padding:20px;background:#0f172a;font-family:"Sarabun","Tahoma",sans-serif;}.master-a4-sheet{width:210mm;max-width:100%;min-height:270mm;margin:0 auto 20px auto;background:#fff;color:#0f172a;padding:18mm;box-sizing:border-box;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #cbd5e1;padding:5px 7px;}@media print{body{background:#fff;padding:0;}.master-a4-sheet{margin:0;page-break-after:always;}}</style></head><body>${sheets}</body></html>`;
+      const blob = new Blob([fullDoc], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Master_Court_Dossier_Complete_${getActiveCaseNo().replace(/[^A-Za-z0-9_-]+/g, '_')}.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showEventToast('ดาวน์โหลดสำเร็จ', 'บันทึกไฟล์ HTML ฉบับสมบูรณ์ (รวมงานที่ 4 และ Agents 1-6 ครบทุกหน้า) เรียบร้อย', 'success');
+    }
+
+    function exportLiveLawyerMindmapHtml() {
+      if (!Task0EvidenceRegistry || Task0EvidenceRegistry.length === 0) {
+        showEventToast('แจ้งเตือน', 'ยังไม่มีข้อมูลหลักฐาน กรุณานำเข้าไฟล์ก่อนสร้าง Mind Map ทนาย', 'warning');
+        return;
+      }
+      const live = buildLiveDimensionsFromCase();
+      const items = normalizeA6Items(live);
+      const groups = buildA6RecipientGroups(items);
+      const pipe = window.LiveProcessedPipeline || {};
+      const lt = pipe.legal_triggers || { hits: [], category_counts: {} };
+      const caseNo = getActiveCaseNo();
+      const netStr = live.netAmt.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+
+      const mindData = {
+        caseNo,
+        netStr,
+        totalFiles: (live.recs || []).length,
+        dicutPages: (pipe.dicut_pages || []).length,
+        txCount: items.length,
+        recipientsCount: groups.length,
+        lawTitles: (live.laws || []).map(l => `[${l.group || 'กฎหมาย'}] ${l.title}`),
+        items: items.map((x, idx) => ({
+          idx: idx + 1,
+          label: x.label,
+          datetime: x.datetime,
+          receiver: x.receiver,
+          bank: x.bank,
+          refId: x.refId,
+          amountStr: x.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 }),
+          quote: x.quote,
+          fileName: x.fileName,
+          sha256: x.sha256,
+          smokingGun: x.smokingGun
+        })),
+        groups: groups.map(g => ({
+          name: g.name,
+          count: g.count,
+          totalStr: g.total.toLocaleString('th-TH', { minimumFractionDigits: 2 }),
+          banks: Array.from(g.banks).join(', ') || '-',
+          exhibits: g.items.map(z => z.label).join(', ')
+        })),
+        triggers: (lt.hits || []).slice(0, 60).map(h => ({
+          keywords: (h.keywords || []).join(', '),
+          text: h.text,
+          fileName: h.file_name,
+          sha256: (h.sha256 || '').slice(0, 18)
+        }))
+      };
+
+      const closeTag = '</scr' + 'ipt>';
+      const htmlDoc = `<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lawyer Mind Map (Offline) — เรื่องที่ ${a6Esc(caseNo)}</title>
+  <style>
+    :root { --z950:#09090b; --z900:#18181b; --z800:#27272a; --z700:#3f3f46; --z400:#a1a1aa; --z100:#f4f4f5; --amb:#fbbf24; }
+    * { box-sizing: border-box; }
+    body { margin:0; padding:24px 16px; background:var(--z950); color:var(--z100); font-family:"Sarabun","Tahoma",sans-serif; line-height:1.55; }
+    .wrap { max-width:960px; margin:0 auto; }
+    .card { background:var(--z900); border:1px solid var(--z800); border-radius:14px; padding:18px; margin-bottom:16px; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-top:12px; }
+    .kpi { background:var(--z950); border:1px solid var(--z800); border-radius:10px; padding:10px 12px; }
+    .acc { background:var(--z900); border:1px solid var(--z800); border-radius:12px; margin-bottom:10px; overflow:hidden; }
+    .acc[data-open="true"] { border-color:var(--amb); }
+    .trig { width:100%; display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:transparent; border:0; color:var(--z100); font-size:15px; font-weight:700; cursor:pointer; text-align:left; font-family:inherit; }
+    .trig:hover { background:rgba(63,63,70,0.35); }
+    .trig:focus-visible { outline:2px solid var(--amb); outline-offset:-2px; }
+    .chev { width:18px; height:18px; transition:transform 300ms ease; flex-shrink:0; }
+    .acc[data-open="true"] .chev { transform:rotate(180deg); }
+    .panel { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows 320ms cubic-bezier(0.22,1,0.36,1), opacity 240ms ease; }
+    .acc[data-open="true"] .panel { grid-template-rows:1fr; opacity:1; }
+    .inner { overflow:hidden; }
+    .body { padding:0 16px 16px 16px; border-top:1px solid var(--z800); padding-top:12px; font-size:13.5px; color:#d4d4d8; }
+    .row { padding:10px 12px; background:var(--z950); border:1px solid var(--z800); border-radius:8px; margin-bottom:8px; }
+    .mono { font-family:ui-monospace,Consolas,monospace; font-size:11.5px; color:var(--z400); }
+    .badge { display:inline-block; padding:2px 8px; border-radius:9999px; font-size:11.5px; font-weight:700; background:rgba(251,191,36,0.14); color:var(--amb); border:1px solid rgba(251,191,36,0.35); }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app"></div>
+  <script>
+    const DATA = ${JSON.stringify(mindData).replace(/</g, '\\u003c')};
+    let openMain = 0;
+    function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function sync(){
+      document.querySelectorAll('[data-acc]').forEach(el => {
+        const i = Number(el.getAttribute('data-acc'));
+        const on = openMain === i;
+        el.setAttribute('data-open', on ? 'true' : 'false');
+        el.querySelector('[role="button"]').setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+    }
+    const sections = [
+      {
+        title: '1. สรุปรายการธุรกรรม & หลักฐานแชท–สลิป (จ.1 – จ.' + Math.max(1, DATA.txCount) + ')',
+        html: DATA.items.map(x => '<div class="row"><div><span class="badge">' + esc(x.label) + '</span> <strong>' + esc(x.receiver) + '</strong> • ' + esc(x.amountStr) + ' บาท (' + esc(x.datetime) + ')</div><div style="margin-top:4px;">ธนาคาร: ' + esc(x.bank) + ' | Ref: <span class="mono">' + esc(x.refId) + '</span></div><div style="margin-top:4px;">คำพูดแชท: “' + esc(x.quote) + '”</div><div class="mono" style="margin-top:4px;">ไฟล์: ' + esc(x.fileName) + ' | SHA-256: ' + esc(x.sha256) + '</div></div>').join('') || '<div class="row">ไม่มีรายการธุรกรรม</div>'
+      },
+      {
+        title: '2. รายชื่อบุคคล & บัญชีรับโอนปลายทาง (' + DATA.recipientsCount + ' ราย)',
+        html: DATA.groups.map((g,i) => '<div class="row"><strong>' + (i+1) + '. ' + esc(g.name) + '</strong> — ' + g.count + ' สลิป • ยอดรวม <strong>' + esc(g.totalStr) + ' บาท</strong><div class="mono">ธนาคาร: ' + esc(g.banks) + ' | หมายพยาน: ' + esc(g.exhibits) + '</div></div>').join('') || '<div class="row">ยังไม่มีข้อมูลผู้รับโอน</div>'
+      },
+      {
+        title: '3. ประโยคเข้าข่ายข้อกฎหมาย (JSON Legal Triggers & MarkItDown • ' + DATA.triggers.length + ' จุด)',
+        html: '<div style="margin-bottom:8px;"><strong>มาตราที่เข้าข่าย:</strong> ' + esc(DATA.lawTitles.join(' | ') || '-') + '</div>' + (DATA.triggers.map(t => '<div class="row"><span class="badge">' + esc(t.keywords) + '</span> “' + esc(t.text) + '”<div class="mono">ไฟล์: ' + esc(t.fileName) + ' | SHA-256: ' + esc(t.sha256) + '...</div></div>').join('') || '<div class="row">ไม่พบคำสำคัญเพิ่มเติม</div>')
+      }
+    ];
+    document.getElementById('app').innerHTML =
+      '<div class="card"><span class="badge">OFFLINE LAWYER MIND MAP • ZERO INTERNET</span><h1 style="margin:8px 0 4px 0;font-size:21px;">แผนผังสรุปคดี เรื่องที่ ' + esc(DATA.caseNo) + '</h1><div class="kpis">' +
+      '<div class="kpi"><div class="mono">ไฟล์นำเข้า</div><strong>' + DATA.totalFiles + ' ไฟล์ (Dicut ' + DATA.dicutPages + ' หน้า)</strong></div>' +
+      '<div class="kpi"><div class="mono">ธุรกรรมยืนยัน</div><strong>' + DATA.txCount + ' กระทง</strong></div>' +
+      '<div class="kpi"><div class="mono">ยอดสุทธิ (กันนับซ้ำ)</div><strong style="color:#34d399;">' + esc(DATA.netStr) + ' บาท</strong></div>' +
+      '<div class="kpi"><div class="mono">ผู้รับโอน</div><strong>' + DATA.recipientsCount + ' รายชื่อ</strong></div></div></div>' +
+      sections.map((s, i) => '<div class="acc" data-acc="' + i + '" data-open="' + (i===0?'true':'false') + '"><div class="trig" role="button" tabindex="0" aria-expanded="' + (i===0?'true':'false') + '" data-idx="' + i + '"><span>' + esc(s.title) + '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="panel"><div class="inner"><div class="body">' + s.html + '</div></div></div></div>').join('');
+    document.querySelectorAll('[data-idx]').forEach(btn => {
+      const act = () => { const i = Number(btn.getAttribute('data-idx')); openMain = (openMain === i ? null : i); sync(); };
+      btn.addEventListener('click', act);
+      btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+    });
+  ${closeTag}
+</body>
+</html>`;
+      const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Lawyer_Case_Mindmap_${caseNo.replace(/[^A-Za-z0-9_-]+/g, '_')}.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showEventToast('สร้าง Mind Map ทนาย (.html) สำเร็จ', 'ส่งไฟล์นี้ให้ทนายเปิดอ่านแบบ Offline ได้ทุกอุปกรณ์ทันที', 'success');
+    }
+
+    function downloadLiveKnowledgePack() {
+      const pipe = window.LiveProcessedPipeline;
+      if (!pipe || !window.LiveCaseId) {
+        showEventToast('แจ้งเตือน', 'กรุณานำเข้าไฟล์และรอให้ล็อก SSOT เสร็จก่อนดาวน์โหลด', 'warning');
+        return;
+      }
+      const files = [
+        pipe.markitdown_rel || 'knowledge/case_knowledge_markitdown.md',
+        pipe.legal_triggers_rel || 'knowledge/legal_triggers.json'
+      ];
+      files.forEach((rel, idx) => {
+        setTimeout(() => {
+          const url = `/api/flow/download?caseId=${encodeURIComponent(window.LiveCaseId)}&file=${encodeURIComponent(rel)}&dl=1`;
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = rel.split('/').pop();
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }, idx * 250);
+      });
+      showEventToast('ดาวน์โหลด Knowledge Pack', 'กำลังบันทึกไฟล์ MarkItDown (.md) และ Legal Triggers (.json) ทั้ง 2 ไฟล์', 'success');
+    }
+
+    function openWebpChatViewer() {
+      const pipe = window.LiveProcessedPipeline;
+      if (!pipe || !window.LiveCaseId || !pipe.dicut_webp_viewer) {
+        showEventToast('แจ้งเตือน', 'ยังไม่มีหน้าแชท Dicut_Chat WebP ในเซสชันนี้', 'warning');
+        return;
+      }
+      const url = `/api/flow/download?caseId=${encodeURIComponent(window.LiveCaseId)}&file=${encodeURIComponent(pipe.dicut_webp_viewer)}`;
+      window.open(url, '_blank', 'noopener');
     }
 
     // =========================================================================
@@ -10465,7 +12527,13 @@
         if (!res.ok || data.status === 'ERROR') throw new Error(data.error || 'EXPORT_PDF_FAILED');
 
         const dlUrl = `${data.download_url}&dl=1`;
-        recordExportDownloadLink('PDF', data.pdf_filename, dlUrl, `${data.pdf_pages} หน้า • ${data.size_kb} KB`);
+        recordExportDownloadLink('PDF (รวมครบ 0-12 + แชท Dicut)', data.pdf_filename, dlUrl, `${data.pdf_pages} หน้า • ${data.size_kb} KB`);
+        if (data.bundle_download_url && data.bundle_zip_filename) {
+          recordExportDownloadLink('ZIP (ชุดส่งลูกค้า + MindMap)', data.bundle_zip_filename, `${data.bundle_download_url}&dl=1`, `${data.bundle_size_kb || '-'} KB`);
+        }
+        if (data.mindmap_download_url && data.mindmap_filename) {
+          recordExportDownloadLink('MINDMAP (.html Offline)', data.mindmap_filename, `${data.mindmap_download_url}&dl=1`, 'เปิดดูออฟไลน์');
+        }
         const a = document.createElement('a');
         a.href = dlUrl;
         a.download = data.pdf_filename;
@@ -10474,8 +12542,8 @@
         a.remove();
 
         showEventToast(
-          '📑 ส่งออก PDF สำเร็จสมบูรณ์!',
-          `• ไฟล์: ${data.pdf_filename} (${data.pdf_pages} หน้า | ${data.size_kb} KB)\n• ความปลอดภัย: ${data.encrypted_aes256 ? 'AES-256 Protected (เปิดอ่านเหมือน Statement)' : 'Standard Clean PDF (TYPE3=' + (data.type3_pages?.length || 0) + ')'}`,
+          '📑 แพ็คชุดเอกสารส่งลูกค้าสำเร็จ!',
+          `• PDF: ${data.pdf_filename} (${data.pdf_pages} หน้า | ${data.size_kb} KB • ฝัง LAWYER_CASE_MINDMAP.html แล้ว)\n• แพ็กเกจ ZIP ส่งลูกค้า: ${data.bundle_zip_filename || '-'} (${data.bundle_size_kb || '-'} KB รวม PDF + MindMap + .md/.json + A4 WebP)\n• ความปลอดภัย: ${data.encrypted_aes256 ? 'AES-256 Protected (เปิดอ่านเหมือน Statement)' : 'Standard Clean PDF (TYPE3=' + (data.type3_pages?.length || 0) + ')'}`,
           'success'
         );
       } catch (err) {
@@ -11441,7 +13509,7 @@
           return document.fonts.ready;
         }).then(() => {
           renderEvidenceCanvas(currentCanvasPage);
-        }).catch(() => {});
+        }).catch(() => { });
       }
       loadMasterPipelineOutput();
     });
