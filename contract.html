@@ -296,6 +296,200 @@
       background: #0f172a;
     }
 
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pkg-card {
+      position: relative;
+      background: var(--panel);
+      border: 1.5px solid var(--border-hi);
+      border-radius: 13px;
+      padding: 15px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .pkg-card:hover {
+      border-color: var(--sky);
+      transform: translateY(-2px);
+    }
+
+    .pkg-card.is-selected {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.09) 0%, rgba(17, 17, 20, 0.98) 100%);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45), 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .pkg-head {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pkg-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .pkg-tag-starter {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .pkg-tag-standard {
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+    }
+
+    .pkg-tag-pro {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+
+    .pkg-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #f4f4f5;
+      margin: 0;
+    }
+
+    .pkg-price {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--gold);
+      margin: 4px 0 2px 0;
+      line-height: 1.15;
+    }
+
+    .pkg-cap {
+      font-size: 11.8px;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .pkg-list {
+      margin: 0 0 10px 0;
+      padding: 0;
+      list-style: none;
+      font-size: 12px;
+      color: #d4d4d8;
+      line-height: 1.5;
+    }
+
+    .pkg-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 5px;
+    }
+
+    .pkg-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    .pkg-upgrade-box {
+      margin-top: auto;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      line-height: 1.48;
+    }
+
+    .pkg-upgrade-box.is-top {
+      border-color: rgba(52, 211, 153, 0.5);
+      background: rgba(6, 78, 59, 0.22);
+      color: #d1fae5;
+    }
+
+    .pkg-upgrade-title {
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .pkg-upgrade-box.is-top .pkg-upgrade-title {
+      color: #6ee7b7;
+    }
+
+    .addon-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .addon-card {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hi);
+      background: #0f172a;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .addon-card.is-active {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    .addon-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #fbbf24;
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .matrix-wrap {
+      margin-top: 12px;
+      overflow-x: auto;
+      border: 1px solid var(--border-hi);
+      border-radius: 10px;
+      background: #0b0f17;
+    }
+
+    .matrix-wrap table {
+      margin-top: 0;
+      font-size: 11.8px;
+    }
+
+    .matrix-wrap th {
+      background: #111827;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .matrix-wrap td.col-hi {
+      background: rgba(251, 191, 36, 0.06);
+    }
+
     .receipt-paper {
       background: #ffffff;
       color: #0f172a;
@@ -388,7 +582,7 @@
             <input id="submittedDate" type="date" readonly />
           </div>
           <div>
-            <label class="lbl">กำหนดวันรับไฟล์งาน (ไม่เกิน 7 วัน)</label>
+            <label class="lbl" id="dueDateLabel">กำหนดวันรับไฟล์งาน (ไม่เกิน 7 วัน)</label>
             <input id="dueDate" type="date" readonly />
           </div>
         </div>
@@ -419,20 +613,246 @@
         </div>
       </section>
 
-      <!-- 3. ค่าสัญญาจ้าง & สลิปโอนเงิน -->
+      <!-- 3. เลือกแพ็กเกจบริการ คำนวณค่าสัญญาจ้าง & สลิปโอนเงิน -->
       <section class="sec">
-        <h2 class="sec-title"><span>๓. ค่าสัญญาจ้าง &amp; แนบสลิปโอนเงินตรวจสอบจริงกับธนาคาร / QR</span></h2>
+        <h2 class="sec-title">
+          <span>๓. เลือกแพ็กเกจบริการ สิ่งที่จะได้รับ &amp; แนบสลิปโอนเงิน</span>
+          <span id="selectedPkgBadge" class="badge">Standard — 7,900.00 บาท</span>
+        </h2>
+
+        <p style="margin:0 0 12px 0;font-size:12.5px;color:#cbd5e1;">
+          ทุกแพ็กเกจส่งมอบครบ 3 ส่วนหลัก (<strong>Master PDF 0–12 + LAWYER_CASE_MINDMAP.html ออฟไลน์ + BackUp 30
+            วัน</strong>)
+          กรุณาคลิกเลือกแพ็กเกจที่ตรงกับขนาดหลักฐานของคุณ หรือสลับเป็นโหมดอัปเดตงานเดิมด้านล่าง:
+        </p>
+
+        <div class="pkg-grid" id="pkgGrid">
+          <!-- Package 1: Starter -->
+          <div class="pkg-card" data-pkg="starter" onclick="selectPackage('starter')">
+            <div>
+              <div class="pkg-head">
+                <span class="pkg-tag pkg-tag-starter">PACKAGE 1 • เคสย่อย / กระชับ</span>
+                <h3 class="pkg-title">Starter</h3>
+                <div class="pkg-price">3,900 <span style="font-size:13px;font-weight:700;color:#cbd5e1;">บาท</span>
+                </div>
+                <div class="pkg-cap">ภาพแชทไม่เกิน 300 ไฟล์ • สลิปไม่เกิน 15 รายการ</div>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:#fde68a;margin-bottom:5px;">
+                สิ่งที่ลูกค้าจะได้รับในแพ็กเกจนี้:</div>
+              <ul class="pkg-list">
+                <li><strong>รวมเล่ม Master PDF (หมวด 0–12):</strong> สารบัญหลักฐาน, ยอดสรุป และหน้าปะจำเลยคู่ซ้าย–ขวา
+                  (สลิป + แชทคัดประเด็น + คำถามซักค้าน 4 จังหวะ)</li>
+                <li><strong>จัดหน้าแชท A4 มาตรฐานศาล (Dicut_Chat):</strong> หั่นลงหน้า A4 อัตโนมัติ
+                  ไม่ตัดผ่ากลางบับเบิ้ลข้อความหรือสลิป</li>
+                <li><strong>แผนผังคดีออฟไลน์ (LAWYER_CASE_MINDMAP.html):</strong> เปิดดูได้โดยไม่ใช้อินเทอร์เน็ต
+                  พร้อมโหมดภาพเบา <em>WebP A4</em> &amp; <em>HTML Vector</em></li>
+                <li><strong>ชุดความรู้คดี (MarkItDown .md + JSON):</strong>
+                  ถอดข้อความแชทและดึงคำสำคัญทางกฎหมายเข้าฐานข้อมูล</li>
+                <li><strong>คลังสำรอง BackUp 30 วัน:</strong> ผูกเลขควบคุมงานเพื่อใช้เพิ่มหลักฐานภายหลังโดยไม่ต้อง OCR
+                  ซ้ำ</li>
+                <li><strong>ค่าส่วนเกิน:</strong> เกิน 300 ไฟล์ คิดเพิ่ม +500 บ. / 100 ไฟล์</li>
+              </ul>
+            </div>
+            <div class="pkg-upgrade-box">
+              <span class="pkg-upgrade-title">⬆️ ถ้าเลือกแพ็กเกจถัดไป (Standard 7,900 บ.) ได้อะไรเพิ่มขึ้น?</span>
+              • ขยายโควตาภาพแชทเป็น <strong>301–1,500 ไฟล์ (5 เท่า)</strong> และสลิป <strong>สูงสุด 40
+                รายการ</strong><br>
+              • <strong>เพิ่มคัดแยกบุคคลเป้าหมาย &amp; เครือข่ายบัญชีม้า</strong>
+              สรุปยอดโอนสุทธิรายบัญชีป้องกันนับซ้ำ<br>
+              • <strong>เพิ่มไทม์ไลน์เชื่อมโยงหลายช่วงเวลา + วิเคราะห์ครบ 9 มาตรากฎหมาย</strong> เต็มระบบ 6 Agents
+            </div>
+          </div>
+
+          <!-- Package 2: Standard -->
+          <div class="pkg-card is-selected" data-pkg="standard" onclick="selectPackage('standard')">
+            <div>
+              <div class="pkg-head">
+                <span class="pkg-tag pkg-tag-standard">⭐ แนะนำยอดนิยม • PACKAGE 2</span>
+                <h3 class="pkg-title">Standard</h3>
+                <div class="pkg-price">7,900 <span style="font-size:13px;font-weight:700;color:#cbd5e1;">บาท</span>
+                </div>
+                <div class="pkg-cap">ภาพแชท 301 – 1,500 ไฟล์ • สลิปไม่เกิน 40 รายการ</div>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:#fde68a;margin-bottom:5px;">
+                สิ่งที่ลูกค้าจะได้รับในแพ็กเกจนี้:</div>
+              <ul class="pkg-list">
+                <li><strong>ครบทุกอย่างใน Starter 100%</strong> (Master PDF 0–12 + Dicut_Chat A4 + MindMap HTML
+                  WebP/Vector + MarkItDown/JSON + BackUp 30 วัน)</li>
+                <li><strong>โควตาหลักฐานระดับมาตรฐานคดี:</strong> รองรับภาพแชทยาว <strong>301–1,500 ไฟล์</strong>
+                  และสลิปสูงสุด <strong>40 รายการ (หมาย จ.๑–จ.๔๐)</strong></li>
+                <li><strong>คัดแยกบุคคลเป้าหมาย &amp; เครือข่ายบัญชีม้า:</strong> จับคู่ชื่อผู้รับโอน–ตัวกลาง
+                  และหักยอดซ้ำซ้อนสุทธิแห่งคดี (Net Loss)</li>
+                <li><strong>ปรับใช้ครบ 9 หมวดกฎหมายอัตโนมัติ:</strong> ป.อ. ม.341/91, พ.ร.บ.คอมฯ, พ.ร.ก.บัญชีม้า,
+                  ฟอกเงิน, กู้ยืมเงิน และ ป.พ.พ.</li>
+                <li><strong>ไทม์ไลน์หลายช่วงเวลา + ชุดซักค้าน Agent 1–6:</strong>
+                  ปะติดปะต่อบริบทแชทก่อน–หลังโอนเงินครบทุกกระทง</li>
+              </ul>
+            </div>
+            <div class="pkg-upgrade-box">
+              <span class="pkg-upgrade-title">⬆️ ถ้าเลือกแพ็กเกจถัดไป (Forensic Pro 14,900 บ.) ได้อะไรเพิ่มขึ้น?</span>
+              • ขยายโควตาภาพแชทเป็น <strong>1,501–3,500 ไฟล์</strong> และรองรับ
+              <strong>สลิป/คู่กรณีหลายรายไม่จำกัด</strong><br>
+              • <strong>เพิ่มแฟ้มฟ้องแยกรายบุคคล (Individual Dossiers)</strong>
+              แยกสำนวนเฉพาะผู้ต้องหา/บัญชีม้าแต่ละราย<br>
+              • <strong>เพิ่มดัชนีจุดพิรุธข้ามไฟล์ &amp; สรุปเตรียมขอหมายเรียก Statement / อายัดทรัพย์ ปปง.</strong> +
+              รองรับแยกหลายเซ็ตแชท (เช่น V1–V4)
+            </div>
+          </div>
+
+          <!-- Package 3: Forensic Pro -->
+          <div class="pkg-card" data-pkg="forensic_pro" onclick="selectPackage('forensic_pro')">
+            <div>
+              <div class="pkg-head">
+                <span class="pkg-tag pkg-tag-pro">PACKAGE 3 • คดีใหญ่ / แยกฟ้องหลายคน</span>
+                <h3 class="pkg-title">Forensic Pro</h3>
+                <div class="pkg-price">14,900 <span style="font-size:13px;font-weight:700;color:#cbd5e1;">บาท</span>
+                </div>
+                <div class="pkg-cap">ภาพแชท 1,501 – 3,500 ไฟล์ • สลิป/คู่กรณีหลายราย</div>
+              </div>
+              <div style="font-size:11.5px;font-weight:800;color:#fde68a;margin-bottom:5px;">
+                สิ่งที่ลูกค้าจะได้รับในแพ็กเกจนี้:</div>
+              <ul class="pkg-list">
+                <li><strong>ครบทุกอย่างใน Standard เต็มพิกัด</strong> (Master PDF + MindMap HTML + BackUp 30 วัน +
+                  คัดแยกบัญชีม้า + 9 มาตรากฎหมาย + Agent 1–6)</li>
+                <li><strong>รองรับปริมาณสูง 1,501 – 3,500 ไฟล์:</strong> แยกจัดการหลายโปรไฟล์ / หลายห้องแชท / หลายชุด
+                  (เช่น V1–V4) ใน Mind Map เดียว</li>
+                <li><strong>แฟ้มสำนวนแยกรายบุคคล (Individual Dossiers):</strong> สรุปฐานความผิด พฤติการณ์
+                  และยอดเงินเฉพาะบุคคลเป้าหมายแต่ละราย</li>
+                <li><strong>ดัชนีจุดพิรุธข้ามไฟล์ (Cross-File Forensic Audit):</strong>
+                  จับคำโกหก/คำพูดย้อนแย้งข้ามช่วงเวลาเพื่อใช้ซักค้านในศาล</li>
+                <li><strong>ชุดสรุปข้อมูลเตรียมขอหมายเรียก Statement &amp; คำร้องอายัดบัญชี ปปง.</strong>
+                  ครบทุกธนาคาร/พร้อมเพย์</li>
+                <li><strong>ค่าส่วนเกิน:</strong> เกิน 3,500 ไฟล์ คิดเพิ่ม +3,000 บ. / 1,000 ไฟล์</li>
+              </ul>
+            </div>
+            <div class="pkg-upgrade-box is-top">
+              <span class="pkg-upgrade-title">🏆 แพ็กเกจระดับสูงสุดของระบบ (Full Suite)</span>
+              ได้ครบทุกเครื่องมือและทุกมิติการวิเคราะห์ของ <strong>DIGITAL EVIDENCE</strong> สูงสุดแล้ว
+              พร้อมจัดโครงสร้างแยกแฟ้มรายบุคคลครบชุด
+            </div>
+          </div>
+        </div>
+
+        <!-- โหมดอัปเดตคลัง BackUp 30 วัน & ตัวเลือกเร่งด่วน 48 ชม. -->
+        <div class="addon-bar">
+          <label class="addon-card" id="backupAddonCard">
+            <input type="checkbox" id="chkBackupUpdate" onchange="recalculateContractPricing()" />
+            <div>
+              <strong style="color:#7dd3fc;font-size:13px;display:block;">🔄 อัปเดตงานเดิมจากคลัง BackUp 30 วัน (1,500
+                บาท/ครั้ง)</strong>
+              <span style="font-size:11.8px;color:#cbd5e1;display:block;margin-top:2px;">
+                สำหรับลูกค้าที่มีข้อมูล <code>MarkItDown + JSON</code> สำรองอยู่ใน 30 วัน —
+                นำฐานข้อมูลเดิมมาเพิ่มแชท/สลิปใหม่ และออก Master PDF + MindMap ฉบับอัปเดตโดยไม่ต้องเริ่ม OCR ใหม่ทั้งหมด
+              </span>
+            </div>
+          </label>
+
+          <label class="addon-card" id="rushAddonCard">
+            <input type="checkbox" id="chkRush48h" onchange="recalculateContractPricing()" />
+            <div>
+              <strong style="color:#fbbf24;font-size:13px;display:block;">⚡ งานเร่งด่วนพิเศษ ส่งมอบภายใน 48 ชม. (+30%
+                มาตรฐานสากล)</strong>
+              <span style="font-size:11.8px;color:#cbd5e1;display:block;margin-top:2px;">
+                ลัดคิวประมวลผลด่วน ลดระยะเวลารับงานจาก <strong>7 วัน</strong> เหลือไม่เกิน <strong>2 วัน (48
+                  ชม.)</strong> หลังตรวจสลิปและไฟล์ครบถ้วน
+              </span>
+            </div>
+          </label>
+        </div>
+
+        <!-- ช่องเลขเรื่องเดิม (แสดงเมื่อเลือก BackUp Update) + จำนวนไฟล์ในชุด + ค่าสัญญาจ้างสุทธิ -->
+        <div id="backupControlWrap" style="display:none;margin-bottom:12px;">
+          <label class="lbl">ระบุเลขเรื่องที่เดิมที่ต้องการดึงข้อมูลจากคลัง BackUp 30 วัน *</label>
+          <input id="existingControlNo" type="text" placeholder="เช่น 012/2569 (ดูได้จากใบสัญญาเดิม)"
+            oninput="validateContractForm()" />
+        </div>
+
         <div class="grid2" style="margin-bottom:12px;">
           <div>
-            <label class="lbl">ค่าสัญญาจ้างตามที่ตกลง (บาท) *</label>
-            <input id="contractFee" type="number" min="1" step="0.01" required placeholder="เช่น 1500.00"
-              oninput="if(window.__lastSlipFile) runLiveSlipVerify()" />
+            <label class="lbl">จำนวนภาพแชท/ไฟล์หลักฐานจริงในชุดนี้ (ระบบนับให้อัตโนมัติ หรือระบุจำนวนในไฟล์ ZIP)</label>
+            <input id="estimatedFileCount" type="number" min="1" step="1" placeholder="ระบุจำนวนภาพรวม (เช่น 250)"
+              oninput="window.__fileCountManual=true;recalculateContractPricing()" />
+            <div id="overageHint" style="font-size:11.5px;color:#94a3b8;margin-top:4px;"></div>
           </div>
           <div>
-            <label class="lbl">บัญชีผู้รับค่าจ้างปลายทาง</label>
-            <div id="bankTargetBox" class="status-box" style="margin-top:0;font-size:12.5px;color:#e2e8f0;">
-              กำลังโหลดข้อมูลบัญชีรับชำระ...
-            </div>
+            <label class="lbl">ค่าสัญญาจ้างสุทธิที่ต้องโอน (บาท — คำนวณอัตโนมัติตามแพ็กเกจที่เลือก) *</label>
+            <input id="contractFee" type="number" min="1" step="0.01" required readonly value="7900.00" />
+            <div id="feeBreakdownText" style="font-size:11.8px;color:#fbbf24;margin-top:4px;font-weight:700;"></div>
+          </div>
+        </div>
+
+        <!-- ตารางเปรียบเทียบชัดๆ ว่าขยับแพ็กเกจแล้วได้อะไรเพิ่ม -->
+        <details class="matrix-wrap" open>
+          <summary
+            style="padding:9px 12px;cursor:pointer;font-size:12.5px;font-weight:800;color:#7dd3fc;background:#0f172a;">
+            📊 ตารางเปรียบเทียบ: แต่ละแพ็กเกจได้อะไรบ้าง &amp; อัปเกรดแพ็กเกจถัดไปได้อะไรเพิ่ม
+          </summary>
+          <table>
+            <thead>
+              <tr>
+                <th>รายการส่งมอบ / ความสามารถ</th>
+                <th>Starter (3,900 บ.)</th>
+                <th style="color:#fbbf24;">Standard (7,900 บ.) ⭐</th>
+                <th style="color:#34d399;">Forensic Pro (14,900 บ.)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>โควตาภาพแชท / เอกสาร</strong></td>
+                <td>≤ 300 ไฟล์</td>
+                <td class="col-hi"><strong>301 – 1,500 ไฟล์</strong> (+5x)</td>
+                <td><strong>1,501 – 3,500 ไฟล์</strong> (แยกหลายเซ็ต V1–V4)</td>
+              </tr>
+              <tr>
+                <td><strong>จำนวนสลิปการเงิน / คู่กรณี</strong></td>
+                <td>≤ 15 รายการ</td>
+                <td class="col-hi"><strong>≤ 40 รายการ</strong> (หมาย จ.๑–จ.๔๐)</td>
+                <td><strong>ไม่จำกัดสลิป / หลายคู่กรณีในคดีเดียว</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Master PDF 0–12 + Dicut_Chat A4 + MindMap HTML</strong></td>
+                <td>✓ ครบชุด (WebP + Vector)</td>
+                <td class="col-hi">✓ ครบชุด (WebP + Vector)</td>
+                <td>✓ ครบชุด + แยกโฟลเดอร์หลายเซ็ตแชท</td>
+              </tr>
+              <tr>
+                <td><strong>ฐานข้อมูล MarkItDown (.md) + Legal Triggers (.json) + BackUp 30 วัน</strong></td>
+                <td>✓ รวมในแพ็กเกจ</td>
+                <td class="col-hi">✓ รวมในแพ็กเกจ</td>
+                <td>✓ รวมในแพ็กเกจ</td>
+              </tr>
+              <tr>
+                <td><strong>คัดแยกบุคคลเป้าหมาย &amp; เครือข่ายบัญชีม้า (หักยอดซ้ำซ้อน)</strong></td>
+                <td>พื้นฐาน (1–2 บัญชี)</td>
+                <td class="col-hi"><strong>✓ ครบเครือข่าย + วิเคราะห์ 9 มาตราเต็ม</strong></td>
+                <td><strong>✓ ครบเครือข่าย + จัดกลุ่มตัวการหลัก/ตัวกลาง</strong></td>
+              </tr>
+              <tr>
+                <td><strong>แฟ้มสำนวนแยกรายบุคคล (Individual Dossiers)</strong></td>
+                <td>—</td>
+                <td class="col-hi">— *(เน้นสำนวนรวม)*</td>
+                <td><strong>✓ แยกแฟ้มฟ้องเฉพาะตัวผู้ต้องหา/บัญชีม้าแต่ละราย</strong></td>
+              </tr>
+              <tr>
+                <td><strong>ดัชนีจุดพิรุธข้ามไฟล์ &amp; สรุปคำขอหมายเรียก Statement / ปปง.</strong></td>
+                <td>—</td>
+                <td class="col-hi">สรุปหมายเรียกเบื้องต้น</td>
+                <td><strong>✓ รายงานจุดพิรุธข้ามไฟล์ + ชุดเตรียมขอหมาย/อายัด ปปง.</strong></td>
+              </tr>
+              <tr>
+                <td><strong>อัตราส่วนเกิน / อัปเดต BackUp 30 วัน / เร่งด่วน 48 ชม.</strong></td>
+                <td>+500 บ./100 ไฟล์เกิน</td>
+                <td class="col-hi">อัปเดตเดิม 1,500 บ. • ด่วน 48 ชม. +30%</td>
+                <td>+3,000 บ./1,000 ไฟล์เกิน • ด่วน 48 ชม. +30%</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+
+        <div style="margin-top:12px;margin-bottom:12px;">
+          <label class="lbl">บัญชีผู้รับค่าจ้างปลายทาง</label>
+          <div id="bankTargetBox" class="status-box" style="margin-top:0;font-size:12.5px;color:#e2e8f0;">
+            กำลังโหลดข้อมูลบัญชีรับชำระ...
           </div>
         </div>
 
@@ -487,10 +907,12 @@
         <label class="clause" id="clauseCard3">
           <input type="checkbox" id="chk3" required onchange="validateContractForm()" />
           <div>
-            <strong>ข้อ ๓. ผลการวิเคราะห์ กำหนดส่งมอบงาน (ไม่เกิน 7 วัน) และเงื่อนไขบริการ (บังคับ)</strong>
+            <strong id="clause3Title">ข้อ ๓. ผลการวิเคราะห์ กำหนดส่งมอบงาน (ไม่เกิน 7 วัน) และเงื่อนไขบริการ
+              (บังคับ)</strong>
             <span>
               หากมีเนื้อหาใดเป็นการวิเคราะห์ที่ไม่ตรงตามวัตถุประสงค์หรือความคาดหวังของลูกค้า ถือว่าไม่เป็นความผิดของ
-              <strong>DIGITAL EVIDENCE</strong> และผู้ว่าจ้างรับทราบกำหนดส่งมอบงานภายในไม่เกิน <strong>7 วัน</strong>
+              <strong>DIGITAL EVIDENCE</strong> และผู้ว่าจ้างรับทราบกำหนดส่งมอบงานภายในไม่เกิน <strong
+                id="clause3DaysText">7 วัน</strong>
               นับถัดจากวันที่ตรวจสอบสลิปค่าจ้างและได้รับไฟล์หลักฐานครบถ้วน
               (เมื่อเริ่มประมวลผลไฟล์แล้วขอสงวนสิทธิ์ไม่คืนค่าจ้างทุกกรณี)
             </span>
@@ -526,17 +948,199 @@
     window.__contractEvidenceFiles = [];
     window.__lastSlipFile = null;
     window.__lastSlipVerify = null;
+    window.__selectedPackageId = 'standard';
+    window.__fileCountManual = false;
+
+    const PACKAGE_CATALOG = {
+      starter: {
+        id: 'starter',
+        name: 'Starter (เคสย่อย / กระชับ)',
+        baseFee: 3900,
+        maxFiles: 300,
+        maxSlips: 15,
+        overageBlockSize: 100,
+        overageRatePerBlock: 500,
+        deliverables: [
+          'รวมเล่ม Master PDF (หมวด 0–12) + หน้าปะจำเลยคู่ & คำถามซักค้าน 4 จังหวะ',
+          'จัดหน้าแชท A4 มาตรฐานศาล (Dicut_Chat) ไม่ตัดผ่ากลางบับเบิ้ล',
+          'แผนผังคดีออฟไลน์ LAWYER_CASE_MINDMAP.html (WebP A4 + HTML Vector)',
+          'ฐานข้อมูลความรู้ MarkItDown (.md) + Legal Triggers (.json)',
+          'คลังสำรอง BackUp 30 วัน ผูกเลขควบคุมงาน'
+        ]
+      },
+      standard: {
+        id: 'standard',
+        name: 'Standard (สำนวนมาตรฐาน)',
+        baseFee: 7900,
+        maxFiles: 1500,
+        maxSlips: 40,
+        overageBlockSize: 0,
+        overageRatePerBlock: 0,
+        deliverables: [
+          'ครบทุกอย่างใน Starter (Master PDF 0–12 + Dicut_Chat A4 + MindMap WebP/Vector + MarkItDown/JSON + BackUp 30 วัน)',
+          'ขยายโควตาเป็น 301–1,500 ไฟล์ และสลิปสูงสุด 40 รายการ (หมาย จ.๑–จ.๔๐)',
+          'คัดแยกบุคคลเป้าหมาย & เครือข่ายบัญชีม้า (สรุปยอดความเสียหายสุทธิ Net Loss)',
+          'ปรับใช้ครบ 9 หมวดกฎหมายอัตโนมัติ + ไทม์ไลน์หลายช่วงเวลาครบ Agent 1–6'
+        ]
+      },
+      forensic_pro: {
+        id: 'forensic_pro',
+        name: 'Forensic Pro (คดีใหญ่ / แยกฟ้องหลายคน)',
+        baseFee: 14900,
+        maxFiles: 3500,
+        maxSlips: 9999,
+        overageBlockSize: 1000,
+        overageRatePerBlock: 3000,
+        deliverables: [
+          'ครบทุกอย่างใน Standard (Master PDF + MindMap HTML + BackUp 30 วัน + คัดแยกบัญชีม้า + 9 มาตรา + Agent 1–6)',
+          'ขยายโควตาเป็น 1,501–3,500 ไฟล์ จัดการแยกหลายเซ็ตแชท (เช่น V1–V4) ใน Mind Map เดียว',
+          'แฟ้มสำนวนแยกรายบุคคล (Individual Dossiers) เฉพาะตัวผู้ต้องหา/บัญชีม้าแต่ละราย',
+          'ดัชนีจุดพิรุธข้ามไฟล์ & ชุดข้อมูลเตรียมขอหมายเรียก Statement / อายัดบัญชี ปปง.'
+        ]
+      }
+    };
+
+    function selectPackage(pkgId) {
+      if (!PACKAGE_CATALOG[pkgId]) return;
+      window.__selectedPackageId = pkgId;
+      const chkBk = document.getElementById('chkBackupUpdate');
+      if (chkBk && chkBk.checked) {
+        chkBk.checked = false;
+      }
+      recalculateContractPricing();
+    }
+
+    function updateDueDates(isRush) {
+      const now = new Date();
+      const days = isRush ? 2 : 7;
+      const due = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
+      const fmt = d => d.toISOString().slice(0, 10);
+      document.getElementById('submittedDate').value = fmt(now);
+      document.getElementById('dueDate').value = fmt(due);
+      const lbl = document.getElementById('dueDateLabel');
+      if (lbl) {
+        lbl.innerText = isRush
+          ? 'กำหนดวันรับไฟล์งาน (⚡ งานด่วนไม่เกิน 48 ชม. / 2 วัน)'
+          : 'กำหนดวันรับไฟล์งาน (ไม่เกิน 7 วัน)';
+      }
+      const c3Title = document.getElementById('clause3Title');
+      const c3Days = document.getElementById('clause3DaysText');
+      if (c3Title) {
+        c3Title.innerText = isRush
+          ? 'ข้อ ๓. ผลการวิเคราะห์ กำหนดส่งมอบงานด่วน (ไม่เกิน 48 ชม.) และเงื่อนไขบริการ (บังคับ)'
+          : 'ข้อ ๓. ผลการวิเคราะห์ กำหนดส่งมอบงาน (ไม่เกิน 7 วัน) และเงื่อนไขบริการ (บังคับ)';
+      }
+      if (c3Days) c3Days.innerText = isRush ? '48 ชม. (2 วัน)' : '7 วัน';
+    }
+
+    function recalculateContractPricing() {
+      const isBackup = Boolean(document.getElementById('chkBackupUpdate')?.checked);
+      const isRush = Boolean(document.getElementById('chkRush48h')?.checked);
+      const estCount = Math.max(0, parseInt(document.getElementById('estimatedFileCount')?.value || '0', 10) || 0);
+
+      document.querySelectorAll('#pkgGrid .pkg-card').forEach(card => {
+        card.classList.toggle('is-selected', !isBackup && card.dataset.pkg === window.__selectedPackageId);
+      });
+      const bkCard = document.getElementById('backupAddonCard');
+      if (bkCard) bkCard.classList.toggle('is-active', isBackup);
+      const rushCard = document.getElementById('rushAddonCard');
+      if (rushCard) rushCard.classList.toggle('is-active', isRush);
+      const bkCtrlWrap = document.getElementById('backupControlWrap');
+      if (bkCtrlWrap) bkCtrlWrap.style.display = isBackup ? 'block' : 'none';
+
+      updateDueDates(isRush);
+
+      let baseFee = 0;
+      let overageFee = 0;
+      let rushFee = 0;
+      let pkgTitle = '';
+      const parts = [];
+      let hintHtml = '';
+
+      if (isBackup) {
+        baseFee = 1500;
+        pkgTitle = 'อัปเดตงานเดิมจากคลัง BackUp 30 วัน';
+        parts.push('อัปเดตคลัง BackUp 30 วัน (1,500 บ.)');
+        hintHtml = 'โหมดอัปเดต: ใช้ฐาน MarkItDown (.md) + JSON เดิมใน 30 วันเพื่อลดค่าใช้จ่าย';
+      } else {
+        const pkg = PACKAGE_CATALOG[window.__selectedPackageId] || PACKAGE_CATALOG.standard;
+        baseFee = pkg.baseFee;
+        pkgTitle = pkg.name;
+        parts.push(`${pkg.id === 'forensic_pro' ? 'Forensic Pro' : pkg.id === 'starter' ? 'Starter' : 'Standard'} (${baseFee.toLocaleString('th-TH')} บ.)`);
+
+        if (estCount > pkg.maxFiles) {
+          if (pkg.id === 'starter') {
+            const blocks = Math.ceil((estCount - pkg.maxFiles) / pkg.overageBlockSize);
+            overageFee = blocks * pkg.overageRatePerBlock;
+            parts.push(`ส่วนเกิน ${estCount - pkg.maxFiles} ไฟล์ (+${overageFee.toLocaleString('th-TH')} บ.)`);
+            if (baseFee + overageFee >= PACKAGE_CATALOG.standard.baseFee - 500) {
+              hintHtml = '<span style="color:#fbbf24;">💡 คำแนะนำ: ปริมาณหลักฐานเกิน 300 ไฟล์ การเลือกแพ็กเกจ <strong>Standard (7,900 บ.)</strong> ได้โควตา 1,500 ไฟล์ + คัดแยกบัญชีม้า คุ้มกว่าจ่ายส่วนเกินครับ</span>';
+            } else {
+              hintHtml = `<span style="color:#7dd3fc;">เกินโควตา Starter (${pkg.maxFiles} ไฟล์) อยู่ ${estCount - pkg.maxFiles} ไฟล์ — คิดเพิ่ม ${blocks} ช่วง × 500 บ. = +${overageFee.toLocaleString('th-TH')} บ.</span>`;
+            }
+          } else if (pkg.id === 'standard') {
+            hintHtml = '<span style="color:#fbbf24;">💡 คำแนะนำ: ปริมาณไฟล์เกิน 1,500 ไฟล์ แนะนำคลิกเลือกแพ็กเกจ <strong>Forensic Pro (14,900 บ.)</strong> เพื่อรองรับสูงสุด 3,500 ไฟล์ + แยกรายบุคคลครับ</span>';
+          } else if (pkg.id === 'forensic_pro') {
+            const blocks = Math.ceil((estCount - pkg.maxFiles) / pkg.overageBlockSize);
+            overageFee = blocks * pkg.overageRatePerBlock;
+            parts.push(`ส่วนเกิน ${estCount - pkg.maxFiles} ไฟล์ (+${overageFee.toLocaleString('th-TH')} บ.)`);
+            hintHtml = `<span style="color:#7dd3fc;">เกินโควตา Forensic Pro (${pkg.maxFiles} ไฟล์) — คิดเพิ่ม ${blocks} ช่วง × 3,000 บ. = +${overageFee.toLocaleString('th-TH')} บ.</span>`;
+          }
+        } else if (estCount > 0) {
+          hintHtml = `<span style="color:#34d399;">✓ อยู่ในโควตาแพ็กเกจ (ไม่เกิน ${pkg.maxFiles.toLocaleString('th-TH')} ไฟล์)</span>`;
+        } else {
+          hintHtml = `เพดานแพ็กเกจปัจจุบัน: ไม่เกิน ${pkg.maxFiles.toLocaleString('th-TH')} ไฟล์`;
+        }
+      }
+
+      const subTotal = baseFee + overageFee;
+      if (isRush) {
+        rushFee = Math.round(subTotal * 0.30);
+        parts.push(`⚡ ด่วน 48 ชม. +30% (+${rushFee.toLocaleString('th-TH')} บ.)`);
+      }
+
+      const totalFee = subTotal + rushFee;
+      const feeEl = document.getElementById('contractFee');
+      const prevFee = Number(feeEl?.value || 0);
+      if (feeEl) feeEl.value = totalFee.toFixed(2);
+
+      const badgeEl = document.getElementById('selectedPkgBadge');
+      if (badgeEl) {
+        badgeEl.innerText = `${isBackup ? 'BackUp Update' : pkgTitle.split(' ')[0]} — ${totalFee.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท`;
+      }
+      const overageEl = document.getElementById('overageHint');
+      if (overageEl) overageEl.innerHTML = hintHtml;
+      const bdEl = document.getElementById('feeBreakdownText');
+      if (bdEl) bdEl.innerText = 'สรุปรายการ: ' + parts.join(' + ') + ` = ${totalFee.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท`;
+
+      window.__pricingSnapshot = {
+        package_id: isBackup ? 'backup_update' : window.__selectedPackageId,
+        package_name: pkgTitle,
+        base_fee: baseFee,
+        overage_fee: overageFee,
+        rush_48h: isRush,
+        rush_fee: rushFee,
+        total_fee: totalFee,
+        is_backup_update: isBackup,
+        estimated_file_count: estCount,
+        breakdown_text: parts.join(' + '),
+        deliverables: isBackup
+          ? ['ดึงฐาน MarkItDown (.md) + JSON เดิมจากคลัง BackUp 30 วัน', 'เพิ่มหลักฐานใหม่และออก Master PDF + LAWYER_CASE_MINDMAP.html ฉบับอัปเดต']
+          : (PACKAGE_CATALOG[window.__selectedPackageId]?.deliverables || [])
+      };
+
+      if (window.__lastSlipFile && Math.abs(prevFee - totalFee) > 0.01) {
+        runLiveSlipVerify();
+      }
+      validateContractForm();
+    }
 
     function esc(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function initDates() {
-      const now = new Date();
-      const due = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
-      const fmt = d => d.toISOString().slice(0, 10);
-      document.getElementById('submittedDate').value = fmt(now);
-      document.getElementById('dueDate').value = fmt(due);
+      updateDueDates(Boolean(document.getElementById('chkRush48h')?.checked));
     }
 
     async function loadConfig() {
@@ -588,6 +1192,10 @@
         });
       }
       window.__contractEvidenceFiles = out;
+      if (!window.__fileCountManual) {
+        const estEl = document.getElementById('estimatedFileCount');
+        if (estEl) estEl.value = String(out.length);
+      }
       const wrap = document.getElementById('evidenceTableWrap');
       const tbody = document.getElementById('evidenceTableBody');
       wrap.style.display = 'block';
@@ -598,7 +1206,7 @@
           <td>${x.size_kb} KB</td>
           <td class="mono">${esc(x.sha256)}</td>
         </tr>`).join('');
-      validateContractForm();
+      recalculateContractPricing();
     }
 
     async function handleSlipUpload(fileList) {
@@ -690,10 +1298,13 @@
       const slipFileOk = Boolean(window.__lastSlipFile);
       const slipPassed = Boolean(window.__lastSlipVerify && window.__lastSlipVerify.passed);
       const sigOk = Boolean(document.getElementById('clientSignature')?.value.trim());
+      const isBackup = Boolean(document.getElementById('chkBackupUpdate')?.checked);
+      const bkCtrlOk = !isBackup || Boolean(document.getElementById('existingControlNo')?.value.trim());
 
       const missing = [];
       if (!nameOk || !phoneOk || !emailOk) missing.push('ข้อมูลผู้ว่าจ้าง/ติดต่อ');
       if (!filesOk) missing.push('ไฟล์หลักฐาน');
+      if (!bkCtrlOk) missing.push('เลขเรื่องที่เดิม (BackUp 30 วัน)');
       if (!feeOk) missing.push('ค่าสัญญาจ้าง');
       if (!slipFileOk) missing.push('สลิปโอนเงิน');
       else if (!slipPassed) missing.push('สลิปยังไม่ผ่านการตรวจสอบ');
@@ -735,11 +1346,20 @@
       btn.innerText = '⏳ กำลังบันทึกสัญญา ตรวจสอบสลิป และส่งอีเมลแจ้งเตือน...';
 
       try {
+        const snap = window.__pricingSnapshot || {};
         const payload = {
           client_name: document.getElementById('clientName').value.trim(),
           client_phone: document.getElementById('clientPhone').value.trim(),
           client_email: document.getElementById('clientEmail').value.trim(),
           evidence_kind: document.getElementById('evidenceKind').value,
+          package_id: snap.package_id || window.__selectedPackageId,
+          package_name: snap.package_name || 'Standard (สำนวนมาตรฐาน)',
+          package_deliverables: snap.deliverables || [],
+          rush_48h: Boolean(snap.rush_48h),
+          is_backup_update: Boolean(snap.is_backup_update),
+          existing_control_no: document.getElementById('existingControlNo')?.value.trim() || '',
+          estimated_file_count: Number(snap.estimated_file_count || 0),
+          fee_breakdown: snap.breakdown_text || '',
           contract_fee: Number(document.getElementById('contractFee').value || 0),
           submitted_date: document.getElementById('submittedDate').value,
           due_date: document.getElementById('dueDate').value,
@@ -766,6 +1386,9 @@
         }
 
         const c = data.contract;
+        const delivList = Array.isArray(c.package_deliverables) && c.package_deliverables.length
+          ? c.package_deliverables
+          : (snap.deliverables || []);
         const wrap = document.getElementById('receiptWrap');
         document.getElementById('contractForm').style.display = 'none';
         wrap.style.display = 'block';
@@ -785,15 +1408,23 @@
               </div>
               <div style="text-align:right;font-size:12px;">
                 <div>วันที่ส่งงาน: <strong>${esc(c.submitted_date_th)}</strong></div>
-                <div>กำหนดรับไฟล์ (≤ 7 วัน): <strong>${esc(c.due_date_th)}</strong></div>
+                <div>กำหนดรับไฟล์ (${c.rush_48h ? '⚡ ด่วน ≤ 48 ชม.' : '≤ 7 วัน'}): <strong>${esc(c.due_date_th)}</strong></div>
               </div>
             </div>
             <table>
               <tr><th style="width:24%;">ผู้แจ้ง / ผู้ว่าจ้าง</th><td><strong>${esc(c.client_name)}</strong> • โทร/Line: ${esc(c.client_phone)} • อีเมล: ${esc(c.client_email)}</td></tr>
-              <tr><th>ประเภทงาน / ค่าสัญญาจ้าง</th><td>${esc(c.evidence_kind)} • ค่าจ้าง: <strong>${Number(c.contract_fee || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</strong></td></tr>
+              <tr><th>แพ็กเกจที่เลือก &amp; ประเภทงาน</th><td><strong>${esc(c.package_name || '-')}</strong> (${esc(c.evidence_kind)})${c.is_backup_update && c.existing_control_no ? ` • อ้างอิงเลขเดิม: <strong>${esc(c.existing_control_no)}</strong>` : ''}</td></tr>
+              <tr><th>ค่าสัญญาจ้างสุทธิ</th><td><strong>${Number(c.contract_fee || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</strong> <span style="font-size:11.5px;color:#475569;">(${esc(c.fee_breakdown || '-')})</span></td></tr>
               <tr><th>ผลตรวจสลิปค่าจ้าง</th><td>สถานะ: <strong>${esc(c.slip_verification?.mode || '-')}</strong> • ยอด: ${Number(c.slip_verification?.amount || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บ. • Ref: <code>${esc(c.slip_verification?.ref_id || '-')}</code></td></tr>
               <tr><th>สถานะการแจ้งเตือนอีเมล</th><td>${data.email?.email_sent ? `ส่งเข้าอีเมลผู้จัดทำแล้ว (${esc(data.email.sent_to)})` : `บันทึกสำเนาแจ้งเตือนไว้ในระบบแล้ว (${esc(data.email?.email_status || 'LOCAL')})`}</td></tr>
             </table>
+            ${delivList.length ? `
+              <div style="margin-top:12px;padding:10px 12px;border:1px solid #94a3b8;background:#f8fafc;font-size:12px;line-height:1.5;">
+                <strong>ขอบเขตสิ่งที่ลูกค้าจะได้รับตามแพ็กเกจ (${esc(c.package_name || '-')}):</strong>
+                <ul style="margin:5px 0 0 18px;padding:0;">
+                  ${delivList.map(d => `<li>${esc(d)}</li>`).join('')}
+                </ul>
+              </div>` : ''}
             <h3 style="margin:14px 0 6px 0;font-size:14px;">บัญชีไฟล์หลักฐานต้นฉบับ (แหล่งข้อมูลอ้างอิงหลักเพียงแหล่งเดียว — ${c.evidence_files.length} ไฟล์)</h3>
             <table>
               <thead><tr><th>#</th><th>ชื่อไฟล์</th><th>ขนาด</th><th>SHA-256 (ไม่สามารถเพิ่มเติม/แก้ไขภายหลังได้)</th></tr></thead>
@@ -805,7 +1436,7 @@
               <strong>คำรับรองท้ายสัญญา (ติ๊กยืนยันครบทั้ง 3 ข้อ ณ ${esc(c.consent_timestamp)}):</strong><br>
               ✓ ข้อ ๑: ยืนยันข้อมูลชุดนี้เป็น “แหล่งข้อมูลอ้างอิงหลักเพียงแหล่งเดียว” หากเพิ่มเติม/ดัดแปลงภายหลัง DIGITAL EVIDENCE ไม่มีส่วนเกี่ยวข้อง และรับรองความแท้จริง/PDPA<br>
               ✓ ข้อ ๒: DIGITAL EVIDENCE เป็นเพียงเครื่องมืออำนวยความสะดวกทางไฟล์อิเล็กทรอนิกส์ ไม่ได้ดัดแปลงต้นฉบับ และไม่ใช่สำนักงานทนายความ/คำปรึกษากฎหมาย<br>
-              ✓ ข้อ ๓: หากผลวิเคราะห์ไม่ตรงวัตถุประสงค์ถือว่าไม่เป็นความผิดของ DIGITAL EVIDENCE และรับทราบกำหนดส่งมอบภายในไม่เกิน 7 วัน
+              ✓ ข้อ ๓: หากผลวิเคราะห์ไม่ตรงวัตถุประสงค์ถือว่าไม่เป็นความผิดของ DIGITAL EVIDENCE และรับทราบกำหนดส่งมอบภายใน${c.rush_48h ? 'ไม่เกิน 48 ชม. (งานด่วน)' : 'ไม่เกิน 7 วัน'}
             </div>
             <div style="margin-top:24px;display:flex;justify-content:space-between;font-size:12.5px;">
               <div>ลงชื่อผู้ว่าจ้าง (อิเล็กทรอนิกส์): <strong>${esc(c.client_signature)}</strong></div>
@@ -821,8 +1452,8 @@
     document.getElementById('contractForm').addEventListener('input', validateContractForm);
     document.getElementById('contractForm').addEventListener('change', validateContractForm);
     initDates();
+    recalculateContractPricing();
     loadConfig();
-    validateContractForm();
   </script>
 </body>
 

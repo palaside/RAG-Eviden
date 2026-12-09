@@ -441,6 +441,13 @@ def send_contract_email_alert(contract_meta, contract_dir):
     client_phone = contract_meta.get("client_phone", "-")
     client_email = contract_meta.get("client_email", "-")
     fee = float(contract_meta.get("contract_fee") or 0.0)
+    pkg_name = contract_meta.get("package_name") or "-"
+    fee_bd = contract_meta.get("fee_breakdown") or "-"
+    rush_txt = "⚡ งานด่วนไม่เกิน 48 ชม." if contract_meta.get("rush_48h") else "มาตรฐานไม่เกิน 7 วัน"
+    bk_txt = f" (อ้างอิง BackUp เดิม: {contract_meta.get('existing_control_no')})" if contract_meta.get("is_backup_update") and contract_meta.get("existing_control_no") else ""
+    deliv_items = contract_meta.get("package_deliverables") or []
+    deliv_plain = "\n".join(f"  ✓ {d}" for d in deliv_items) or "  -"
+    deliv_html = "".join(f"<li>{html_lib.escape(str(d))}</li>" for d in deliv_items)
     sent_date = contract_meta.get("submitted_date_th", "-")
     due_date = contract_meta.get("due_date_th", "-")
     slip = contract_meta.get("slip_verification") or {}
@@ -459,16 +466,18 @@ def send_contract_email_alert(contract_meta, contract_dir):
         for i, f in enumerate(files)
     )
 
-    subject = f"[DIGITAL EVIDENCE] คำร้องสัญญาจ้างใหม่ {ctrl_no} — {client_name} (฿{fee:,.2f})"
+    subject = f"[DIGITAL EVIDENCE] คำร้องสัญญาจ้างใหม่ {ctrl_no} — {pkg_name} — {client_name} (฿{fee:,.2f})"
     plain_body = (
         f"มีการส่งใบสัญญาว่าจ้างใหม่เข้าสู่ระบบ DIGITAL EVIDENCE\n"
         f"=====================================================\n"
         f"รหัสสัญญา: {cid} | เลขควบคุม: {ctrl_no}\n"
         f"ผู้ว่าจ้าง: {client_name} | โทร/Line: {client_phone} | อีเมล: {client_email}\n"
-        f"ค่าสัญญาจ้าง: {fee:,.2f} บาท\n"
-        f"วันที่ส่งไฟล์: {sent_date} | กำหนดรับงานไม่เกิน 7 วัน: {due_date}\n"
+        f"แพ็กเกจ: {pkg_name}{bk_txt} ({rush_txt})\n"
+        f"ค่าสัญญาจ้างสุทธิ: {fee:,.2f} บาท ({fee_bd})\n"
+        f"วันที่ส่งไฟล์: {sent_date} | กำหนดรับงาน: {due_date}\n"
         f"ผลตรวจสลิป: {slip.get('mode', '-')} | ผ่าน={slip.get('passed')} | ยอด={slip.get('amount', 0):,.2f} บ. | Ref={slip.get('ref_id') or '-'}\n"
         f"ติ๊กยืนยันท้ายสัญญาครบทั้ง 3 ข้อ: YES (เวลา: {contract_meta.get('consent_timestamp', '-')})\n"
+        f"\nขอบเขตงานที่ต้องส่งมอบตามแพ็กเกจ:\n{deliv_plain}\n"
         f"\nรายการไฟล์หลักฐานต้นฉบับ ({len(files)} ไฟล์):\n{files_text}\n"
     )
     html_body = f"""<!DOCTYPE html>
@@ -478,11 +487,13 @@ def send_contract_email_alert(contract_meta, contract_dir):
     <p style="margin:0 0 14px 0;color:#475569;font-size:13px;">รหัสสัญญา: <strong>{html_lib.escape(cid)}</strong> | เลขควบคุม: <strong>{html_lib.escape(ctrl_no)}</strong></p>
     <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px;">
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ผู้ว่าจ้าง / ผู้แจ้ง</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(client_name)}</strong> (โทร/Line: {html_lib.escape(client_phone)} • อีเมล: {html_lib.escape(client_email)})</td></tr>
-      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ค่าสัญญาจ้าง</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{fee:,.2f} บาท</strong></td></tr>
-      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">วันส่งไฟล์ / กำหนดรับ (≤ 7 วัน)</th><td style="padding:6px;border:1px solid #cbd5e1;">ส่งวันที่ {html_lib.escape(sent_date)} ➔ <strong>รับงานไม่เกินวันที่ {html_lib.escape(due_date)}</strong></td></tr>
+      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">แพ็กเกจที่เลือก</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(str(pkg_name))}</strong>{html_lib.escape(bk_txt)} • {html_lib.escape(rush_txt)}</td></tr>
+      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ค่าสัญญาจ้างสุทธิ</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{fee:,.2f} บาท</strong> <span style="font-size:11.5px;color:#475569;">({html_lib.escape(str(fee_bd))})</span></td></tr>
+      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">วันส่งไฟล์ / กำหนดรับ</th><td style="padding:6px;border:1px solid #cbd5e1;">ส่งวันที่ {html_lib.escape(sent_date)} ➔ <strong>รับงานไม่เกินวันที่ {html_lib.escape(due_date)}</strong> ({html_lib.escape(rush_txt)})</td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ผลตรวจสลิปค่าจ้าง</th><td style="padding:6px;border:1px solid #cbd5e1;">โหมด: <strong>{html_lib.escape(str(slip.get('mode', '-')))}</strong> | ยอดบนสลิป: {float(slip.get('amount') or 0):,.2f} บ. | Ref: <code>{html_lib.escape(str(slip.get('ref_id') or '-'))}</code> | ผู้รับ: {html_lib.escape(str(slip.get('receiver_note') or '-'))}</td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ยืนยันเงื่อนไข 3 ข้อท้ายสัญญา</th><td style="padding:6px;border:1px solid #cbd5e1;color:#047857;"><strong>✓ ลูกค้าติ๊กยืนยันครบทั้ง 3 ข้อแล้ว</strong> ({html_lib.escape(str(contract_meta.get('consent_timestamp', '-')))})</td></tr>
     </table>
+    {f'<div style="margin-bottom:12px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;"><strong>ขอบเขตที่ลูกค้าเลือก:</strong><ul style="margin:4px 0 0 18px;padding:0;">{deliv_html}</ul></div>' if deliv_html else ''}
     <h4 style="margin:12px 0 6px 0;">รายการไฟล์หลักฐานต้นฉบับ (แหล่งข้อมูลอ้างอิงหลักเพียงแหล่งเดียว)</h4>
     <table style="width:100%;border-collapse:collapse;font-size:12px;">
       <thead><tr style="background:#f1f5f9;"><th style="padding:6px;border:1px solid #cbd5e1;">#</th><th style="padding:6px;border:1px solid #cbd5e1;">ชื่อไฟล์</th><th style="padding:6px;border:1px solid #cbd5e1;">ขนาด</th><th style="padding:6px;border:1px solid #cbd5e1;">SHA-256</th></tr></thead>

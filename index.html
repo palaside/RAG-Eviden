@@ -13229,6 +13229,7 @@
             <div style="min-width:260px;flex:1;">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
                 <span style="padding:2px 8px;border-radius:6px;background:#10b981;color:#052e16;font-family:monospace;font-weight:800;font-size:12px;">${a6Esc(c.control_no || c.contract_id)}</span>
+                ${c.package_name ? `<span style="padding:2px 7px;border-radius:6px;background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.4);color:#fde68a;font-size:11px;font-weight:700;">${a6Esc(c.package_name)}${c.rush_48h ? ' ⚡48ชม.' : ''}</span>` : ''}
                 <span style="font-size:12px;font-weight:700;color:#fbbf24;">฿${Number(c.contract_fee || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}</span>
                 <span style="font-size:11px;color:#38bdf8;">[${a6Esc(sv.mode || 'LOCAL')}] Ref: ${a6Esc(sv.ref_id || '-')}</span>
                 <span style="font-size:11px;color:${em.email_sent ? '#34d399' : '#94a3b8'};">${em.email_sent ? '📧 ส่งเมลแล้ว' : '📝 เมลคิว/Local'}</span>

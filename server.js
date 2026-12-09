@@ -174,7 +174,7 @@ function updateDotEnvSettings(updates) {
 }
 
 function readIntegrationConfigSnapshot() {
-  const envNow = loadEnv();
+  const envNow = readEnvFileMap();
   return {
     gmail_user: envNow.GMAIL_USER || process.env.GMAIL_USER || '',
     gmail_configured: Boolean((envNow.GMAIL_USER || process.env.GMAIL_USER) && (envNow.GMAIL_APP_PASSWORD || process.env.GMAIL_APP_PASSWORD)),
@@ -1149,7 +1149,8 @@ const server = http.createServer((req, res) => {
         const curCounter = readCounterState();
         const nextCtrl = formatControlNo(curCounter.seq + 1, curCounter.year);
         const now = new Date();
-        const due = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+        const isRush48h = Boolean(body.rush_48h);
+        const due = new Date(now.getTime() + (isRush48h ? 2 : 7) * 24 * 60 * 60 * 1000);
 
         const contractMeta = {
           contract_id: contractId,
@@ -1158,6 +1159,14 @@ const server = http.createServer((req, res) => {
           client_phone: String(body.client_phone || '').trim(),
           client_email: String(body.client_email || '').trim(),
           evidence_kind: String(body.evidence_kind || 'แชทสนทนา + สลิปโอนเงิน'),
+          package_id: String(body.package_id || 'standard'),
+          package_name: String(body.package_name || 'Standard (สำนวนมาตรฐาน)'),
+          package_deliverables: Array.isArray(body.package_deliverables) ? body.package_deliverables : [],
+          rush_48h: isRush48h,
+          is_backup_update: Boolean(body.is_backup_update),
+          existing_control_no: String(body.existing_control_no || '').trim(),
+          estimated_file_count: Number(body.estimated_file_count || evFiles.length || 0),
+          fee_breakdown: String(body.fee_breakdown || '').trim(),
           contract_fee: fee,
           submitted_date: body.submitted_date || now.toISOString().slice(0, 10),
           due_date: body.due_date || due.toISOString().slice(0, 10),
