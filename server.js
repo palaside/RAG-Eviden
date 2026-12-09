@@ -105,6 +105,195 @@ setInterval(refreshAiSwitch, 1000).unref();
 // PDPA Storage Cleanup: remove expired runtime case folders in Knowledge/LIVE_CASES/
 const LIVE_CASES_DIR = path.join(__dirname, 'Knowledge', 'LIVE_CASES');
 const LIVE_CASE_TTL_HOURS = Math.max(1, Number(process.env.LIVE_CASE_TTL_HOURS || 24));
+const BACKUPS_DIR = path.join(__dirname, 'Knowledge', 'BACKUPS');
+const BACKUP_COUNTER_FILE = path.join(BACKUPS_DIR, 'counter_state.json');
+const BACKUP_TTL_DAYS = 30;
+const BACKUP_TTL_MS = BACKUP_TTL_DAYS * 24 * 60 * 60 * 1000;
+
+function ensureBackupsDir() {
+  fs.mkdirSync(BACKUPS_DIR, { recursive: true });
+}
+
+function defaultBuddhistYear() {
+  return new Date().getFullYear() + 543;
+}
+
+function formatControlNo(seq, year) {
+  const s = Math.max(0, Math.floor(Number(seq) || 0));
+  const y = Number(year) || defaultBuddhistYear();
+  return `${String(s).padStart(3, '0')}/${y}`;
+}
+
+function readCounterState() {
+  ensureBackupsDir();
+  const yr = defaultBuddhistYear();
+  let st = { seq: 0, year: yr, ttl_days: BACKUP_TTL_DAYS };
+  try {
+    if (fs.existsSync(BACKUP_COUNTER_FILE)) {
+      const raw = JSON.parse(fs.readFileSync(BACKUP_COUNTER_FILE, 'utf8'));
+      st.seq = Math.max(0, Math.floor(Number(raw.seq) || 0));
+      st.year = Number(raw.year) || yr;
+    } else {
+      fs.writeFileSync(BACKUP_COUNTER_FILE, JSON.stringify(st, null, 2), 'utf8');
+    }
+  } catch (_) { }
+  st.control_no = formatControlNo(st.seq, st.year);
+  st.ttl_days = BACKUP_TTL_DAYS;
+  return st;
+}
+
+function writeCounterState(seq, year) {
+  ensureBackupsDir();
+  const st = {
+    seq: Math.max(0, Math.floor(Number(seq) || 0)),
+    year: Number(year) || defaultBuddhistYear(),
+    ttl_days: BACKUP_TTL_DAYS,
+    updated_at: new Date().toISOString()
+  };
+  fs.writeFileSync(BACKUP_COUNTER_FILE, JSON.stringify(st, null, 2), 'utf8');
+  st.control_no = formatControlNo(st.seq, st.year);
+  return st;
+}
+
+function stepCounterState(action, explicitSeq) {
+  const cur = readCounterState();
+  let nextSeq = cur.seq;
+  if (action === 'inc') nextSeq = cur.seq + 1;
+  else if (action === 'dec') nextSeq = Math.max(0, cur.seq - 1);
+  else if (action === 'reset') nextSeq = 0;
+  else if (action === 'set') nextSeq = Math.max(0, Math.floor(Number(explicitSeq) || 0));
+  return writeCounterState(nextSeq, cur.year);
+}
+
+function copyDirRecursiveSync(src, dst) {
+  if (!fs.existsSync(src)) return;
+  fs.mkdirSync(dst, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const s = path.join(src, entry.name);
+    const d = path.join(dst, entry.name);
+    if (entry.isDirectory()) copyDirRecursiveSync(s, d);
+    else fs.copyFileSync(s, d);
+  }
+}
+
+function getDirSizeBytes(dirPath) {
+  let total = 0;
+  if (!fs.existsSync(dirPath)) return 0;
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    const full = path.join(dirPath, entry.name);
+    try {
+      if (entry.isDirectory()) total += getDirSizeBytes(full);
+      else total += fs.statSync(full).size;
+    } catch (_) { }
+  }
+  return total;
+}
+
+function cleanupExpiredBackups() {
+  try {
+    if (!fs.existsSync(BACKUPS_DIR)) return;
+    const now = Date.now();
+    for (const entry of fs.readdirSync(BACKUPS_DIR, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const dirPath = path.join(BACKUPS_DIR, entry.name);
+      const metaPath = path.join(dirPath, 'backup_meta.json');
+      try {
+        let expired = false;
+        if (fs.existsSync(metaPath)) {
+          const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+          if (meta.expires_at_ms && now > Number(meta.expires_at_ms)) expired = true;
+        } else {
+          const st = fs.statSync(dirPath);
+          if (now - st.mtimeMs > BACKUP_TTL_MS) expired = true;
+        }
+        if (expired) {
+          fs.rmSync(dirPath, { recursive: true, force: true });
+        }
+      } catch (e) {
+        console.warn('[Backup Cleanup] dir warn:', e.message);
+      }
+    }
+  } catch (e) {
+    console.warn('[Backup Cleanup] warn:', e.message);
+  }
+}
+
+function saveCaseBackupSnapshot(caseDir, cid, controlNo, statusTag, extraMeta = {}) {
+  try {
+    ensureBackupsDir();
+    cleanupExpiredBackups();
+    // Reuse existing backup entry for the same live cid so processing -> PDF updates the same customer record cleanly
+    let existingId = null;
+    for (const entry of fs.readdirSync(BACKUPS_DIR, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const mp = path.join(BACKUPS_DIR, entry.name, 'backup_meta.json');
+      if (fs.existsSync(mp)) {
+        try {
+          const m = JSON.parse(fs.readFileSync(mp, 'utf8'));
+          if (m.source_cid === cid) { existingId = entry.name; break; }
+        } catch (_) { }
+      }
+    }
+    const cleanCtrl = String(controlNo || '000/2569').replace(/[^A-Za-z0-9_-]+/g, '_');
+    const targetId = safeCaseId(`${cleanCtrl}_${cid.slice(-6)}`);
+    const targetDir = path.join(BACKUPS_DIR, targetId);
+    if (existingId && existingId !== targetId) {
+      fs.rmSync(path.join(BACKUPS_DIR, existingId), { recursive: true, force: true });
+    }
+    fs.mkdirSync(targetDir, { recursive: true });
+
+    const filesToCopy = [
+      'processed_pipeline.json',
+      'intake_manifest.json',
+      'LAWYER_CASE_MINDMAP.html',
+      'court_dossier.html'
+    ];
+    for (const fn of filesToCopy) {
+      const src = path.join(caseDir, fn);
+      if (fs.existsSync(src)) fs.copyFileSync(src, path.join(targetDir, fn));
+    }
+    const dirsToCopy = ['knowledge', 'raw', 'slips', 'dicut_pages', 'a4_webp'];
+    for (const dn of dirsToCopy) {
+      const srcDir = path.join(caseDir, dn);
+      if (fs.existsSync(srcDir)) copyDirRecursiveSync(srcDir, path.join(targetDir, dn));
+    }
+
+    let proc = {};
+    try {
+      const pFile = path.join(targetDir, 'processed_pipeline.json');
+      if (fs.existsSync(pFile)) proc = JSON.parse(fs.readFileSync(pFile, 'utf8'));
+    } catch (_) { }
+
+    const nowMs = Date.now();
+    const meta = {
+      backup_id: targetId,
+      source_cid: cid,
+      control_no: controlNo || proc.case_no || '000/2569',
+      status_tag: statusTag || 'PROCESSED_READY',
+      created_at_ms: nowMs,
+      created_at: new Date(nowMs).toISOString(),
+      expires_at_ms: nowMs + BACKUP_TTL_MS,
+      expires_at: new Date(nowMs + BACKUP_TTL_MS).toISOString(),
+      plaintiff_name: proc.plaintiff_name || 'ผู้เสียหาย',
+      defendant_name: proc.defendant_name || (proc.recipients && proc.recipients[0] && proc.recipients[0].name) || 'รอระบุคู่กรณี',
+      tx_count: (proc.transactions || []).length,
+      total_files: (proc.metrics && proc.metrics.total_files) || (proc.records || []).length || 0,
+      dicut_pages: (proc.metrics && proc.metrics.dicut_pages) || (proc.dicut_pages || []).length || 0,
+      net_verified_thb: (proc.metrics && proc.metrics.net_verified_thb) || 0,
+      has_md: fs.existsSync(path.join(targetDir, 'knowledge', 'case_knowledge_markitdown.md')),
+      has_json: fs.existsSync(path.join(targetDir, 'knowledge', 'legal_triggers.json')),
+      pdf_filename: extraMeta.pdf_filename || '',
+      bundle_zip_filename: extraMeta.bundle_zip_filename || '',
+      size_kb: Math.round(getDirSizeBytes(targetDir) / 102.4) / 10
+    };
+    fs.writeFileSync(path.join(targetDir, 'backup_meta.json'), JSON.stringify(meta, null, 2), 'utf8');
+    return meta;
+  } catch (e) {
+    console.warn('[Backup Save] warn:', e.message);
+    return null;
+  }
+}
+
 function cleanupExpiredLiveCases() {
   try {
     if (!fs.existsSync(LIVE_CASES_DIR)) return;
@@ -126,7 +315,8 @@ function cleanupExpiredLiveCases() {
   }
 }
 cleanupExpiredLiveCases();
-setInterval(cleanupExpiredLiveCases, 30 * 60 * 1000).unref();
+cleanupExpiredBackups();
+setInterval(() => { cleanupExpiredLiveCases(); cleanupExpiredBackups(); }, 30 * 60 * 1000).unref();
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -514,6 +704,11 @@ const server = http.createServer((req, res) => {
         fs.writeFileSync(payloadFile, JSON.stringify(payload, null, 2), 'utf8');
         const out = await runPythonFlow('lock_and_process', caseDir, ['--payload-file', payloadFile]);
         out.caseId = cid;
+        const backupMeta = saveCaseBackupSnapshot(caseDir, cid, payload.case_no || out.case_no, 'PROCESSED_READY');
+        if (backupMeta) {
+          out.backup_id = backupMeta.backup_id;
+          out.control_no = backupMeta.control_no;
+        }
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify(out));
       } catch (err) {
@@ -530,10 +725,32 @@ const server = http.createServer((req, res) => {
         const payload = await readJsonBody(req);
         const cid = safeCaseId(payload.caseId || payload.case_no);
         const caseDir = path.join(LIVE_CASES_DIR, cid);
+        // Auto-increment persistent control number on every PDF export (0 -> 1 -> 2 ...)
+        let activeCounter = readCounterState();
+        if (payload.autoIncrementCounter !== false) {
+          activeCounter = stepCounterState('inc');
+        }
+        const officialControlNo = activeCounter.control_no;
+        payload.case_no = officialControlNo;
+        const procJsonPath = path.join(caseDir, 'processed_pipeline.json');
+        if (fs.existsSync(procJsonPath)) {
+          try {
+            const pObj = JSON.parse(fs.readFileSync(procJsonPath, 'utf8'));
+            pObj.case_no = officialControlNo;
+            fs.writeFileSync(procJsonPath, JSON.stringify(pObj, null, 2), 'utf8');
+          } catch (_) { }
+        }
         const payloadFile = path.join(caseDir, 'export_payload.json');
         fs.writeFileSync(payloadFile, JSON.stringify(payload, null, 2), 'utf8');
         const out = await runPythonFlow('export_pdf', caseDir, ['--payload-file', payloadFile]);
         out.caseId = cid;
+        out.counter = activeCounter;
+        out.control_no = officialControlNo;
+        const backupMeta = saveCaseBackupSnapshot(caseDir, cid, officialControlNo, 'PDF_EXPORTED', {
+          pdf_filename: out.pdf_filename,
+          bundle_zip_filename: out.bundle_zip_filename
+        });
+        if (backupMeta) out.backup_id = backupMeta.backup_id;
         out.download_url = `/api/flow/download?caseId=${encodeURIComponent(cid)}&file=${encodeURIComponent(out.pdf_filename)}`;
         if (out.bundle_zip_filename) {
           out.bundle_download_url = `/api/flow/download?caseId=${encodeURIComponent(cid)}&file=${encodeURIComponent(out.bundle_zip_filename)}`;
@@ -545,6 +762,139 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify(out));
       } catch (err) {
         res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ status: 'ERROR', error: err.message }));
+      }
+    })();
+    return;
+  }
+
+  // =========================================================================
+  // API ROUTES: /api/backup/* (Control Counter + 30-Day Customer MarkItDown/JSON Vault)
+  // =========================================================================
+  if (reqPath === '/api/backup/counter' && req.method === 'GET') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify(readCounterState()));
+    return;
+  }
+
+  if (reqPath === '/api/backup/counter' && req.method === 'POST') {
+    (async () => {
+      try {
+        const body = await readJsonBody(req);
+        const st = stepCounterState(body.action || 'set', body.seq);
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify(st));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ status: 'ERROR', error: err.message }));
+      }
+    })();
+    return;
+  }
+
+  if (reqPath === '/api/backup/list' && req.method === 'GET') {
+    cleanupExpiredBackups();
+    ensureBackupsDir();
+    const now = Date.now();
+    const list = [];
+    for (const entry of fs.readdirSync(BACKUPS_DIR, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const mp = path.join(BACKUPS_DIR, entry.name, 'backup_meta.json');
+      if (!fs.existsSync(mp)) continue;
+      try {
+        const m = JSON.parse(fs.readFileSync(mp, 'utf8'));
+        m.days_left = Math.max(0, Math.ceil(((m.expires_at_ms || (now + BACKUP_TTL_MS)) - now) / (24 * 60 * 60 * 1000)));
+        list.push(m);
+      } catch (_) { }
+    }
+    list.sort((a, b) => (b.created_at_ms || 0) - (a.created_at_ms || 0));
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ ok: true, counter: readCounterState(), backups: list }));
+    return;
+  }
+
+  if (reqPath === '/api/backup/detail' && req.method === 'GET') {
+    const parsedUrl = new URL(req.url, `http://${req.headers.host}`);
+    const id = safeCaseId(parsedUrl.searchParams.get('id'));
+    const bDir = path.join(BACKUPS_DIR, id);
+    if (!fs.existsSync(bDir)) {
+      res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ error: 'BACKUP_NOT_FOUND' }));
+      return;
+    }
+    const readSafe = (p, isJson = false) => {
+      try {
+        if (!fs.existsSync(p)) return isJson ? null : '';
+        const txt = fs.readFileSync(p, 'utf8');
+        return isJson ? JSON.parse(txt) : txt;
+      } catch (_) { return isJson ? null : ''; }
+    };
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({
+      ok: true,
+      meta: readSafe(path.join(bDir, 'backup_meta.json'), true),
+      markitdown_text: readSafe(path.join(bDir, 'knowledge', 'case_knowledge_markitdown.md'), false),
+      legal_triggers: readSafe(path.join(bDir, 'knowledge', 'legal_triggers.json'), true),
+      processed: readSafe(path.join(bDir, 'processed_pipeline.json'), true)
+    }));
+    return;
+  }
+
+  if (reqPath === '/api/backup/restore' && req.method === 'POST') {
+    (async () => {
+      try {
+        const body = await readJsonBody(req);
+        const id = safeCaseId(body.id);
+        const bDir = path.join(BACKUPS_DIR, id);
+        if (!fs.existsSync(bDir)) {
+          res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ status: 'ERROR', error: 'BACKUP_NOT_FOUND' }));
+          return;
+        }
+        const metaPath = path.join(bDir, 'backup_meta.json');
+        const meta = fs.existsSync(metaPath) ? JSON.parse(fs.readFileSync(metaPath, 'utf8')) : {};
+        const restoredCid = safeCaseId(`RESTORE_${id}_${Date.now().toString().slice(-5)}`);
+        const dstDir = path.join(LIVE_CASES_DIR, restoredCid);
+        copyDirRecursiveSync(bDir, dstDir);
+        const procPath = path.join(dstDir, 'processed_pipeline.json');
+        const intakePath = path.join(dstDir, 'intake_manifest.json');
+        const processed = fs.existsSync(procPath) ? JSON.parse(fs.readFileSync(procPath, 'utf8')) : null;
+        const intake = fs.existsSync(intakePath) ? JSON.parse(fs.readFileSync(intakePath, 'utf8')) : null;
+        if (processed) {
+          processed.caseId = restoredCid;
+          processed.restored_from_backup = id;
+        }
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({
+          ok: true,
+          caseId: restoredCid,
+          backup_id: id,
+          control_no: meta.control_no || (processed && processed.case_no) || '000/2569',
+          meta,
+          processed,
+          intake
+        }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ status: 'ERROR', error: err.message }));
+      }
+    })();
+    return;
+  }
+
+  if (reqPath === '/api/backup/delete' && req.method === 'POST') {
+    (async () => {
+      try {
+        const body = await readJsonBody(req);
+        const id = safeCaseId(body.id);
+        const bDir = path.join(BACKUPS_DIR, id);
+        if (bDir.startsWith(BACKUPS_DIR) && fs.existsSync(bDir)) {
+          fs.rmSync(bDir, { recursive: true, force: true });
+        }
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: true, id }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ status: 'ERROR', error: err.message }));
       }
     })();

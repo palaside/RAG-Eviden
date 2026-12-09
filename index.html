@@ -7429,15 +7429,26 @@
           <span id="aiSwitchCountdown"
             class="text-[10px] font-mono text-rose-300 font-semibold min-w-[74px] text-center">🔒 ปิดอยู่</span>
         </div>
-        <span class="shrink-0 whitespace-nowrap">เลขเรื่องที่:</span>
-        <input id="caseNoInput"
-          class="shrink-0 bg-black/30 border border-white/10 px-2 py-0.5 rounded text-slate-200 font-mono text-xs w-48"
-          type="text" value="012/2569" />
-        <span id="serverPortBadge" class="shrink-0 whitespace-nowrap text-emerald-400 font-bold">● ONLINE</span>
-        <span
-          class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded border border-amber-400/40 bg-amber-500/10 text-amber-300 font-mono text-[11px]">
-          ● BATCH 500 หลุดพิกัดลด
-        </span>
+        <span class="shrink-0 whitespace-nowrap font-semibold text-slate-300">เลขเรื่องที่:</span>
+        <div class="shrink-0 inline-flex items-center gap-1 rounded-lg border border-white/15 bg-black/40 p-0.5">
+          <button type="button" onclick="stepControlCounter('dec')" title="ลดเลขควบคุมลง 1"
+            class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs font-bold border border-white/10">−</button>
+          <input id="caseNoInput"
+            class="bg-transparent border-0 px-1.5 py-0.5 text-amber-300 font-mono text-xs font-bold w-24 text-center focus:outline-none"
+            type="text" value="000/2569" title="เลขควบคุมบัญชีไฟล์ (เริ่ม 000 และนับ +1 อัตโนมัติเมื่อกดส่งออก PDF)" />
+          <button type="button" onclick="stepControlCounter('inc')" title="เพิ่มเลขควบคุมขึ้น 1"
+            class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs font-bold border border-white/10">+</button>
+          <button type="button" onclick="stepControlCounter('reset')" title="รีเซ็ตเลขควบคุมกลับไปที่ 000 ใหม่"
+            class="px-2 py-0.5 rounded bg-rose-950/70 hover:bg-rose-800 text-rose-200 text-[10.5px] font-bold border border-rose-500/35">🔄
+            รีเซ็ต</button>
+        </div>
+        <button type="button" id="btnOpenBackupVault" onclick="openBackupVaultModal()"
+          title="เปิดดูฐานข้อมูลลูกค้า MarkItDown (.md) + JSON สำรองย้อนหลัง 30 วัน เพื่อนำกลับมาแก้ไขหรือส่งออกใหม่โดยไม่ต้อง OCR ซ้ำ"
+          class="shrink-0 whitespace-nowrap rounded-lg border border-amber-400/50 bg-amber-500/15 hover:bg-amber-500/25 px-2.5 py-1 text-xs font-bold text-amber-300 inline-flex items-center gap-1.5 transition-all cursor-pointer">
+          <span>🗄️ BackUp</span>
+          <span id="backupCountBadge"
+            class="px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 font-mono text-[10px] font-extrabold">0</span>
+        </button>
       </div>
     </div>
     <main class="shell-workspace workspace-3col-grid relative">
@@ -8913,8 +8924,55 @@
 
     function getActiveCaseNo() {
       const el = document.getElementById('caseNoInput');
-      return (el && el.value.trim()) ? el.value.trim() : '012/2569';
+      return (el && el.value.trim()) ? el.value.trim() : '000/2569';
     }
+
+    function setActiveCaseNo(val) {
+      const el = document.getElementById('caseNoInput');
+      if (el && val) el.value = val;
+    }
+
+    async function syncControlCounterAndBackups() {
+      try {
+        const res = await fetch('/api/backup/list');
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data.counter && data.counter.control_no) {
+          setActiveCaseNo(data.counter.control_no);
+        }
+        const badge = document.getElementById('backupCountBadge');
+        if (badge) badge.innerText = String((data.backups || []).length);
+        window.__cachedBackupsList = data.backups || [];
+        return data;
+      } catch (_) { return null; }
+    }
+
+    async function stepControlCounter(action) {
+      try {
+        const res = await fetch('/api/backup/counter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action })
+        });
+        const st = await res.json();
+        if (st && st.control_no) {
+          setActiveCaseNo(st.control_no);
+          if (typeof reconcileAndRenderTask0 === 'function') reconcileAndRenderTask0();
+          const msgMap = {
+            inc: `ปรับเลขควบคุมขึ้นเป็น ${st.control_no}`,
+            dec: `ปรับเลขควบคุมลงเป็น ${st.control_no}`,
+            reset: `รีเซ็ตเลขควบคุมเริ่มต้นใหม่ที่ ${st.control_no} (รอบส่งออก PDF ถัดไปจะนับ 001)`
+          };
+          showEventToast('🔢 อัปเดตเลขควบคุมบัญชีไฟล์', msgMap[action] || st.control_no, 'info');
+        }
+      } catch (err) {
+        showEventToast('อัปเดตเลขควบคุมไม่สำเร็จ', String(err.message || err), 'error');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      syncControlCounterAndBackups();
+    });
 
     function fileToDataUrl(file) {
       return new Promise((resolve) => {
@@ -8962,7 +9020,10 @@
       const engineSel = document.getElementById('ocrModelSelect');
       const engine = engineSel ? engineSel.value : 'gemini';
       const caseNo = getActiveCaseNo();
-      const cid = caseNo.replace(/[^A-Za-z0-9_-]+/g, '_') + '_' + Date.now().toString().slice(-6);
+      const appendingRestored = Boolean(window.LiveRestoredFromBackup && window.LiveCaseId);
+      const cid = appendingRestored
+        ? window.LiveCaseId
+        : (caseNo.replace(/[^A-Za-z0-9_-]+/g, '_') + '_' + Date.now().toString().slice(-6));
       window.LiveCaseId = cid;
       window.LiveSortGateLocked = false;
       window.LiveProcessedPipeline = null;
@@ -9008,7 +9069,7 @@
         const res = await fetch('/api/flow/intake', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ caseId: cid, case_no: caseNo, engine, reset: true, files: filePayloads })
+          body: JSON.stringify({ caseId: cid, case_no: caseNo, engine, reset: !appendingRestored, files: filePayloads })
         });
         const data = await res.json();
         if (data && data.aiSwitch) renderAiSwitchUi(data.aiSwitch);
@@ -9405,6 +9466,91 @@
       );
     }
 
+    function applyProcessedPipelineToUi(data, { switchTabRaw = true } = {}) {
+      window.LiveSortGateLocked = true;
+      window.LiveProcessedPipeline = data;
+
+      // Bind server-rendered Dicut_Chat WebP slices (807x1115 Quiet Zone) onto matching chat records
+      if (Array.isArray(data.dicut_pages) && data.dicut_pages.length > 0 && Array.isArray(Task0EvidenceRegistry)) {
+        Task0EvidenceRegistry.forEach(rec => {
+          const matched = data.dicut_pages.filter(dp => Array.isArray(dp.sources) && dp.sources.includes(rec.name));
+          if (matched.length > 0) {
+            rec.serverDicutUrls = matched.map(dp => `/api/flow/download?caseId=${encodeURIComponent(window.LiveCaseId)}&file=${encodeURIComponent(dp.rel_webp || dp.rel_png)}`);
+          }
+        });
+      }
+      if (window.__setUploadProgress) {
+        window.__setUploadProgress(100, `ประมวลผลสำเร็จ (แชทหั่น ${data.metrics?.dicut_pages || 0} หน้า • ยืนยัน ${data.metrics?.verified_counts || 0} สลิป)`, true);
+      }
+
+      // Auto-apply ALL criminal & civil statutes (Full Legal Coverage - No manual ticking)
+      window.SelectedLawIds = new Set((data.law_checklist || []).map(l => l.id));
+
+      // Build dynamic 6-dimension structure for Task 4 viewer
+      const txs = data.transactions || [];
+      const dims = {
+        dimension_1: {
+          dimension: `มิติที่ ๑: ลำดับไทม์ไลน์เหตุการณ์ (เรื่องที่ ${data.case_no})`,
+          narrative_summary: `ระบบล็อก SSOT แล้ว ${data.metrics.total_files} ไฟล์ (แชทต่อเนื่อง Dicut ${data.metrics.dicut_pages} หน้า) ยืนยันยอดโอน ${data.metrics.verified_counts} กระทง รวม ${data.metrics.net_verified_thb.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท`,
+          events_count: txs.length,
+          timeline_nodes: txs.map(t => ({
+            node_id: t.exhibit_label,
+            time: `${t.norm_date} ${t.time}`,
+            event: `โอน ฿${t.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })} เข้าบัญชี ${t.receiver} (${t.bank} | Ref: ${t.ref_id})`
+          }))
+        },
+        dimension_2: {
+          dimension: 'มิติที่ ๒: ความเชื่อมโยงแชท–สลิป & ป้องกันนับซ้ำ',
+          matched_slip_ref: txs[0]?.ref_id || '-',
+          chain_of_custody_status: 'SSOT_LOCKED',
+          corroboration_points: txs.map(t => `${t.exhibit_label}: ${t.profile.smoking_gun}`)
+        },
+        dimension_3: {
+          dimension: 'มิติที่ ๓: ถอดรหัสบริบทคำพูด & พฤติการณ์',
+          communication_channels_detected: ['LINE Chat', 'Bank Transfer Slip'],
+          linguistic_patterns: txs.map(t => `${t.exhibit_label}: “${t.profile.verbatim_quote}”`)
+        },
+        dimension_4: {
+          dimension: 'มิติที่ ๔: ข้อกฎหมายที่ตรวจพบในสำนวน (Checklist)',
+          statute_count: (data.law_checklist || []).filter(l => l.checked).length,
+          statutes_evaluated: (data.law_checklist || []).filter(l => l.checked).map(l => ({
+            statute: l.title,
+            elements_analysis: [l.desc, `เหตุผลที่ระบบปรับใช้: ${l.auto_reason}`]
+          }))
+        },
+        dimension_5: {
+          dimension: 'มิติที่ ๕: ชุดคำถามซักค้านพยานรายกระทง (Cross-Examination)',
+          civil_rebuttal_strategy: txs[0]?.profile?.civil_rebuttal || 'พิสูจน์เจตนาทุจริตและการไม่มีมูลหนี้ชอบด้วยกฎหมาย',
+          recommended_court_exhibits: txs.map(t => `${t.exhibit_label}: ${t.file_name} (฿${t.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })})`),
+          cross_examination_questions: (txs[0]?.profile?.steps || []).map((st, i) => ({
+            order: i + 1,
+            question: st[1],
+            expected_answer: st[2],
+            tactical_purpose: st[0]
+          }))
+        },
+        dimension_6: {
+          dimension: 'มิติที่ ๖: สรุปบัญชีความเสียหายสุทธิเพื่อนำเสนอศาล',
+          discretion_mandate: 'ISO/IEC 27037 Verified',
+          executive_summary_points: (data.recipients || []).map(r => `ผู้รับโอน ${r.name}: ${r.count} สลิป รวม ฿${r.total_amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })} (${r.exhibits.join(', ')})`)
+        }
+      };
+      window.MasterPipelineOutput = {
+        status: 'MASTER_PIPELINE_COMPLETE',
+        staging_summary: {
+          chats_count: data.metrics.dicut_pages,
+          slips_confirmed: data.metrics.verified_counts,
+          reconciled_total_amount: data.metrics.net_verified_thb
+        },
+        t4_result: { workflow_lock_status: 'SSOT_LOCKED', six_dimensions: dims }
+      };
+
+      renderStagingBufferCards();
+      reconcileAndRenderTask0();
+      if (switchTabRaw) switchCourtTab('raw');
+      renderEvidenceCanvas(currentCanvasPage);
+    }
+
     async function triggerProcessEvidence(fromSortGate = false) {
       if (!Task0EvidenceRegistry || Task0EvidenceRegistry.length === 0) {
         showEventToast('แจ้งเตือน', 'ยังไม่มีไฟล์ในบัฟเฟอร์', 'warning');
@@ -9440,91 +9586,11 @@
           throw new Error(data.error || 'LOCK_PROCESS_FAILED');
         }
 
-        window.LiveSortGateLocked = true;
-        window.LiveProcessedPipeline = data;
-
-        // Bind server-rendered Dicut_Chat WebP slices (807x1115 Quiet Zone) onto matching chat records
-        if (Array.isArray(data.dicut_pages) && data.dicut_pages.length > 0 && Array.isArray(Task0EvidenceRegistry)) {
-          Task0EvidenceRegistry.forEach(rec => {
-            const matched = data.dicut_pages.filter(dp => Array.isArray(dp.sources) && dp.sources.includes(rec.name));
-            if (matched.length > 0) {
-              rec.serverDicutUrls = matched.map(dp => `/api/flow/download?caseId=${encodeURIComponent(window.LiveCaseId)}&file=${encodeURIComponent(dp.rel_webp || dp.rel_png)}`);
-            }
-          });
-        }
-        if (window.__setUploadProgress) {
-          window.__setUploadProgress(100, `ประมวลผลสำเร็จ (แชทหั่น ${data.metrics?.dicut_pages || 0} หน้า • ยืนยัน ${data.metrics?.verified_counts || 0} สลิป)`, true);
-        }
-
-        // Auto-apply ALL criminal & civil statutes (Full Legal Coverage - No manual ticking)
-        window.SelectedLawIds = new Set((data.law_checklist || []).map(l => l.id));
-
-        // Build dynamic 6-dimension structure for Task 4 viewer
-        const txs = data.transactions || [];
-        const dims = {
-          dimension_1: {
-            dimension: `มิติที่ ๑: ลำดับไทม์ไลน์เหตุการณ์ (เรื่องที่ ${data.case_no})`,
-            narrative_summary: `ระบบล็อก SSOT แล้ว ${data.metrics.total_files} ไฟล์ (แชทต่อเนื่อง Dicut ${data.metrics.dicut_pages} หน้า) ยืนยันยอดโอน ${data.metrics.verified_counts} กระทง รวม ${data.metrics.net_verified_thb.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท`,
-            events_count: txs.length,
-            timeline_nodes: txs.map(t => ({
-              node_id: t.exhibit_label,
-              time: `${t.norm_date} ${t.time}`,
-              event: `โอน ฿${t.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })} เข้าบัญชี ${t.receiver} (${t.bank} | Ref: ${t.ref_id})`
-            }))
-          },
-          dimension_2: {
-            dimension: 'มิติที่ ๒: ความเชื่อมโยงแชท–สลิป & ป้องกันนับซ้ำ',
-            matched_slip_ref: txs[0]?.ref_id || '-',
-            chain_of_custody_status: 'SSOT_LOCKED',
-            corroboration_points: txs.map(t => `${t.exhibit_label}: ${t.profile.smoking_gun}`)
-          },
-          dimension_3: {
-            dimension: 'มิติที่ ๓: ถอดรหัสบริบทคำพูด & พฤติการณ์',
-            communication_channels_detected: ['LINE Chat', 'Bank Transfer Slip'],
-            linguistic_patterns: txs.map(t => `${t.exhibit_label}: “${t.profile.verbatim_quote}”`)
-          },
-          dimension_4: {
-            dimension: 'มิติที่ ๔: ข้อกฎหมายที่ตรวจพบในสำนวน (Checklist)',
-            statute_count: (data.law_checklist || []).filter(l => l.checked).length,
-            statutes_evaluated: (data.law_checklist || []).filter(l => l.checked).map(l => ({
-              statute: l.title,
-              elements_analysis: [l.desc, `เหตุผลที่ระบบติ๊กเลือก: ${l.auto_reason}`]
-            }))
-          },
-          dimension_5: {
-            dimension: 'มิติที่ ๕: ชุดคำถามซักค้านพยานรายกระทง (Cross-Examination)',
-            civil_rebuttal_strategy: txs[0]?.profile?.civil_rebuttal || 'พิสูจน์เจตนาทุจริตและการไม่มีมูลหนี้ชอบด้วยกฎหมาย',
-            recommended_court_exhibits: txs.map(t => `${t.exhibit_label}: ${t.file_name} (฿${t.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })})`),
-            cross_examination_questions: (txs[0]?.profile?.steps || []).map((st, i) => ({
-              order: i + 1,
-              question: st[1],
-              expected_answer: st[2],
-              tactical_purpose: st[0]
-            }))
-          },
-          dimension_6: {
-            dimension: 'มิติที่ ๖: สรุปบัญชีความเสียหายสุทธิเพื่อนำเสนอศาล',
-            discretion_mandate: 'ISO/IEC 27037 Verified',
-            executive_summary_points: (data.recipients || []).map(r => `ผู้รับโอน ${r.name}: ${r.count} สลิป รวม ฿${r.total_amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })} (${r.exhibits.join(', ')})`)
-          }
-        };
-        window.MasterPipelineOutput = {
-          status: 'MASTER_PIPELINE_COMPLETE',
-          staging_summary: {
-            chats_count: data.metrics.dicut_pages,
-            slips_confirmed: data.metrics.verified_counts,
-            reconciled_total_amount: data.metrics.net_verified_thb
-          },
-          t4_result: { workflow_lock_status: 'SSOT_LOCKED', six_dimensions: dims }
-        };
-
-        renderStagingBufferCards();
-        reconcileAndRenderTask0();
-        switchCourtTab('raw');
-        renderEvidenceCanvas(currentCanvasPage);
+        applyProcessedPipelineToUi(data, { switchTabRaw: true });
+        syncControlCounterAndBackups();
         showEventToast(
-          'ล็อก SSOT & ประมวลผลเต็มรูปแบบสำเร็จ',
-          `• Dicut แชทต่อเนื่อง: ${data.metrics.dicut_pages} หน้า\n• สลิปยืนยันไม่ซ้ำ: ${data.metrics.verified_counts} รายการ (คัดซ้ำ ${data.metrics.slips_duplicate})\n• ยอดสุทธิ: ฿${data.metrics.net_verified_thb.toLocaleString('th-TH', { minimumFractionDigits: 2 })}`,
+          'ล็อก SSOT & สำรองฐานข้อมูล (.md + .json) แล้ว',
+          `• Dicut แชทต่อเนื่อง: ${data.metrics.dicut_pages} หน้า • สลิปยืนยันไม่ซ้ำ: ${data.metrics.verified_counts} รายการ (ยอดสุทธิ ฿${data.metrics.net_verified_thb.toLocaleString('th-TH', { minimumFractionDigits: 2 })})\n• บันทึกเข้า BackUp 30 วัน เลขควบคุม ${getActiveCaseNo()} อัตโนมัติ`,
           'success'
         );
       } catch (err) {
@@ -12934,9 +13000,16 @@
           }, 450);
         }
 
+        if (data.control_no) {
+          setActiveCaseNo(data.control_no);
+          if (window.LiveProcessedPipeline) window.LiveProcessedPipeline.case_no = data.control_no;
+          if (typeof reconcileAndRenderTask0 === 'function') reconcileAndRenderTask0();
+        }
+        syncControlCounterAndBackups();
+
         showEventToast(
-          '📑 แพ็คชุดเอกสารส่งลูกค้าสำเร็จ!',
-          `• PDF: ${data.pdf_filename} (${data.pdf_pages} หน้า | ${data.size_kb} KB • ฝัง LAWYER_CASE_MINDMAP.html + ครบทุกมาตรา)\n• แพ็กเกจ ZIP ส่งลูกค้า: ${data.bundle_zip_filename || '-'} (${data.bundle_size_kb || '-'} KB รวม PDF + MindMap + .md/.json + A4 WebP)\n• ความปลอดภัย: ${data.encrypted_aes256 ? 'AES-256 Protected (เปิดอ่านเหมือน Statement)' : 'Standard Clean PDF (TYPE3=' + (data.type3_pages?.length || 0) + ')'}`,
+          '📑 แพ็คชุดเอกสารส่งลูกค้า & สำรอง BackUp สำเร็จ!',
+          `• เลขควบคุมใหม่: ${data.control_no || getActiveCaseNo()} (รันนับ +1 & เก็บ BackUp 30 วันแล้ว)\n• PDF: ${data.pdf_filename} (${data.pdf_pages} หน้า | ${data.size_kb} KB • ฝัง LAWYER_CASE_MINDMAP.html + ครบทุกมาตรา)\n• แพ็กเกจ ZIP ส่งลูกค้า: ${data.bundle_zip_filename || '-'} (${data.bundle_size_kb || '-'} KB รวม PDF + MindMap + .md/.json + A4 WebP)\n• ความปลอดภัย: ${data.encrypted_aes256 ? 'AES-256 Protected (เปิดอ่านเหมือน Statement)' : 'Standard Clean PDF (TYPE3=' + (data.type3_pages?.length || 0) + ')'}`,
           'success'
         );
       } catch (err) {
@@ -12952,6 +13025,159 @@
       if (box) {
         box.classList.add('hidden');
         box.innerHTML = '';
+      }
+    }
+
+    // =========================================================================
+    // 30-DAY CUSTOMER DATABASE BACKUP VAULT (MarkItDown .md + JSON Restore)
+    // =========================================================================
+    async function openBackupVaultModal() {
+      const data = await syncControlCounterAndBackups();
+      const list = (data && data.backups) || [];
+      let modal = document.getElementById('backupVaultModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'backupVaultModal';
+        modal.style.cssText = 'position:fixed;inset:0;z-index:10300;background:rgba(2,6,23,0.88);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;';
+        document.body.appendChild(modal);
+      }
+      const rowsHtml = list.length > 0 ? list.map(b => {
+        const dtStr = b.created_at ? new Date(b.created_at).toLocaleString('th-TH') : '-';
+        const statusBadge = b.status_tag === 'PDF_EXPORTED'
+          ? '<span style="padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(52,211,153,0.4);">✅ ส่งออก PDF แล้ว</span>'
+          : '<span style="padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;background:rgba(56,189,248,0.18);color:#38bdf8;border:1px solid rgba(56,189,248,0.4);">🧠 MarkItDown + JSON พร้อม</span>';
+        return `
+          <div style="background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div style="min-width:260px;flex:1;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <span style="padding:2px 9px;border-radius:6px;background:#fbbf24;color:#0f172a;font-family:monospace;font-weight:800;font-size:12px;">${a6Esc(b.control_no)}</span>
+                ${statusBadge}
+                <span style="font-size:11px;color:#fda4af;font-family:monospace;">⏳ เหลืออายุ ${b.days_left ?? 30}/30 วัน</span>
+              </div>
+              <div style="font-size:13.5px;font-weight:700;color:#f8fafc;">คู่กรณี: ${a6Esc(b.defendant_name || 'รอระบุ')} • ผู้ว่าจ้าง: ${a6Esc(b.plaintiff_name || '-')}</div>
+              <div style="font-size:12px;color:#94a3b8;margin-top:2px;">
+                ไฟล์: ${b.total_files || 0} ไฟล์ • กระทงยืนยัน: <strong style="color:#e2e8f0;">${b.tx_count || 0} รายการ</strong> • ยอดสุทธิ: <strong style="color:#34d399;">฿${Number(b.net_verified_thb || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}</strong> • บันทึกเมื่อ: ${a6Esc(dtStr)}
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" onclick="restoreBackupById('${a6Esc(b.backup_id)}')" style="padding:7px 14px;border-radius:8px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:700;font-size:12px;border:0;cursor:pointer;">📂 เปิดฐานข้อมูลแก้ไขต่อ</button>
+              <button type="button" onclick="viewBackupKnowledgeById('${a6Esc(b.backup_id)}')" style="padding:7px 12px;border-radius:8px;background:#1e293b;color:#fbbf24;font-weight:700;font-size:12px;border:1px solid #475569;cursor:pointer;">👁️ ดู .md/.json</button>
+              <button type="button" onclick="deleteBackupById('${a6Esc(b.backup_id)}')" style="padding:7px 10px;border-radius:8px;background:rgba(127,29,29,0.55);color:#fecaca;font-weight:700;font-size:12px;border:1px solid rgba(248,113,113,0.4);cursor:pointer;">🗑️</button>
+            </div>
+          </div>`;
+      }).join('') : '<div style="text-align:center;padding:38px 20px;color:#64748b;font-size:13.5px;">ยังไม่มีประวัติสำรองลูกค้าในคลัง 30 วัน<br><span style="font-size:12px;">(ระบบจะจัดเก็บไฟล์ MarkItDown + JSON ให้อัตโนมัติทุกครั้งที่ประมวลผลและเมื่อกดส่งออก PDF)</span></div>';
+
+      modal.innerHTML = `
+        <div style="width:100%;max-width:980px;max-height:86vh;background:#090d16;border:1px solid #f59e0b;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.8);color:#f8fafc;">
+          <div style="padding:14px 20px;background:#0f172a;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <div>
+              <div style="font-size:16px;font-weight:800;color:#fbbf24;">🗄️ คลังฐานข้อมูลลูกค้า (BackUp ย้อนหลัง 30 วัน • MarkItDown + JSON)</div>
+              <div style="font-size:12px;color:#94a3b8;">เปิดเคสเก่าของลูกค้ากลับมาแก้ไข เพิ่มไฟล์ หรือส่งออก PDF/MindMap ใหม่ได้ทันทีโดยไม่ต้องรัน OCR ซ้ำ (ลบอัตโนมัติเมื่อครบ 30 วัน)</div>
+            </div>
+            <button type="button" onclick="document.getElementById('backupVaultModal').remove()" style="padding:6px 14px;border-radius:8px;background:#1e293b;color:#e2e8f0;font-weight:700;font-size:12.5px;border:1px solid #334155;cursor:pointer;">✕ ปิดหน้าต่าง</button>
+          </div>
+          <div style="padding:16px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;">
+            ${rowsHtml}
+          </div>
+        </div>`;
+    }
+
+    async function viewBackupKnowledgeById(id) {
+      try {
+        const res = await fetch(`/api/backup/detail?id=${encodeURIComponent(id)}`);
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.error || 'LOAD_FAILED');
+        const ctrl = (d.meta && d.meta.control_no) || id;
+        const jsonText = JSON.stringify(d.legal_triggers || d.processed || {}, null, 2);
+        showKnowledgeInspectorModal(d.markitdown_text || '# ยังไม่มีข้อความ MarkItDown', jsonText, ctrl);
+      } catch (err) {
+        showEventToast('เปิดดูข้อมูลสำรองไม่สำเร็จ', String(err.message || err), 'error');
+      }
+    }
+
+    async function restoreBackupById(id) {
+      try {
+        showEventToast('กำลังกู้คืนฐานข้อมูลลูกค้า', '📂 กำลังโหลดไฟล์ MarkItDown (.md) + JSON + สลิป/แชทเดิม...', 'info');
+        const res = await fetch('/api/backup/restore', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'RESTORE_FAILED');
+
+        window.LiveCaseId = data.caseId;
+        window.LiveRestoredFromBackup = true;
+        setActiveCaseNo(data.control_no || '000/2569');
+
+        const recs = (data.intake && Array.isArray(data.intake.records)) ? data.intake.records : ((data.processed && Array.isArray(data.processed.records)) ? data.processed.records : []);
+        Task0EvidenceRegistry = recs.map((rec) => ({
+          id: rec.item_id || ('EV-' + rec.seq_no + '-' + (rec.sha256 || '000000').slice(0, 6)),
+          file: null,
+          name: rec.file_name,
+          size: `${rec.size_kb || '-'} KB`,
+          sha256: rec.sha256 || '-',
+          type: rec.evidence_type || 'TYPE_CHAT_WITH_SLIP',
+          aspectRatio: rec.aspect_ratio || 1,
+          width: rec.width || 800,
+          height: rec.height || 1000,
+          slipFound: Boolean(rec.slip_found),
+          amount: rec.amount || 0,
+          slipCount: rec.slip_count || ((rec.detected_slips && rec.detected_slips.length) ? rec.detected_slips.length : (rec.amount > 0 ? 1 : 0)),
+          detectedSlips: rec.detected_slips || [],
+          refId: rec.ref_id || '',
+          receiver: rec.receiver_name || '',
+          sender: rec.sender_name || '',
+          bank: rec.bank || '',
+          normDate: rec.norm_date || '',
+          time: rec.time || '',
+          sortConfidence: rec.sort_confidence || 'GREEN_HUMAN_CONFIRMED',
+          sortReason: rec.sort_reason || 'กู้คืนจาก BackUp',
+          overlapPrevPx: rec.overlap_prev_px || 0,
+          routedEngine: 'backup',
+          isDuplicate: Boolean(rec.is_duplicate),
+          previewUrl: `/api/flow/download?caseId=${encodeURIComponent(data.caseId)}&file=${encodeURIComponent(rec.rel_raw_path)}`,
+          timestamp: (rec.norm_date ? `${rec.norm_date} ${rec.time || ''}`.trim() : (rec.exif_dt || '-')),
+          ocrText: rec.ocr_text || '',
+          chatSlices: null,
+          serverDicutUrls: null,
+          currentSliceIndex: 0
+        }));
+        window.Task0EvidenceRegistry = Task0EvidenceRegistry;
+        window.LiveSortGateRecords = Task0EvidenceRegistry.slice();
+        currentCanvasPage = 0;
+
+        if (data.processed) {
+          applyProcessedPipelineToUi(data.processed, { switchTabRaw: true });
+        } else {
+          renderStagingBufferCards();
+          reconcileAndRenderTask0();
+          switchCourtTab('raw');
+          renderEvidenceCanvas(0);
+        }
+        const m = document.getElementById('backupVaultModal');
+        if (m) m.remove();
+        showEventToast(
+          '📂 โหลดฐานข้อมูลลูกค้าจาก BackUp สำเร็จ!',
+          `เลขควบคุม ${data.control_no} (${Task0EvidenceRegistry.length} ไฟล์) พร้อมแก้ไข เพิ่มหลักฐาน หรือส่งออก PDF/MindMap ได้ทันทีโดยไม่ต้อง OCR ใหม่`,
+          'success'
+        );
+      } catch (err) {
+        showEventToast('กู้คืนฐานข้อมูลไม่สำเร็จ', String(err.message || err), 'error');
+      }
+    }
+
+    async function deleteBackupById(id) {
+      try {
+        await fetch('/api/backup/delete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id })
+        });
+        await openBackupVaultModal();
+        showEventToast('ลบข้อมูลสำรองแล้ว', `ลบรายการ ${id} ออกจากคลัง BackUp เรียบร้อย`, 'info');
+      } catch (err) {
+        showEventToast('ลบรายการไม่สำเร็จ', String(err.message || err), 'error');
       }
     }
 
