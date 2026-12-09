@@ -8240,23 +8240,20 @@
               <span class="leading-tight">PDF เข้ารหัส (แบบสเตทเม้น • เปิดทุกอุปกรณ์)</span>
             </button>
 
-            <button type="button" id="btnTask9LawyerMindmap" onclick="exportLiveLawyerMindmapHtml()"
-              class="hidden w-full py-2 px-3 rounded-xl font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-400/40 shadow-sm"
-              aria-hidden="true">
-              <span>🗺️</span>
-              <span>Mind Map ทนาย (.html ไฟล์เดียว • Offline)</span>
-            </button>
-
-            <div class="hidden grid grid-cols-2 gap-1.5" aria-hidden="true">
-              <button type="button" onclick="downloadLiveKnowledgePack()"
-                class="py-1.5 px-2 rounded-lg text-[10.5px] font-semibold bg-slate-900/90 hover:bg-slate-800 text-sky-300 border border-sky-400/30 transition-all truncate"
-                title="ดาวน์โหลด MarkItDown (.md) และ Legal Triggers (.json)">
-                🧠 โนวเลจ .md/.json
+            <div class="grid grid-cols-2 gap-1.5" data-task="task9-knowledge-mindmap">
+              <button type="button" id="btnTask9KnowledgePack" onclick="downloadLiveKnowledgePack()"
+                style="background:linear-gradient(135deg,#facc15,#eab308);color:#0f172a;border:1px solid rgba(253,224,71,0.75);"
+                class="py-2 px-2 rounded-xl text-[10.5px] font-bold shadow-sm transition-all flex items-center justify-center gap-1 leading-tight hover:opacity-90 cursor-pointer"
+                title="โหลดและเปิดดูไฟล์ MarkItDown (.md) + Legal Triggers (.json)">
+                <span>🧠</span>
+                <span class="truncate">โหลด MarkItDown (.md) + JSON</span>
               </button>
-              <button type="button" onclick="openWebpChatViewer()"
-                class="py-1.5 px-2 rounded-lg text-[10.5px] font-semibold bg-slate-900/90 hover:bg-slate-800 text-emerald-300 border border-emerald-400/30 transition-all truncate"
-                title="เปิดแชทขนาด A4 แบบ WebP เบาพิเศษพร้อมสั่งปริ๊น">
-                ⚡ A4 แชทเบา (WebP)
+              <button type="button" id="btnTask9LawyerMindmap" onclick="exportLiveLawyerMindmapHtml()"
+                style="background:linear-gradient(135deg,#38bdf8,#0284c7);color:#ffffff;border:1px solid rgba(125,211,252,0.75);"
+                class="py-2 px-2 rounded-xl text-[10.5px] font-bold shadow-sm transition-all flex items-center justify-center gap-1 leading-tight hover:opacity-90 cursor-pointer"
+                title="สร้าง ดาวน์โหลด และเปิด Mind Map ทนาย (.html ไฟล์เดียว ใช้งาน Offline)">
+                <span>🗺️</span>
+                <span class="truncate">สร้าง Mind Map ทนาย (.html)</span>
               </button>
             </div>
 
@@ -8394,7 +8391,7 @@
         if (!box) {
           box = document.createElement('div');
           box.id = 'liveFloatingToast';
-          box.style.cssText = 'position:fixed;top:68px;right:18px;z-index:9999;max-width:420px;padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.45;box-shadow:0 12px 30px rgba(0,0,0,0.45);backdrop-filter:blur(10px);transition:opacity .25s ease;';
+          box.style.cssText = 'position:fixed;top:68px;right:18px;z-index:10500;max-width:420px;padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.45;box-shadow:0 12px 30px rgba(0,0,0,0.45);backdrop-filter:blur(10px);transition:opacity .25s ease;';
           document.body.appendChild(box);
         }
         const palette = {
@@ -8403,7 +8400,7 @@
           info: 'background:rgba(12,74,110,0.92);border:1px solid rgba(56,189,248,0.6);color:#e0f2fe;',
           success: 'background:rgba(6,78,59,0.94);border:1px solid rgba(52,211,153,0.65);color:#d1fae5;'
         };
-        box.style.cssText = 'position:fixed;top:68px;right:18px;z-index:9999;max-width:420px;padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.45;box-shadow:0 12px 30px rgba(0,0,0,0.45);backdrop-filter:blur(10px);transition:opacity .25s ease;' + (palette[type] || palette.info);
+        box.style.cssText = 'position:fixed;top:68px;right:18px;z-index:10500;max-width:420px;padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.45;box-shadow:0 12px 30px rgba(0,0,0,0.45);backdrop-filter:blur(10px);transition:opacity .25s ease;' + (palette[type] || palette.info);
         box.innerHTML = `<div style="font-weight:700;margin-bottom:2px;">${String(title || '')}</div><div style="white-space:pre-line;opacity:0.95;">${String(message || '')}</div>`;
         box.style.opacity = '1';
         box.style.display = 'block';
@@ -11924,10 +11921,6 @@
               <h2 style="font-size:19px; font-weight:700; color:#34d399;">🛡️ 6-Agent Deep Forensic: จุดพิรุธข้ามไฟล์ + ดัชนีคำกฎหมาย .json/.md + สรุปหมายเรียก</h2>
               <p style="font-size:13px; color:#94a3b8;">สกัดจาก OCR รอบเดียว (Zero-API Reuse) • ผูก SHA-256 ต้นฉบับ 100%</p>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="a6-btn-gold" onclick="downloadLiveKnowledgePack()">🧠 โหลด MarkItDown (.md) + JSON</button>
-              <button type="button" class="a6-btn-blue" onclick="exportLiveLawyerMindmapHtml()">🗺️ สร้าง Mind Map ทนาย (.html)</button>
-            </div>
           </div>
 
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:14px;">
@@ -12615,10 +12608,14 @@
       showEventToast('ดาวน์โหลดสำเร็จ', 'บันทึกไฟล์ HTML ฉบับสมบูรณ์ (รวมงานที่ 4 และ Agents 1-6 ครบทุกหน้า) เรียบร้อย', 'success');
     }
 
-    function exportLiveLawyerMindmapHtml() {
+    async function exportLiveLawyerMindmapHtml() {
       if (!Task0EvidenceRegistry || Task0EvidenceRegistry.length === 0) {
         showEventToast('แจ้งเตือน', 'ยังไม่มีข้อมูลหลักฐาน กรุณานำเข้าไฟล์ก่อนสร้าง Mind Map ทนาย', 'warning');
         return;
+      }
+      if (!window.LiveProcessedPipeline && typeof triggerProcessEvidence === 'function') {
+        showEventToast('กำลังเตรียม Mind Map', '⚡ กำลังจัดโครงสร้างหลักฐานและคำนวณเส้นทางการเงิน...', 'info');
+        try { await triggerProcessEvidence(true); } catch (_) { }
       }
       const live = buildLiveDimensionsFromCase();
       const items = normalizeA6Items(live);
@@ -12739,37 +12736,111 @@
 </body>
 </html>`;
       const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      const fn = `Lawyer_Case_Mindmap_${caseNo.replace(/[^A-Za-z0-9_-]+/g, '_')}.html`;
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `Lawyer_Case_Mindmap_${caseNo.replace(/[^A-Za-z0-9_-]+/g, '_')}.html`;
+      a.href = blobUrl;
+      a.download = fn;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      showEventToast('สร้าง Mind Map ทนาย (.html) สำเร็จ', 'ส่งไฟล์นี้ให้ทนายเปิดอ่านแบบ Offline ได้ทุกอุปกรณ์ทันที', 'success');
+      try { window.open(blobUrl, '_blank'); } catch (_) { }
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
+      showEventToast('🗺️ สร้าง & เปิด Mind Map ทนาย (.html) สำเร็จ!', `บันทึกไฟล์ ${fn} และเปิดหน้าต่างพรีวิวให้อัตโนมัติแล้ว`, 'success');
     }
 
-    function downloadLiveKnowledgePack() {
-      const pipe = window.LiveProcessedPipeline;
-      if (!pipe || !window.LiveCaseId) {
-        showEventToast('แจ้งเตือน', 'กรุณานำเข้าไฟล์และรอให้ล็อก SSOT เสร็จก่อนดาวน์โหลด', 'warning');
+    function triggerBlobFileSave(filename, textContent, mimeType) {
+      const blob = new Blob([textContent], { type: mimeType || 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+    }
+
+    function showKnowledgeInspectorModal(mdText, jsonText, caseNo) {
+      let modal = document.getElementById('liveKnowledgeInspectorModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'liveKnowledgeInspectorModal';
+        modal.style.cssText = 'position:fixed;inset:0;z-index:10400;background:rgba(2,6,23,0.88);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;';
+        document.body.appendChild(modal);
+      }
+      const safeTag = caseNo.replace(/[^A-Za-z0-9_-]+/g, '_') || 'CASE';
+      window.__lastMdText = mdText;
+      window.__lastJsonText = jsonText;
+      modal.innerHTML = `
+        <div style="width:100%;max-width:980px;max-height:88vh;background:#0b1120;border:1px solid #38bdf8;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.75);color:#f8fafc;">
+          <div style="padding:12px 18px;background:#0f172a;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <div style="font-size:15px;font-weight:800;color:#fbbf24;">🧠 Knowledge Pack: MarkItDown (.md) + Legal Triggers (.json)</div>
+              <div style="font-size:11.5px;color:#94a3b8;">สกัดจาก OCR รอบเดียว • เรื่องที่ ${a6Esc(caseNo)} • บันทึกและเปิดตรวจสอบได้ทันที</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" onclick="triggerBlobFileSave('case_knowledge_markitdown_${safeTag}.md', window.__lastMdText, 'text/markdown;charset=utf-8')" style="padding:6px 12px;border-radius:8px;background:#f59e0b;color:#0f172a;font-weight:700;font-size:12px;border:0;cursor:pointer;">⬇️ โหลดไฟล์ .md</button>
+              <button type="button" onclick="triggerBlobFileSave('legal_triggers_${safeTag}.json', window.__lastJsonText, 'application/json;charset=utf-8')" style="padding:6px 12px;border-radius:8px;background:#0284c7;color:#fff;font-weight:700;font-size:12px;border:0;cursor:pointer;">⬇️ โหลดไฟล์ .json</button>
+              <button type="button" onclick="document.getElementById('liveKnowledgeInspectorModal').remove()" style="padding:6px 12px;border-radius:8px;background:#1e293b;color:#cbd5e1;font-weight:700;font-size:12px;border:1px solid #334155;cursor:pointer;">✕ ปิด</button>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;overflow:auto;flex:1;">
+            <div style="display:flex;flex-direction:column;min-height:0;">
+              <div style="font-size:12px;font-weight:700;color:#fbbf24;margin-bottom:6px;">📄 MarkItDown (.md) — ความยาว ${mdText.length.toLocaleString()} ตัวอักษร</div>
+              <pre style="flex:1;min-height:360px;overflow:auto;background:#050811;border:1px solid #1e293b;border-radius:8px;padding:10px;font-size:11.5px;line-height:1.5;white-space:pre-wrap;color:#e2e8f0;margin:0;">${a6Esc(mdText)}</pre>
+            </div>
+            <div style="display:flex;flex-direction:column;min-height:0;">
+              <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:6px;">⚖️ Legal Triggers (.json) — ความยาว ${jsonText.length.toLocaleString()} ตัวอักษร</div>
+              <pre style="flex:1;min-height:360px;overflow:auto;background:#050811;border:1px solid #1e293b;border-radius:8px;padding:10px;font-size:11.5px;line-height:1.5;white-space:pre-wrap;color:#a5f3fc;margin:0;">${a6Esc(jsonText)}</pre>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    async function downloadLiveKnowledgePack() {
+      if (!Task0EvidenceRegistry || Task0EvidenceRegistry.length === 0) {
+        showEventToast('แจ้งเตือน', 'ยังไม่มีข้อมูลหลักฐาน กรุณานำเข้าไฟล์ก่อนโหลด Knowledge Pack', 'warning');
         return;
       }
-      const files = [
-        pipe.markitdown_rel || 'knowledge/case_knowledge_markitdown.md',
-        pipe.legal_triggers_rel || 'knowledge/legal_triggers.json'
-      ];
-      files.forEach((rel, idx) => {
-        setTimeout(() => {
-          const url = `/api/flow/download?caseId=${encodeURIComponent(window.LiveCaseId)}&file=${encodeURIComponent(rel)}&dl=1`;
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = rel.split('/').pop();
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-        }, idx * 250);
-      });
-      showEventToast('ดาวน์โหลด Knowledge Pack', 'กำลังบันทึกไฟล์ MarkItDown (.md) และ Legal Triggers (.json) ทั้ง 2 ไฟล์', 'success');
+      if (!window.LiveProcessedPipeline && typeof triggerProcessEvidence === 'function') {
+        showEventToast('กำลังเตรียม Knowledge Pack', '🧠 กำลังสร้างไฟล์ MarkItDown (.md) และ Legal Triggers (.json)...', 'info');
+        try { await triggerProcessEvidence(true); } catch (_) { }
+      }
+      const pipe = window.LiveProcessedPipeline || {};
+      const caseNo = getActiveCaseNo();
+      const safeTag = caseNo.replace(/[^A-Za-z0-9_-]+/g, '_') || 'CASE';
+
+      let mdText = '';
+      let jsonText = '';
+      if (window.LiveCaseId) {
+        try {
+          const mdRel = pipe.markitdown_rel || 'knowledge/case_knowledge_markitdown.md';
+          const jsRel = pipe.legal_triggers_rel || 'knowledge/legal_triggers.json';
+          const [rMd, rJs] = await Promise.all([
+            fetch(`/api/flow/download?caseId=${encodeURIComponent(window.LiveCaseId)}&file=${encodeURIComponent(mdRel)}`),
+            fetch(`/api/flow/download?caseId=${encodeURIComponent(window.LiveCaseId)}&file=${encodeURIComponent(jsRel)}`)
+          ]);
+          if (rMd.ok) mdText = await rMd.text();
+          if (rJs.ok) jsonText = await rJs.text();
+        } catch (_) { }
+      }
+
+      if (!mdText) {
+        const live = buildLiveDimensionsFromCase();
+        const items = normalizeA6Items(live);
+        mdText = `# Case Knowledge MarkItDown — ${caseNo}\n\n- Net Verified: ${live.netAmt.toFixed(2)} THB\n- Exhibits: ${items.length}\n\n` +
+          items.map(x => `## ${x.label} (${x.fileName})\n- Amount: ${x.amount.toFixed(2)} THB\n- Receiver: ${x.receiver} (${x.bank})\n- Ref: ${x.refId}\n- Quote: "${x.quote}"\n- SHA-256: ${x.sha256}\n`).join('\n');
+      }
+      if (!jsonText) {
+        const ltObj = pipe.legal_triggers || { case_no: caseNo, total_hits: 0, category_counts: {}, hits: [] };
+        jsonText = JSON.stringify(ltObj, null, 2);
+      }
+
+      triggerBlobFileSave(`case_knowledge_markitdown_${safeTag}.md`, mdText, 'text/markdown;charset=utf-8');
+      setTimeout(() => triggerBlobFileSave(`legal_triggers_${safeTag}.json`, jsonText, 'application/json;charset=utf-8'), 250);
+      showKnowledgeInspectorModal(mdText, jsonText, caseNo);
+      showEventToast('🧠 โหลด MarkItDown (.md) + JSON สำเร็จ!', 'บันทึกไฟล์ .md และ .json พร้อมเปิดหน้าต่างตรวจสอบข้อมูลแล้ว', 'success');
     }
 
     function openWebpChatViewer() {
