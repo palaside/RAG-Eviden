@@ -595,8 +595,9 @@
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <span style="font-size:12.5px;font-weight:700;color:#7dd3fc;">🔍 ติดตามสถานะคิว &amp; เวลานับถอยหลังส่งงาน
             (สำหรับลูกค้าที่ส่งสัญญาแล้ว)</span>
-          <div style="display:flex;gap:6px;flex:1;max-width:390px;min-width:220px;">
-            <input id="trackSearchInput" type="text" placeholder="ระบุรหัสสัญญา (CTR_...) หรือเลขคิว (Q-001/2569)"
+          <div style="display:flex;gap:6px;flex:1;max-width:410px;min-width:220px;">
+            <input id="trackSearchInput" type="text"
+              placeholder="ระบุรหัสลูกค้า 30 วัน (001-...) / คิว (Q-001) / สัญญา (CTR_...)"
               style="padding:6px 10px;font-size:12px;" />
             <button type="button" class="btn-sm" onclick="lookupQueueStatus()">เช็กสถานะ</button>
           </div>
@@ -712,7 +713,8 @@
         </h2>
 
         <p style="margin:0 0 12px 0;font-size:12.5px;color:#cbd5e1;">
-          ทุกแพ็กเกจได้รับไฟล์เอกสารหลักฐานรูปแบบ PDF, แผนผังสรุปคดีแบบเปิดดูออฟไลน์ และบริการสำรองข้อมูล 30 วันครบถ้วน:
+          ทุกแพ็กเกจได้รับไฟล์เอกสารหลักฐานรูปแบบ PDF, แผนผังสรุปคดีแบบเปิดดูออฟไลน์
+          และเก็บรักษาฐานข้อมูลคดีสำรองไว้ให้ฟรี 30 วันครบถ้วน:
         </p>
 
         <div class="pkg-grid" id="pkgGrid">
@@ -733,7 +735,8 @@
                 <li>ภาพแชทจัดหน้า A4 พร้อมพิมพ์ (ไม่ตัดกลางข้อความ)</li>
                 <li>แผนผังสรุปคดีแบบเปิดดูออฟไลน์ (ไม่ต้องใช้อินเทอร์เน็ต)</li>
                 <li>ไฟล์ข้อความแชทคัดแยกคำสำคัญประกอบคดี</li>
-                <li>ระบุ<strong>บุคคลเป้าหมายได้ 1 คน</strong> + สำรองข้อมูลฟรี 30 วัน</li>
+                <li>ระบุ<strong>บุคคลเป้าหมายได้ 1 คน</strong> + เก็บข้อมูลสำรองไว้ให้ฟรี 30 วัน
+                  (ใช้ต่อยอดหากส่งหลักฐานเพิ่มภายหลัง)</li>
                 <li>ส่วนเกิน: +500 บ. / 100 ไฟล์</li>
               </ul>
             </div>
@@ -805,13 +808,13 @@
         <!-- โหมดอัปเดตคลังสำรอง 30 วัน & ตัวเลือกเร่งด่วน 48 ชม. -->
         <div class="addon-bar">
           <label class="addon-card" id="backupAddonCard">
-            <input type="checkbox" id="chkBackupUpdate" onchange="recalculateContractPricing()" />
+            <input type="checkbox" id="chkBackupUpdate" onchange="onBackupModeToggled()" />
             <div>
-              <strong style="color:#7dd3fc;font-size:13px;display:block;">🔄 บวกอัปเดตงานเดิมจากคลังสำรอง 30 วัน (+1,500
-                บาท)</strong>
+              <strong style="color:#7dd3fc;font-size:13px;display:block;">🔁 ลูกค้าเก่า: อัปเดตเพิ่มหลักฐานในเคสเดิม
+                (รอบ 30 วัน) — เหมาจ่าย 1,500 บาท</strong>
               <span style="font-size:11.8px;color:#cbd5e1;display:block;margin-top:2px;">
-                ดึงข้อมูลคดีเดิมใน 30 วันมารวมกับไฟล์ชุดนี้ (บวกเพิ่มจากค่าแพ็กเกจ +1,500 บ.
-                หากไม่ใช้บริการนี้ให้ติ๊กออก)
+                สำหรับผู้มี <strong>“รหัสลูกค้า 30 วัน”</strong> — คิดค่าบริการอัปเดตเพิ่มไฟล์เพียง <strong>1,500
+                  บ.</strong> (ไม่คิดค่าแพ็กเกจเต็มซ้ำ • ลูกค้าส่งงานใหม่ครั้งแรกไม่ต้องติ๊ก)
               </span>
             </div>
           </label>
@@ -829,11 +832,22 @@
           </label>
         </div>
 
-        <!-- ช่องเลขเรื่องเดิม (แสดงเมื่อเลือกอัปเดตงานเดิม) + จำนวนไฟล์ในชุด + ค่าสัญญาจ้างสุทธิ -->
-        <div id="backupControlWrap" style="display:none;margin-bottom:12px;">
-          <label class="lbl">ระบุเลขที่เรื่องเดิมที่ต้องการอัปเดตเพิ่มเติม (ภายใน 30 วัน) *</label>
-          <input id="existingControlNo" type="text" placeholder="เช่น 012/2569 (ดูได้จากใบสัญญาเดิม)"
-            oninput="validateContractForm()" />
+        <!-- ช่องยืนยันรหัสลูกค้า 30 วัน (แสดงเมื่อเลือกอัปเดตเคสเดิม 1,500 บ.) -->
+        <div id="backupControlWrap"
+          style="display:none;margin-bottom:12px;padding:12px;border-radius:10px;border:1px solid rgba(56,189,248,0.45);background:rgba(15,23,42,0.72);">
+          <label class="lbl" style="color:#7dd3fc;">🔑 กรอกรหัสลูกค้า 30 วัน เพื่อยืนยันความเป็นเจ้าของเคสเดิม *
+            (ต้องตรงกับอีเมลหรือเบอร์โทรเดิมในข้อ ๑)</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input id="existingControlNo" type="text"
+              style="flex:1;min-width:240px;font-family:monospace;text-transform:uppercase;"
+              placeholder="เช่น 001-101269-0408-07900-00-A7F9" oninput="invalidateVerifiedCustomerKey()" />
+            <button type="button" id="btnVerifyCustomerKey" class="btn-sm"
+              style="padding:10px 14px;background:#0284c7;border-color:#38bdf8;"
+              onclick="verifyExistingCustomerKey()">🔍 ตรวจสอบรหัสลูกค้า 30 วัน</button>
+          </div>
+          <div id="customerKeyVerifyBox" style="margin-top:7px;font-size:12px;color:#94a3b8;">
+            * ระบบจะตรวจสอบลายเซ็นรหัส, อายุ 30 วัน และจับคู่กับอีเมล/เบอร์โทรในข้อ ๑ เพื่อยืนยันว่าเป็นเคสของท่านจริง
+          </div>
         </div>
 
         <div class="grid2" style="margin-bottom:12px;">
@@ -1217,16 +1231,21 @@
           box.innerHTML = `<span style="color:#fb7185;">❌ ไม่พบข้อมูลรหัสสัญญา/คิว: ${esc(q)}</span>`;
           return;
         }
-        const stColor = d.status === 'ACCEPTED_IN_PROGRESS' ? '#34d399' : (d.status === 'REJECTED_SLIP_MISMATCH' ? '#fb7185' : '#fbbf24');
-        const stLabel = d.status === 'ACCEPTED_IN_PROGRESS'
-          ? '🟢 ยืนยันรับงานแล้ว (กำลังจัดทำเอกสาร)'
-          : (d.status === 'REJECTED_SLIP_MISMATCH'
-            ? '❌ สลิป/ยอดโอนไม่ตรง กรุณาติดต่อผู้จัดทำ'
-            : `🟡 อยู่ในคิวรอผู้จัดทำตรวจสลิป &amp; กดรับงาน (คิวก่อนหน้า ${Number(d.ahead_count || 0)} รายการ)`);
+        const stColor = d.status === 'PDF_EXPORTED'
+          ? '#38bdf8'
+          : (d.status === 'ACCEPTED_IN_PROGRESS' ? '#34d399' : (d.status === 'REJECTED_SLIP_MISMATCH' ? '#fb7185' : '#fbbf24'));
+        const stLabel = d.status === 'PDF_EXPORTED'
+          ? '📦 ดำเนินการ & จัดทำ PDF เสร็จสมบูรณ์'
+          : (d.status === 'ACCEPTED_IN_PROGRESS'
+            ? '🟢 ยืนยันรับงานแล้ว (กำลังจัดทำเอกสาร)'
+            : (d.status === 'REJECTED_SLIP_MISMATCH'
+              ? '❌ สลิป/ยอดโอนไม่ตรง กรุณาติดต่อผู้จัดทำ'
+              : `🟡 อยู่ในคิวรอผู้จัดทำตรวจสลิป &amp; กดรับงาน (คิวก่อนหน้า ${Number(d.ahead_count || 0)} รายการ)`));
         box.innerHTML = `
           <div style="padding:10px 12px;border-radius:9px;border:1px solid ${stColor};background:rgba(9,9,11,0.75);line-height:1.55;">
             <div style="font-weight:800;color:${stColor};margin-bottom:4px;">${stLabel}</div>
-            <div>• คิวลำดับ: <strong>${esc(d.queue_no || '-')}</strong> | รหัสสัญญา: <strong>${esc(d.contract_id)}</strong> | แพ็กเกจ: <strong>${esc(d.package_name || '-')}</strong></div>
+            <div>• คิวลำดับ: <strong>${esc(d.queue_no || '-')}</strong> | เลขควบคุม: <strong>${esc(d.control_no || '-')}</strong> | แพ็กเกจ: <strong>${esc(d.package_name || '-')}</strong></div>
+            <div>• 🔑 รหัสลูกค้า (30 วัน): <code style="color:#93c5fd;font-weight:800;">${esc(d.customer_key || ('รอออกเมื่อกดรับงาน (' + (d.customer_key_pattern || '-') + ')'))}</code></div>
             <div>• ผลสแกนสลิปเบื้องต้น: <strong>${esc(d.slip_status_text || '-')}</strong> (ยอด ${Number(d.contract_fee || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บ.)</div>
             <div>• ${d.sla_started
             ? `เริ่มนับเวลาส่งมอบเมื่อ: <strong style="color:#34d399;">${esc(d.accepted_at_th)}</strong> ➔ กำหนดส่งมอบ: <strong style="color:#fde68a;">${esc(d.due_date_th)}</strong>`
@@ -1459,7 +1478,7 @@
           'ภาพแชทจัดหน้า A4 พร้อมพิมพ์ (ไม่ตัดกลางข้อความ)',
           'แผนผังสรุปคดีแบบเปิดดูออฟไลน์ (ไม่ต้องใช้อินเทอร์เน็ต)',
           'ไฟล์ข้อความแชทคัดแยกคำสำคัญประกอบคดี',
-          'ระบุบุคคลเป้าหมาย 1 คน + สำรองข้อมูลไว้แก้ไขเพิ่มเติมฟรี 30 วัน'
+          'ระบุบุคคลเป้าหมาย 1 คน + เก็บข้อมูลสำรองไว้ให้ฟรี 30 วัน (ต่อยอดเพิ่มไฟล์ทีหลังได้)'
         ]
       },
       standard: {
@@ -1527,6 +1546,74 @@
       if (c3Days) c3Days.innerText = isRush ? '48 ชม. (2 วัน)' : '7 วัน';
     }
 
+    window.__verifiedCustomerKeyInfo = null;
+
+    function onBackupModeToggled() {
+      const isBackup = Boolean(document.getElementById('chkBackupUpdate')?.checked);
+      if (!isBackup) {
+        window.__verifiedCustomerKeyInfo = null;
+      }
+      recalculateContractPricing();
+    }
+
+    function invalidateVerifiedCustomerKey() {
+      window.__verifiedCustomerKeyInfo = null;
+      const box = document.getElementById('customerKeyVerifyBox');
+      if (box) {
+        box.style.color = '#94a3b8';
+        box.innerText = '* กรุณากดปุ่ม "🔍 ตรวจสอบรหัสลูกค้า 30 วัน" เพื่อยืนยันความเป็นเจ้าของเคสเดิม';
+      }
+      validateContractForm();
+    }
+
+    async function verifyExistingCustomerKey() {
+      const keyInp = document.getElementById('existingControlNo');
+      const box = document.getElementById('customerKeyVerifyBox');
+      const rawKey = (keyInp ? keyInp.value : '').trim().toUpperCase();
+      const email = (document.getElementById('clientEmail')?.value || '').trim();
+      const phone = (document.getElementById('clientPhone')?.value || '').trim();
+      if (!rawKey) {
+        if (box) box.innerHTML = '<span style="color:#fb7185;">⚠️ กรุณากรอกรหัสลูกค้า 30 วัน ก่อนกดตรวจสอบครับ</span>';
+        return;
+      }
+      if (!email && !phone) {
+        if (box) box.innerHTML = '<span style="color:#fbbf24;">⚠️ กรุณากรอกอีเมลหรือเบอร์โทรศัพท์เดิมในข้อ ๑ ด้วยเพื่อยืนยันตัวตน</span>';
+        return;
+      }
+      if (box) box.innerHTML = '<span style="color:#38bdf8;">⏳ กำลังตรวจสอบลายเซ็นรหัสลูกค้า อายุ 30 วัน และสิทธิ์เจ้าของเคส...</span>';
+      try {
+        const res = await fetch('/api/contract/verify-customer-key', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ customer_key: rawKey, client_email: email, client_phone: phone })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          window.__verifiedCustomerKeyInfo = null;
+          if (box) box.innerHTML = `<span style="color:#fb7185;font-weight:700;">❌ ${esc(data.error_detail || data.error || 'รหัสลูกค้าไม่ถูกต้อง')}</span>`;
+          validateContractForm();
+          return;
+        }
+        window.__verifiedCustomerKeyInfo = {
+          ...data,
+          boundKey: rawKey,
+          boundEmail: email.toLowerCase(),
+          boundPhone: phone.replace(/[^0-9]/g, '')
+        };
+        if (data.package_id && PACKAGE_CATALOG[data.package_id]) {
+          window.__selectedPackageId = data.package_id;
+        }
+        if (box) {
+          box.innerHTML = `<span style="color:#34d399;font-weight:700;">✅ ยืนยันเจ้าของเคสเดิมสำเร็จ: เลขควบคุม <code>${esc(data.control_no)}</code> • ใช้สิทธิ์แพ็กเกจเดิม (${esc(data.package_name)}) • เหลืออายุ ${data.days_left}/30 วัน</span>`;
+        }
+        recalculateContractPricing();
+      } catch (err) {
+        window.__verifiedCustomerKeyInfo = null;
+        if (box) box.innerHTML = `<span style="color:#fb7185;">⚠️ ตรวจสอบรหัสลูกค้าไม่สำเร็จ: ${esc(err.message || err)}</span>`;
+        validateContractForm();
+      }
+    }
+
     function recalculateContractPricing() {
       const isBackup = Boolean(document.getElementById('chkBackupUpdate')?.checked);
       const isRush = Boolean(document.getElementById('chkRush48h')?.checked);
@@ -1534,53 +1621,58 @@
 
       document.querySelectorAll('#pkgGrid .pkg-card').forEach(card => {
         card.classList.toggle('is-selected', card.dataset.pkg === window.__selectedPackageId);
+        card.style.opacity = isBackup ? '0.62' : '1';
       });
       const bkCard = document.getElementById('backupAddonCard');
       if (bkCard) bkCard.classList.toggle('is-active', isBackup);
       const rushCard = document.getElementById('rushAddonCard');
-      if (rushCard) rushCard.classList.toggle('is-active', isRush);
+      if (rushCard) rushCard.classList.toggle('is-active', isBackup && isRush ? true : isRush);
       const bkCtrlWrap = document.getElementById('backupControlWrap');
       if (bkCtrlWrap) bkCtrlWrap.style.display = isBackup ? 'block' : 'none';
 
       updateDueDates(isRush);
 
       const pkg = PACKAGE_CATALOG[window.__selectedPackageId] || PACKAGE_CATALOG.standard;
-      const baseFee = pkg.baseFee;
       const pkgShortName = pkg.id === 'forensic_pro' ? 'Forensic Pro' : pkg.id === 'starter' ? 'Starter' : 'Standard';
-      const pkgTitle = isBackup ? `${pkg.name} + อัปเดตคลังสำรอง 30 วัน` : pkg.name;
-      const parts = [`${pkgShortName} (${baseFee.toLocaleString('th-TH')} บ.)`];
+      let baseFee = pkg.baseFee;
+      let pkgTitle = pkg.name;
+      let parts = [`${pkgShortName} (${baseFee.toLocaleString('th-TH')} บ.)`];
       let overageFee = 0;
       let backupFee = 0;
       let rushFee = 0;
       let hintHtml = '';
 
-      if (estCount > pkg.maxFiles) {
-        if (pkg.id === 'starter') {
-          const blocks = Math.ceil((estCount - pkg.maxFiles) / pkg.overageBlockSize);
-          overageFee = blocks * pkg.overageRatePerBlock;
-          parts.push(`ส่วนเกิน ${estCount - pkg.maxFiles} ไฟล์ (+${overageFee.toLocaleString('th-TH')} บ.)`);
-          if (baseFee + overageFee >= PACKAGE_CATALOG.standard.baseFee - 500) {
-            hintHtml = '<span style="color:#fbbf24;">💡 แนะนำ: ข้อมูลเกิน 300 ไฟล์ การเลือกแพ็กเกจ <strong>Standard (7,900 บ.)</strong> ได้โควตา 1,500 ไฟล์ + คัดแยกบัญชีผู้รับโอน คุ้มกว่าจ่ายส่วนเกินครับ</span>';
-          } else {
-            hintHtml = `<span style="color:#7dd3fc;">เกินโควตา Starter (${pkg.maxFiles} ไฟล์) อยู่ ${estCount - pkg.maxFiles} ไฟล์ — คิดเพิ่ม ${blocks} ช่วง × 500 บ. = +${overageFee.toLocaleString('th-TH')} บ.</span>`;
-          }
-        } else if (pkg.id === 'standard') {
-          hintHtml = '<span style="color:#fbbf24;">💡 แนะนำ: ข้อมูลเกิน 1,500 ไฟล์ แนะนำเลือกแพ็กเกจ <strong>Forensic Pro (14,900 บ.)</strong> รองรับถึง 3,500 ไฟล์ + แฟ้มแยกรายบุคคลครับ</span>';
-        } else if (pkg.id === 'forensic_pro') {
-          const blocks = Math.ceil((estCount - pkg.maxFiles) / pkg.overageBlockSize);
-          overageFee = blocks * pkg.overageRatePerBlock;
-          parts.push(`ส่วนเกิน ${estCount - pkg.maxFiles} ไฟล์ (+${overageFee.toLocaleString('th-TH')} บ.)`);
-          hintHtml = `<span style="color:#7dd3fc;">เกินโควตา Forensic Pro (${pkg.maxFiles} ไฟล์) — คิดเพิ่ม ${blocks} ช่วง × 3,000 บ. = +${overageFee.toLocaleString('th-TH')} บ.</span>`;
-        }
-      } else if (estCount > 0) {
-        hintHtml = `<span style="color:#34d399;">✓ อยู่ในโควตาแพ็กเกจ (ไม่เกิน ${pkg.maxFiles.toLocaleString('th-TH')} ไฟล์)</span>`;
-      } else {
-        hintHtml = `เพดานแพ็กเกจปัจจุบัน: ไม่เกิน ${pkg.maxFiles.toLocaleString('th-TH')} ไฟล์`;
-      }
-
       if (isBackup) {
-        backupFee = 1500;
-        parts.push('อัปเดตคลังสำรอง 30 วัน (+1,500 บ.)');
+        // Returning customer mode: 1,500 THB FLAT update fee (NEVER double-charge full package!)
+        baseFee = 1500;
+        backupFee = 0;
+        pkgTitle = `อัปเดตเคสเดิม 30 วัน (${pkg.name})`;
+        parts = ['อัปเดตเคสเดิมในรอบ 30 วัน (เหมาจ่าย 1,500 บ.)'];
+        hintHtml = '<span style="color:#7dd3fc;">🔁 โหมดลูกค้าเก่าอัปเดตเคสเดิม: คิดค่าบริการเหมาจ่าย 1,500 บาท (ไม่คิดค่าแพ็กเกจเต็มซ้ำ)</span>';
+      } else {
+        if (estCount > pkg.maxFiles) {
+          if (pkg.id === 'starter') {
+            const blocks = Math.ceil((estCount - pkg.maxFiles) / pkg.overageBlockSize);
+            overageFee = blocks * pkg.overageRatePerBlock;
+            parts.push(`ส่วนเกิน ${estCount - pkg.maxFiles} ไฟล์ (+${overageFee.toLocaleString('th-TH')} บ.)`);
+            if (baseFee + overageFee >= PACKAGE_CATALOG.standard.baseFee - 500) {
+              hintHtml = '<span style="color:#fbbf24;">💡 แนะนำ: ข้อมูลเกิน 300 ไฟล์ การเลือกแพ็กเกจ <strong>Standard (7,900 บ.)</strong> ได้โควตา 1,500 ไฟล์ + คัดแยกบัญชีผู้รับโอน คุ้มกว่าจ่ายส่วนเกินครับ</span>';
+            } else {
+              hintHtml = `<span style="color:#7dd3fc;">เกินโควตา Starter (${pkg.maxFiles} ไฟล์) อยู่ ${estCount - pkg.maxFiles} ไฟล์ — คิดเพิ่ม ${blocks} ช่วง × 500 บ. = +${overageFee.toLocaleString('th-TH')} บ.</span>`;
+            }
+          } else if (pkg.id === 'standard') {
+            hintHtml = '<span style="color:#fbbf24;">💡 แนะนำ: ข้อมูลเกิน 1,500 ไฟล์ แนะนำเลือกแพ็กเกจ <strong>Forensic Pro (14,900 บ.)</strong> รองรับถึง 3,500 ไฟล์ + แฟ้มแยกรายบุคคลครับ</span>';
+          } else if (pkg.id === 'forensic_pro') {
+            const blocks = Math.ceil((estCount - pkg.maxFiles) / pkg.overageBlockSize);
+            overageFee = blocks * pkg.overageRatePerBlock;
+            parts.push(`ส่วนเกิน ${estCount - pkg.maxFiles} ไฟล์ (+${overageFee.toLocaleString('th-TH')} บ.)`);
+            hintHtml = `<span style="color:#7dd3fc;">เกินโควตา Forensic Pro (${pkg.maxFiles} ไฟล์) — คิดเพิ่ม ${blocks} ช่วง × 3,000 บ. = +${overageFee.toLocaleString('th-TH')} บ.</span>`;
+          }
+        } else if (estCount > 0) {
+          hintHtml = `<span style="color:#34d399;">✓ อยู่ในโควตาแพ็กเกจ (ไม่เกิน ${pkg.maxFiles.toLocaleString('th-TH')} ไฟล์)</span>`;
+        } else {
+          hintHtml = `เพดานแพ็กเกจปัจจุบัน: ไม่เกิน ${pkg.maxFiles.toLocaleString('th-TH')} ไฟล์`;
+        }
       }
 
       const subTotal = baseFee + overageFee + backupFee;
@@ -1596,7 +1688,7 @@
 
       const badgeEl = document.getElementById('selectedPkgBadge');
       if (badgeEl) {
-        badgeEl.innerText = `${pkgShortName}${isBackup ? ' + อัปเดต 30 วัน' : ''}${isRush ? ' ⚡48ชม.' : ''} — ${totalFee.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท`;
+        badgeEl.innerText = `${isBackup ? 'อัปเดตเคส 30 วัน (' + pkgShortName + ')' : pkgShortName}${isRush ? ' ⚡48ชม.' : ''} — ${totalFee.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท`;
       }
       const overageEl = document.getElementById('overageHint');
       if (overageEl) overageEl.innerHTML = hintHtml;
@@ -1616,7 +1708,7 @@
         estimated_file_count: estCount,
         breakdown_text: parts.join(' + '),
         deliverables: isBackup
-          ? [...pkg.deliverables, 'ดึงข้อมูลคดีเดิมจากคลังสำรอง 30 วันมารวมอัปเดตในชุดใหม่']
+          ? ['ดึงฐานข้อมูลคดีเดิมจากรหัสลูกค้า 30 วันมารวมกับไฟล์ชุดใหม่ (ใช้สิทธิ์ ' + pkg.name + ')']
           : [...pkg.deliverables]
       };
 
@@ -1871,7 +1963,18 @@
       const slipPassed = Boolean(window.__lastSlipVerify && window.__lastSlipVerify.passed);
       const sigOk = Boolean(document.getElementById('clientSignature')?.value.trim());
       const isBackup = Boolean(document.getElementById('chkBackupUpdate')?.checked);
-      const bkCtrlOk = !isBackup || Boolean(document.getElementById('existingControlNo')?.value.trim());
+      const rawExistingKey = (document.getElementById('existingControlNo')?.value || '').trim().toUpperCase();
+      const vKeyInfo = window.__verifiedCustomerKeyInfo;
+      const curPhoneNorm = (document.getElementById('clientPhone')?.value || '').replace(/[^0-9]/g, '');
+      const curEmailNorm = emailVal.toLowerCase();
+      const bkCtrlOk = !isBackup || Boolean(
+        rawExistingKey &&
+        vKeyInfo &&
+        vKeyInfo.ok &&
+        vKeyInfo.boundKey === rawExistingKey &&
+        vKeyInfo.boundEmail === curEmailNorm &&
+        vKeyInfo.boundPhone === curPhoneNorm
+      );
       const pw1 = (window.__pwReal && window.__pwReal[1]) ? window.__pwReal[1] : '';
       const pw2 = (window.__pwReal && window.__pwReal[2]) ? window.__pwReal[2] : '';
       const pwOk = (pw1 === '' && pw2 === '') || (pw1.length > 0 && pw1 === pw2);
@@ -1893,7 +1996,7 @@
       else if (!targetsSlipMatched) missing.push('ชื่อ–นามสกุลบุคคลเป้าหมายต้องตรงกับผู้รับโอนในสลิปหลักฐาน');
       if (!targetsOk) missing.push(`บุคคลเป้าหมายเกินโควตาแพ็กเกจ (ได้สูงสุด ${targetCap} คน)`);
       if (!filesOk) missing.push('ไฟล์หลักฐาน');
-      if (!bkCtrlOk) missing.push('เลขเรื่องที่เดิม (สำรอง 30 วัน)');
+      if (!bkCtrlOk) missing.push('กรุณากด "ตรวจสอบรหัสลูกค้า 30 วัน" ให้ผ่านก่อน');
       if (!feeOk) missing.push('ค่าสัญญาจ้าง');
       if (!slipFileOk) missing.push('สลิปโอนเงิน');
       else if (!slipPassed) missing.push('สลิปยังไม่ผ่านการตรวจสอบ');
@@ -1938,12 +2041,19 @@
       };
     }
 
+    function buildCustomerKeyPatternPreview(pkgId, isBackup, isRush) {
+      const pkg5 = pkgId === 'starter' ? '03900' : (pkgId === 'forensic_pro' ? '14900' : '07900');
+      const opt2 = (isBackup && isRush) ? '03' : (isRush ? '02' : (isBackup ? '01' : '00'));
+      return `000-DDMMYY-HHMM-${pkg5}-${opt2}-XXXX`;
+    }
+
     function buildJobSpecFromForm() {
       const snap = window.__pricingSnapshot || {};
       const pkgId = snap.package_id || window.__selectedPackageId || 'standard';
       const pw1 = (window.__pwReal && window.__pwReal[1]) ? window.__pwReal[1] : '';
       const isBackup = Boolean(snap.is_backup_update);
       const isRush = Boolean(snap.rush_48h);
+      const vKeyInfo = window.__verifiedCustomerKeyInfo;
       const targets = (window.__targetPersons || [])
         .map(t => ({
           name: String(t.name || '').trim(),
@@ -1958,6 +2068,7 @@
       }));
       return {
         spec_version: '1.0',
+        customer_key_pattern: buildCustomerKeyPatternPreview(pkgId, isBackup, isRush),
         client_name: document.getElementById('clientName').value.trim(),
         client_phone: document.getElementById('clientPhone').value.trim(),
         client_email: document.getElementById('clientEmail').value.trim(),
@@ -1970,7 +2081,8 @@
         rush_48h: isRush,
         sla_label: isRush ? 'ไม่เกิน 48 ชม. (นับเมื่อผู้จัดทำตรวจสลิปตรงและกดรับงาน)' : 'ไม่เกิน 7 วัน (นับเมื่อผู้จัดทำตรวจสลิปตรงและกดรับงาน)',
         is_backup_update: isBackup,
-        existing_control_no: document.getElementById('existingControlNo')?.value.trim() || '',
+        existing_customer_key: isBackup ? (document.getElementById('existingControlNo')?.value.trim().toUpperCase() || '') : '',
+        existing_control_no: isBackup && vKeyInfo ? (vKeyInfo.control_no || '') : '',
         estimated_file_count: Number(snap.estimated_file_count || files.length || 0),
         contract_fee: Number(document.getElementById('contractFee').value || 0),
         fee_breakdown: snap.breakdown_text || '',
@@ -2010,6 +2122,7 @@
             <div style="font-size:11.5px;color:#38bdf8;font-weight:800;margin-bottom:6px;">๑. ผู้ว่าจ้าง &amp; การส่งมอบ</div>
             <div><strong>ผู้ว่าจ้าง:</strong> ${esc(spec.client_name)}</div>
             <div style="color:#cbd5e1;font-size:12px;">โทร/LINE: ${esc(spec.client_phone)} • อีเมล: ${esc(spec.client_email)}</div>
+            <div style="margin-top:4px;font-size:12px;"><strong>🏷️ รหัสลูกค้า 30 วัน (ออกจริงเมื่อกดรับงาน):</strong> <code style="color:#93c5fd;">${esc(spec.customer_key_pattern)}</code></div>
             <div style="margin-top:4px;font-size:12px;"><strong>รหัสล็อคไฟล์งาน:</strong> ${spec.has_lock_password ? '<span style="color:#34d399;">🔒 ตั้งรหัสผ่านล็อคไฟล์ไว้แล้ว (ปกปิดค่าจริง)</span>' : '<span style="color:#94a3b8;">ไม่ได้ตั้งรหัส</span>'}</div>
             <div style="margin-top:4px;font-size:12px;"><strong>กำหนดส่งมอบ:</strong> ${esc(spec.sla_label)}</div>
           </div>
@@ -2017,7 +2130,7 @@
             <div style="font-size:11.5px;color:#fbbf24;font-weight:800;margin-bottom:6px;">๒. แพ็กเกจ &amp; ค่าบริการสุทธิ</div>
             <div><strong style="color:#fde68a;">${esc(spec.package_name)}</strong>${spec.rush_48h ? ' <span class="badge badge-warn">⚡ ด่วน 48 ชม.</span>' : ''}</div>
             <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">ประเภทหลักฐาน: ${esc(spec.evidence_kind)} (${spec.evidence_files_count} ไฟล์)</div>
-            ${spec.is_backup_update && spec.existing_control_no ? `<div style="font-size:12px;color:#7dd3fc;">อ้างอิง BackUp เดิม: <strong>${esc(spec.existing_control_no)}</strong></div>` : ''}
+            ${spec.is_backup_update && spec.existing_customer_key ? `<div style="font-size:12px;color:#7dd3fc;">อ้างอิงรหัสลูกค้าเดิม: <code>${esc(spec.existing_customer_key)}</code> (เลขควบคุม ${esc(spec.existing_control_no || '-')})</div>` : ''}
             <div style="margin-top:6px;font-size:15px;font-weight:900;color:#34d399;">฿${Number(spec.contract_fee || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</div>
             <div style="font-size:11px;color:#94a3b8;">${esc(spec.fee_breakdown)}</div>
           </div>
@@ -2095,7 +2208,8 @@
           package_deliverables: snap.deliverables || [],
           rush_48h: Boolean(snap.rush_48h),
           is_backup_update: Boolean(snap.is_backup_update),
-          existing_control_no: document.getElementById('existingControlNo')?.value.trim() || '',
+          existing_customer_key: Boolean(snap.is_backup_update) ? (document.getElementById('existingControlNo')?.value.trim().toUpperCase() || '') : '',
+          existing_control_no: (Boolean(snap.is_backup_update) && window.__verifiedCustomerKeyInfo?.control_no) || '',
           estimated_file_count: Number(snap.estimated_file_count || 0),
           fee_breakdown: snap.breakdown_text || '',
           contract_fee: Number(document.getElementById('contractFee').value || 0),
@@ -2160,6 +2274,7 @@
             </div>
             <table>
               <tr><th style="width:26%;">ผู้แจ้ง / ผู้ว่าจ้าง</th><td><strong>${esc(c.client_name)}</strong> • โทร/Line: ${esc(c.client_phone)} • อีเมล: ${esc(c.client_email)}</td></tr>
+              <tr><th>🏷️ รหัสลูกค้า (อายุ 30 วัน)</th><td><code>${esc(c.customer_key || ('จะออกรหัสจริงเมื่อกดรับงาน (' + (c.customer_key_pattern || '000-DDMMYY-HHMM-00000-00-XXXX') + ')'))}</code></td></tr>
               <tr><th>รหัสผ่านล็อคไฟล์งาน</th><td>${c.has_lock_password ? '🔒 ตั้งรหัสผ่านล็อคไฟล์ไว้แล้ว <em>(ซ่อนรหัสจากใบสัญญาเพื่อความปลอดภัย — เจ้าหน้าที่หลังบ้านใช้ตั้งค่าล็อคให้ท่านโดยเฉพาะ)</em>' : 'ไม่ได้ตั้งรหัสผ่านเพิ่มเติม'}</td></tr>
               <tr><th>บุคคลเป้าหมายที่ระบุ</th><td>${Array.isArray(c.target_persons) && c.target_persons.length ? c.target_persons.map((t, i) => `${i + 1}. <strong>${esc(t.name)}</strong> (${esc(t.role_label || t.role || 'อัตโนมัติ')})`).join('<br>') : 'ให้ระบบคัดแยกจากไฟล์หลักฐานอัตโนมัติ'}</td></tr>
               <tr><th>แพ็กเกจที่เลือก &amp; ประเภทงาน</th><td><strong>${esc(c.package_name || '-')}</strong> (${esc(c.evidence_kind)})${c.is_backup_update && c.existing_control_no ? ` • อ้างอิงเลขเดิม: <strong>${esc(c.existing_control_no)}</strong>` : ''}</td></tr>

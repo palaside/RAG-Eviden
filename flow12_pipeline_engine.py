@@ -2207,6 +2207,7 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
         </div>
         <table class="court-table">
           <tr><th style="width:30%;">วันเวลาที่ล็อกสำนวน (SSOT)</th><td>{html.escape(processed['locked_at'])} (ตรวจ Sort Gate เรียบร้อย 100%)</td></tr>
+          {f"<tr><th>รหัสลูกค้า / ใบสเป็ค (30 วัน)</th><td><code>{html.escape(str((processed.get('job_spec') or {}).get('customer_key') or '-'))}</code> ({html.escape(str((processed.get('job_spec') or {}).get('spec_id') or '-'))})</td></tr>" if (processed.get('job_spec') or {}).get('customer_key') else ""}
           <tr><th>จำนวนไฟล์หลักฐานนำเข้า</th><td>ทั้งหมด <strong>{m['total_files']} ไฟล์</strong> (แชท {m['chat_files']} ไฟล์ → หั่นต่อเนื่อง {m['dicut_pages']} หน้า | สลิปตรวจพบ {m['slips_detected']} รายการ | คัดซ้ำ {m['slips_duplicate']} รายการ)</td></tr>
           <tr><th>ยอดความเสียหายที่ยืนยัน (Zero-Duplicate)</th><td><strong style="color:#b91c1c; font-size:14px;">{m['net_verified_thb']:,.2f} บาท</strong> ({m['verified_counts']} กระทง)</td></tr>
         </table>

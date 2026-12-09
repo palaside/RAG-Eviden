@@ -633,6 +633,9 @@ def send_contract_email_alert(contract_meta, contract_dir):
     files = contract_meta.get("evidence_files") or []
     job_spec = contract_meta.get("job_spec") or {}
     spec_id = job_spec.get("spec_id") or f"SPEC-{cid[-6:].upper()}"
+    c_key = contract_meta.get("customer_key") or job_spec.get("customer_key") or ""
+    c_key_pat = contract_meta.get("customer_key_pattern") or job_spec.get("customer_key_pattern") or "000-DDMMYY-HHMM-00000-00-XXXX"
+    c_key_display = c_key if c_key else f"ออกรหัสจริงเมื่อกดรับงาน ({c_key_pat})"
     feats = job_spec.get("features") or {}
     spec_mods = [
         ("รวมเล่ม PDF + จัดหน้าแชท A4 (Dicut)", feats.get("master_pdf_dicut", True)),
@@ -666,6 +669,7 @@ def send_contract_email_alert(contract_meta, contract_dir):
         f"มีใบสเป็คงาน & สัญญาว่าจ้างใหม่เข้าสู่คิว DIGITAL EVIDENCE (รอผู้จัดทำตรวจยอดและกดยืนยันรับงาน)\n"
         f"=====================================================\n"
         f"รหัสใบสเป็ค: {spec_id} | ลำดับคิว: {queue_no} | รหัสสัญญา: {cid} | เลขควบคุม: {ctrl_no}\n"
+        f"รหัสลูกค้า (30 วัน): {c_key_display}\n"
         f"ผู้ว่าจ้าง: {client_name} | โทร/Line: {client_phone} | อีเมล: {client_email}\n"
         f"🔑 รหัสผ่านล็อคไฟล์ที่ลูกค้าตั้ง (เฉพาะหลังบ้าน): {pw_owner_txt}\n"
         f"แพ็กเกจ: {pkg_name}{bk_txt} ({rush_txt})\n"
@@ -685,6 +689,7 @@ def send_contract_email_alert(contract_meta, contract_dir):
     <p style="margin:0 0 14px 0;color:#b45309;font-size:13px;font-weight:700;">🟡 สถานะ: รอผู้จัดทำตรวจสอบยอดเงินจริงกับสลิป แล้วกดรับงาน / กดประมวลผลตามใบสเป็คในระบบหลังบ้าน</p>
     <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px;">
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">รหัสใบสเป็ค / คิว</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(str(spec_id))}</strong> • คิว <strong>{html_lib.escape(str(queue_no))}</strong> | {html_lib.escape(cid)}</td></tr>
+      <tr><th style="text-align:left;padding:6px;background:#eff6ff;border:1px solid #cbd5e1;">🏷️ รหัสลูกค้า (30 วัน)</th><td style="padding:6px;background:#f8fafc;border:1px solid #cbd5e1;"><code>{html_lib.escape(str(c_key_display))}</code></td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ผู้ว่าจ้าง / ผู้แจ้ง</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(client_name)}</strong> (โทร/Line: {html_lib.escape(client_phone)} • อีเมล: {html_lib.escape(client_email)})</td></tr>
       <tr><th style="text-align:left;padding:6px;background:#fef3c7;border:1px solid #cbd5e1;">🔑 รหัสผ่านล็อคไฟล์ (เฉพาะหลังบ้าน)</th><td style="padding:6px;background:#fffbeb;border:1px solid #cbd5e1;"><code style="font-size:14px;font-weight:800;color:#991b1b;">{html_lib.escape(pw_owner_txt)}</code></td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">🎯 บุคคลเป้าหมาย ({len(targets)} รายชื่อ)</th><td style="padding:6px;border:1px solid #cbd5e1;">{targets_html}</td></tr>
@@ -754,6 +759,7 @@ def send_contract_accept_email(contract_meta, contract_dir):
     cid = contract_meta.get("contract_id", "-")
     queue_no = contract_meta.get("queue_no") or "-"
     ctrl_no = contract_meta.get("control_no", "-")
+    c_key = contract_meta.get("customer_key") or (contract_meta.get("job_spec") or {}).get("customer_key") or "-"
     client_name = contract_meta.get("client_name", "-")
     client_email = contract_meta.get("client_email", "-")
     fee = float(contract_meta.get("contract_fee") or 0.0)
@@ -763,12 +769,13 @@ def send_contract_accept_email(contract_meta, contract_dir):
     due_date_th = contract_meta.get("due_date_th") or "-"
     slip = contract_meta.get("slip_verification") or {}
 
-    subject = f"[DIGITAL EVIDENCE] ✅ ยืนยันสลิปตรงกัน & เริ่มนับเวลางาน {queue_no} (ส่งภายใน {due_date_th})"
+    subject = f"[DIGITAL EVIDENCE] ✅ ยืนยันรับงาน {ctrl_no} • รหัสลูกค้า {c_key} (ส่งภายใน {due_date_th})"
     plain = (
         f"เรียนคุณ {client_name}\n\n"
         f"ผู้จัดทำ DIGITAL EVIDENCE ได้ตรวจสอบสลิปและยอดเงินโอนจำนวน {fee:,.2f} บาท เรียบร้อยแล้วตรงกันครบถ้วน\n"
         f"ขอยืนยันการรับงานเข้าสู่ระบบอย่างเป็นทางการ และเริ่มนับระยะเวลาส่งมอบตั้งแต่เวลานี้เป็นต้นไป:\n"
         f"- ลำดับคิว: {queue_no} | เลขควบคุม: {ctrl_no} | รหัสสัญญา: {cid}\n"
+        f"- 🔑 รหัสลูกค้า (อายุ 30 วัน / ใช้ตรวจรับงาน & อัปเดตไฟล์เพิ่ม 1,500 บ.): {c_key}\n"
         f"- แพ็กเกจ: {pkg_name} ({rush_txt})\n"
         f"- อ้างอิงสลิปที่ตรวจผ่าน: {slip.get('ref_id') or '-'} (ยอด {float(slip.get('amount') or fee):,.2f} บ.)\n"
         f"- วันเวลาที่ตอบรับงานและเริ่มนับเวลา: {accepted_at_th}\n"
@@ -781,6 +788,7 @@ def send_contract_accept_email(contract_meta, contract_dir):
     <p style="font-size:13.5px;color:#334155;">เรียนคุณ <strong>{html_lib.escape(client_name)}</strong>, ผู้จัดทำได้ตรวจสอบยอดเงินโอนในบัญชีกับสลิปของท่านเรียบร้อยแล้วตรงกันครบถ้วน และยืนยันรับงานอย่างเป็นทางการดังนี้:</p>
     <table style="width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;">
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ลำดับคิว / เลขควบคุมงาน</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(str(queue_no))}</strong> | เลขควบคุม: <strong>{html_lib.escape(str(ctrl_no))}</strong></td></tr>
+      <tr><th style="text-align:left;padding:6px;background:#eff6ff;border:1px solid #cbd5e1;">🔑 รหัสลูกค้า (อายุ 30 วัน)</th><td style="padding:6px;background:#eff6ff;border:1px solid #cbd5e1;"><code style="font-size:14.5px;font-weight:800;color:#1d4ed8;">{html_lib.escape(str(c_key))}</code><div style="font-size:11.5px;color:#475569;margin-top:2px;">* ใช้ตรวจสถานะคิว ตรวจรับงาน และใช้ยืนยันสิทธิ์อัปเดตเพิ่มหลักฐานในรอบ 30 วัน (1,500 บ.)</div></td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">แพ็กเกจ / ยอดเงินที่ตรวจตรงกัน</th><td style="padding:6px;border:1px solid #cbd5e1;">{html_lib.escape(str(pkg_name))} • <strong>{fee:,.2f} บาท</strong> (Ref: <code>{html_lib.escape(str(slip.get('ref_id') or '-'))}</code>)</td></tr>
       <tr><th style="text-align:left;padding:6px;background:#ecfdf5;border:1px solid #cbd5e1;">⏱️ เวลาตอบรับงาน (เริ่มนับเวลา)</th><td style="padding:6px;background:#ecfdf5;border:1px solid #cbd5e1;"><strong style="color:#065f46;">{html_lib.escape(str(accepted_at_th))}</strong></td></tr>
       <tr><th style="text-align:left;padding:6px;background:#fefce8;border:1px solid #cbd5e1;">📅 กำหนดส่งมอบงาน ({html_lib.escape(rush_txt)})</th><td style="padding:6px;background:#fefce8;border:1px solid #cbd5e1;"><strong style="color:#92400e;">ไม่เกินวันที่ {html_lib.escape(str(due_date_th))}</strong></td></tr>

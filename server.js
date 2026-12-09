@@ -179,6 +179,163 @@ function safeJobSpecPublicView(spec) {
   return clone;
 }
 
+function getCustomerKeySecret() {
+  if (process.env.CUSTOMER_KEY_SECRET && process.env.CUSTOMER_KEY_SECRET.trim()) {
+    return process.env.CUSTOMER_KEY_SECRET.trim();
+  }
+  ensureBackupsDir();
+  const secFile = path.join(BACKUPS_DIR, '.customer_key_secret');
+  try {
+    if (fs.existsSync(secFile)) {
+      const existing = fs.readFileSync(secFile, 'utf8').trim();
+      if (existing.length >= 16) return existing;
+    }
+    const created = crypto.randomBytes(32).toString('hex');
+    fs.writeFileSync(secFile, created, 'utf8');
+    return created;
+  } catch (_) {
+    return 'CHAWAKOM_DEFAULT_KEY_SECRET_V1';
+  }
+}
+
+function getPackageCode5(pkgId) {
+  const id = String(pkgId || 'standard');
+  if (id === 'starter') return '03900';
+  if (id === 'forensic_pro') return '14900';
+  return '07900';
+}
+
+function getOptionCode2(isBackupUpdate, isRush48h) {
+  if (isBackupUpdate && isRush48h) return '03';
+  if (isRush48h) return '02';
+  if (isBackupUpdate) return '01';
+  return '00';
+}
+
+function buildCustomerKeyPattern(pkgId, isBackupUpdate, isRush48h, seqStr = '000') {
+  const pkg5 = getPackageCode5(pkgId);
+  const opt2 = getOptionCode2(isBackupUpdate, isRush48h);
+  return `${String(seqStr || '000').padStart(3, '0')}-DDMMYY-HHMM-${pkg5}-${opt2}-XXXX`;
+}
+
+function generateCustomerKey(seqNum, dateObj, pkgId, isBackupUpdate, isRush48h) {
+  const d = dateObj instanceof Date ? dateObj : new Date();
+  const seqStr = String(Math.max(0, Math.floor(Number(seqNum) || 0))).padStart(3, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const yyThai = String((d.getFullYear() + 543) % 100).padStart(2, '0');
+  const hh = String(d.getHours()).padStart(2, '0');
+  const min = String(d.getMinutes()).padStart(2, '0');
+  const pkg5 = getPackageCode5(pkgId);
+  const opt2 = getOptionCode2(isBackupUpdate, isRush48h);
+  const core = `${seqStr}-${dd}${mm}${yyThai}-${hh}${min}-${pkg5}-${opt2}`;
+  const sig4 = crypto.createHmac('sha256', getCustomerKeySecret()).update(core).digest('hex').slice(0, 4).toUpperCase();
+  return `${core}-${sig4}`;
+}
+
+function normalizePhoneDigits(s) {
+  return String(s || '').replace(/[^0-9]/g, '');
+}
+
+function verifyCustomerKeyAccess({ customer_key, client_email, client_phone }) {
+  const rawKey = String(customer_key || '').trim().toUpperCase();
+  const match = rawKey.match(/^(\d{3,})-(\d{6})-(\d{4})-(\d{5})-(00|01|02|03)-([0-9A-F]{4})$/);
+  if (!match) {
+    return {
+      ok: false,
+      error: 'INVALID_CUSTOMER_KEY_FORMAT',
+      error_detail: 'รูปแบบรหัสลูกค้า 30 วันไม่ถูกต้อง (ตัวอย่าง: 001-101269-0408-07900-00-A7F9)'
+    };
+  }
+  const core = `${match[1]}-${match[2]}-${match[3]}-${match[4]}-${match[5]}`;
+  const expectedSig = crypto.createHmac('sha256', getCustomerKeySecret()).update(core).digest('hex').slice(0, 4).toUpperCase();
+  const sigBufA = Buffer.from(match[6], 'utf8');
+  const sigBufB = Buffer.from(expectedSig, 'utf8');
+  if (sigBufA.length !== sigBufB.length || !crypto.timingSafeEqual(sigBufA, sigBufB)) {
+    return {
+      ok: false,
+      error: 'INVALID_CUSTOMER_KEY_SIGNATURE',
+      error_detail: 'รหัสลูกค้า 30 วันไม่ผ่านการตรวจสอบลายเซ็นระบบ (กรุณาเช็กตัวเลข/ตัวอักษรท้ายรหัสอีกครั้ง)'
+    };
+  }
+
+  cleanupExpiredBackups();
+  ensureBackupsDir();
+  let matchedBackup = null;
+  for (const entry of fs.readdirSync(BACKUPS_DIR, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const mp = path.join(BACKUPS_DIR, entry.name, 'backup_meta.json');
+    if (!fs.existsSync(mp)) continue;
+    try {
+      const m = JSON.parse(fs.readFileSync(mp, 'utf8'));
+      if (String(m.customer_key || '').trim().toUpperCase() === rawKey) {
+        matchedBackup = m;
+        break;
+      }
+    } catch (_) { }
+  }
+
+  let matchedContract = null;
+  for (const c of listAllContracts()) {
+    if (String(c.customer_key || '').trim().toUpperCase() === rawKey) {
+      matchedContract = c;
+      break;
+    }
+  }
+
+  const record = matchedBackup || matchedContract;
+  if (!record) {
+    return {
+      ok: false,
+      error: 'CUSTOMER_KEY_NOT_FOUND_OR_EXPIRED',
+      error_detail: 'ไม่พบข้อมูลรหัสลูกค้านี้ในคลังสำรอง 30 วัน (อาจหมดอายุครบ 30 วันแล้ว หรือยังไม่ได้กดรับงาน)'
+    };
+  }
+
+  const now = Date.now();
+  const expiresMs = Number(
+    (matchedBackup && matchedBackup.expires_at_ms) ||
+    (matchedContract && matchedContract.customer_key_expires_ms) ||
+    (matchedContract && matchedContract.accepted_at ? (Date.parse(matchedContract.accepted_at) + BACKUP_TTL_MS) : 0) ||
+    0
+  );
+  if (expiresMs > 0 && now > expiresMs) {
+    return {
+      ok: false,
+      error: 'CUSTOMER_KEY_EXPIRED',
+      error_detail: 'รหัสลูกค้านี้หมดอายุครบ 30 วันแล้ว กรุณาทำรายการใหม่ตามแพ็กเกจครับ'
+    };
+  }
+  const daysLeft = expiresMs > 0 ? Math.max(1, Math.ceil((expiresMs - now) / (24 * 60 * 60 * 1000))) : 30;
+
+  const ownerEmail = String((matchedContract && matchedContract.client_email) || (matchedBackup && matchedBackup.client_email) || '').trim().toLowerCase();
+  const ownerPhone = normalizePhoneDigits((matchedContract && matchedContract.client_phone) || (matchedBackup && matchedBackup.client_phone) || '');
+  const reqEmail = String(client_email || '').trim().toLowerCase();
+  const reqPhone = normalizePhoneDigits(client_phone || '');
+
+  const emailMatched = Boolean(reqEmail && ownerEmail && reqEmail === ownerEmail);
+  const phoneMatched = Boolean(reqPhone && ownerPhone && reqPhone.length >= 9 && (reqPhone === ownerPhone || reqPhone.slice(-9) === ownerPhone.slice(-9)));
+  if (!emailMatched && !phoneMatched) {
+    return {
+      ok: false,
+      error: 'CUSTOMER_KEY_OWNER_MISMATCH',
+      error_detail: 'อีเมลหรือเบอร์โทรศัพท์ที่กรอกไม่ตรงกับเจ้าของรหัสลูกค้าเดิม กรุณากรอกอีเมล/เบอร์เดียวกับสัญญาครั้งแรก'
+    };
+  }
+
+  return {
+    ok: true,
+    customer_key: rawKey,
+    control_no: record.control_no || '000/2569',
+    package_id: record.package_id || 'standard',
+    package_name: record.package_name || 'Standard (สำนวนมาตรฐาน)',
+    backup_id: matchedBackup ? matchedBackup.backup_id : (record.backup_id || ''),
+    contract_id: record.contract_id || '',
+    days_left: daysLeft,
+    has_backup_snapshot: Boolean(matchedBackup)
+  };
+}
+
 function buildCanonicalJobSpec(meta, incomingSpec = null) {
   const pkgId = String((meta && meta.package_id) || (incomingSpec && incomingSpec.package_id) || 'standard');
   const isStdOrPro = pkgId === 'standard' || pkgId === 'forensic_pro';
@@ -186,6 +343,12 @@ function buildCanonicalJobSpec(meta, incomingSpec = null) {
   const cid = String((meta && meta.contract_id) || '');
   const specId = (incomingSpec && incomingSpec.spec_id) || `SPEC-${cid.slice(-6).toUpperCase() || Date.now().toString(36).toUpperCase()}`;
   const rawPw = String((meta && meta.lock_password) || (incomingSpec && incomingSpec.lock_password) || '').trim();
+  const isBk = Boolean(meta && meta.is_backup_update);
+  const isRush = Boolean(meta && meta.rush_48h);
+  const existingSeqMatch = String((meta && meta.control_no) || '').match(/^(\d{3,})\//);
+  const seqHint = existingSeqMatch ? existingSeqMatch[1] : '000';
+  const cKey = String((meta && meta.customer_key) || (incomingSpec && incomingSpec.customer_key) || '').trim();
+  const cPattern = (meta && meta.customer_key_pattern) || (incomingSpec && incomingSpec.customer_key_pattern) || buildCustomerKeyPattern(pkgId, isBk, isRush, seqHint);
   return {
     spec_version: '1.0',
     spec_id: specId,
@@ -193,6 +356,8 @@ function buildCanonicalJobSpec(meta, incomingSpec = null) {
     queue_no: String((meta && meta.queue_no) || ''),
     control_no: String((meta && meta.control_no) || ''),
     control_no_assigned: Boolean(meta && meta.control_no_assigned),
+    customer_key: cKey,
+    customer_key_pattern: cPattern,
     client_name: String((meta && meta.client_name) || ''),
     client_phone: String((meta && meta.client_phone) || ''),
     client_email: String((meta && meta.client_email) || ''),
@@ -209,9 +374,10 @@ function buildCanonicalJobSpec(meta, incomingSpec = null) {
       cross_file_audit: isPro,
       amlc_subpoena_draft: isPro
     },
-    rush_48h: Boolean(meta && meta.rush_48h),
-    is_backup_update: Boolean(meta && meta.is_backup_update),
+    rush_48h: isRush,
+    is_backup_update: isBk,
     existing_control_no: String((meta && meta.existing_control_no) || ''),
+    existing_customer_key: String((meta && meta.existing_customer_key) || ''),
     estimated_file_count: Number((meta && meta.estimated_file_count) || 0),
     contract_fee: Number((meta && meta.contract_fee) || 0),
     target_persons: Array.isArray(meta && meta.target_persons) ? meta.target_persons : [],
@@ -477,8 +643,11 @@ function saveCaseBackupSnapshot(caseDir, cid, controlNo, statusTag, extraMeta = 
       source_cid: cid,
       control_no: controlNo || jobSpec.control_no || proc.case_no || '000/2569',
       control_no_assigned: Boolean(extraMeta.control_no_assigned || proc.control_no_assigned || jobSpec.control_no_assigned),
+      customer_key: extraMeta.customer_key || jobSpec.customer_key || '',
       contract_id: extraMeta.contract_id || jobSpec.contract_id || '',
       queue_no: extraMeta.queue_no || jobSpec.queue_no || '',
+      client_email: extraMeta.client_email || jobSpec.client_email || '',
+      client_phone: extraMeta.client_phone || jobSpec.client_phone || '',
       package_id: extraMeta.package_id || jobSpec.package_id || '',
       package_name: extraMeta.package_name || jobSpec.package_name || '',
       spec_id: extraMeta.spec_id || jobSpec.spec_id || '',
@@ -1017,6 +1186,9 @@ const server = http.createServer((req, res) => {
       bundle_zip_filename: out.bundle_zip_filename,
       lock_password: effectivePw,
       control_no_assigned: true,
+      customer_key: (specObj && specObj.customer_key) || '',
+      client_email: (specObj && specObj.client_email) || '',
+      client_phone: (specObj && specObj.client_phone) || '',
       contract_id: (specObj && specObj.contract_id) || '',
       queue_no: (specObj && specObj.queue_no) || '',
       package_id: (specObj && specObj.package_id) || '',
@@ -1319,7 +1491,8 @@ const server = http.createServer((req, res) => {
     const match = all.find(c =>
       String(c.contract_id || '').toLowerCase() === qId.toLowerCase() ||
       String(c.queue_no || '').toLowerCase() === qId.toLowerCase() ||
-      String(c.control_no || '').toLowerCase() === qId.toLowerCase()
+      String(c.control_no || '').toLowerCase() === qId.toLowerCase() ||
+      String(c.customer_key || '').toLowerCase() === qId.toLowerCase()
     );
     if (!match) {
       res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -1338,6 +1511,8 @@ const server = http.createServer((req, res) => {
       contract_id: match.contract_id,
       queue_no: match.queue_no || '-',
       control_no: match.control_no || 'รอออกเลขเมื่อกดรับงาน',
+      customer_key: match.customer_key || '',
+      customer_key_pattern: match.customer_key_pattern || (match.job_spec && match.job_spec.customer_key_pattern) || '',
       status: match.status || 'PENDING_OWNER_REVIEW',
       ahead_count: pendingAhead,
       package_name: match.package_name || '-',
@@ -1349,6 +1524,25 @@ const server = http.createServer((req, res) => {
       due_date_th: match.due_date_th || '-',
       slip_status_text: sv.passed ? `${sv.mode || 'QR PASS'} (${sv.ref_id || '-'})` : 'รอตรวจสอบ'
     }));
+    return;
+  }
+
+  if (reqPath === '/api/contract/verify-customer-key' && req.method === 'POST') {
+    (async () => {
+      try {
+        const body = await readJsonBody(req);
+        const result = verifyCustomerKeyAccess({
+          customer_key: body.customer_key,
+          client_email: body.client_email,
+          client_phone: body.client_phone
+        });
+        res.writeHead(result.ok ? 200 : 400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify(result));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: err.message, error_detail: err.message }));
+      }
+    })();
     return;
   }
 
@@ -1487,7 +1681,26 @@ const server = http.createServer((req, res) => {
           }));
           return;
         }
-        const pkgIdNorm = String(body.package_id || 'standard');
+        const isBkUpdate = Boolean(body.is_backup_update);
+        let verifiedExisting = null;
+        if (isBkUpdate) {
+          verifiedExisting = verifyCustomerKeyAccess({
+            customer_key: body.existing_customer_key || body.existing_control_no,
+            client_email: body.client_email,
+            client_phone: body.client_phone
+          });
+          if (!verifiedExisting.ok) {
+            res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+            res.end(JSON.stringify({
+              ok: false,
+              error: verifiedExisting.error || 'CUSTOMER_KEY_INVALID',
+              error_detail: verifiedExisting.error_detail || 'รหัสลูกค้า 30 วันไม่ถูกต้องหรือไม่ได้เป็นเจ้าของเคสเดิม'
+            }));
+            return;
+          }
+        }
+        const pkgIdNorm = String((verifiedExisting && verifiedExisting.package_id) || body.package_id || 'standard');
+        const pkgNameNorm = String((verifiedExisting && verifiedExisting.package_name) || body.package_name || 'Standard (สำนวนมาตรฐาน)');
         const targetCap = pkgIdNorm === 'starter' ? 1 : pkgIdNorm === 'standard' ? 3 : Infinity;
         if (targetPersons.length > targetCap) {
           res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -1583,23 +1796,28 @@ const server = http.createServer((req, res) => {
         const qTicket = reserveNextQueueTicket();
         const now = new Date();
         const isRush48h = Boolean(body.rush_48h);
+        const keyPattern = buildCustomerKeyPattern(pkgIdNorm, isBkUpdate, isRush48h);
 
         const contractMeta = {
           contract_id: contractId,
           queue_seq: qTicket.queue_seq,
           queue_no: qTicket.queue_no,
           control_no: `รอตรวจรับงาน (${qTicket.queue_no})`,
+          customer_key: '',
+          customer_key_pattern: keyPattern,
           client_name: String(body.client_name || '').trim(),
           client_phone: String(body.client_phone || '').trim(),
           client_email: String(body.client_email || '').trim(),
           lock_password: rawLockPw,
           evidence_kind: String(body.evidence_kind || 'แชทสนทนา + สลิปโอนเงิน'),
-          package_id: String(body.package_id || 'standard'),
-          package_name: String(body.package_name || 'Standard (สำนวนมาตรฐาน)'),
+          package_id: pkgIdNorm,
+          package_name: isBkUpdate ? `อัปเดตเคสเดิม 30 วัน (${pkgNameNorm})` : pkgNameNorm,
           package_deliverables: Array.isArray(body.package_deliverables) ? body.package_deliverables : [],
           rush_48h: isRush48h,
-          is_backup_update: Boolean(body.is_backup_update),
-          existing_control_no: String(body.existing_control_no || '').trim(),
+          is_backup_update: isBkUpdate,
+          existing_control_no: (verifiedExisting && verifiedExisting.control_no) || String(body.existing_control_no || '').trim(),
+          existing_customer_key: (verifiedExisting && verifiedExisting.customer_key) || '',
+          existing_backup_id: (verifiedExisting && verifiedExisting.backup_id) || '',
           estimated_file_count: Number(body.estimated_file_count || evFiles.length || 0),
           fee_breakdown: String(body.fee_breakdown || '').trim(),
           contract_fee: fee,
@@ -1675,6 +1893,14 @@ const server = http.createServer((req, res) => {
 
         meta.control_no = counterRes.control_no;
         meta.control_no_assigned = true;
+        meta.customer_key = generateCustomerKey(
+          counterRes.seq,
+          now,
+          meta.package_id,
+          Boolean(meta.is_backup_update),
+          Boolean(meta.rush_48h)
+        );
+        meta.customer_key_expires_ms = now.getTime() + BACKUP_TTL_MS;
         meta.status = 'ACCEPTED_IN_PROGRESS';
         meta.sla_started = true;
         meta.accepted_at = now.toISOString();
