@@ -431,7 +431,7 @@ def verify_slip(slip_path, expected_amount, ledger_path, record_to_ledger=False,
 
 def _dispatch_email(env, to_addr, subject, plain_body, html_body, preview_path):
     gmail_user = env.get("GMAIL_USER", "").strip()
-    gmail_pass = env.get("GMAIL_APP_PASSWORD", "").strip()
+    gmail_pass = env.get("GMAIL_APP_PASSWORD", "").replace(" ", "").strip()
     msg = EmailMessage()
     msg["Subject"] = subject
     msg["From"] = gmail_user or "noreply@digitalevidence.local"
@@ -450,24 +450,46 @@ def _dispatch_email(env, to_addr, subject, plain_body, html_body, preview_path):
             "preview_file": os.path.basename(preview_path),
         }
 
-    try:
-        ctx = ssl.create_default_context()
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20, context=ctx) as server:
-            server.login(gmail_user, gmail_pass)
-            server.send_message(msg)
-        return {
-            "email_sent": True,
-            "email_status": "GMAIL_SMTP_SENT",
-            "sent_to": to_addr,
-            "preview_file": os.path.basename(preview_path),
-        }
-    except Exception as e:
-        return {
-            "email_sent": False,
-            "email_status": "SMTP_SEND_FAILED",
-            "email_reason": str(e),
-            "preview_file": os.path.basename(preview_path),
-        }
+    last_err = None
+    for mode in ("ssl465", "starttls587"):
+        try:
+            ctx = ssl.create_default_context()
+            if mode == "ssl465":
+                with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20, context=ctx) as server:
+                    server.login(gmail_user, gmail_pass)
+                    server.send_message(msg)
+            else:
+                with smtplib.SMTP("smtp.gmail.com", 587, timeout=20) as server:
+                    server.ehlo()
+                    server.starttls(context=ctx)
+                    server.ehlo()
+                    server.login(gmail_user, gmail_pass)
+                    server.send_message(msg)
+            return {
+                "email_sent": True,
+                "email_status": "GMAIL_SMTP_SENT",
+                "sent_to": to_addr,
+                "preview_file": os.path.basename(preview_path),
+            }
+        except smtplib.SMTPAuthenticationError as auth_e:
+            return {
+                "email_sent": False,
+                "email_status": "SMTP_AUTH_FAILED",
+                "email_reason": f"ชื่ออีเมลหรือ App Password 16 หลักไม่ถูกต้อง ({auth_e.smtp_code}: {auth_e.smtp_error.decode('utf-8', 'ignore') if isinstance(auth_e.smtp_error, bytes) else auth_e.smtp_error})",
+                "preview_file": os.path.basename(preview_path),
+            }
+        except Exception as e:
+            last_err = e
+
+    err_txt = str(last_err)
+    if "unexpectedly closed" in err_txt.lower():
+        err_txt = "Google ปิดการเชื่อมต่อหลังตรวจสอบสิทธิ์ไม่ผ่าน (กรุณาเช็ก App Password 16 หลักของบัญชีผู้ส่งอีกครั้ง)"
+    return {
+        "email_sent": False,
+        "email_status": "SMTP_SEND_FAILED",
+        "email_reason": err_txt,
+        "preview_file": os.path.basename(preview_path),
+    }
 
 
 def send_contract_email_alert(contract_meta, contract_dir):

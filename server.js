@@ -1506,7 +1506,7 @@ const server = http.createServer((req, res) => {
         const updates = {};
         for (const k of allowed) {
           if (typeof body[k] === 'string' && body[k].trim() !== '') {
-            updates[k] = body[k].trim();
+            updates[k] = k === 'GMAIL_APP_PASSWORD' ? body[k].replace(/\s+/g, '').trim() : body[k].trim();
           }
         }
         updateDotEnvSettings(updates);
