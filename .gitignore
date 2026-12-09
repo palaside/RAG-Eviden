@@ -49,6 +49,7 @@ EDOK_NUI/FACTORY2/
 EDOK_NUI/_TEST_CLONES/
 Knowledge/LIVE_CASES/
 Knowledge/BACKUPS/
+Knowledge/CONTRACTS/
 
 # Local IDE & OS
 .vscode/

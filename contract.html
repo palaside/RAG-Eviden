@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ใบสัญญาว่าจ้างและส่งมอบพยานหลักฐาน — DIGITAL EVIDENCE</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --card: #18181b;
+      --panel: #111114;
+      --border: #27272a;
+      --border-hi: #3f3f46;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --sky: #38bdf8;
+      --rose: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 14px 48px 14px;
+      background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: "Sarabun", "Tahoma", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(24, 24, 27, 0.96), rgba(9, 9, 11, 0.98));
+      border: 1px solid var(--border-hi);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--gold);
+    }
+
+    .badge-sky {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--sky);
+    }
+
+    .badge-ok {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald);
+    }
+
+    .badge-err {
+      border-color: rgba(251, 113, 133, 0.5);
+      background: rgba(244, 63, 94, 0.15);
+      color: var(--rose);
+    }
+
+    .sec {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .sec-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 0 0 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    label.lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #d4d4d8;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="date"],
+    select {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border-hi);
+      border-radius: 9px;
+      padding: 9px 11px;
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+
+    input:focus {
+      outline: 2px solid var(--sky);
+      border-color: transparent;
+    }
+
+    input[readonly] {
+      color: var(--emerald);
+      font-weight: 700;
+      background: rgba(9, 9, 11, 0.85);
+    }
+
+    .drop {
+      border: 2px dashed #52525b;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      background: var(--panel);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .drop:hover {
+      border-color: var(--sky);
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border-hi);
+      padding: 7px 9px;
+      text-align: left;
+    }
+
+    th {
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 11.5px;
+    }
+
+    .mono {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      word-break: break-all;
+      color: var(--sky);
+    }
+
+    .clause {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 13px 14px;
+      border: 1px solid var(--border-hi);
+      background: var(--panel);
+      border-radius: 11px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .clause:hover {
+      border-color: var(--gold);
+    }
+
+    .clause.is-checked {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .clause.is-missing {
+      border-color: rgba(251, 113, 133, 0.55);
+    }
+
+    .clause input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #10b981;
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .validation-gate {
+      margin-bottom: 12px;
+      padding: 12px 15px;
+      border-radius: 11px;
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      background: rgba(127, 29, 29, 0.22);
+      font-size: 12.8px;
+      color: #fecaca;
+    }
+
+    .validation-gate.is-ready {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(6, 78, 59, 0.28);
+      color: #d1fae5;
+    }
+
+    .clause strong {
+      color: #fef3c7;
+      display: block;
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+    .clause span {
+      font-size: 12.8px;
+      color: #d4d4d8;
+      display: block;
+      line-height: 1.55;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: 0;
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.3);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hi);
+      background: #27272a;
+      color: #f4f4f5;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      background: #3f3f46;
+    }
+
+    .status-box {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 12.8px;
+      border: 1px solid var(--border-hi);
+      background: #0f172a;
+    }
+
+    .receipt-paper {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 28px 32px;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .receipt-paper th {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .receipt-paper td,
+    .receipt-paper th {
+      border: 1px solid #94a3b8;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        color: #000;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .receipt-paper {
+        box-shadow: none;
+        padding: 12mm;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap" id="mainWrap">
+    <header class="hero no-print">
+      <div
+        style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <span class="badge">DIGITAL EVIDENCE • CLIENT SERVICE CONTRACT PORTAL</span>
+        <span id="cfgBadge" class="badge badge-sky">กำลังตรวจสอบการเชื่อมต่อ...</span>
+      </div>
+      <h1 style="margin:0 0 6px 0;font-size:22px;font-weight:800;">📄
+        แบบฟอร์มสัญญาว่าจ้างและส่งมอบพยานหลักฐานอิเล็กทรอนิกส์</h1>
+      <p style="margin:0;color:var(--muted);font-size:13.5px;">
+        กรุณากรอกข้อมูลผู้ว่าจ้าง อัปโหลดไฟล์ต้นฉบับ แนบสลิปค่าบริการ และยืนยันข้อตกลงทั้ง 3 ข้อท้ายสัญญา
+        (กำหนดส่งมอบงานไม่เกิน <strong>7 วัน</strong> หลังตรวจสลิปและไฟล์ครบถ้วน)
+      </p>
+    </header>
+
+    <form id="contractForm" class="no-print" onsubmit="handleContractSubmit(event)">
+      <!-- 1. ข้อมูลผู้ว่าจ้าง -->
+      <section class="sec">
+        <h2 class="sec-title"><span>๑. ข้อมูลผู้แจ้ง / ผู้ว่าจ้าง</span><span id="ctrlPreview"
+            class="mono">เลขควบคุมอัตโนมัติ</span></h2>
+        <div class="grid3">
+          <div>
+            <label class="lbl">ชื่อ–นามสกุล ผู้ว่าจ้าง / ผู้แจ้ง *</label>
+            <input id="clientName" type="text" required placeholder="เช่น นายสมชาย ใจดี" />
+          </div>
+          <div>
+            <label class="lbl">เบอร์โทรศัพท์ / LINE ID ติดต่อกลับ *</label>
+            <input id="clientPhone" type="text" required placeholder="เช่น 08x-xxx-xxxx / line_id" />
+          </div>
+          <div>
+            <label class="lbl">อีเมลสำหรับรับไฟล์งาน / สำเนาสัญญา *</label>
+            <input id="clientEmail" type="email" required placeholder="example@gmail.com" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. รายละเอียดไฟล์หลักฐาน + ค่าสัญญาจ้าง + กำหนดรับ 7 วัน -->
+      <section class="sec">
+        <h2 class="sec-title"><span>๒. รายละเอียดงาน ไฟล์หลักฐานที่ส่งมอบ และกำหนดรับมอบ (ไม่เกิน 7 วัน)</span></h2>
+        <div class="grid3" style="margin-bottom:12px;">
+          <div>
+            <label class="lbl">ประเภทชุดข้อมูลที่ส่งให้ประมวลผล</label>
+            <select id="evidenceKind">
+              <option value="แชทสนทนา + สลิปโอนเงิน">แชทสนทนา + สลิปโอนเงิน</option>
+              <option value="ภาพแคปหน้าจอแชทยาว (Long Scroll)">ภาพแคปหน้าจอแชทยาว (Long Scroll)</option>
+              <option value="สลิปโอนเงินล้วน (ตรวจยอด/บัญชีปลายทาง)">สลิปโอนเงินล้วน (ตรวจยอด/บัญชีปลายทาง)</option>
+              <option value="ไฟล์เอกสาร / PDF / ZIP ต้นฉบับ">ไฟล์เอกสาร / PDF / ZIP ต้นฉบับ</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl">วันที่ส่งไฟล์หลักฐาน</label>
+            <input id="submittedDate" type="date" readonly />
+          </div>
+          <div>
+            <label class="lbl">กำหนดวันรับไฟล์งาน (ไม่เกิน 7 วัน)</label>
+            <input id="dueDate" type="date" readonly />
+          </div>
+        </div>
+
+        <label class="lbl">แนบไฟล์หลักฐานต้นฉบับทั้งหมด (คำนวณ SHA-256 ทันทีเป็นแหล่งข้อมูลอ้างอิงหลักเพียงแหล่งเดียว)
+          *</label>
+        <input id="evidenceInput" type="file" multiple style="display:none;"
+          onchange="handleEvidenceFiles(this.files)" />
+        <div class="drop" onclick="document.getElementById('evidenceInput').click()">
+          <div style="font-size:26px;margin-bottom:4px;">📁</div>
+          <div style="font-weight:700;color:#e4e4e7;">คลิกเพื่อเลือกไฟล์หลักฐานที่ส่งให้ DIGITAL EVIDENCE
+            (เลือกได้หลายไฟล์)</div>
+          <div style="font-size:12px;color:var(--muted);">รองรับภาพ PNG, JPG, WEBP, PDF, ZIP • ระบบจะบันทึกชื่อไฟล์และ
+            SHA-256 ครบทุกไฟล์</div>
+        </div>
+        <div id="evidenceTableWrap" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>ชื่อไฟล์ที่ส่ง</th>
+                <th>ขนาด</th>
+                <th>ลายนิ้วมือต้นฉบับ (SHA-256)</th>
+              </tr>
+            </thead>
+            <tbody id="evidenceTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. ค่าสัญญาจ้าง & สลิปโอนเงิน -->
+      <section class="sec">
+        <h2 class="sec-title"><span>๓. ค่าสัญญาจ้าง &amp; แนบสลิปโอนเงินตรวจสอบจริงกับธนาคาร / QR</span></h2>
+        <div class="grid2" style="margin-bottom:12px;">
+          <div>
+            <label class="lbl">ค่าสัญญาจ้างตามที่ตกลง (บาท) *</label>
+            <input id="contractFee" type="number" min="1" step="0.01" required placeholder="เช่น 1500.00"
+              oninput="if(window.__lastSlipFile) runLiveSlipVerify()" />
+          </div>
+          <div>
+            <label class="lbl">บัญชีผู้รับค่าจ้างปลายทาง</label>
+            <div id="bankTargetBox" class="status-box" style="margin-top:0;font-size:12.5px;color:#e2e8f0;">
+              กำลังโหลดข้อมูลบัญชีรับชำระ...
+            </div>
+          </div>
+        </div>
+
+        <label class="lbl">อัปโหลดสลิปการโอนเงินค่าสัญญาจ้าง (ระบบจะสแกน QR Code + ตรวจยอดเงิน + ตรวจบัญชีปลายทาง +
+          กันสลิปซ้ำ) *</label>
+        <input id="slipInput" type="file" accept="image/*" style="display:none;"
+          onchange="handleSlipUpload(this.files)" />
+        <div class="drop" onclick="document.getElementById('slipInput').click()" style="border-color:#0284c7;">
+          <div style="font-size:24px;margin-bottom:4px;">🧾</div>
+          <div id="slipDropLabel" style="font-weight:700;color:#7dd3fc;">คลิกเพื่อแนบภาพสลิปโอนเงินค่าสัญญาจ้าง</div>
+          <div style="font-size:12px;color:var(--muted);">PNG, JPG, WEBP ที่มี QR Code ธนาคารครบชัดเจน</div>
+        </div>
+        <div id="slipStatusBox" class="status-box" style="display:none;"></div>
+      </section>
+
+      <!-- 4. ข้อตกลง 3 ข้อท้ายสัญญา (Required & Consent Validation Gate) -->
+      <section class="sec">
+        <h2 class="sec-title">
+          <span>๔. เงื่อนไขท้ายสัญญาว่าจ้าง (บังคับอ่านและติ๊กยืนยันครบทั้ง 3 ข้อ)</span>
+          <span id="consentCounterBadge" class="badge badge-err">ยืนยันแล้ว 0/3 ข้อ</span>
+        </h2>
+
+        <label class="clause" id="clauseCard1">
+          <input type="checkbox" id="chk1" required onchange="validateContractForm()" />
+          <div>
+            <strong>ข้อ ๑. แหล่งข้อมูลอ้างอิงหลักเพียงแหล่งเดียว และคำรับรองต้นฉบับ (บังคับ)</strong>
+            <span>
+              ข้าพเจ้าได้ว่าจ้าง <strong>DIGITAL EVIDENCE</strong> ในการจัดทำเนื้อหา เพื่อประมวลผลจากข้อมูลที่ส่งให้
+              ถือว่าเป็น <u>“แหล่งข้อมูลอ้างอิงหลักเพียงแหล่งเดียว”</u> หากนอกเหนือจากที่ข้าพเจ้าส่งให้ประมวลผล
+              มีการเพิ่มเติม ดัดแปลง หรือแก้ไข จะถือว่า DIGITAL EVIDENCE ไม่มีส่วนเกี่ยวข้อง และไม่ต้องรับผิดชอบใดๆ
+              ต่อหลักฐานชิ้นนั้น โดยระบบจะบันทึกค่าลายนิ้วมือดิจิทัล (SHA-256) ของไฟล์ต้นฉบับไว้เป็นหลักฐาน
+              และข้าพเจ้ารับรองว่าไฟล์ที่ส่งมอบเป็นไฟล์จริง ไม่ได้ตัดต่อ/ปลอมแปลง
+              และตนมีสิทธิโดยชอบด้วยกฎหมายในการส่งมอบข้อมูล (PDPA)
+            </span>
+          </div>
+        </label>
+
+        <label class="clause" id="clauseCard2">
+          <input type="checkbox" id="chk2" required onchange="validateContractForm()" />
+          <div>
+            <strong>ข้อ ๒. สถานะเครื่องมืออิเล็กทรอนิกส์ และข้อจำกัดความรับผิด (บังคับ)</strong>
+            <span>
+              <strong>DIGITAL EVIDENCE</strong> เป็นเพียงเครื่องมืออำนวยความสะดวกให้กับผู้ว่าจ้าง โดยไม่ได้ดัดแปลง แก้ไข
+              เพิ่ม-ลบ เนื้อหาจากต้นฉบับใดๆ และไม่มีส่วนเกี่ยวข้องใดๆ กับเนื้อหาในเอกสาร
+              เป็นเพียงเครื่องมือที่ทำงานเกี่ยวกับระบบไฟล์เอกสารแบบอิเล็กทรอนิกส์ เท่านั้น ทั้งนี้ DIGITAL EVIDENCE
+              ไม่ใช่สำนักงานทนายความ ไม่ใช่การให้คำปรึกษากฎหมาย และไม่ได้เป็นผู้ว่าความ
+              ข้อมูลสรุป/ข้อกฎหมายเป็นเพียงเครื่องมือช่วยจัดระเบียบเพื่อให้ผู้ว่าจ้างนำไปให้ทนายความตรวจสอบก่อนใช้งาน
+            </span>
+          </div>
+        </label>
+
+        <label class="clause" id="clauseCard3">
+          <input type="checkbox" id="chk3" required onchange="validateContractForm()" />
+          <div>
+            <strong>ข้อ ๓. ผลการวิเคราะห์ กำหนดส่งมอบงาน (ไม่เกิน 7 วัน) และเงื่อนไขบริการ (บังคับ)</strong>
+            <span>
+              หากมีเนื้อหาใดเป็นการวิเคราะห์ที่ไม่ตรงตามวัตถุประสงค์หรือความคาดหวังของลูกค้า ถือว่าไม่เป็นความผิดของ
+              <strong>DIGITAL EVIDENCE</strong> และผู้ว่าจ้างรับทราบกำหนดส่งมอบงานภายในไม่เกิน <strong>7 วัน</strong>
+              นับถัดจากวันที่ตรวจสอบสลิปค่าจ้างและได้รับไฟล์หลักฐานครบถ้วน
+              (เมื่อเริ่มประมวลผลไฟล์แล้วขอสงวนสิทธิ์ไม่คืนค่าจ้างทุกกรณี)
+            </span>
+          </div>
+        </label>
+
+        <div class="grid2" style="margin-top:12px;">
+          <div>
+            <label class="lbl">ลงชื่อผู้ว่าจ้าง (พิมพ์ชื่อ–นามสกุลเพื่อยืนยันความยินยอมตามสัญญา) *</label>
+            <input id="clientSignature" type="text" required placeholder="พิมพ์ชื่อ-นามสกุล ให้ตรงกับผู้ว่าจ้าง"
+              oninput="validateContractForm()" />
+          </div>
+          <div>
+            <label class="lbl">หมายเหตุเพิ่มเติมถึงผู้จัดทำ (ถ้ามี)</label>
+            <input id="clientNotes" type="text" placeholder="ระบุประเด็นที่ต้องการเน้นเป็นพิเศษ..." />
+          </div>
+        </div>
+      </section>
+
+      <div id="formValidationGate" class="validation-gate">
+        🔒 กรุณากรอกข้อมูลให้ครบ แนบไฟล์หลักฐาน + สลิปค่าจ้าง และติ๊กยืนยันข้อตกลงทั้ง 3 ข้อก่อนกดยืนยันการทำสัญญาจ้าง
+      </div>
+
+      <button type="submit" id="btnSubmitContract" class="btn-submit" disabled aria-disabled="true">
+        🔒 ยืนยันการทำสัญญาจ้าง (กรุณากรอกข้อมูลและติ๊กครบทั้ง 3 ข้อ)
+      </button>
+    </form>
+
+    <div id="receiptWrap" style="display:none;"></div>
+  </div>
+
+  <script>
+    window.__contractEvidenceFiles = [];
+    window.__lastSlipFile = null;
+    window.__lastSlipVerify = null;
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function initDates() {
+      const now = new Date();
+      const due = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+      const fmt = d => d.toISOString().slice(0, 10);
+      document.getElementById('submittedDate').value = fmt(now);
+      document.getElementById('dueDate').value = fmt(due);
+    }
+
+    async function loadConfig() {
+      try {
+        const res = await fetch('/api/contract/config');
+        const cfg = await res.json();
+        document.getElementById('ctrlPreview').innerText = 'เลขควบคุมรอบถัดไป: ' + (cfg.next_control_no || '001/2569');
+        const apiMode = cfg.bank_api_configured
+          ? '🟢 Bank Slip API พร้อมตรวจจริง'
+          : '🟡 Local BOT Mini-QR + OCR + กันสลิปซ้ำ';
+        const mailMode = cfg.gmail_configured ? '📧 Gmail แจ้งเตือนพร้อม' : '📝 บันทึกแจ้งเตือนเข้าคิว';
+        document.getElementById('cfgBadge').innerText = `${apiMode} • ${mailMode}`;
+        const bankText = cfg.expected_receiver_name || cfg.expected_receiver_acct
+          ? `<strong>${esc(cfg.expected_bank_name || 'บัญชีรับเงิน')}</strong> • ชื่อบัญชี: ${esc(cfg.expected_receiver_name || '-')} • เลขบัญชี: <code>${esc(cfg.expected_receiver_acct || '-')}</code>`
+          : 'ตรวจสอบยอดเงิน + ถอดรหัส QR Code + กันสลิปซ้ำอัตโนมัติ (ตั้งค่าบัญชีปลายทางเพิ่มได้ในระบบหลัก)';
+        document.getElementById('bankTargetBox').innerHTML = bankText;
+      } catch (_) {
+        document.getElementById('cfgBadge').innerText = '⚠️ ไม่สามารถติดต่อเซิร์ฟเวอร์';
+      }
+    }
+
+    async function sha256Hex(arrayBuffer) {
+      const hashBuf = await crypto.subtle.digest('SHA-256', arrayBuffer);
+      return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const rd = new FileReader();
+        rd.onload = () => resolve(rd.result || '');
+        rd.onerror = reject;
+        rd.readAsDataURL(file);
+      });
+    }
+
+    async function handleEvidenceFiles(fileList) {
+      if (!fileList || !fileList.length) return;
+      const out = [];
+      for (const f of Array.from(fileList)) {
+        const buf = await f.arrayBuffer();
+        const sha = await sha256Hex(buf);
+        const dataUrl = await fileToDataUrl(f);
+        out.push({
+          name: f.name,
+          size_kb: Math.round((f.size / 1024) * 10) / 10,
+          mime: f.type || 'application/octet-stream',
+          sha256: sha,
+          dataUrl
+        });
+      }
+      window.__contractEvidenceFiles = out;
+      const wrap = document.getElementById('evidenceTableWrap');
+      const tbody = document.getElementById('evidenceTableBody');
+      wrap.style.display = 'block';
+      tbody.innerHTML = out.map((x, i) => `
+        <tr>
+          <td style="text-align:center;">${i + 1}</td>
+          <td><strong>${esc(x.name)}</strong></td>
+          <td>${x.size_kb} KB</td>
+          <td class="mono">${esc(x.sha256)}</td>
+        </tr>`).join('');
+      validateContractForm();
+    }
+
+    async function handleSlipUpload(fileList) {
+      if (!fileList || !fileList.length) return;
+      const f = fileList[0];
+      const dataUrl = await fileToDataUrl(f);
+      window.__lastSlipFile = { name: f.name, dataUrl };
+      document.getElementById('slipDropLabel').innerText = `🧾 แนบสลิปแล้ว: ${f.name} (คลิกเพื่อเปลี่ยนรูป)`;
+      await runLiveSlipVerify();
+    }
+
+    async function runLiveSlipVerify() {
+      if (!window.__lastSlipFile) return null;
+      const box = document.getElementById('slipStatusBox');
+      box.style.display = 'block';
+      box.innerHTML = '⏳ กำลังสแกน QR Code ธนาคาร, ยอดเงิน, บัญชีปลายทาง และตรวจรายการซ้ำ...';
+      const fee = Number(document.getElementById('contractFee').value || 0);
+      try {
+        const res = await fetch('/api/contract/verify-slip', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            slip_name: window.__lastSlipFile.name,
+            slip_dataUrl: window.__lastSlipFile.dataUrl,
+            expected_amount: fee
+          })
+        });
+        const v = await res.json();
+        window.__lastSlipVerify = v;
+        if (v.passed) {
+          box.style.borderColor = '#10b981';
+          box.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <strong style="color:#34d399;">✅ สลิปผ่านการตรวจสอบ (${esc(v.mode)})</strong>
+              <span class="badge badge-ok">ยอด ${Number(v.amount || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</span>
+            </div>
+            <div style="margin-top:6px;color:#cbd5e1;font-size:12px;">
+              • QR/อ้างอิง: <code style="color:#38bdf8;">${esc(v.ref_id || '-')}</code> (${esc(v.bank_detected || '-')}) • ${esc(v.receiver_note || '')}<br>
+              • ${esc(v.amount_note || '')} • SHA-256: <span class="mono">${esc((v.sha256 || '').slice(0, 20))}...</span>
+            </div>`;
+        } else {
+          box.style.borderColor = '#f43f5e';
+          box.innerHTML = `
+            <div style="color:#fb7185;font-weight:800;">❌ สลิปไม่ผ่านเงื่อนไขการตรวจสอบ</div>
+            <ul style="margin:6px 0 0 18px;padding:0;color:#fecaca;font-size:12px;">
+              ${(v.reasons || ['ไม่สามารถยืนยันสลิปได้']).map(r => `<li>${esc(r)}</li>`).join('')}
+            </ul>`;
+        }
+        validateContractForm();
+        return v;
+      } catch (err) {
+        box.style.borderColor = '#f43f5e';
+        box.innerText = '⚠️ ตรวจสอบสลิปล้มเหลว: ' + String(err.message || err);
+        validateContractForm();
+        return null;
+      }
+    }
+
+    function validateContractForm() {
+      const c1 = Boolean(document.getElementById('chk1')?.checked);
+      const c2 = Boolean(document.getElementById('chk2')?.checked);
+      const c3 = Boolean(document.getElementById('chk3')?.checked);
+      const consentCount = (c1 ? 1 : 0) + (c2 ? 1 : 0) + (c3 ? 1 : 0);
+
+      [
+        ['clauseCard1', c1],
+        ['clauseCard2', c2],
+        ['clauseCard3', c3]
+      ].forEach(([id, ok]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle('is-checked', ok);
+        el.classList.toggle('is-missing', !ok);
+      });
+
+      const badge = document.getElementById('consentCounterBadge');
+      if (badge) {
+        badge.innerText = consentCount === 3 ? 'ยืนยันแล้ว 3/3 ข้อ ✓' : `ยืนยันแล้ว ${consentCount}/3 ข้อ`;
+        badge.className = consentCount === 3 ? 'badge badge-ok' : 'badge badge-err';
+      }
+
+      const nameOk = Boolean(document.getElementById('clientName')?.value.trim());
+      const phoneOk = Boolean(document.getElementById('clientPhone')?.value.trim());
+      const emailEl = document.getElementById('clientEmail');
+      const emailVal = emailEl ? emailEl.value.trim() : '';
+      const emailOk = Boolean(emailVal && (!emailEl.checkValidity || emailEl.checkValidity()));
+      const feeOk = Number(document.getElementById('contractFee')?.value || 0) > 0;
+      const filesOk = Array.isArray(window.__contractEvidenceFiles) && window.__contractEvidenceFiles.length > 0;
+      const slipFileOk = Boolean(window.__lastSlipFile);
+      const slipPassed = Boolean(window.__lastSlipVerify && window.__lastSlipVerify.passed);
+      const sigOk = Boolean(document.getElementById('clientSignature')?.value.trim());
+
+      const missing = [];
+      if (!nameOk || !phoneOk || !emailOk) missing.push('ข้อมูลผู้ว่าจ้าง/ติดต่อ');
+      if (!filesOk) missing.push('ไฟล์หลักฐาน');
+      if (!feeOk) missing.push('ค่าสัญญาจ้าง');
+      if (!slipFileOk) missing.push('สลิปโอนเงิน');
+      else if (!slipPassed) missing.push('สลิปยังไม่ผ่านการตรวจสอบ');
+      if (!c1) missing.push('เงื่อนไขข้อ ๑');
+      if (!c2) missing.push('เงื่อนไขข้อ ๒');
+      if (!c3) missing.push('เงื่อนไขข้อ ๓');
+      if (!sigOk) missing.push('ลงชื่อผู้ว่าจ้าง');
+
+      const allReady = missing.length === 0 && consentCount === 3;
+      const gate = document.getElementById('formValidationGate');
+      if (gate) {
+        gate.classList.toggle('is-ready', allReady);
+        gate.innerHTML = allReady
+          ? '✅ ตรวจสอบความถูกต้องครบถ้วน &amp; ยืนยันเงื่อนไขทั้ง 3 ข้อแล้ว — พร้อมกด <strong>ยืนยันการทำสัญญาจ้าง</strong>'
+          : `🔒 ยังไม่สามารถยืนยันการทำสัญญาจ้างได้ — รายการที่ต้องกรอก/ติ๊กให้ครบ: <strong>${esc(missing.join(', '))}</strong>`;
+      }
+
+      const btn = document.getElementById('btnSubmitContract');
+      if (btn) {
+        btn.disabled = !allReady;
+        btn.setAttribute('aria-disabled', allReady ? 'false' : 'true');
+        btn.innerText = allReady
+          ? '✅ ยืนยันการทำสัญญาจ้าง ตรวจสลิป และส่งงานเข้าสู่ระบบ DIGITAL EVIDENCE'
+          : `🔒 ยืนยันการทำสัญญาจ้าง (ยืนยันเงื่อนไข ${consentCount}/3 ข้อ • เหลือ ${missing.length} รายการ)`;
+      }
+      return { allReady, consentCount, missing };
+    }
+
+    async function handleContractSubmit(e) {
+      e.preventDefault();
+      const vState = validateContractForm();
+      if (!vState.allReady) {
+        alert('ไม่สามารถยืนยันการทำสัญญาจ้างได้ กรุณากรอกข้อมูลและติ๊กยืนยันข้อตกลงทั้ง 3 ข้อให้ครบ: ' + vState.missing.join(', '));
+        return;
+      }
+
+      const btn = document.getElementById('btnSubmitContract');
+      btn.disabled = true;
+      btn.innerText = '⏳ กำลังบันทึกสัญญา ตรวจสอบสลิป และส่งอีเมลแจ้งเตือน...';
+
+      try {
+        const payload = {
+          client_name: document.getElementById('clientName').value.trim(),
+          client_phone: document.getElementById('clientPhone').value.trim(),
+          client_email: document.getElementById('clientEmail').value.trim(),
+          evidence_kind: document.getElementById('evidenceKind').value,
+          contract_fee: Number(document.getElementById('contractFee').value || 0),
+          submitted_date: document.getElementById('submittedDate').value,
+          due_date: document.getElementById('dueDate').value,
+          client_signature: document.getElementById('clientSignature').value.trim(),
+          notes: document.getElementById('clientNotes').value.trim(),
+          consents: {
+            clause_1_single_source_sha256: document.getElementById('chk1').checked,
+            clause_2_electronic_tool_only: document.getElementById('chk2').checked,
+            clause_3_analysis_and_7_days: document.getElementById('chk3').checked
+          },
+          evidence_files: window.__contractEvidenceFiles,
+          slip_name: window.__lastSlipFile.name,
+          slip_dataUrl: window.__lastSlipFile.dataUrl
+        };
+
+        const res = await fetch('/api/contract/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error_detail || data.error || 'SUBMIT_FAILED');
+        }
+
+        const c = data.contract;
+        const wrap = document.getElementById('receiptWrap');
+        document.getElementById('contractForm').style.display = 'none';
+        wrap.style.display = 'block';
+        wrap.innerHTML = `
+          <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-ok">✅ ส่งใบสัญญาว่าจ้าง &amp; บันทึกหลักฐาน SHA-256 สำเร็จแล้ว</span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-sm" onclick="window.print()">🖨️ พิมพ์ / บันทึกใบสัญญา PDF</button>
+              <button type="button" class="btn-sm" onclick="location.reload()">➕ ส่งรายการใหม่</button>
+            </div>
+          </div>
+          <div class="receipt-paper">
+            <div style="border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;">
+              <div>
+                <h2 style="margin:0;font-size:20px;">ใบสัญญาว่าจ้างจัดทำพยานหลักฐานอิเล็กทรอนิกส์ (DIGITAL EVIDENCE)</h2>
+                <div style="font-size:12.5px;color:#475569;">รหัสสัญญา: <strong>${esc(c.contract_id)}</strong> | เลขควบคุมอ้างอิง: <strong>${esc(c.control_no)}</strong></div>
+              </div>
+              <div style="text-align:right;font-size:12px;">
+                <div>วันที่ส่งงาน: <strong>${esc(c.submitted_date_th)}</strong></div>
+                <div>กำหนดรับไฟล์ (≤ 7 วัน): <strong>${esc(c.due_date_th)}</strong></div>
+              </div>
+            </div>
+            <table>
+              <tr><th style="width:24%;">ผู้แจ้ง / ผู้ว่าจ้าง</th><td><strong>${esc(c.client_name)}</strong> • โทร/Line: ${esc(c.client_phone)} • อีเมล: ${esc(c.client_email)}</td></tr>
+              <tr><th>ประเภทงาน / ค่าสัญญาจ้าง</th><td>${esc(c.evidence_kind)} • ค่าจ้าง: <strong>${Number(c.contract_fee || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</strong></td></tr>
+              <tr><th>ผลตรวจสลิปค่าจ้าง</th><td>สถานะ: <strong>${esc(c.slip_verification?.mode || '-')}</strong> • ยอด: ${Number(c.slip_verification?.amount || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บ. • Ref: <code>${esc(c.slip_verification?.ref_id || '-')}</code></td></tr>
+              <tr><th>สถานะการแจ้งเตือนอีเมล</th><td>${data.email?.email_sent ? `ส่งเข้าอีเมลผู้จัดทำแล้ว (${esc(data.email.sent_to)})` : `บันทึกสำเนาแจ้งเตือนไว้ในระบบแล้ว (${esc(data.email?.email_status || 'LOCAL')})`}</td></tr>
+            </table>
+            <h3 style="margin:14px 0 6px 0;font-size:14px;">บัญชีไฟล์หลักฐานต้นฉบับ (แหล่งข้อมูลอ้างอิงหลักเพียงแหล่งเดียว — ${c.evidence_files.length} ไฟล์)</h3>
+            <table>
+              <thead><tr><th>#</th><th>ชื่อไฟล์</th><th>ขนาด</th><th>SHA-256 (ไม่สามารถเพิ่มเติม/แก้ไขภายหลังได้)</th></tr></thead>
+              <tbody>
+                ${c.evidence_files.map((f, i) => `<tr><td>${i + 1}</td><td>${esc(f.name)}</td><td>${f.size_kb} KB</td><td style="font-family:monospace;font-size:10.5px;">${esc(f.sha256)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+            <div style="margin-top:14px;padding:12px;border:1px solid #94a3b8;background:#f8fafc;font-size:12px;line-height:1.5;">
+              <strong>คำรับรองท้ายสัญญา (ติ๊กยืนยันครบทั้ง 3 ข้อ ณ ${esc(c.consent_timestamp)}):</strong><br>
+              ✓ ข้อ ๑: ยืนยันข้อมูลชุดนี้เป็น “แหล่งข้อมูลอ้างอิงหลักเพียงแหล่งเดียว” หากเพิ่มเติม/ดัดแปลงภายหลัง DIGITAL EVIDENCE ไม่มีส่วนเกี่ยวข้อง และรับรองความแท้จริง/PDPA<br>
+              ✓ ข้อ ๒: DIGITAL EVIDENCE เป็นเพียงเครื่องมืออำนวยความสะดวกทางไฟล์อิเล็กทรอนิกส์ ไม่ได้ดัดแปลงต้นฉบับ และไม่ใช่สำนักงานทนายความ/คำปรึกษากฎหมาย<br>
+              ✓ ข้อ ๓: หากผลวิเคราะห์ไม่ตรงวัตถุประสงค์ถือว่าไม่เป็นความผิดของ DIGITAL EVIDENCE และรับทราบกำหนดส่งมอบภายในไม่เกิน 7 วัน
+            </div>
+            <div style="margin-top:24px;display:flex;justify-content:space-between;font-size:12.5px;">
+              <div>ลงชื่อผู้ว่าจ้าง (อิเล็กทรอนิกส์): <strong>${esc(c.client_signature)}</strong></div>
+              <div>ผู้รับจ้างระบบ: <strong>DIGITAL EVIDENCE</strong></div>
+            </div>
+          </div>`;
+      } catch (err) {
+        alert('ไม่สามารถส่งสัญญาได้: ' + String(err.message || err));
+        validateContractForm();
+      }
+    }
+
+    document.getElementById('contractForm').addEventListener('input', validateContractForm);
+    document.getElementById('contractForm').addEventListener('change', validateContractForm);
+    initDates();
+    loadConfig();
+    validateContractForm();
+  </script>
+</body>
+
+</html>

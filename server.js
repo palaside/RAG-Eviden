@@ -107,8 +107,91 @@ const LIVE_CASES_DIR = path.join(__dirname, 'Knowledge', 'LIVE_CASES');
 const LIVE_CASE_TTL_HOURS = Math.max(1, Number(process.env.LIVE_CASE_TTL_HOURS || 24));
 const BACKUPS_DIR = path.join(__dirname, 'Knowledge', 'BACKUPS');
 const BACKUP_COUNTER_FILE = path.join(BACKUPS_DIR, 'counter_state.json');
+const CONTRACTS_DIR = path.join(__dirname, 'Knowledge', 'CONTRACTS');
+const SLIP_LEDGER_FILE = path.join(CONTRACTS_DIR, 'slip_ledger.json');
 const BACKUP_TTL_DAYS = 30;
 const BACKUP_TTL_MS = BACKUP_TTL_DAYS * 24 * 60 * 60 * 1000;
+
+function ensureContractsDir() {
+  fs.mkdirSync(CONTRACTS_DIR, { recursive: true });
+}
+
+function runPythonContractMailer(action, args = []) {
+  return new Promise((resolve, reject) => {
+    const script = path.join(__dirname, 'contract_slip_mailer.py');
+    const pyBin = process.env.PYTHON_BIN || (process.platform === 'win32' ? 'python' : 'python3');
+    execFile(
+      pyBin,
+      [script, action, ...args],
+      {
+        cwd: __dirname,
+        maxBuffer: 20 * 1024 * 1024,
+        env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' }
+      },
+      (err, stdout, stderr) => {
+        if (err) {
+          reject(new Error((stderr || err.message || 'CONTRACT_PYTHON_ERROR').trim()));
+          return;
+        }
+        try {
+          const lines = stdout.trim().split(/\r?\n/);
+          resolve(JSON.parse(lines[lines.length - 1]));
+        } catch (parseErr) {
+          reject(new Error('INVALID_CONTRACT_JSON: ' + stdout + ' ' + stderr));
+        }
+      }
+    );
+  });
+}
+
+function updateDotEnvSettings(updates) {
+  const envPath = path.join(__dirname, '.env');
+  const existingLines = fs.existsSync(envPath)
+    ? fs.readFileSync(envPath, 'utf8').split(/\r?\n/)
+    : [];
+  const applied = new Set();
+  const nextLines = existingLines.map(line => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#') || !trimmed.includes('=')) return line;
+    const eqIdx = line.indexOf('=');
+    const key = line.slice(0, eqIdx).trim();
+    if (Object.prototype.hasOwnProperty.call(updates, key)) {
+      applied.add(key);
+      const val = String(updates[key] ?? '').replace(/[\r\n]+/g, ' ').trim();
+      process.env[key] = val;
+      return `${key}=${val}`;
+    }
+    return line;
+  });
+  for (const [k, rawVal] of Object.entries(updates)) {
+    if (!applied.has(k)) {
+      const val = String(rawVal ?? '').replace(/[\r\n]+/g, ' ').trim();
+      process.env[k] = val;
+      nextLines.push(`${k}=${val}`);
+    }
+  }
+  fs.writeFileSync(envPath, nextLines.join('\n'), 'utf8');
+}
+
+function readIntegrationConfigSnapshot() {
+  const envNow = loadEnv();
+  return {
+    gmail_user: envNow.GMAIL_USER || process.env.GMAIL_USER || '',
+    gmail_configured: Boolean((envNow.GMAIL_USER || process.env.GMAIL_USER) && (envNow.GMAIL_APP_PASSWORD || process.env.GMAIL_APP_PASSWORD)),
+    alert_to_email: envNow.ALERT_TO_EMAIL || process.env.ALERT_TO_EMAIL || envNow.GMAIL_USER || process.env.GMAIL_USER || '',
+    expected_bank_name: envNow.EXPECTED_BANK_NAME || process.env.EXPECTED_BANK_NAME || '',
+    expected_receiver_name: envNow.EXPECTED_RECEIVER_NAME || process.env.EXPECTED_RECEIVER_NAME || '',
+    expected_receiver_acct: envNow.EXPECTED_RECEIVER_ACCT || process.env.EXPECTED_RECEIVER_ACCT || '',
+    slipok_configured: Boolean((envNow.SLIPOK_API_KEY || process.env.SLIPOK_API_KEY) && (envNow.SLIPOK_BRANCH_ID || process.env.SLIPOK_BRANCH_ID)),
+    easyslip_configured: Boolean(envNow.EASYSLIP_API_KEY || process.env.EASYSLIP_API_KEY),
+    thunder_configured: Boolean(envNow.THUNDER_API_KEY || process.env.THUNDER_API_KEY),
+    bank_api_configured: Boolean(
+      ((envNow.SLIPOK_API_KEY || process.env.SLIPOK_API_KEY) && (envNow.SLIPOK_BRANCH_ID || process.env.SLIPOK_BRANCH_ID)) ||
+      envNow.EASYSLIP_API_KEY || process.env.EASYSLIP_API_KEY ||
+      envNow.THUNDER_API_KEY || process.env.THUNDER_API_KEY
+    )
+  };
+}
 
 function ensureBackupsDir() {
   fs.mkdirSync(BACKUPS_DIR, { recursive: true });
@@ -933,6 +1016,269 @@ const server = http.createServer((req, res) => {
   }
 
   // =========================================================================
+  // CLIENT SERVICE CONTRACT PORTAL (/contract) + SLIP VERIFY + GMAIL ALERT
+  // =========================================================================
+  if ((reqPath === '/contract' || reqPath === '/contract/') && req.method === 'GET') {
+    const cPath = path.join(__dirname, 'contract.html');
+    if (fs.existsSync(cPath)) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      fs.createReadStream(cPath).pipe(res);
+      return;
+    }
+  }
+
+  if (reqPath === '/api/contract/config' && req.method === 'GET') {
+    const cfg = readIntegrationConfigSnapshot();
+    const cur = readCounterState();
+    const nextControlNo = formatControlNo(cur.seq + 1, cur.year);
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({
+      ok: true,
+      next_control_no: nextControlNo,
+      expected_bank_name: cfg.expected_bank_name,
+      expected_receiver_name: cfg.expected_receiver_name,
+      expected_receiver_acct: cfg.expected_receiver_acct,
+      bank_api_configured: cfg.bank_api_configured,
+      gmail_configured: cfg.gmail_configured
+    }));
+    return;
+  }
+
+  if (reqPath === '/api/contract/verify-slip' && req.method === 'POST') {
+    (async () => {
+      let tmpSlipPath = null;
+      try {
+        ensureContractsDir();
+        const body = await readJsonBody(req);
+        const safeSlip = path.basename(String(body.slip_name || 'slip.jpg')).replace(/[<>:"/\\|?*]+/g, '_');
+        const b64 = String(body.slip_dataUrl || '').replace(/^data:[^;]+;base64,/, '');
+        if (!b64) throw new Error('EMPTY_SLIP_IMAGE');
+        const tmpDir = path.join(CONTRACTS_DIR, '.tmp_verify');
+        fs.mkdirSync(tmpDir, { recursive: true });
+        tmpSlipPath = path.join(tmpDir, `${Date.now()}_${safeSlip}`);
+        fs.writeFileSync(tmpSlipPath, Buffer.from(b64, 'base64'));
+        const resJson = await runPythonContractMailer('verify_slip', [
+          '--slip-path', tmpSlipPath,
+          '--expected-amount', String(Number(body.expected_amount || 0)),
+          '--ledger-path', SLIP_LEDGER_FILE
+        ]);
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify(resJson));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ passed: false, reasons: [err.message] }));
+      } finally {
+        if (tmpSlipPath) try { fs.unlinkSync(tmpSlipPath); } catch (_) { }
+      }
+    })();
+    return;
+  }
+
+  if (reqPath === '/api/contract/submit' && req.method === 'POST') {
+    (async () => {
+      try {
+        ensureContractsDir();
+        const body = await readJsonBody(req);
+        const cons = body.consents || {};
+        if (!cons.clause_1_single_source_sha256 || !cons.clause_2_electronic_tool_only || !cons.clause_3_analysis_and_7_days) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'CONSENT_INCOMPLETE', error_detail: 'ต้องติ๊กยอมรับเงื่อนไขท้ายสัญญาครบทั้ง 3 ข้อ' }));
+          return;
+        }
+        const evFiles = Array.isArray(body.evidence_files) ? body.evidence_files : [];
+        if (evFiles.length === 0) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'NO_EVIDENCE_FILES', error_detail: 'กรุณาแนบไฟล์หลักฐานอย่างน้อย 1 ไฟล์' }));
+          return;
+        }
+
+        const contractId = `CTR_${Date.now()}`;
+        const contractDir = path.join(CONTRACTS_DIR, contractId);
+        const filesDir = path.join(contractDir, 'files');
+        const slipDir = path.join(contractDir, 'slip');
+        fs.mkdirSync(filesDir, { recursive: true });
+        fs.mkdirSync(slipDir, { recursive: true });
+
+        const safeSlip = path.basename(String(body.slip_name || 'slip.jpg')).replace(/[<>:"/\\|?*]+/g, '_');
+        const slipB64 = String(body.slip_dataUrl || '').replace(/^data:[^;]+;base64,/, '');
+        if (!slipB64) {
+          fs.rmSync(contractDir, { recursive: true, force: true });
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'NO_SLIP', error_detail: 'กรุณาแนบภาพสลิปค่าสัญญาจ้าง' }));
+          return;
+        }
+        const slipPath = path.join(slipDir, safeSlip);
+        fs.writeFileSync(slipPath, Buffer.from(slipB64, 'base64'));
+
+        // Verify slip and record in slip_ledger.json
+        const fee = Number(body.contract_fee || 0);
+        const slipRes = await runPythonContractMailer('verify_slip', [
+          '--slip-path', slipPath,
+          '--expected-amount', String(fee),
+          '--ledger-path', SLIP_LEDGER_FILE,
+          '--record',
+          '--contract-id', contractId
+        ]);
+        if (!slipRes.passed) {
+          fs.rmSync(contractDir, { recursive: true, force: true });
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({
+            ok: false,
+            error: 'SLIP_VERIFICATION_FAILED',
+            error_detail: (slipRes.reasons || []).join(' | ') || 'สลิปไม่ผ่านการตรวจสอบ',
+            slip_verification: slipRes
+          }));
+          return;
+        }
+
+        const savedEvidence = [];
+        for (const f of evFiles) {
+          const fn = path.basename(String(f.name || 'file.dat')).replace(/[<>:"/\\|?*]+/g, '_');
+          const fb64 = String(f.dataUrl || '').replace(/^data:[^;]+;base64,/, '');
+          const fBuf = Buffer.from(fb64, 'base64');
+          fs.writeFileSync(path.join(filesDir, fn), fBuf);
+          const realSha = crypto.createHash('sha256').update(fBuf).digest('hex');
+          savedEvidence.push({
+            name: fn,
+            size_kb: Math.round((fBuf.length / 1024) * 10) / 10,
+            mime: f.mime || 'application/octet-stream',
+            sha256: realSha
+          });
+        }
+
+        const curCounter = readCounterState();
+        const nextCtrl = formatControlNo(curCounter.seq + 1, curCounter.year);
+        const now = new Date();
+        const due = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+
+        const contractMeta = {
+          contract_id: contractId,
+          control_no: nextCtrl,
+          client_name: String(body.client_name || '').trim(),
+          client_phone: String(body.client_phone || '').trim(),
+          client_email: String(body.client_email || '').trim(),
+          evidence_kind: String(body.evidence_kind || 'แชทสนทนา + สลิปโอนเงิน'),
+          contract_fee: fee,
+          submitted_date: body.submitted_date || now.toISOString().slice(0, 10),
+          due_date: body.due_date || due.toISOString().slice(0, 10),
+          submitted_date_th: now.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' }),
+          due_date_th: due.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' }),
+          client_signature: String(body.client_signature || '').trim(),
+          notes: String(body.notes || '').trim(),
+          consents: cons,
+          consent_timestamp: now.toISOString(),
+          evidence_files: savedEvidence,
+          slip_filename: safeSlip,
+          slip_verification: slipRes,
+          status: 'SUBMITTED_PAID'
+        };
+
+        const metaFile = path.join(contractDir, 'contract_meta.json');
+        fs.writeFileSync(metaFile, JSON.stringify(contractMeta, null, 2), 'utf8');
+
+        let emailRes = { email_sent: false, email_status: 'NOT_SENT' };
+        try {
+          emailRes = await runPythonContractMailer('send_email', [
+            '--contract-dir', contractDir,
+            '--meta-file', metaFile
+          ]);
+        } catch (eMail) {
+          emailRes = { email_sent: false, email_status: 'ERROR', email_reason: eMail.message };
+        }
+        contractMeta.email_alert = emailRes;
+        fs.writeFileSync(metaFile, JSON.stringify(contractMeta, null, 2), 'utf8');
+
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: true, contract: contractMeta, email: emailRes }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    })();
+    return;
+  }
+
+  if (reqPath === '/api/contract/list' && req.method === 'GET') {
+    ensureContractsDir();
+    const list = [];
+    for (const entry of fs.readdirSync(CONTRACTS_DIR, { withFileTypes: true })) {
+      if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
+      const mp = path.join(CONTRACTS_DIR, entry.name, 'contract_meta.json');
+      if (!fs.existsSync(mp)) continue;
+      try {
+        list.push(JSON.parse(fs.readFileSync(mp, 'utf8')));
+      } catch (_) { }
+    }
+    list.sort((a, b) => String(b.consent_timestamp || '').localeCompare(String(a.consent_timestamp || '')));
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ ok: true, contracts: list }));
+    return;
+  }
+
+  if (reqPath === '/api/contract/load-into-app' && req.method === 'POST') {
+    (async () => {
+      try {
+        const body = await readJsonBody(req);
+        const contractId = safeCaseId(body.contract_id);
+        const contractDir = path.join(CONTRACTS_DIR, contractId);
+        const mp = path.join(contractDir, 'contract_meta.json');
+        if (!fs.existsSync(mp)) {
+          res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'CONTRACT_NOT_FOUND' }));
+          return;
+        }
+        const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+        const newCid = safeCaseId(`${meta.control_no || 'CTR'}_${Date.now().toString().slice(-6)}`);
+        const caseDir = path.join(LIVE_CASES_DIR, newCid);
+        const rawDir = path.join(caseDir, 'raw');
+        fs.mkdirSync(rawDir, { recursive: true });
+        const filesDir = path.join(contractDir, 'files');
+        if (fs.existsSync(filesDir)) copyDirRecursiveSync(filesDir, rawDir);
+
+        const intake = await runPythonFlow('intake_ocr', caseDir, ['--engine', 'auto']);
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: true, caseId: newCid, control_no: meta.control_no, contract: meta, intake }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    })();
+    return;
+  }
+
+  if (reqPath === '/api/settings/integrations' && req.method === 'GET') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ ok: true, ...readIntegrationConfigSnapshot() }));
+    return;
+  }
+
+  if (reqPath === '/api/settings/integrations' && req.method === 'POST') {
+    (async () => {
+      try {
+        const body = await readJsonBody(req);
+        const allowed = [
+          'GMAIL_USER', 'GMAIL_APP_PASSWORD', 'ALERT_TO_EMAIL',
+          'EXPECTED_BANK_NAME', 'EXPECTED_RECEIVER_NAME', 'EXPECTED_RECEIVER_ACCT',
+          'SLIPOK_API_KEY', 'SLIPOK_BRANCH_ID', 'EASYSLIP_API_KEY', 'THUNDER_API_KEY'
+        ];
+        const updates = {};
+        for (const k of allowed) {
+          if (typeof body[k] === 'string' && body[k].trim() !== '') {
+            updates[k] = body[k].trim();
+          }
+        }
+        updateDotEnvSettings(updates);
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: true, ...readIntegrationConfigSnapshot() }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    })();
+    return;
+  }
+
+  // =========================================================================
   // API ROUTE: /api/run-pipeline (legacy test trigger — blocked in prod/PIN-gated)
   // =========================================================================
   if (reqPath === '/api/run-pipeline' && req.method === 'POST') {
@@ -1041,7 +1387,11 @@ const server = http.createServer((req, res) => {
     blockedExact.has(lowerRel) ||
     blockedExt.test(lowerRel) ||
     lowerRel.startsWith('knowledge/live_cases/') ||
-    lowerRel === 'knowledge/live_cases'
+    lowerRel === 'knowledge/live_cases' ||
+    lowerRel.startsWith('knowledge/backups/') ||
+    lowerRel === 'knowledge/backups' ||
+    lowerRel.startsWith('knowledge/contracts/') ||
+    lowerRel === 'knowledge/contracts'
   ) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Forbidden');
