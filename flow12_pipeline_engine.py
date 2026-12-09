@@ -1223,6 +1223,39 @@ def dicut_and_render_canvas(case_dir, ordered_chats, case_no):
     return dicut_items, os.path.relpath(out_pdf, case_dir).replace("\\", "/"), webp_viewer_rel
 
 
+def resolve_job_spec_features(job_spec=None):
+    """Resolve active pipeline modules cleanly from job_spec / package_id (default full suite for standalone)."""
+    if not isinstance(job_spec, dict) or not job_spec:
+        return {
+            "package_id": "full_suite",
+            "package_name": "Full Suite",
+            "master_pdf_dicut": True,
+            "offline_mindmap": True,
+            "markitdown_json_vault": True,
+            "net_loss_reconciliation": True,
+            "work4_agents_1_to_6": True,
+            "individual_dossiers": True,
+            "cross_file_audit": True,
+            "amlc_subpoena_draft": True,
+        }
+    pkg_id = str(job_spec.get("package_id") or "standard")
+    feats = job_spec.get("features") or {}
+    is_std_or_pro = pkg_id in ("standard", "forensic_pro")
+    is_pro = pkg_id == "forensic_pro"
+    return {
+        "package_id": pkg_id,
+        "package_name": str(job_spec.get("package_name") or pkg_id),
+        "master_pdf_dicut": bool(feats.get("master_pdf_dicut", True)),
+        "offline_mindmap": bool(feats.get("offline_mindmap", True)),
+        "markitdown_json_vault": bool(feats.get("markitdown_json_vault", True)),
+        "net_loss_reconciliation": bool(feats.get("net_loss_reconciliation", is_std_or_pro)),
+        "work4_agents_1_to_6": bool(feats.get("work4_agents_1_to_6", is_std_or_pro)),
+        "individual_dossiers": bool(feats.get("individual_dossiers", is_pro)),
+        "cross_file_audit": bool(feats.get("cross_file_audit", is_pro)),
+        "amlc_subpoena_draft": bool(feats.get("amlc_subpoena_draft", is_pro)),
+    }
+
+
 def cmd_lock_and_process(case_dir, payload):
     intake_path = os.path.join(case_dir, "intake_manifest.json")
     if not os.path.exists(intake_path):
@@ -1240,6 +1273,14 @@ def cmd_lock_and_process(case_dir, payload):
     plaintiff_name = (payload.get("plaintiff_name") or "").strip()
     defendant_name = (payload.get("defendant_name") or "").strip()
     selected_pois = set(payload.get("selected_pois") or [])
+    job_spec = payload.get("job_spec")
+    if not isinstance(job_spec, dict) or not job_spec:
+        spec_path = os.path.join(case_dir, "job_spec.json")
+        if os.path.exists(spec_path):
+            try:
+                job_spec = json.load(open(spec_path, encoding="utf-8"))
+            except Exception:
+                job_spec = None
 
     ordered_records = []
     seen_lock_sha = set()
@@ -1452,6 +1493,7 @@ def cmd_lock_and_process(case_dir, payload):
     total_gross = sum(float(r.get("amount") or 0.0) for r in slips_all)
     total_verified = sum(t["amount"] for t in transactions)
 
+    spec_features = resolve_job_spec_features(job_spec)
     result = {
         "status": "SSOT_PROCESSED_COMPLETE",
         "case_no": case_no,
@@ -1459,6 +1501,8 @@ def cmd_lock_and_process(case_dir, payload):
         "defendant_name": defendant_name or (list(recipient_summary.keys())[0] if recipient_summary else "ผู้ถูกกล่าวหา"),
         "ssot_locked": True,
         "locked_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "job_spec": job_spec if isinstance(job_spec, dict) else None,
+        "spec_features": spec_features,
         "metrics": {
             "total_files": len(ordered_records),
             "chat_files": len(chats),
@@ -1977,6 +2021,21 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
     if not cross_file_flags:
         cross_file_flags.append("ตรวจสอบความสอดคล้องข้ามไฟล์เรียบร้อย: ไม่พบยอดเงินหรือชื่อบัญชีขัดแย้งกับคำพูดในแชท")
 
+    spec_features = resolve_job_spec_features(processed.get("job_spec"))
+    show_work4 = bool(spec_features.get("work4_agents_1_to_6", True))
+    show_pro = bool(spec_features.get("cross_file_audit", True))
+    spec_badge = html.escape(str(spec_features.get("package_name") or "Full Suite"))
+    spec_overview_head = (
+        f"โครงสร้างแฟ้มหลักฐานตามใบสเป็ค [{spec_badge}]"
+        if processed.get("job_spec")
+        else "โครงสร้างแฟ้มหลักฐานทั้งเล่ม (Universal 1–6 + งานที่ 4 Agents 1–6)"
+    )
+    work4_bullet_html = (
+        f"<div>• <strong>7–12. ชุดวิเคราะห์งานที่ 4 ({'SSOT &amp; Agents 1–6 + Deep Forensic + ปปง.' if show_pro else 'SSOT &amp; Agents 1–6'}):</strong> วิเคราะห์เส้นทางเงิน นิติภาษา สำนวนฟ้องรายบุคคล และชุดคำถามซักค้าน</div>"
+        if show_work4
+        else f"<div>• <strong>ขอบเขตแพ็กเกจ ({spec_badge}):</strong> รวมเล่มหลักฐาน + จัดหน้าแชท A4 + แผนผังคดีออฟไลน์ + ฐานข้อมูล MarkItDown/JSON 30 วัน</div>"
+    )
+
     mindmap_overview_page = f"""
   <section class="a4-page" id="mindmap-overview">
     <div class="page-header">
@@ -1985,12 +2044,12 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
     </div>
     <div class="page-body" style="gap:7px;">
       <div class="sec-block">
-        <div class="sec-head dark"><span>โครงสร้างแฟ้มหลักฐานทั้งเล่ม (Universal 1–6 + งานที่ 4 Agents 1–6)</span><span>{m.get('total_files',0)} ไฟล์ดิบ</span></div>
+        <div class="sec-head dark"><span>{spec_overview_head}</span><span>{m.get('total_files',0)} ไฟล์ดิบ</span></div>
         <div class="sec-content" style="font-size:11px; line-height:1.42;">
           <div>• <strong>0. แผนผังสรุปคดี (Lawyer Case Mind Map):</strong> ภาพรวมกิ่งเหตุการณ์ รายชื่อบุคคล และไฟล์ <code>LAWYER_CASE_MINDMAP.html</code></div>
           <div>• <strong>1–3. ส่วนปกและตรวจพิสูจน์:</strong> 1.รายงานสรุปแฟ้มพยาน • 2.บัญชีคุม SHA-256 • 3.ใบสรุปเส้นทางเงิน</div>
           <div>• <strong>4–6. ชุดสำนวนหลัก (Universal):</strong> 4.สารบัญสืบค้นเร็ว SOT • 5.แฟ้มสำนวนสืบพยานและซักค้าน • 6.รายการธุรกรรม จ.1–จ.{max(1, len(txs))}</div>
-          <div>• <strong>7–12. ชุดวิเคราะห์งานที่ 4 (SSOT &amp; Agents 1–6 ครบทุกแถบ):</strong> SSOT Stream • Agent 1 คลังบุคคล • Agent 2 ผัง 4 เลน • Agent 3 นิติภาษา • Agent 4 ครบ 4 แถบย่อย (ฟ้องแยกบุคคล/กระทง/หมายเรียก/ปปง.) • Agent 5 Pure Slip SOT • Agent 6 (Sim/Flip/Heatmap/Defense/Dual-Buffer + Deep Forensic .json/.md)</div>
+          {work4_bullet_html}
         </div>
       </div>
       <div class="sec-block">
@@ -2047,9 +2106,28 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
     <div class="page-footer"><span>สารบัญสืบค้นเร็ว SOT &amp; แฟ้มสำนวนสืบพยาน</span><span>หมวด 4–5</span></div>
   </section>"""
 
-    work4_agent_pages = f"""
+    work4_agent_pages = ""
+    if show_work4:
+        pro_block_html = ""
+        if show_pro:
+            pro_block_html = f"""
+      <div class="sec-block">
+        <div class="sec-head dark"><span>แถบ ๖ Deep Forensic: จุดพิรุธข้ามไฟล์ + ดัชนีคำกฎหมาย (.json/.md) + สรุปหมายเรียก (Forensic Pro)</span><span>{len(lt_hits)} คำสำคัญ</span></div>
+        <div class="sec-content" style="font-size:10.4px; line-height:1.34;">
+          <div><strong>ก. จุดพิรุธข้ามไฟล์:</strong> {html.escape(' | '.join(cross_file_flags))}</div>
+          <div><strong>ข. ดัชนีคำกฎหมาย (legal_triggers.json / MarkItDown .md):</strong> {', '.join(f"{html.escape(k)} ({v})" for k, v in (lt.get('category_counts') or {}).items()) or 'ไม่มีคำสำคัญเพิ่มเติม'}</div>
+          <div><strong>ค. สรุปหมายเรียก Statement:</strong> {', '.join(f"{html.escape(r['name'])} ({r['count']} รายการ: {r['total_amount']:,.2f} บ.)" for r in rec_list) or '-'}</div>
+        </div>
+      </div>"""
+
+        agent4_extra = (
+            f"<div><strong>ข. คำขอออกหมายเรียกพยานเอกสาร (ป.วิ.อ. ม.๒๒๖, ๒๒๗):</strong> ขอหมายเรียก Statement ย้อนหลัง, KYC, Audit Log/IP และ CCTV ไปยังธนาคาร: <strong>{html.escape(', '.join(banks_unique) or 'ธนาคารปลายทางตามสลิป')}</strong></div>"
+            f"<div><strong>ค. ร่างหนังสือคำร้อง ปปง. (พ.ร.บ.ฟอกเงิน ม.๓(๑๘), ม.๔๘):</strong> ขอให้อายัดทรัพย์สินในบัญชีของ {html.escape(processed['defendant_name'])} กับพวก ยอดความเสียหายสุทธิ <strong>{net_amt_str}</strong></div>"
+        ) if show_pro else "<div style='color:#475569;'><em>* โมดูลร่างคำขอหมายเรียก &amp; คำร้อง ปปง. เปิดใช้งานในแพ็กเกจ Forensic Pro</em></div>"
+
+        work4_agent_pages = f"""
   <section class="a4-page" id="work4-agents-1-4">
-    <div class="page-header"><div class="ph-left">7–10. รายงานงานที่ 4: SSOT Stream &amp; Agents 1 ถึง 4 (ครบ 4 แถบย่อย)</div><div class="ph-right">WORK 4 SUITE</div></div>
+    <div class="page-header"><div class="ph-left">7–10. รายงานงานที่ 4: SSOT Stream &amp; Agents 1 ถึง 4 ({spec_badge})</div><div class="ph-right">WORK 4 SUITE</div></div>
     <div class="page-body" style="gap:6px;">
       <div class="sec-block">
         <div class="sec-head dark"><span>7–8. [SSOT Stream] &amp; [Agent 1 คลังบุคคล] &amp; [Agent 2 ผังเงิน 4 เลน]</span><span>{len(rec_list)} รายเป้าหมาย</span></div>
@@ -2065,18 +2143,17 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
         </div>
       </div>
       <div class="sec-block">
-        <div class="sec-head"><span>10. [Agent 4] สำนวนฟ้อง 4 แถบย่อย (แยกบุคคล • กระทง • หมายเรียก Statement • คำร้อง ปปง.)</span><span>ครบ 4 แถบ</span></div>
+        <div class="sec-head"><span>10. [Agent 4] สำนวนฟ้องแยกประเด็น ({spec_badge})</span><span>{'ครบ 4 แถบ' if show_pro else 'Standard Scope'}</span></div>
         <div class="sec-content" style="font-size:10.5px; line-height:1.36;">
           <div><strong>ก. ฟ้องแยกบุคคล &amp; กระทง:</strong> {len(rec_list)} ราย / {len(txs)} กระทง (จ.1–จ.{max(1, len(txs))})</div>
-          <div><strong>ข. คำขอออกหมายเรียกพยานเอกสาร (ป.วิ.อ. ม.๒๒๖, ๒๒๗):</strong> ขอหมายเรียก Statement ย้อนหลัง, KYC, Audit Log/IP และ CCTV ไปยังธนาคาร: <strong>{html.escape(', '.join(banks_unique) or 'ธนาคารปลายทางตามสลิป')}</strong></div>
-          <div><strong>ค. ร่างหนังสือคำร้อง ปปง. (พ.ร.บ.ฟอกเงิน ม.๓(๑๘), ม.๔๘):</strong> ขอให้อายัดทรัพย์สินในบัญชีของ {html.escape(processed['defendant_name'])} กับพวก ยอดความเสียหายสุทธิ <strong>{net_amt_str}</strong></div>
+          {agent4_extra}
         </div>
       </div>
     </div>
     <div class="page-footer"><span>งานที่ 4 — SSOT Stream &amp; Agents 1–4</span><span>หมวด 7–10</span></div>
   </section>
   <section class="a4-page" id="work4-agents-5-6">
-    <div class="page-header"><div class="ph-left">11–12. รายงานงานที่ 4: Agent 5 (Pure Slip SOT) &amp; Agent 6 (ครบทุกแถบ)</div><div class="ph-right">SUPREME COURT COCKPIT</div></div>
+    <div class="page-header"><div class="ph-left">11–12. รายงานงานที่ 4: Agent 5 (Pure Slip SOT) &amp; Agent 6</div><div class="ph-right">SUPREME COURT COCKPIT</div></div>
     <div class="page-body" style="gap:6px;">
       <div class="sec-block">
         <div class="sec-head dark"><span>11. [Agent 5] Pure Slip SOT 4 การ์ด &amp; 6 มิติแห่งคดี</span><span>LOCKED</span></div>
@@ -2095,16 +2172,9 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
           <div style="margin-top:3px;"><strong>แถบ ๓ &amp; ๗ Urgency Heatmap &amp; Dual-Mode:</strong> สลิปผูกแชท {sum(1 for t in txs if t.get('evidence_mode') != 'TYPE_SLIP_SOLO')} รายการ • สลิปเดี่ยว {sum(1 for t in txs if t.get('evidence_mode') == 'TYPE_SLIP_SOLO')} รายการ</div>
         </div>
       </div>
-      <div class="sec-block">
-        <div class="sec-head dark"><span>แถบ ๖ Deep Forensic: จุดพิรุธข้ามไฟล์ + ดัชนีคำกฎหมาย (.json/.md) + สรุปหมายเรียก</span><span>{len(lt_hits)} คำสำคัญ</span></div>
-        <div class="sec-content" style="font-size:10.4px; line-height:1.34;">
-          <div><strong>ก. จุดพิรุธข้ามไฟล์:</strong> {html.escape(' | '.join(cross_file_flags))}</div>
-          <div><strong>ข. ดัชนีคำกฎหมาย (legal_triggers.json / MarkItDown .md):</strong> {', '.join(f"{html.escape(k)} ({v})" for k, v in (lt.get('category_counts') or {}).items()) or 'ไม่มีคำสำคัญเพิ่มเติม'}</div>
-          <div><strong>ค. สรุปหมายเรียก Statement:</strong> {', '.join(f"{html.escape(r['name'])} ({r['count']} รายการ: {r['total_amount']:,.2f} บ.)" for r in rec_list) or '-'}</div>
-        </div>
-      </div>
+      {pro_block_html}
     </div>
-    <div class="page-footer"><span>งานที่ 4 — Agents 5 &amp; 6 ครบทุกแถบ</span><span>หมวด 11–12</span></div>
+    <div class="page-footer"><span>งานที่ 4 — Agents 5 &amp; 6 ({spec_badge})</span><span>หมวด 11–12</span></div>
   </section>"""
 
     out_html = os.path.join(case_dir, "court_dossier.html")
@@ -2190,6 +2260,16 @@ def cmd_export_pdf(case_dir, payload):
     if not os.path.exists(proc_path):
         raise FileNotFoundError("processed_pipeline.json not found — run lock_and_process first")
     processed = json.load(open(proc_path, encoding="utf-8"))
+    if not processed.get("job_spec"):
+        if isinstance(payload.get("job_spec"), dict) and payload.get("job_spec"):
+            processed["job_spec"] = payload["job_spec"]
+        else:
+            spec_p = os.path.join(case_dir, "job_spec.json")
+            if os.path.exists(spec_p):
+                try:
+                    processed["job_spec"] = json.load(open(spec_p, encoding="utf-8"))
+                except Exception:
+                    pass
     selected_law_ids = payload.get("selected_law_ids") or []
     password = (payload.get("password") or "").strip()
 

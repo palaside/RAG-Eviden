@@ -631,6 +631,22 @@ def send_contract_email_alert(contract_meta, contract_dir):
     sent_date = contract_meta.get("submitted_date_th", "-")
     slip = contract_meta.get("slip_verification") or {}
     files = contract_meta.get("evidence_files") or []
+    job_spec = contract_meta.get("job_spec") or {}
+    spec_id = job_spec.get("spec_id") or f"SPEC-{cid[-6:].upper()}"
+    feats = job_spec.get("features") or {}
+    spec_mods = [
+        ("รวมเล่ม PDF + จัดหน้าแชท A4 (Dicut)", feats.get("master_pdf_dicut", True)),
+        ("แผนผังคดี Offline MindMap", feats.get("offline_mindmap", True)),
+        ("คลัง MarkItDown (.md + .json) 30 วัน", feats.get("markitdown_json_vault", True)),
+        ("คัดแยกผู้รับโอน Net Loss + Agents 1–6", feats.get("work4_agents_1_to_6", True)),
+        ("แฟ้มแยกฟ้องรายบุคคล (Individual Dossiers)", feats.get("individual_dossiers", False)),
+        ("ตรวจพิรุธข้ามไฟล์ + คำขอหมายเรียก/ปปง.", feats.get("cross_file_audit", False)),
+    ]
+    spec_plain = "\n".join(f"  [{'ON' if on else 'OFF'}] {lbl}" for lbl, on in spec_mods)
+    spec_html = "".join(
+        f"<div>{'✅' if on else '⛔'} <strong>{html_lib.escape(lbl)}</strong></div>"
+        for lbl, on in spec_mods
+    )
 
     files_text = "\n".join(
         f"  {i+1}. {f.get('name')} ({f.get('size_kb', '-')} KB) | SHA-256: {f.get('sha256', '-')}"
@@ -645,11 +661,11 @@ def send_contract_email_alert(contract_meta, contract_dir):
         for i, f in enumerate(files)
     )
 
-    subject = f"[DIGITAL EVIDENCE] คิวใหม่ {queue_no} — {pkg_name} — {client_name} (฿{fee:,.2f})"
+    subject = f"[DIGITAL EVIDENCE] ใบสเป็ค {spec_id} | คิว {queue_no} — {pkg_name} — {client_name} (฿{fee:,.2f})"
     plain_body = (
-        f"มีคำร้องสัญญาว่าจ้างใหม่เข้าสู่คิว DIGITAL EVIDENCE (รอผู้จัดทำตรวจยอดและกดยืนยันรับงาน)\n"
+        f"มีใบสเป็คงาน & สัญญาว่าจ้างใหม่เข้าสู่คิว DIGITAL EVIDENCE (รอผู้จัดทำตรวจยอดและกดยืนยันรับงาน)\n"
         f"=====================================================\n"
-        f"ลำดับคิว: {queue_no} | รหัสสัญญา: {cid} | เลขควบคุม: {ctrl_no}\n"
+        f"รหัสใบสเป็ค: {spec_id} | ลำดับคิว: {queue_no} | รหัสสัญญา: {cid} | เลขควบคุม: {ctrl_no}\n"
         f"ผู้ว่าจ้าง: {client_name} | โทร/Line: {client_phone} | อีเมล: {client_email}\n"
         f"🔑 รหัสผ่านล็อคไฟล์ที่ลูกค้าตั้ง (เฉพาะหลังบ้าน): {pw_owner_txt}\n"
         f"แพ็กเกจ: {pkg_name}{bk_txt} ({rush_txt})\n"
@@ -657,6 +673,7 @@ def send_contract_email_alert(contract_meta, contract_dir):
         f"วันที่ส่งเข้าคิว: {sent_date} (กำหนดส่งยังไม่เริ่มนับ — เริ่มนับเมื่อผู้จัดทำกดยืนยันรับงาน)\n"
         f"ผลตรวจสลิปเบื้องต้น: {slip.get('mode', '-')} | ผ่าน={slip.get('passed')} | ยอด={slip.get('amount', 0):,.2f} บ. | Ref={slip.get('ref_id') or '-'}\n"
         f"ติ๊กยืนยันท้ายสัญญาครบทั้ง 3 ข้อ: YES (เวลา: {contract_meta.get('consent_timestamp', '-')})\n"
+        f"\n[JOB SPEC] สเป็คการทำงานตามแพ็กเกจที่ระบบหลังบ้านจะรันอัตโนมัติ:\n{spec_plain}\n"
         f"\nบุคคลเป้าหมายที่ลูกค้าระบุ ({len(targets)} รายชื่อ):\n{targets_plain}\n"
         f"\nขอบเขตงานที่ต้องส่งมอบตามแพ็กเกจ:\n{deliv_plain}\n"
         f"\nรายการไฟล์หลักฐานต้นฉบับ ({len(files)} ไฟล์):\n{files_text}\n"
@@ -664,10 +681,10 @@ def send_contract_email_alert(contract_meta, contract_dir):
     html_body = f"""<!DOCTYPE html>
 <html lang="th"><body style="font-family:Sarabun,Tahoma,sans-serif;background:#f8fafc;padding:20px;color:#0f172a;">
   <div style="max-width:720px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:20px;">
-    <h2 style="margin:0 0 8px 0;color:#0f172a;">📄 คำร้องใหม่เข้าคิว {html_lib.escape(str(queue_no))} — DIGITAL EVIDENCE</h2>
-    <p style="margin:0 0 14px 0;color:#b45309;font-size:13px;font-weight:700;">🟡 สถานะ: รอผู้จัดทำตรวจสอบยอดเงินจริงกับสลิป แล้วกดยืนยันรับงานในระบบหลังบ้านเพื่อเริ่มนับเวลา</p>
+    <h2 style="margin:0 0 8px 0;color:#0f172a;">📋 ใบสเป็คงาน {html_lib.escape(str(spec_id))} • คิว {html_lib.escape(str(queue_no))} — DIGITAL EVIDENCE</h2>
+    <p style="margin:0 0 14px 0;color:#b45309;font-size:13px;font-weight:700;">🟡 สถานะ: รอผู้จัดทำตรวจสอบยอดเงินจริงกับสลิป แล้วกดรับงาน / กดประมวลผลตามใบสเป็คในระบบหลังบ้าน</p>
     <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px;">
-      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ลำดับคิว / รหัสสัญญา</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(str(queue_no))}</strong> | {html_lib.escape(cid)}</td></tr>
+      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">รหัสใบสเป็ค / คิว</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(str(spec_id))}</strong> • คิว <strong>{html_lib.escape(str(queue_no))}</strong> | {html_lib.escape(cid)}</td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ผู้ว่าจ้าง / ผู้แจ้ง</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(client_name)}</strong> (โทร/Line: {html_lib.escape(client_phone)} • อีเมล: {html_lib.escape(client_email)})</td></tr>
       <tr><th style="text-align:left;padding:6px;background:#fef3c7;border:1px solid #cbd5e1;">🔑 รหัสผ่านล็อคไฟล์ (เฉพาะหลังบ้าน)</th><td style="padding:6px;background:#fffbeb;border:1px solid #cbd5e1;"><code style="font-size:14px;font-weight:800;color:#991b1b;">{html_lib.escape(pw_owner_txt)}</code></td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">🎯 บุคคลเป้าหมาย ({len(targets)} รายชื่อ)</th><td style="padding:6px;border:1px solid #cbd5e1;">{targets_html}</td></tr>
@@ -676,6 +693,10 @@ def send_contract_email_alert(contract_meta, contract_dir):
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ผลตรวจสลิปเบื้องต้น</th><td style="padding:6px;border:1px solid #cbd5e1;">โหมด: <strong>{html_lib.escape(str(slip.get('mode', '-')))}</strong> | ยอดบนสลิป: {float(slip.get('amount') or 0):,.2f} บ. | Ref: <code>{html_lib.escape(str(slip.get('ref_id') or '-'))}</code> | ผู้รับ: {html_lib.escape(str(slip.get('receiver_note') or '-'))}</td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ยืนยันเงื่อนไข 3 ข้อท้ายสัญญา</th><td style="padding:6px;border:1px solid #cbd5e1;color:#047857;"><strong>✓ ลูกค้าติ๊กยืนยันครบทั้ง 3 ข้อแล้ว</strong> ({html_lib.escape(str(contract_meta.get('consent_timestamp', '-')))})</td></tr>
     </table>
+    <div style="margin-bottom:12px;padding:10px;background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;font-size:12px;line-height:1.6;">
+      <strong style="color:#1d4ed8;">⚙️ สเป็คโมดูลที่จะรันในระบบ ({html_lib.escape(str(pkg_name))}):</strong>
+      {spec_html}
+    </div>
     {f'<div style="margin-bottom:12px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;"><strong>ขอบเขตที่ลูกค้าเลือก:</strong><ul style="margin:4px 0 0 18px;padding:0;">{deliv_html}</ul></div>' if deliv_html else ''}
     <h4 style="margin:12px 0 6px 0;">รายการไฟล์หลักฐานต้นฉบับ (แหล่งข้อมูลอ้างอิงหลักเพียงแหล่งเดียว)</h4>
     <table style="width:100%;border-collapse:collapse;font-size:12px;">

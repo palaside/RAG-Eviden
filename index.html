@@ -7460,6 +7460,27 @@
         </button>
       </div>
     </div>
+    <div id="activeJobSpecBanner" class="hidden"
+      style="margin:8px 18px 0 18px;padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,rgba(14,165,233,0.16),rgba(16,185,129,0.14));border:1px solid rgba(56,189,248,0.55);display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#e2e8f0;">
+        <span style="padding:3px 9px;border-radius:8px;background:#0284c7;color:#fff;font-weight:800;font-size:11.5px;">📋 ใบสเป็คที่โหลดเข้าระบบ</span>
+        <span id="activeJobSpecText" style="font-weight:600;">-</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="btnRunActiveSpec" onclick="triggerProcessEvidence()"
+          style="padding:7px 14px;border-radius:8px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;font-size:12px;border:0;cursor:pointer;">
+          ⚡ ประมวลผลตามใบสเป็ค
+        </button>
+        <button type="button" onclick="openBackupVaultModal()"
+          style="padding:7px 11px;border-radius:8px;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.5);color:#fde68a;font-weight:700;font-size:12px;cursor:pointer;">
+          🗄️ ดูสถานะใน BackUp
+        </button>
+        <button type="button" onclick="clearActiveJobSpec()"
+          style="padding:7px 10px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#cbd5e1;font-weight:700;font-size:11.5px;cursor:pointer;">
+          ✕ ปิดแถบ
+        </button>
+      </div>
+    </div>
     <main class="shell-workspace workspace-3col-grid relative">
       <section class="workspace-column glass-panel p-4 thai-clearance-stack">
         <div class="flex items-center justify-between shrink-0">
@@ -9597,7 +9618,9 @@
             caseId: window.LiveCaseId,
             case_no: getActiveCaseNo(),
             ordered_ids: orderedIds,
-            selected_pois: selectedPois
+            selected_pois: selectedPois,
+            job_spec: window.ActiveJobSpec || null,
+            control_no_assigned: Boolean(window.ActiveJobSpec && window.ActiveJobSpec.control_no_assigned)
           })
         });
         const data = await res.json();
@@ -9607,9 +9630,12 @@
 
         applyProcessedPipelineToUi(data, { switchTabRaw: true });
         syncControlCounterAndBackups();
+        if (window.ActiveJobSpec) {
+          renderActiveJobSpecBanner(window.ActiveJobSpec, true);
+        }
         showEventToast(
-          'ล็อก SSOT & สำรองฐานข้อมูล (.md + .json) แล้ว',
-          `• Dicut แชทต่อเนื่อง: ${data.metrics.dicut_pages} หน้า • สลิปยืนยันไม่ซ้ำ: ${data.metrics.verified_counts} รายการ (ยอดสุทธิ ฿${data.metrics.net_verified_thb.toLocaleString('th-TH', { minimumFractionDigits: 2 })})\n• บันทึกเข้า BackUp 30 วัน เลขควบคุม ${getActiveCaseNo()} อัตโนมัติ`,
+          '✅ ประมวลผลตามใบสเป็คเรียบร้อย (สถานะใน BackUp: เรียบร้อย)',
+          `• Dicut แชทต่อเนื่อง: ${data.metrics.dicut_pages} หน้า • สลิปยืนยันไม่ซ้ำ: ${data.metrics.verified_counts} รายการ (ยอดสุทธิ ฿${data.metrics.net_verified_thb.toLocaleString('th-TH', { minimumFractionDigits: 2 })})\n• บันทึกเข้า BackUp 30 วัน เลขควบคุม ${getActiveCaseNo()} พร้อมกดออก PDF ในหน้า BackUp แล้ว`,
           'success'
         );
       } catch (err) {
@@ -12981,15 +13007,27 @@
       }
 
       const passInput = document.getElementById('exportPasswordInput');
-      const password = passInput ? passInput.value.trim() : '';
+      const password = (passInput ? passInput.value.trim() : '') || (window.ActiveJobSpec && window.ActiveJobSpec.lock_password) || '';
       const selectedLaws = Array.from(window.SelectedLawIds || []);
+      const ctrlAssigned = Boolean(
+        (window.ActiveJobSpec && window.ActiveJobSpec.control_no_assigned) ||
+        (window.LiveProcessedPipeline && window.LiveProcessedPipeline.control_no_assigned)
+      );
 
       showEventToast('กำลังสร้าง PDF มาตรฐานศาล', password ? '🔐 กำลังสร้าง Chrome A4 PDF และเข้ารหัส AES-256...' : '📑 กำลังสร้าง Chrome A4 PDF...', 'info');
       try {
         const res = await fetch('/api/flow/export-pdf', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ caseId: window.LiveCaseId, case_no: getActiveCaseNo(), selected_law_ids: selectedLaws, password })
+          body: JSON.stringify({
+            caseId: window.LiveCaseId,
+            case_no: getActiveCaseNo(),
+            control_no_assigned: ctrlAssigned,
+            autoIncrementCounter: !ctrlAssigned,
+            job_spec: window.ActiveJobSpec || null,
+            selected_law_ids: selectedLaws,
+            password
+          })
         });
         const data = await res.json();
         if (!res.ok || data.status === 'ERROR') throw new Error(data.error || 'EXPORT_PDF_FAILED');
@@ -13063,14 +13101,22 @@
       const rowsHtml = list.length > 0 ? list.map(b => {
         const dtStr = b.created_at ? new Date(b.created_at).toLocaleString('th-TH') : '-';
         const statusBadge = b.status_tag === 'PDF_EXPORTED'
-          ? '<span style="padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(52,211,153,0.4);">✅ ส่งออก PDF แล้ว</span>'
-          : '<span style="padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;background:rgba(56,189,248,0.18);color:#38bdf8;border:1px solid rgba(56,189,248,0.4);">🧠 MarkItDown + JSON พร้อม</span>';
+          ? '<span style="padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;background:rgba(16,185,129,0.25);color:#34d399;border:1px solid rgba(52,211,153,0.5);">✅ เรียบร้อย • ส่งออก PDF แล้ว</span>'
+          : '<span style="padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;background:rgba(52,211,153,0.2);color:#6ee7b7;border:1px solid rgba(52,211,153,0.45);">✅ เรียบร้อย (พร้อมออก PDF)</span>';
+        const pkgBadge = b.package_name
+          ? `<span style="padding:2px 7px;border-radius:6px;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;font-size:10.5px;font-weight:700;">${a6Esc(b.package_name)}</span>`
+          : '';
+        const lockBadge = b.has_lock_password
+          ? '<span style="padding:2px 7px;border-radius:6px;background:rgba(244,63,94,0.16);border:1px solid rgba(251,113,133,0.4);color:#fecdd3;font-size:10.5px;font-weight:700;">🔒 ล็อค PDF ตามสเป็ค</span>'
+          : '';
         return `
-          <div style="background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div style="background:#0f172a;border:1px solid ${b.status_tag === 'PDF_EXPORTED' ? '#10b981' : '#334155'};border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
             <div style="min-width:260px;flex:1;">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
                 <span style="padding:2px 9px;border-radius:6px;background:#fbbf24;color:#0f172a;font-family:monospace;font-weight:800;font-size:12px;">${a6Esc(b.control_no)}</span>
                 ${statusBadge}
+                ${pkgBadge}
+                ${lockBadge}
                 <span style="font-size:11px;color:#fda4af;font-family:monospace;">⏳ เหลืออายุ ${b.days_left ?? 30}/30 วัน</span>
               </div>
               <div style="font-size:13.5px;font-weight:700;color:#f8fafc;">คู่กรณี: ${a6Esc(b.defendant_name || 'รอระบุ')} • ผู้ว่าจ้าง: ${a6Esc(b.plaintiff_name || '-')}</div>
@@ -13079,6 +13125,7 @@
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" onclick="exportPdfFromBackupById('${a6Esc(b.backup_id)}', this)" style="padding:7px 14px;border-radius:8px;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;font-weight:800;font-size:12px;border:0;cursor:pointer;">📄 PDF (ตามสเป็ค)</button>
               <button type="button" onclick="restoreBackupById('${a6Esc(b.backup_id)}')" style="padding:7px 14px;border-radius:8px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:700;font-size:12px;border:0;cursor:pointer;">📂 เปิดฐานข้อมูลแก้ไขต่อ</button>
               <button type="button" onclick="viewBackupKnowledgeById('${a6Esc(b.backup_id)}')" style="padding:7px 12px;border-radius:8px;background:#1e293b;color:#fbbf24;font-weight:700;font-size:12px;border:1px solid #475569;cursor:pointer;">👁️ ดู .md/.json</button>
               <button type="button" onclick="deleteBackupById('${a6Esc(b.backup_id)}')" style="padding:7px 10px;border-radius:8px;background:rgba(127,29,29,0.55);color:#fecaca;font-weight:700;font-size:12px;border:1px solid rgba(248,113,113,0.4);cursor:pointer;">🗑️</button>
@@ -13127,6 +13174,12 @@
 
         window.LiveCaseId = data.caseId;
         window.LiveRestoredFromBackup = true;
+        window.ActiveJobSpec = (data.meta && data.meta.job_spec) || (data.processed && data.processed.job_spec) || null;
+        if (window.ActiveJobSpec && data.control_no) {
+          window.ActiveJobSpec.control_no = data.control_no;
+          window.ActiveJobSpec.control_no_assigned = Boolean(data.meta && data.meta.control_no_assigned);
+        }
+        renderActiveJobSpecBanner(window.ActiveJobSpec, Boolean(data.processed));
         setActiveCaseNo(data.control_no || '000/2569');
 
         const recs = (data.intake && Array.isArray(data.intake.records)) ? data.intake.records : ((data.processed && Array.isArray(data.processed.records)) ? data.processed.records : []);
@@ -13186,6 +13239,88 @@
       }
     }
 
+    function renderActiveJobSpecBanner(spec, isProcessed = false) {
+      const banner = document.getElementById('activeJobSpecBanner');
+      const txtEl = document.getElementById('activeJobSpecText');
+      const btnRun = document.getElementById('btnRunActiveSpec');
+      if (!banner || !txtEl) return;
+      if (!spec || typeof spec !== 'object') {
+        banner.style.display = 'none';
+        banner.classList.add('hidden');
+        return;
+      }
+      const targets = Array.isArray(spec.target_persons) && spec.target_persons.length
+        ? spec.target_persons.map(t => t.name).join(', ')
+        : 'สกัดจากไฟล์อัตโนมัติ';
+      const statusChip = isProcessed
+        ? '<span style="padding:2px 8px;border-radius:6px;background:rgba(16,185,129,0.22);border:1px solid #34d399;color:#6ee7b7;font-weight:800;">✅ ประมวลผลเรียบร้อย — เข้า BackUp พร้อมออก PDF</span>'
+        : '<span style="padding:2px 8px;border-radius:6px;background:rgba(245,158,11,0.22);border:1px solid #fbbf24;color:#fde68a;font-weight:800;">⏳ รอคุณกดประมวลผลตามใบสเป็ค</span>';
+      txtEl.innerHTML = `${statusChip} • <strong style="color:#fde68a;">${a6Esc(spec.spec_id || spec.queue_no || '-')}</strong> • เลขควบคุม: <code>${a6Esc(spec.control_no || '-')}</code> • แพ็กเกจ: <strong style="color:#7dd3fc;">${a6Esc(spec.package_name || spec.package_id || '-')}</strong> • เป้าหมาย: <strong>${a6Esc(targets)}</strong>${spec.has_lock_password ? ' • 🔒 <em>มีรหัสล็อคไฟล์ตามสเป็ค</em>' : ''}`;
+      if (btnRun) {
+        btnRun.innerText = isProcessed ? '🔄 ประมวลผลซ้ำตามใบสเป็ค' : '⚡ ประมวลผลตามใบสเป็ค';
+      }
+      banner.classList.remove('hidden');
+      banner.style.display = 'flex';
+    }
+
+    function clearActiveJobSpec() {
+      window.ActiveJobSpec = null;
+      renderActiveJobSpecBanner(null);
+    }
+
+    async function exportPdfFromBackupById(id, btnEl) {
+      const oldTxt = btnEl ? btnEl.innerText : '';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerText = '⏳ กำลังสร้าง PDF...';
+      }
+      try {
+        showEventToast('กำลังสร้าง PDF จากคลัง BackUp', '📑 กำลังแพ็ก PDF + MindMap + รหัสล็อคตามใบสเป็ค (ใช้เลขควบคุมเดิม)...', 'info');
+        const res = await fetch('/api/backup/export-pdf', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id,
+            selected_law_ids: Array.from(window.SelectedLawIds || [])
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'BACKUP_EXPORT_PDF_FAILED');
+
+        if (data.download_url && data.pdf_filename) {
+          const a = document.createElement('a');
+          a.href = `${data.download_url}&dl=1`;
+          a.download = data.pdf_filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+        if (data.bundle_download_url && data.bundle_zip_filename) {
+          setTimeout(() => {
+            const z = document.createElement('a');
+            z.href = `${data.bundle_download_url}&dl=1`;
+            z.download = data.bundle_zip_filename;
+            document.body.appendChild(z);
+            z.click();
+            z.remove();
+          }, 450);
+        }
+        if (data.control_no) setActiveCaseNo(data.control_no);
+        await openBackupVaultModal();
+        showEventToast(
+          '📑 ส่งออก PDF จากหน้า BackUp เรียบร้อย!',
+          `• เลขควบคุม: ${data.control_no || '-'}\n• ไฟล์ PDF: ${data.pdf_filename} (${data.pdf_pages} หน้า | ${data.size_kb} KB)\n• สถานะ: ✅ เรียบร้อย • ส่งออก PDF แล้ว`,
+          'success'
+        );
+      } catch (err) {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerText = oldTxt || '📄 PDF (ตามสเป็ค)';
+        }
+        showEventToast('สร้าง PDF จาก BackUp ไม่สำเร็จ', String(err.message || err), 'error');
+      }
+    }
+
     async function deleteBackupById(id) {
       try {
         await fetch('/api/backup/delete', {
@@ -13225,13 +13360,18 @@
         const sv = c.slip_verification || {};
         const em = c.email_alert || {};
         const st = c.status || 'PENDING_OWNER_REVIEW';
-        const isAccepted = st === 'ACCEPTED_IN_PROGRESS';
+        const isPdfDone = st === 'PDF_EXPORTED';
+        const isAccepted = st === 'ACCEPTED_IN_PROGRESS' || isPdfDone;
         const isRejected = st === 'REJECTED_SLIP_MISMATCH';
-        const stBadge = isAccepted
-          ? `<span style="padding:2px 8px;border-radius:6px;background:#10b981;color:#052e16;font-weight:800;font-size:11px;">🟢 รับงานแล้ว (เริ่มนับเวลา)</span>`
-          : isRejected
-            ? `<span style="padding:2px 8px;border-radius:6px;background:#f43f5e;color:#fff;font-weight:800;font-size:11px;">❌ สลิปไม่ตรง</span>`
-            : `<span style="padding:2px 8px;border-radius:6px;background:#fbbf24;color:#0f172a;font-weight:800;font-size:11px;">🟡 รอตรวจยอด &amp; กดรับงาน</span>`;
+        const stBadge = isPdfDone
+          ? `<span style="padding:2px 8px;border-radius:6px;background:#0284c7;color:#fff;font-weight:800;font-size:11px;">📦 ส่งออก PDF เรียบร้อย</span>`
+          : c.pipeline_ready
+            ? `<span style="padding:2px 8px;border-radius:6px;background:#10b981;color:#052e16;font-weight:800;font-size:11px;">✅ ประมวลผลเรียบร้อย (อยู่ใน BackUp)</span>`
+            : isAccepted
+              ? `<span style="padding:2px 8px;border-radius:6px;background:#10b981;color:#052e16;font-weight:800;font-size:11px;">🟢 รับงานแล้ว (รอโหลดใบสเป็คประมวลผล)</span>`
+              : isRejected
+                ? `<span style="padding:2px 8px;border-radius:6px;background:#f43f5e;color:#fff;font-weight:800;font-size:11px;">❌ สลิปไม่ตรง</span>`
+                : `<span style="padding:2px 8px;border-radius:6px;background:#fbbf24;color:#0f172a;font-weight:800;font-size:11px;">🟡 รอตรวจยอด &amp; กดรับงาน</span>`;
         const lockPwHtml = c.lock_password
           ? `<span style="padding:2px 8px;border-radius:6px;background:rgba(244,63,94,0.18);border:1px solid rgba(251,113,133,0.45);color:#fecdd3;font-family:monospace;font-size:11.5px;font-weight:800;">🔑 รหัสล็อคไฟล์: ${a6Esc(c.lock_password)}</span>`
           : `<span style="font-size:11px;color:#64748b;">(ไม่ได้ตั้งรหัสไฟล์)</span>`;
@@ -13262,7 +13402,7 @@
               <a href="/api/contract/slip-image?id=${encodeURIComponent(c.contract_id)}" target="_blank" style="padding:7px 11px;border-radius:8px;background:#1e293b;border:1px solid #475569;color:#e2e8f0;font-weight:700;font-size:11.5px;text-decoration:none;">🧾 ดูรูปสลิป</a>
               ${!isAccepted ? `<button type="button" onclick="acceptClientContract('${a6Esc(c.contract_id)}')" style="padding:7px 12px;border-radius:8px;background:#10b981;color:#052e16;font-weight:800;font-size:12px;border:0;cursor:pointer;">✅ ยืนยันสลิปตรง &amp; รับงาน (เริ่มนับเวลา)</button>` : ''}
               ${!isAccepted && !isRejected ? `<button type="button" onclick="rejectClientContract('${a6Esc(c.contract_id)}')" style="padding:7px 11px;border-radius:8px;background:#991b1b;color:#fecaca;font-weight:700;font-size:11.5px;border:0;cursor:pointer;">❌ สลิปไม่ตรง</button>` : ''}
-              <button type="button" onclick="loadClientContractIntoApp('${a6Esc(c.contract_id)}')" style="padding:7px 13px;border-radius:8px;background:linear-gradient(135deg,#0284c7,#10b981);color:#fff;font-weight:700;font-size:12px;border:0;cursor:pointer;">⚡ นำเข้าไฟล์เข้าสายพาน</button>
+              <button type="button" onclick="loadClientContractIntoApp('${a6Esc(c.contract_id)}')" style="padding:7px 13px;border-radius:8px;background:linear-gradient(135deg,#0284c7,#10b981);color:#fff;font-weight:700;font-size:12px;border:0;cursor:pointer;">📋 โหลดใบสเป็คเข้าแอป (รอประมวลผล)</button>
             </div>
           </div>`;
       }).join('') : '<div style="text-align:center;padding:26px;color:#64748b;font-size:13px;">ยังไม่มีคำร้องใบสัญญาจ้างจากลูกค้า — แชร์ลิงก์หน้า <code>/contract</code> ให้ลูกค้ากรอกและส่งสลิปเข้ามาได้เลยครับ</div>';
@@ -13378,7 +13518,22 @@
         window.LiveCaseId = data.caseId;
         window.LiveRestoredFromBackup = false;
         window.LiveSortGateLocked = false;
+        window.ActiveJobSpec = data.job_spec || (data.contract && data.contract.job_spec) || null;
+        if (window.ActiveJobSpec) {
+          window.ActiveJobSpec.control_no = data.control_no || window.ActiveJobSpec.control_no;
+          window.ActiveJobSpec.control_no_assigned = Boolean(data.control_no_assigned || (data.contract && data.contract.control_no_assigned));
+        }
         if (data.control_no) setActiveCaseNo(data.control_no);
+
+        const passEl = document.getElementById('exportPasswordInput');
+        if (passEl) {
+          passEl.value = (window.ActiveJobSpec && window.ActiveJobSpec.lock_password) || (data.contract && data.contract.lock_password) || '';
+        }
+        const specTargets = (data.contract && Array.isArray(data.contract.target_persons)) ? data.contract.target_persons : [];
+        if (specTargets.length > 0 && window.Task3SelectedTargets && typeof window.Task3SelectedTargets.clear === 'function') {
+          window.Task3SelectedTargets.clear();
+          specTargets.forEach(t => { if (t && t.name) window.Task3SelectedTargets.add(t.name); });
+        }
 
         const recs = (data.intake && data.intake.records) || [];
         Task0EvidenceRegistry = recs.map((rec) => ({
@@ -13420,17 +13575,18 @@
         const m = document.getElementById('clientContractsModal');
         if (m) m.remove();
 
+        renderActiveJobSpecBanner(window.ActiveJobSpec, false);
+        renderStagingBufferCards();
+        reconcileAndRenderTask0();
+        switchCourtTab('raw');
+        renderEvidenceCanvas(0);
         const hasRisk = Task0EvidenceRegistry.some(r => String(r.sortConfidence || '').startsWith('RED'));
-        if (!hasRisk && Task0EvidenceRegistry.length > 0) {
-          await triggerProcessEvidence(true);
-        } else {
-          renderStagingBufferCards();
-          reconcileAndRenderTask0();
-          switchCourtTab('raw');
-          renderEvidenceCanvas(0);
-          if (hasRisk) openSortGateModal();
-        }
-        showEventToast('📋 นำเข้าไฟล์ลูกค้าจากสัญญาจ้างสำเร็จ', `ผู้ว่าจ้าง: ${data.contract?.client_name || '-'} (${Task0EvidenceRegistry.length} ไฟล์)`, 'success');
+        if (hasRisk) openSortGateModal();
+        showEventToast(
+          '📋 โหลดใบสเป็คเข้าระบบเรียบร้อย — รอกดประมวลผล!',
+          `แพ็กเกจ: ${data.job_spec?.package_name || '-'} • ผู้ว่าจ้าง: ${data.contract?.client_name || '-'} (${Task0EvidenceRegistry.length} ไฟล์) — กดปุ่ม [⚡ ประมวลผลตามใบสเป็ค] ด้านบนได้เลยครับ`,
+          'success'
+        );
       } catch (err) {
         showEventToast('นำเข้าไฟล์จากสัญญาไม่สำเร็จ', String(err.message || err), 'error');
       }

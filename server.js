@@ -170,11 +170,64 @@ function listAllContracts() {
   return list;
 }
 
+function safeJobSpecPublicView(spec) {
+  if (!spec || typeof spec !== 'object') return null;
+  const clone = { ...spec };
+  const hasPw = Boolean(clone.has_lock_password || (clone.lock_password && String(clone.lock_password).length > 0));
+  delete clone.lock_password;
+  clone.has_lock_password = hasPw;
+  return clone;
+}
+
+function buildCanonicalJobSpec(meta, incomingSpec = null) {
+  const pkgId = String((meta && meta.package_id) || (incomingSpec && incomingSpec.package_id) || 'standard');
+  const isStdOrPro = pkgId === 'standard' || pkgId === 'forensic_pro';
+  const isPro = pkgId === 'forensic_pro';
+  const cid = String((meta && meta.contract_id) || '');
+  const specId = (incomingSpec && incomingSpec.spec_id) || `SPEC-${cid.slice(-6).toUpperCase() || Date.now().toString(36).toUpperCase()}`;
+  const rawPw = String((meta && meta.lock_password) || (incomingSpec && incomingSpec.lock_password) || '').trim();
+  return {
+    spec_version: '1.0',
+    spec_id: specId,
+    contract_id: cid,
+    queue_no: String((meta && meta.queue_no) || ''),
+    control_no: String((meta && meta.control_no) || ''),
+    control_no_assigned: Boolean(meta && meta.control_no_assigned),
+    client_name: String((meta && meta.client_name) || ''),
+    client_phone: String((meta && meta.client_phone) || ''),
+    client_email: String((meta && meta.client_email) || ''),
+    package_id: pkgId,
+    package_name: String((meta && meta.package_name) || 'Standard (สำนวนมาตรฐาน)'),
+    package_deliverables: Array.isArray(meta && meta.package_deliverables) ? meta.package_deliverables : [],
+    features: {
+      master_pdf_dicut: true,
+      offline_mindmap: true,
+      markitdown_json_vault: true,
+      net_loss_reconciliation: isStdOrPro,
+      work4_agents_1_to_6: isStdOrPro,
+      individual_dossiers: isPro,
+      cross_file_audit: isPro,
+      amlc_subpoena_draft: isPro
+    },
+    rush_48h: Boolean(meta && meta.rush_48h),
+    is_backup_update: Boolean(meta && meta.is_backup_update),
+    existing_control_no: String((meta && meta.existing_control_no) || ''),
+    estimated_file_count: Number((meta && meta.estimated_file_count) || 0),
+    contract_fee: Number((meta && meta.contract_fee) || 0),
+    target_persons: Array.isArray(meta && meta.target_persons) ? meta.target_persons : [],
+    notes: String((meta && meta.notes) || ''),
+    has_lock_password: Boolean(rawPw),
+    lock_password: rawPw,
+    created_at: (incomingSpec && incomingSpec.created_at) || new Date().toISOString()
+  };
+}
+
 function safeContractPublicView(meta) {
   const clone = { ...meta };
   const hasPw = Boolean(clone.lock_password && String(clone.lock_password).length > 0);
   delete clone.lock_password;
   clone.has_lock_password = hasPw;
+  if (clone.job_spec) clone.job_spec = safeJobSpecPublicView(clone.job_spec);
   return clone;
 }
 
@@ -391,7 +444,9 @@ function saveCaseBackupSnapshot(caseDir, cid, controlNo, statusTag, extraMeta = 
       'processed_pipeline.json',
       'intake_manifest.json',
       'LAWYER_CASE_MINDMAP.html',
-      'court_dossier.html'
+      'court_dossier.html',
+      'job_spec.json',
+      'contract_targets.json'
     ];
     for (const fn of filesToCopy) {
       const src = path.join(caseDir, fn);
@@ -404,23 +459,39 @@ function saveCaseBackupSnapshot(caseDir, cid, controlNo, statusTag, extraMeta = 
     }
 
     let proc = {};
+    let jobSpec = {};
     try {
       const pFile = path.join(targetDir, 'processed_pipeline.json');
       if (fs.existsSync(pFile)) proc = JSON.parse(fs.readFileSync(pFile, 'utf8'));
     } catch (_) { }
+    try {
+      const jsFile = path.join(targetDir, 'job_spec.json');
+      if (fs.existsSync(jsFile)) jobSpec = JSON.parse(fs.readFileSync(jsFile, 'utf8'));
+      else if (proc.job_spec) jobSpec = proc.job_spec;
+    } catch (_) { }
 
+    const rawPw = String(extraMeta.lock_password || jobSpec.lock_password || '').trim();
     const nowMs = Date.now();
     const meta = {
       backup_id: targetId,
       source_cid: cid,
-      control_no: controlNo || proc.case_no || '000/2569',
+      control_no: controlNo || jobSpec.control_no || proc.case_no || '000/2569',
+      control_no_assigned: Boolean(extraMeta.control_no_assigned || proc.control_no_assigned || jobSpec.control_no_assigned),
+      contract_id: extraMeta.contract_id || jobSpec.contract_id || '',
+      queue_no: extraMeta.queue_no || jobSpec.queue_no || '',
+      package_id: extraMeta.package_id || jobSpec.package_id || '',
+      package_name: extraMeta.package_name || jobSpec.package_name || '',
+      spec_id: extraMeta.spec_id || jobSpec.spec_id || '',
+      has_lock_password: Boolean(rawPw || jobSpec.has_lock_password),
+      lock_password: rawPw,
+      job_spec: safeJobSpecPublicView(jobSpec),
       status_tag: statusTag || 'PROCESSED_READY',
       created_at_ms: nowMs,
       created_at: new Date(nowMs).toISOString(),
       expires_at_ms: nowMs + BACKUP_TTL_MS,
       expires_at: new Date(nowMs + BACKUP_TTL_MS).toISOString(),
-      plaintiff_name: proc.plaintiff_name || 'ผู้เสียหาย',
-      defendant_name: proc.defendant_name || (proc.recipients && proc.recipients[0] && proc.recipients[0].name) || 'รอระบุคู่กรณี',
+      plaintiff_name: proc.plaintiff_name || jobSpec.client_name || 'ผู้เสียหาย',
+      defendant_name: proc.defendant_name || (proc.recipients && proc.recipients[0] && proc.recipients[0].name) || (jobSpec.target_persons && jobSpec.target_persons[0] && jobSpec.target_persons[0].name) || 'รอระบุคู่กรณี',
       tx_count: (proc.transactions || []).length,
       total_files: (proc.metrics && proc.metrics.total_files) || (proc.records || []).length || 0,
       dicut_pages: (proc.metrics && proc.metrics.dicut_pages) || (proc.dicut_pages || []).length || 0,
@@ -432,6 +503,17 @@ function saveCaseBackupSnapshot(caseDir, cid, controlNo, statusTag, extraMeta = 
       size_kb: Math.round(getDirSizeBytes(targetDir) / 102.4) / 10
     };
     fs.writeFileSync(path.join(targetDir, 'backup_meta.json'), JSON.stringify(meta, null, 2), 'utf8');
+    if (meta.contract_id && statusTag === 'PROCESSED_READY') {
+      const cmp = path.join(CONTRACTS_DIR, safeCaseId(meta.contract_id), 'contract_meta.json');
+      if (fs.existsSync(cmp)) {
+        try {
+          const cm = JSON.parse(fs.readFileSync(cmp, 'utf8'));
+          cm.pipeline_ready = true;
+          cm.backup_id = targetId;
+          writeJsonAtomic(cmp, cm);
+        } catch (_) { }
+      }
+    }
     return meta;
   } catch (e) {
     console.warn('[Backup Save] warn:', e.message);
@@ -849,7 +931,12 @@ const server = http.createServer((req, res) => {
         fs.writeFileSync(payloadFile, JSON.stringify(payload, null, 2), 'utf8');
         const out = await runPythonFlow('lock_and_process', caseDir, ['--payload-file', payloadFile]);
         out.caseId = cid;
-        const backupMeta = saveCaseBackupSnapshot(caseDir, cid, payload.case_no || out.case_no, 'PROCESSED_READY');
+        if (payload.job_spec) {
+          fs.writeFileSync(path.join(caseDir, 'job_spec.json'), JSON.stringify(payload.job_spec, null, 2), 'utf8');
+        }
+        const backupMeta = saveCaseBackupSnapshot(caseDir, cid, payload.case_no || out.case_no, 'PROCESSED_READY', {
+          control_no_assigned: Boolean(payload.control_no_assigned || out.control_no_assigned)
+        });
         if (backupMeta) {
           out.backup_id = backupMeta.backup_id;
           out.control_no = backupMeta.control_no;
@@ -864,45 +951,115 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  async function executePdfExportForCase(caseDir, cid, payload = {}) {
+    const procJsonPath = path.join(caseDir, 'processed_pipeline.json');
+    const specJsonPath = path.join(caseDir, 'job_spec.json');
+    let pObj = null;
+    if (fs.existsSync(procJsonPath)) {
+      try { pObj = JSON.parse(fs.readFileSync(procJsonPath, 'utf8')); } catch (_) { }
+    }
+    let specObj = payload.job_spec || null;
+    if (!specObj && fs.existsSync(specJsonPath)) {
+      try { specObj = JSON.parse(fs.readFileSync(specJsonPath, 'utf8')); } catch (_) { }
+    }
+    if (!specObj && pObj && pObj.job_spec) specObj = pObj.job_spec;
+
+    const alreadyAssigned = Boolean(
+      (pObj && pObj.control_no_assigned) ||
+      (specObj && specObj.control_no_assigned) ||
+      payload.control_no_assigned
+    );
+    const assignedNo = String((specObj && specObj.control_no) || (pObj && pObj.case_no) || payload.case_no || '').trim();
+    const isValidCtrl = /^\d{3,}\/\d{4}$/.test(assignedNo);
+
+    let activeCounter = readCounterState();
+    let officialControlNo;
+    if (alreadyAssigned && isValidCtrl) {
+      // Contract already received its official control_no upon owner acceptance — keep the exact same number!
+      officialControlNo = assignedNo;
+    } else if (payload.autoIncrementCounter === false && isValidCtrl) {
+      officialControlNo = assignedNo;
+    } else {
+      activeCounter = stepCounterState('inc');
+      officialControlNo = activeCounter.control_no;
+    }
+
+    const effectivePw = String(payload.password || (specObj && specObj.lock_password) || '').trim();
+    const exportPayload = {
+      ...payload,
+      case_no: officialControlNo,
+      password: effectivePw,
+      job_spec: specObj || null
+    };
+
+    if (pObj) {
+      pObj.case_no = officialControlNo;
+      pObj.control_no_assigned = true;
+      if (specObj) pObj.job_spec = specObj;
+      fs.writeFileSync(procJsonPath, JSON.stringify(pObj, null, 2), 'utf8');
+    }
+    if (specObj && typeof specObj === 'object') {
+      specObj.control_no = officialControlNo;
+      specObj.control_no_assigned = true;
+      fs.writeFileSync(specJsonPath, JSON.stringify(specObj, null, 2), 'utf8');
+    }
+
+    const payloadFile = path.join(caseDir, 'export_payload.json');
+    fs.writeFileSync(payloadFile, JSON.stringify(exportPayload, null, 2), 'utf8');
+    const out = await runPythonFlow('export_pdf', caseDir, ['--payload-file', payloadFile]);
+    out.caseId = cid;
+    out.counter = activeCounter;
+    out.control_no = officialControlNo;
+    out.control_no_assigned = true;
+
+    const backupMeta = saveCaseBackupSnapshot(caseDir, cid, officialControlNo, 'PDF_EXPORTED', {
+      pdf_filename: out.pdf_filename,
+      bundle_zip_filename: out.bundle_zip_filename,
+      lock_password: effectivePw,
+      control_no_assigned: true,
+      contract_id: (specObj && specObj.contract_id) || '',
+      queue_no: (specObj && specObj.queue_no) || '',
+      package_id: (specObj && specObj.package_id) || '',
+      package_name: (specObj && specObj.package_name) || '',
+      spec_id: (specObj && specObj.spec_id) || ''
+    });
+    if (backupMeta) out.backup_id = backupMeta.backup_id;
+
+    const linkedContractId = (specObj && specObj.contract_id) || (backupMeta && backupMeta.contract_id) || '';
+    if (linkedContractId) {
+      const cmp = path.join(CONTRACTS_DIR, safeCaseId(linkedContractId), 'contract_meta.json');
+      if (fs.existsSync(cmp)) {
+        try {
+          const cm = JSON.parse(fs.readFileSync(cmp, 'utf8'));
+          cm.control_no = officialControlNo;
+          cm.control_no_assigned = true;
+          cm.status = 'PDF_EXPORTED';
+          cm.pdf_exported_at = new Date().toISOString();
+          cm.pdf_filename = out.pdf_filename;
+          cm.bundle_zip_filename = out.bundle_zip_filename || '';
+          if (backupMeta) cm.backup_id = backupMeta.backup_id;
+          writeJsonAtomic(cmp, cm);
+        } catch (_) { }
+      }
+    }
+
+    out.download_url = `/api/flow/download?caseId=${encodeURIComponent(cid)}&file=${encodeURIComponent(out.pdf_filename)}`;
+    if (out.bundle_zip_filename) {
+      out.bundle_download_url = `/api/flow/download?caseId=${encodeURIComponent(cid)}&file=${encodeURIComponent(out.bundle_zip_filename)}`;
+    }
+    if (out.mindmap_filename) {
+      out.mindmap_download_url = `/api/flow/download?caseId=${encodeURIComponent(cid)}&file=${encodeURIComponent(out.mindmap_filename)}`;
+    }
+    return out;
+  }
+
   if (reqPath === '/api/flow/export-pdf' && req.method === 'POST') {
     (async () => {
       try {
         const payload = await readJsonBody(req);
         const cid = safeCaseId(payload.caseId || payload.case_no);
         const caseDir = path.join(LIVE_CASES_DIR, cid);
-        // Auto-increment persistent control number on every PDF export (0 -> 1 -> 2 ...)
-        let activeCounter = readCounterState();
-        if (payload.autoIncrementCounter !== false) {
-          activeCounter = stepCounterState('inc');
-        }
-        const officialControlNo = activeCounter.control_no;
-        payload.case_no = officialControlNo;
-        const procJsonPath = path.join(caseDir, 'processed_pipeline.json');
-        if (fs.existsSync(procJsonPath)) {
-          try {
-            const pObj = JSON.parse(fs.readFileSync(procJsonPath, 'utf8'));
-            pObj.case_no = officialControlNo;
-            fs.writeFileSync(procJsonPath, JSON.stringify(pObj, null, 2), 'utf8');
-          } catch (_) { }
-        }
-        const payloadFile = path.join(caseDir, 'export_payload.json');
-        fs.writeFileSync(payloadFile, JSON.stringify(payload, null, 2), 'utf8');
-        const out = await runPythonFlow('export_pdf', caseDir, ['--payload-file', payloadFile]);
-        out.caseId = cid;
-        out.counter = activeCounter;
-        out.control_no = officialControlNo;
-        const backupMeta = saveCaseBackupSnapshot(caseDir, cid, officialControlNo, 'PDF_EXPORTED', {
-          pdf_filename: out.pdf_filename,
-          bundle_zip_filename: out.bundle_zip_filename
-        });
-        if (backupMeta) out.backup_id = backupMeta.backup_id;
-        out.download_url = `/api/flow/download?caseId=${encodeURIComponent(cid)}&file=${encodeURIComponent(out.pdf_filename)}`;
-        if (out.bundle_zip_filename) {
-          out.bundle_download_url = `/api/flow/download?caseId=${encodeURIComponent(cid)}&file=${encodeURIComponent(out.bundle_zip_filename)}`;
-        }
-        if (out.mindmap_filename) {
-          out.mindmap_download_url = `/api/flow/download?caseId=${encodeURIComponent(cid)}&file=${encodeURIComponent(out.mindmap_filename)}`;
-        }
+        const out = await executePdfExportForCase(caseDir, cid, payload);
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify(out));
       } catch (err) {
@@ -949,6 +1106,9 @@ const server = http.createServer((req, res) => {
       try {
         const m = JSON.parse(fs.readFileSync(mp, 'utf8'));
         m.days_left = Math.max(0, Math.ceil(((m.expires_at_ms || (now + BACKUP_TTL_MS)) - now) / (24 * 60 * 60 * 1000)));
+        const hasPw = Boolean(m.has_lock_password || (m.lock_password && String(m.lock_password).length > 0));
+        delete m.lock_password;
+        m.has_lock_password = hasPw;
         list.push(m);
       } catch (_) { }
     }
@@ -974,10 +1134,15 @@ const server = http.createServer((req, res) => {
         return isJson ? JSON.parse(txt) : txt;
       } catch (_) { return isJson ? null : ''; }
     };
+    const safeMeta = readSafe(path.join(bDir, 'backup_meta.json'), true);
+    if (safeMeta) {
+      safeMeta.has_lock_password = Boolean(safeMeta.has_lock_password || safeMeta.lock_password);
+      delete safeMeta.lock_password;
+    }
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({
       ok: true,
-      meta: readSafe(path.join(bDir, 'backup_meta.json'), true),
+      meta: safeMeta,
       markitdown_text: readSafe(path.join(bDir, 'knowledge', 'case_knowledge_markitdown.md'), false),
       legal_triggers: readSafe(path.join(bDir, 'knowledge', 'legal_triggers.json'), true),
       processed: readSafe(path.join(bDir, 'processed_pipeline.json'), true)
@@ -1022,6 +1187,39 @@ const server = http.createServer((req, res) => {
       } catch (err) {
         res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ status: 'ERROR', error: err.message }));
+      }
+    })();
+    return;
+  }
+
+  if (reqPath === '/api/backup/export-pdf' && req.method === 'POST') {
+    (async () => {
+      try {
+        const body = await readJsonBody(req);
+        const id = safeCaseId(body.id || body.backup_id);
+        const bDir = path.join(BACKUPS_DIR, id);
+        if (!fs.existsSync(bDir)) {
+          res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'BACKUP_NOT_FOUND' }));
+          return;
+        }
+        const metaPath = path.join(bDir, 'backup_meta.json');
+        const meta = fs.existsSync(metaPath) ? JSON.parse(fs.readFileSync(metaPath, 'utf8')) : {};
+        const targetCid = safeCaseId(meta.source_cid || `BK_${id}`);
+        const caseDir = path.join(LIVE_CASES_DIR, targetCid);
+        copyDirRecursiveSync(bDir, caseDir);
+        const out = await executePdfExportForCase(caseDir, targetCid, {
+          case_no: meta.control_no || '000/2569',
+          control_no_assigned: Boolean(meta.control_no_assigned),
+          selected_law_ids: Array.isArray(body.selected_law_ids) ? body.selected_law_ids : [],
+          password: String(body.password || meta.lock_password || '').trim(),
+          autoIncrementCounter: !Boolean(meta.control_no_assigned)
+        });
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: true, ...out }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
       }
     })();
     return;
@@ -1420,11 +1618,15 @@ const server = http.createServer((req, res) => {
           evidence_files: savedEvidence,
           slip_filename: safeSlip,
           slip_verification: slipRes,
+          control_no_assigned: false,
           status: 'PENDING_OWNER_REVIEW'
         };
+        contractMeta.job_spec = buildCanonicalJobSpec(contractMeta, body.job_spec);
 
         const metaFile = path.join(contractDir, 'contract_meta.json');
+        const specFile = path.join(contractDir, 'job_spec.json');
         writeJsonAtomic(metaFile, contractMeta);
+        writeJsonAtomic(specFile, contractMeta.job_spec);
 
         let emailRes = { email_sent: false, email_status: 'NOT_SENT' };
         try {
@@ -1472,13 +1674,16 @@ const server = http.createServer((req, res) => {
         const counterRes = stepCounterState('inc');
 
         meta.control_no = counterRes.control_no;
+        meta.control_no_assigned = true;
         meta.status = 'ACCEPTED_IN_PROGRESS';
         meta.sla_started = true;
         meta.accepted_at = now.toISOString();
         meta.accepted_at_th = now.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' น.';
         meta.due_date = due.toISOString().slice(0, 10);
         meta.due_date_th = due.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' น.';
+        meta.job_spec = buildCanonicalJobSpec(meta, meta.job_spec);
         writeJsonAtomic(mp, meta);
+        writeJsonAtomic(path.join(contractDir, 'job_spec.json'), meta.job_spec);
 
         let acceptEmail = { email_sent: false, email_status: 'NOT_SENT' };
         try {
@@ -1576,10 +1781,22 @@ const server = http.createServer((req, res) => {
             target_persons: meta.target_persons
           });
         }
+        const jobSpec = buildCanonicalJobSpec(meta, meta.job_spec);
+        writeJsonAtomic(path.join(caseDir, 'job_spec.json'), jobSpec);
+        meta.loaded_case_id = newCid;
+        writeJsonAtomic(mp, meta);
 
         const intake = await runPythonFlow('intake_ocr', caseDir, ['--engine', 'auto']);
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ ok: true, caseId: newCid, control_no: meta.control_no, contract: meta, intake }));
+        res.end(JSON.stringify({
+          ok: true,
+          caseId: newCid,
+          control_no: meta.control_no,
+          control_no_assigned: Boolean(meta.control_no_assigned),
+          contract: meta,
+          job_spec: jobSpec,
+          intake
+        }));
       } catch (err) {
         res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ ok: false, error: err.message }));

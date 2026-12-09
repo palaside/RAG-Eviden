@@ -1035,11 +1035,40 @@
       </div>
 
       <button type="submit" id="btnSubmitContract" class="btn-submit" disabled aria-disabled="true">
-        🔒 ยืนยันการทำสัญญาจ้าง (กรุณากรอกข้อมูลและติ๊กครบทั้ง 3 ข้อ)
+        🔒 ตรวจสอบใบสเป็คก่อนยืนยัน (กรอกข้อมูลและติ๊กครบทั้ง 3 ข้อ)
       </button>
     </form>
 
     <div id="receiptWrap" style="display:none;"></div>
+  </div>
+
+  <div id="jobSpecModal" role="dialog" aria-modal="true" aria-labelledby="jobSpecModalTitle"
+    style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,0.88);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:18px;overflow-y:auto;">
+    <div
+      style="width:100%;max-width:860px;max-height:92vh;background:#0b1120;border:1.5px solid #38bdf8;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.85);color:#f8fafc;">
+      <div
+        style="padding:14px 20px;background:#0f172a;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h2 id="jobSpecModalTitle" style="margin:0;font-size:17px;font-weight:800;color:#38bdf8;">📋
+            ใบสเป็คคำสั่งประมวลผล (Job Specification Sheet)</h2>
+          <div style="font-size:12px;color:#94a3b8;margin-top:2px;">
+            กรุณาตรวจสอบรายละเอียดสเป็คงานที่ระบบจะใช้ประมวลผลตามแพ็กเกจของท่าน ก่อนกดยืนยันส่งเข้าคิว</div>
+        </div>
+        <button type="button" class="btn-sm" style="background:#1e293b;border-color:#334155;"
+          onclick="closeJobSpecReviewModal()">✕ กลับไปแก้ไข</button>
+      </div>
+      <div id="jobSpecModalBody"
+        style="padding:16px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;font-size:13px;"></div>
+      <div
+        style="padding:14px 20px;background:#0f172a;border-top:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn-sm" style="padding:10px 16px;background:#1e293b;border-color:#475569;"
+          onclick="closeJobSpecReviewModal()">✏️ กลับไปแก้ไขข้อมูล</button>
+        <button type="button" id="btnConfirmJobSpecSubmit" class="btn-submit"
+          style="margin:0;width:auto;padding:12px 24px;font-size:14.5px;" onclick="confirmAndSubmitJobSpec()">
+          ✅ ข้อมูลถูกต้อง — ยืนยันใบสเป็ค &amp; ส่งสัญญาเข้าคิว
+        </button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1887,10 +1916,128 @@
         btn.disabled = !allReady;
         btn.setAttribute('aria-disabled', allReady ? 'false' : 'true');
         btn.innerText = allReady
-          ? '✅ ยืนยันการทำสัญญาจ้าง ส่งคิวรอผู้จัดทำตรวจสลิป & ตอบรับ'
-          : `🔒 ยืนยันการทำสัญญาจ้าง (ยืนยันเงื่อนไข ${consentCount}/3 ข้อ • เหลือ ${missing.length} รายการ)`;
+          ? '📋 ตรวจสอบใบสเป็คก่อนยืนยัน (ส่งคิวรอผู้จัดทำตรวจสลิป & ตอบรับ)'
+          : `🔒 ตรวจสอบใบสเป็คก่อนยืนยัน (ยืนยันเงื่อนไข ${consentCount}/3 ข้อ • เหลือ ${missing.length} รายการ)`;
       }
       return { allReady, consentCount, missing };
+    }
+
+    function getPackageFeatureSpec(pkgId) {
+      const id = String(pkgId || 'standard');
+      const isStdOrPro = id === 'standard' || id === 'forensic_pro';
+      const isPro = id === 'forensic_pro';
+      return {
+        master_pdf_dicut: true,
+        offline_mindmap: true,
+        markitdown_json_vault: true,
+        net_loss_reconciliation: isStdOrPro,
+        work4_agents_1_to_6: isStdOrPro,
+        individual_dossiers: isPro,
+        cross_file_audit: isPro,
+        amlc_subpoena_draft: isPro
+      };
+    }
+
+    function buildJobSpecFromForm() {
+      const snap = window.__pricingSnapshot || {};
+      const pkgId = snap.package_id || window.__selectedPackageId || 'standard';
+      const pw1 = (window.__pwReal && window.__pwReal[1]) ? window.__pwReal[1] : '';
+      const isBackup = Boolean(snap.is_backup_update);
+      const isRush = Boolean(snap.rush_48h);
+      const targets = (window.__targetPersons || [])
+        .map(t => ({
+          name: String(t.name || '').trim(),
+          role: String(t.role || 'auto'),
+          role_label: TARGET_ROLE_LABELS[t.role] || TARGET_ROLE_LABELS.auto
+        }))
+        .filter(t => t.name.length > 0);
+      const files = (window.__contractEvidenceFiles || []).map(f => ({
+        name: f.name,
+        size_kb: f.size_kb,
+        sha256: f.sha256
+      }));
+      return {
+        spec_version: '1.0',
+        client_name: document.getElementById('clientName').value.trim(),
+        client_phone: document.getElementById('clientPhone').value.trim(),
+        client_email: document.getElementById('clientEmail').value.trim(),
+        has_lock_password: Boolean(pw1),
+        evidence_kind: document.getElementById('evidenceKind').value,
+        package_id: pkgId,
+        package_name: snap.package_name || 'Standard (สำนวนมาตรฐาน)',
+        package_deliverables: snap.deliverables || [],
+        features: getPackageFeatureSpec(pkgId),
+        rush_48h: isRush,
+        sla_label: isRush ? 'ไม่เกิน 48 ชม. (นับเมื่อผู้จัดทำตรวจสลิปตรงและกดรับงาน)' : 'ไม่เกิน 7 วัน (นับเมื่อผู้จัดทำตรวจสลิปตรงและกดรับงาน)',
+        is_backup_update: isBackup,
+        existing_control_no: document.getElementById('existingControlNo')?.value.trim() || '',
+        estimated_file_count: Number(snap.estimated_file_count || files.length || 0),
+        contract_fee: Number(document.getElementById('contractFee').value || 0),
+        fee_breakdown: snap.breakdown_text || '',
+        target_persons: targets,
+        notes: document.getElementById('clientNotes').value.trim(),
+        evidence_files_count: files.length,
+        evidence_files: files,
+        slip_name: window.__lastSlipFile?.name || '',
+        slip_verification_preview: window.__lastSlipVerify || null
+      };
+    }
+
+    function openJobSpecReviewModal() {
+      const spec = buildJobSpecFromForm();
+      window.__pendingJobSpecPreview = spec;
+      const modal = document.getElementById('jobSpecModal');
+      const bodyEl = document.getElementById('jobSpecModalBody');
+      if (!modal || !bodyEl) return;
+
+      const fRows = [
+        ['รวมเล่มเอกสาร PDF + แชทจัดหน้า A4 ไม่ตัดกลางข้อความ', spec.features.master_pdf_dicut],
+        ['แผนผังสรุปคดีเปิดดูออฟไลน์ (ไม่ต้องใช้อินเทอร์เน็ต)', spec.features.offline_mindmap],
+        ['สกัดฐานข้อมูลคดี + สำรองข้อมูลแก้ไขต่อ 30 วัน', spec.features.markitdown_json_vault],
+        ['คัดแยกเครือข่ายผู้รับโอน + หักยอดซ้ำซ้อนสุทธิ (Net Loss) & Agents 1–6', spec.features.work4_agents_1_to_6],
+        ['จัดทำแฟ้มแยกฟ้องรายบุคคล (Individual Dossiers)', spec.features.individual_dossiers],
+        ['ตรวจดัชนีคำพูดขัดแย้งข้ามไฟล์ + ร่างคำขอหมายเรียก Statement / ปปง.', spec.features.cross_file_audit]
+      ];
+      const matrixHtml = fRows.map(([lbl, on]) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:8px;background:${on ? 'rgba(16,185,129,0.1)' : 'rgba(15,23,42,0.5)'};border:1px solid ${on ? 'rgba(52,211,153,0.35)' : '#1e293b'};">
+          <span style="color:${on ? '#ecfdf5' : '#64748b'};">${on ? '✅' : '🔒'} ${esc(lbl)}</span>
+          <span style="font-size:11px;font-weight:800;color:${on ? '#34d399' : '#64748b'};white-space:nowrap;">${on ? 'เปิดใช้งานตามแพ็กเกจ' : 'เฉพาะแพ็กเกจสูงกว่า'}</span>
+        </div>`).join('');
+
+      bodyEl.innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
+          <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;">
+            <div style="font-size:11.5px;color:#38bdf8;font-weight:800;margin-bottom:6px;">๑. ผู้ว่าจ้าง &amp; การส่งมอบ</div>
+            <div><strong>ผู้ว่าจ้าง:</strong> ${esc(spec.client_name)}</div>
+            <div style="color:#cbd5e1;font-size:12px;">โทร/LINE: ${esc(spec.client_phone)} • อีเมล: ${esc(spec.client_email)}</div>
+            <div style="margin-top:4px;font-size:12px;"><strong>รหัสล็อคไฟล์งาน:</strong> ${spec.has_lock_password ? '<span style="color:#34d399;">🔒 ตั้งรหัสผ่านล็อคไฟล์ไว้แล้ว (ปกปิดค่าจริง)</span>' : '<span style="color:#94a3b8;">ไม่ได้ตั้งรหัส</span>'}</div>
+            <div style="margin-top:4px;font-size:12px;"><strong>กำหนดส่งมอบ:</strong> ${esc(spec.sla_label)}</div>
+          </div>
+          <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;">
+            <div style="font-size:11.5px;color:#fbbf24;font-weight:800;margin-bottom:6px;">๒. แพ็กเกจ &amp; ค่าบริการสุทธิ</div>
+            <div><strong style="color:#fde68a;">${esc(spec.package_name)}</strong>${spec.rush_48h ? ' <span class="badge badge-warn">⚡ ด่วน 48 ชม.</span>' : ''}</div>
+            <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">ประเภทหลักฐาน: ${esc(spec.evidence_kind)} (${spec.evidence_files_count} ไฟล์)</div>
+            ${spec.is_backup_update && spec.existing_control_no ? `<div style="font-size:12px;color:#7dd3fc;">อ้างอิง BackUp เดิม: <strong>${esc(spec.existing_control_no)}</strong></div>` : ''}
+            <div style="margin-top:6px;font-size:15px;font-weight:900;color:#34d399;">฿${Number(spec.contract_fee || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</div>
+            <div style="font-size:11px;color:#94a3b8;">${esc(spec.fee_breakdown)}</div>
+          </div>
+        </div>
+        <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;">
+          <div style="font-size:11.5px;color:#fde68a;font-weight:800;margin-bottom:6px;">๓. สเป็คการทำงานของระบบตามแพ็กเกจที่ท่านเลือก (${esc(spec.package_name)})</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">${matrixHtml}</div>
+        </div>
+        <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;">
+          <div style="font-size:11.5px;color:#34d399;font-weight:800;margin-bottom:6px;">๔. บุคคลเป้าหมายที่ระบุในใบสเป็ค (${spec.target_persons.length} รายชื่อ — ตรวจสอบตรงกับสลิปแล้ว)</div>
+          <div>${spec.target_persons.map((t, i) => `<div>${i + 1}. <strong>${esc(t.name)}</strong> <span style="color:#94a3b8;font-size:12px;">(${esc(t.role_label)})</span></div>`).join('')}</div>
+          ${spec.notes ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #334155;font-size:12px;color:#cbd5e1;"><strong>หมายเหตุเพิ่มเติม:</strong> ${esc(spec.notes)}</div>` : ''}
+        </div>`;
+
+      modal.style.display = 'flex';
+    }
+
+    function closeJobSpecReviewModal() {
+      const modal = document.getElementById('jobSpecModal');
+      if (modal) modal.style.display = 'none';
     }
 
     async function handleContractSubmit(e) {
@@ -1904,16 +2051,39 @@
       }
       const vState = validateContractForm();
       if (!vState.allReady) {
-        alert('ไม่สามารถยืนยันการทำสัญญาจ้างได้ กรุณากรอกข้อมูลและติ๊กยืนยันข้อตกลงทั้ง 3 ข้อให้ครบ: ' + vState.missing.join(', '));
+        alert('ไม่สามารถตรวจสอบใบสเป็คได้ กรุณากรอกข้อมูลและติ๊กยืนยันข้อตกลงทั้ง 3 ข้อให้ครบ: ' + vState.missing.join(', '));
+        return;
+      }
+      openJobSpecReviewModal();
+    }
+
+    async function confirmAndSubmitJobSpec() {
+      const pw1 = (window.__pwReal && window.__pwReal[1]) ? window.__pwReal[1] : '';
+      const pw2 = (window.__pwReal && window.__pwReal[2]) ? window.__pwReal[2] : '';
+      if ((pw1 || pw2) && pw1 !== pw2) {
+        closeJobSpecReviewModal();
+        resetBothPasswords();
+        alert('รหัสผ่านทั้ง 2 ช่องไม่ตรงกัน ระบบได้รีเซ็ตใหม่แล้ว กรุณากรอกให้ตรงกันครับ');
+        return;
+      }
+      const vState = validateContractForm();
+      if (!vState.allReady) {
+        closeJobSpecReviewModal();
+        alert('ไม่สามารถยืนยันการทำสัญญาจ้างได้ กรุณากรอกข้อมูลให้ครบ: ' + vState.missing.join(', '));
         return;
       }
 
+      const btnConfirm = document.getElementById('btnConfirmJobSpecSubmit');
       const btn = document.getElementById('btnSubmitContract');
-      btn.disabled = true;
-      btn.innerText = '⏳ กำลังจองคิว บันทึกสัญญา ตรวจสลิป และส่งอีเมลตอบรับเบื้องต้น...';
+      if (btnConfirm) {
+        btnConfirm.disabled = true;
+        btnConfirm.innerText = '⏳ กำลังสร้างใบสเป็ค จองคิว และส่งแจ้งเตือนอีเมล...';
+      }
+      if (btn) btn.disabled = true;
 
       try {
         const snap = window.__pricingSnapshot || {};
+        const jobSpecPayload = buildJobSpecFromForm();
         const payload = {
           client_name: document.getElementById('clientName').value.trim(),
           client_phone: document.getElementById('clientPhone').value.trim(),
@@ -1932,14 +2102,9 @@
           submitted_date: document.getElementById('submittedDate').value,
           due_date: document.getElementById('dueDate').value,
           client_signature: document.getElementById('clientSignature').value.trim(),
-          target_persons: (window.__targetPersons || [])
-            .map(t => ({
-              name: String(t.name || '').trim(),
-              role: String(t.role || 'auto'),
-              role_label: TARGET_ROLE_LABELS[t.role] || TARGET_ROLE_LABELS.auto
-            }))
-            .filter(t => t.name.length > 0),
+          target_persons: jobSpecPayload.target_persons,
           notes: document.getElementById('clientNotes').value.trim(),
+          job_spec: jobSpecPayload,
           consents: {
             clause_1_single_source_sha256: document.getElementById('chk1').checked,
             clause_2_electronic_tool_only: document.getElementById('chk2').checked,
@@ -1960,6 +2125,7 @@
           throw new Error(data.error_detail || data.error || 'SUBMIT_FAILED');
         }
 
+        closeJobSpecReviewModal();
         const c = data.contract;
         const delivList = Array.isArray(c.package_deliverables) && c.package_deliverables.length
           ? c.package_deliverables
@@ -2027,6 +2193,11 @@
             </div>
           </div>`;
       } catch (err) {
+        const btnConfirm = document.getElementById('btnConfirmJobSpecSubmit');
+        if (btnConfirm) {
+          btnConfirm.disabled = false;
+          btnConfirm.innerHTML = '✅ ข้อมูลถูกต้อง — ยืนยันใบสเป็ค &amp; ส่งสัญญาเข้าคิว';
+        }
         alert('ไม่สามารถส่งสัญญาได้: ' + String(err.message || err));
         validateContractForm();
       }
