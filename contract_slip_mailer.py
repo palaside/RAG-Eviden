@@ -179,11 +179,14 @@ def extract_slip_fields_from_ocr(ocr_text):
                 ref_id = cand
                 break
 
-    # Receiver & Account
-    receiver = ""
-    m_rec = re.search(r"(?:ไปยัง|ผู้รับเงิน|To)\s+([^\n]{3,60})", text)
-    if m_rec:
-        receiver = re.sub(r"\s+", " ", m_rec.group(1)).strip()
+    # Receiver & Account (handle same-line and next-line Thai slip headers)
+    receivers_found = []
+    for m_rec in re.finditer(r"(?:ไปยัง|ถึง|ผู้รับ(?:เงิน|โอน)?|To)\s*[:\n\r ]+([^\n\r]{3,75})", text, flags=re.IGNORECASE):
+        cand = re.sub(r"\s+", " ", m_rec.group(1)).strip()
+        cand = re.split(r"(?:กรุงไทย|กสิกรไทย|ไทยพาณิชย์|กรุงเทพ|กรุงศรี|ออมสิน|พร้อมเพย์|KBANK|KTB|SCB|BBL|BAY|GSB|TTB|XXX|PromptPay|\d{3,})", cand, maxsplit=1, flags=re.IGNORECASE)[0].strip(" :-•|")
+        if len(cand) >= 3 and cand not in receivers_found:
+            receivers_found.append(cand)
+    receiver = receivers_found[0] if receivers_found else ""
     accts = re.findall(r"(?:XXX[-\s]?[X\d]{1,4}[-\s]?[\dX]{3,6}(?:[-\s]?\d)?|\d{3}-\d-\d{5}-\d)", flat)
 
     bank = ""
@@ -199,11 +202,92 @@ def extract_slip_fields_from_ocr(ocr_text):
         "amount": round(amt, 2),
         "ocr_ref_id": ref_id,
         "receiver": receiver,
+        "receivers_found": receivers_found,
         "accounts_found": accts[:4],
         "bank": bank,
         "is_slip_doc": is_slip_doc,
         "ocr_preview": flat[:350],
         "ocr_full": flat,
+    }
+
+
+THAI_HONORIFIC_RE = re.compile(r"^(?:นางสาว|น\.ส\.|นาย|นาง|ด\.ช\.|ด\.ญ\.|ว่าที่\s*ร\.ต\.|ร\.ต\.ท\.|ร\.ต\.อ\.|พ\.ต\.ท\.|mr\.|mrs\.|ms\.)\s*", flags=re.IGNORECASE)
+
+
+def normalize_thai_person_tokens(name):
+    s = re.sub(r"\s+", " ", str(name or "").strip())
+    while True:
+        nxt = THAI_HONORIFIC_RE.sub("", s).strip()
+        if nxt == s:
+            break
+        s = nxt
+    toks = [t.lower() for t in re.split(r"\s+", s) if t and not re.fullmatch(r"[*\-_.]+", t)]
+    return toks
+
+
+def target_matches_receiver(target_name, rec_name):
+    t_toks = normalize_thai_person_tokens(target_name)
+    r_toks = normalize_thai_person_tokens(rec_name)
+    if len(t_toks) < 2 or not r_toks:
+        return False
+    t_first, t_last = t_toks[0], t_toks[1]
+    r_first = r_toks[0]
+    r_last = r_toks[1] if len(r_toks) > 1 else ""
+    if t_first != r_first:
+        return False
+    if r_last and "*" not in r_last and len(r_last) >= 2:
+        return t_last == r_last
+    if r_last:
+        # Masked surname on slip (e.g. "ร***" -> initial "ร")
+        clean_init = re.sub(r"[*.\s]+", "", r_last)
+        return bool(clean_init) and t_last.startswith(clean_init)
+    # Only first name token parsed: accept only if full first+last substring appears in raw rec_name
+    return (t_first + t_last) in re.sub(r"\s+", "", str(rec_name or "").lower())
+
+
+def scan_evidence_receivers(evidence_dir, target_names=None, limit=25):
+    img_exts = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
+    arch_exts = {".zip", ".rar", ".7z", ".pdf"}
+    receivers = []
+    has_archive_or_pdf = False
+    scanned = 0
+    if os.path.isdir(evidence_dir):
+        for fn in sorted(os.listdir(evidence_dir)):
+            fp = os.path.join(evidence_dir, fn)
+            if not os.path.isfile(fp):
+                continue
+            ext = os.path.splitext(fn)[1].lower()
+            if ext in arch_exts:
+                has_archive_or_pdf = True
+                continue
+            if ext not in img_exts:
+                continue
+            if scanned >= limit:
+                continue
+            scanned += 1
+            txt = _run_local_ocr(fp)
+            info = extract_slip_fields_from_ocr(txt)
+            if info.get("is_slip_doc") or info.get("receivers_found"):
+                for rec in info.get("receivers_found", []):
+                    if len(normalize_thai_person_tokens(rec)) >= 1 and rec not in receivers:
+                        receivers.append(rec)
+
+    unmatched = []
+    for tn in (target_names or []):
+        toks = normalize_thai_person_tokens(tn)
+        if len(toks) < 2:
+            unmatched.append(tn)
+            continue
+        if receivers and not has_archive_or_pdf:
+            if not any(target_matches_receiver(tn, rec) for rec in receivers):
+                unmatched.append(tn)
+
+    return {
+        "ok": True,
+        "scanned_images": scanned,
+        "has_archive_or_pdf": has_archive_or_pdf,
+        "receivers": receivers,
+        "unmatched_targets": unmatched,
     }
 
 
@@ -712,7 +796,7 @@ def send_contract_reject_email(contract_meta, contract_dir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=["verify_slip", "send_email", "send_accept_email", "send_reject_email"])
+    ap.add_argument("action", choices=["verify_slip", "send_email", "send_accept_email", "send_reject_email", "scan_receivers"])
     ap.add_argument("--slip-path", default="")
     ap.add_argument("--expected-amount", type=float, default=0.0)
     ap.add_argument("--ledger-path", default="")
@@ -720,6 +804,8 @@ def main():
     ap.add_argument("--contract-id", default="")
     ap.add_argument("--contract-dir", default="")
     ap.add_argument("--meta-file", default="")
+    ap.add_argument("--evidence-dir", default="")
+    ap.add_argument("--targets-json", default="")
     args = ap.parse_args()
 
     if args.action == "verify_slip":
@@ -730,6 +816,15 @@ def main():
             record_to_ledger=args.record,
             contract_id=args.contract_id,
         )
+        print(json.dumps(res, ensure_ascii=False))
+    elif args.action == "scan_receivers":
+        t_names = []
+        if args.targets_json:
+            try:
+                t_names = json.loads(args.targets_json)
+            except Exception:
+                t_names = []
+        res = scan_evidence_receivers(args.evidence_dir, target_names=t_names)
         print(json.dumps(res, ensure_ascii=False))
     elif args.action == "send_email":
         with open(args.meta_file, "r", encoding="utf-8") as f:

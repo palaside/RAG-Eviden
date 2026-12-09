@@ -1212,6 +1212,37 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (reqPath === '/api/contract/scan-receivers' && req.method === 'POST') {
+    (async () => {
+      let tmpScanDir = null;
+      try {
+        ensureContractsDir();
+        const body = await readJsonBody(req);
+        const files = Array.isArray(body.files) ? body.files : [];
+        tmpScanDir = path.join(CONTRACTS_DIR, `.tmp_scan_${Date.now()}_${Math.random().toString(16).slice(2, 6)}`);
+        fs.mkdirSync(tmpScanDir, { recursive: true });
+        for (const f of files.slice(0, 25)) {
+          const fn = path.basename(String((f && f.name) || 'file.png')).replace(/[<>:"/\\|?*]+/g, '_');
+          const fb64 = String((f && f.dataUrl) || '').replace(/^data:[^;]+;base64,/, '');
+          if (fb64) fs.writeFileSync(path.join(tmpScanDir, fn), Buffer.from(fb64, 'base64'));
+        }
+        const args = ['--evidence-dir', tmpScanDir];
+        if (Array.isArray(body.target_names) && body.target_names.length > 0) {
+          args.push('--targets-json', JSON.stringify(body.target_names));
+        }
+        const scanRes = await runPythonContractMailer('scan_receivers', args);
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify(scanRes));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, receivers: [], error: err.message }));
+      } finally {
+        if (tmpScanDir) try { fs.rmSync(tmpScanDir, { recursive: true, force: true }); } catch (_) { }
+      }
+    })();
+    return;
+  }
+
   if (reqPath === '/api/contract/submit' && req.method === 'POST') {
     withContractQueueLock(async () => {
       try {
@@ -1229,6 +1260,12 @@ const server = http.createServer((req, res) => {
           res.end(JSON.stringify({ ok: false, error: 'INVALID_LOCK_PASSWORD', error_detail: 'รหัสผ่านล็อคไฟล์อนุญาตเฉพาะตัวเลขและภาษาอังกฤษเท่านั้น' }));
           return;
         }
+        const stripThaiTitleTokens = (s) => {
+          let cleaned = String(s || '').trim()
+            .replace(/^(?:นางสาว|น\.ส\.|นาง|นาย|ด\.ช\.|ด\.ญ\.|mr\.?|mrs\.?|ms\.?)\s*/i, '')
+            .replace(/[\[\]()|,:;'"“”]+/g, ' ');
+          return cleaned.split(/\s+/).filter(Boolean);
+        };
         const rawTargets = Array.isArray(body.target_persons) ? body.target_persons : [];
         const targetPersons = rawTargets
           .map(t => ({
@@ -1237,6 +1274,21 @@ const server = http.createServer((req, res) => {
             role_label: String((t && t.role_label) || 'ให้ระบบวิเคราะห์อัตโนมัติ').trim()
           }))
           .filter(t => t.name.length > 0);
+        if (targetPersons.length === 0) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'NO_TARGET_PERSON', error_detail: 'กรุณาระบุชื่อ–นามสกุลบุคคลเป้าหมายอย่างน้อย 1 คน (ให้ตรงกับผู้รับโอนในสลิป)' }));
+          return;
+        }
+        const incompleteTarget = targetPersons.find(t => stripThaiTitleTokens(t.name).length < 2);
+        if (incompleteTarget) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({
+            ok: false,
+            error: 'INCOMPLETE_TARGET_FULLNAME',
+            error_detail: `กรุณากรอกทั้ง "ชื่อ และ นามสกุล" ของบุคคลเป้าหมาย ("${incompleteTarget.name}" ยังไม่ครบชื่อ–นามสกุล)`
+          }));
+          return;
+        }
         const pkgIdNorm = String(body.package_id || 'standard');
         const targetCap = pkgIdNorm === 'starter' ? 1 : pkgIdNorm === 'standard' ? 3 : Infinity;
         if (targetPersons.length > targetCap) {
@@ -1269,7 +1321,47 @@ const server = http.createServer((req, res) => {
         const slipPath = path.join(slipDir, safeSlip);
         fs.writeFileSync(slipPath, Buffer.from(slipB64, 'base64'));
 
-        // Verify slip and record in slip_ledger.json (protected inside queue mutex!)
+        // Save evidence files first so receiver matching runs BEFORE recording fee slip into slip_ledger.json
+        const savedEvidence = [];
+        for (const f of evFiles) {
+          const fn = path.basename(String(f.name || 'file.dat')).replace(/[<>:"/\\|?*]+/g, '_');
+          const fb64 = String(f.dataUrl || '').replace(/^data:[^;]+;base64,/, '');
+          const fBuf = Buffer.from(fb64, 'base64');
+          fs.writeFileSync(path.join(filesDir, fn), fBuf);
+          const realSha = crypto.createHash('sha256').update(fBuf).digest('hex');
+          savedEvidence.push({
+            name: fn,
+            size_kb: Math.round((fBuf.length / 1024) * 10) / 10,
+            mime: f.mime || 'application/octet-stream',
+            sha256: realSha
+          });
+        }
+
+        const scanRes = await runPythonContractMailer('scan_receivers', [
+          '--evidence-dir', filesDir,
+          '--targets-json', JSON.stringify(targetPersons.map(t => t.name))
+        ]);
+        if (
+          scanRes &&
+          !scanRes.has_archive_or_pdf &&
+          Array.isArray(scanRes.receivers) &&
+          scanRes.receivers.length > 0 &&
+          Array.isArray(scanRes.unmatched_targets) &&
+          scanRes.unmatched_targets.length > 0
+        ) {
+          fs.rmSync(contractDir, { recursive: true, force: true });
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({
+            ok: false,
+            error: 'TARGET_SLIP_MISMATCH',
+            error_detail: `ชื่อ–นามสกุลบุคคลเป้าหมาย (${scanRes.unmatched_targets.join(', ')}) ไม่ตรงกับชื่อผู้รับโอนในสลิปหลักฐานที่สแกนพบ (${scanRes.receivers.join(', ')})`,
+            detected_receivers: scanRes.receivers,
+            unmatched_targets: scanRes.unmatched_targets
+          }));
+          return;
+        }
+
+        // Verify fee slip and record in slip_ledger.json ONLY after all target & file checks pass!
         const fee = Number(body.contract_fee || 0);
         const slipRes = await runPythonContractMailer('verify_slip', [
           '--slip-path', slipPath,
@@ -1288,21 +1380,6 @@ const server = http.createServer((req, res) => {
             slip_verification: slipRes
           }));
           return;
-        }
-
-        const savedEvidence = [];
-        for (const f of evFiles) {
-          const fn = path.basename(String(f.name || 'file.dat')).replace(/[<>:"/\\|?*]+/g, '_');
-          const fb64 = String(f.dataUrl || '').replace(/^data:[^;]+;base64,/, '');
-          const fBuf = Buffer.from(fb64, 'base64');
-          fs.writeFileSync(path.join(filesDir, fn), fBuf);
-          const realSha = crypto.createHash('sha256').update(fBuf).digest('hex');
-          savedEvidence.push({
-            name: fn,
-            size_kb: Math.round((fBuf.length / 1024) * 10) / 10,
-            mime: f.mime || 'application/octet-stream',
-            sha256: realSha
-          });
         }
 
         const qTicket = reserveNextQueueTicket();
