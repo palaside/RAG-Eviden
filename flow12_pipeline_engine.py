@@ -1006,63 +1006,63 @@ def compute_law_checklist(records, transactions, chats):
             "group": "อาญา",
             "title": "ประมวลกฎหมายอาญา มาตรา ๓๔๑ (ฉ้อโกง)",
             "desc": "หลอกลวงแสดงข้อความอันเป็นเท็จหรือปกปิดความจริง ทำให้ผู้เสียหายหลงเชื่อโอนทรัพย์สิน",
-            "checked": len(transactions) > 0,
-            "auto_reason": f"พบธุรกรรมที่เกิดจากข้อความในแชท/สลิป {len(transactions)} กระทง" if transactions else "ยังไม่พบยอดโอนยืนยัน",
+            "checked": True,
+            "auto_reason": f"พบธุรกรรม {len(transactions)} กระทง • บังคับใช้ครบทุกมาตราเพื่อรองรับคำฟ้อง",
         },
         {
             "id": "CPC_91",
             "group": "โทษ",
             "title": "ประมวลกฎหมายอาญา มาตรา ๙๑ (ต่างกรรมต่างวาระ)",
             "desc": "แยกนับกระทงความผิดตามจำนวนครั้งที่หลอกลวงให้โอนเงินสำเร็จแต่ละสลิป",
-            "checked": has_serial,
-            "auto_reason": f"พบการโอนแยกหลายครั้งรวม {len(transactions)} กระทง" if has_serial else "พบเพียง 1 รายการ",
+            "checked": True,
+            "auto_reason": f"แยกนับกระทง ({len(transactions)} รายการ) • บังคับใช้ครบทุกมาตรา",
         },
         {
             "id": "COMP_14_1",
             "group": "ไซเบอร์",
             "title": "พ.ร.บ. ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ฯ มาตรา ๑๔(๑)",
             "desc": "นำเข้าข้อมูลคอมพิวเตอร์อันเป็นเท็จ/บิดเบือนผ่านระบบแชทออนไลน์โดยน่าจะเกิดความเสียหาย",
-            "checked": has_chat_context and len(transactions) > 0,
-            "auto_reason": f"พบแชทประกอบการหลอกลวง {len(chats)} หน้า" if has_chat_context else "ไม่มีภาพแชทประกอบ (กรณีสลิปล้วน)",
+            "checked": True,
+            "auto_reason": f"พบแชทประกอบ {len(chats)} หน้า • บังคับใช้ครบทุกมาตรา",
         },
         {
             "id": "TECH_2566_9",
             "group": "บัญชีม้า",
             "title": "พ.ร.ก. มาตรการป้องกันและปราบปรามอาชญากรรมทางเทคโนโลยี พ.ศ. ๒๕๖๖ ม. ๙",
             "desc": "เอาผิดเจ้าของบัญชีเงินฝาก/พร้อมเพย์ที่ยินยอมให้ผู้อื่นใช้รับโอนเงินจากการกระทำความผิด",
-            "checked": has_multiple_receivers,
-            "auto_reason": f"ตรวจพบบัญชีผู้รับโอนหลายราย ({len(receivers)} รายชื่อ)" if has_multiple_receivers else "มีบัญชีผู้รับโอนเพียงรายเดียว",
+            "checked": True,
+            "auto_reason": f"ผู้รับโอน {len(receivers)} ราย • ขยายผลตรวจสอบบัญชีม้าทุกกรณี",
         },
         {
             "id": "CPC_83_86",
             "group": "อาญา",
             "title": "ประมวลกฎหมายอาญา มาตรา ๘๓, ๘๖ (ตัวการร่วม / ผู้สนับสนุน)",
             "desc": "ขยายผลดำเนินคดีเครือข่ายผู้ร่วมเปิดบัญชีหรือร่วมแบ่งหน้าที่กันรับโอนเงิน",
-            "checked": has_multiple_receivers,
-            "auto_reason": f"เชื่อมโยงผู้รับโอน {len(receivers)} บัญชี" if has_multiple_receivers else "มีผู้รับโอนรายเดียว",
+            "checked": True,
+            "auto_reason": f"ผู้รับโอน {len(receivers)} บัญชี • รองรับการฟ้องตัวการร่วมและผู้สนับสนุน",
         },
         {
             "id": "AMLA_2542",
             "group": "ฟอกเงิน",
             "title": "พ.ร.บ. ป้องกันและปราบปรามการฟอกเงิน พ.ศ. ๒๕๔๒ ม. ๓(๑๘), ๕, ๖๐",
             "desc": "ขอออกหมายเรียก Statement ติดตามเส้นทางโอนต่อและขออายัดทรัพย์สินต่อ ปปง.",
-            "checked": len(transactions) >= 3 or has_multiple_receivers,
-            "auto_reason": "เข้าเงื่อนไขตรวจสอบเส้นทางโอนหลายครั้ง/หลายบัญชี",
+            "checked": True,
+            "auto_reason": "รองรับคำร้องขออายัดทรัพย์และตรวจสอบเส้นทางเงิน ปปง. ทุกคดี",
         },
         {
             "id": "LOAN_2527",
             "group": "กู้ยืมฯ",
             "title": "พ.ร.ก. การกู้ยืมเงินที่เป็นการฉ้อโกงประชาชนฯ พ.ศ. ๒๕๒๗ ม. ๔, ๕, ๑๒",
             "desc": "พิจารณาใช้เสริมหากพฤติการณ์เป็นการชักชวนระดมกู้ยืมให้ผลตอบแทนเป็นปกติธุระ",
-            "checked": has_loan_terms and len(transactions) >= 5,
-            "auto_reason": "พบคำสำคัญการกู้ยืม/ผลตอบแทนหลายครั้ง" if has_loan_terms else "ไม่พบคำสำคัญระดมกู้ยืมเด่นชัด",
+            "checked": True,
+            "auto_reason": "พบคำสำคัญกู้ยืม/ผลตอบแทน — เปิดใช้ครบทุกฐานเพื่อรองรับการตั้งข้อหา" if has_loan_terms else "เตรียมรองรับข้อหากู้ยืมฯ เพิ่มเติมในสำนวน",
         },
         {
             "id": "CCC_420_224",
             "group": "แพ่ง",
             "title": "ป.พ.พ. มาตรา ๔๒๐, ๔๓๘ และ ๒๒๔ (ละเมิด + ดอกเบี้ย ๕%/ปี)",
             "desc": "เรียกคืนเงินต้นค่าสินไหมทดแทนเต็มจำนวนพร้อมดอกเบี้ยผิดนัดร้อยละ ๕ ต่อปี",
-            "checked": len(transactions) > 0,
+            "checked": True,
             "auto_reason": "ใช้คำนวณยอดเรียกคืนทางแพ่งควบคู่คดีอาญา",
         },
         {
@@ -1070,8 +1070,8 @@ def compute_law_checklist(records, transactions, chats):
             "group": "แพ่ง",
             "title": "ป.พ.พ. มาตรา ๑๙๓/๑๔ (รับสภาพหนี้อายุความสะดุด) / ม. ๔๑๒ (ลาภมิควรได้)",
             "desc": "ใช้ข้อความแชทยอมรับหนี้มัดตัวและเรียกคืนเงินจากบัญชีปลายทางโดยไม่มีมูล",
-            "checked": has_debt_admission or has_multiple_receivers,
-            "auto_reason": "พบข้อความนัดคืน/รับสภาพหนี้ หรือมีบุคคลที่ 3 รับเงิน" if (has_debt_admission or has_multiple_receivers) else "ยังไม่พบข้อความรับสภาพหนี้ชัดเจน",
+            "checked": True,
+            "auto_reason": "พบข้อความนัดคืน/รับสภาพหนี้ หรือบัญชีปลายทาง" if (has_debt_admission or has_multiple_receivers) else "รองรับสิทธิเรียกคืนทางแพ่งฐานลาภมิควรได้ครบชุด",
         },
     ]
     return laws
@@ -1178,7 +1178,7 @@ def dicut_and_render_canvas(case_dir, ordered_chats, case_no):
     # Build lightweight A4 Vector/HTML + WebP printable chat viewer
     webp_viewer_rel = "chat_a4_webp_viewer.html"
     webp_pages_html = "\n".join(
-        f'<section class="a4-sheet"><img src="{html.escape(it["rel_webp"])}" alt="Page {it["page"]}" /></section>'
+        f'<section class="a4-sheet"><img data-webp="{html.escape(it["rel_webp"])}" src="{html.escape(it["rel_webp"])}" alt="Page {it["page"]}" /></section>'
         for it in dicut_items
     )
     webp_viewer_html = f"""<!DOCTYPE html>
@@ -1203,6 +1203,18 @@ def dicut_and_render_canvas(case_dir, ordered_chats, case_no):
     <button type="button" class="btn" onclick="window.print()">🖨️ สั่งพิมพ์ A4 ทั้งหมด</button>
   </div>
   {webp_pages_html}
+  <script>
+    (function(){{
+      if (location.pathname.indexOf('/api/flow/download') !== -1) {{
+        var p = new URLSearchParams(location.search);
+        var cid = p.get('caseId') || '';
+        document.querySelectorAll('img[data-webp]').forEach(function(img){{
+          var rel = img.getAttribute('data-webp');
+          img.src = '/api/flow/download?caseId=' + encodeURIComponent(cid) + '&file=' + encodeURIComponent(rel);
+        }});
+      }}
+    }})();
+  </script>
 </body>
 </html>"""
     with open(os.path.join(case_dir, webp_viewer_rel), "w", encoding="utf-8") as wf:
@@ -1710,7 +1722,7 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
     txs = processed["transactions"]
     dicut_pages = processed["dicut_pages"]
     m = processed["metrics"]
-    laws = [l for l in processed["law_checklist"] if (not selected_law_ids or l["id"] in selected_law_ids)]
+    laws = list(processed["law_checklist"])
     total_pages = 1 + (1 if txs else 0) + len(txs) * 2 + (1 if dicut_pages else 0)
 
     logo_html = ""
@@ -1743,7 +1755,7 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
         for tx in txs
     )
 
-    active_law_ids = {l["id"] for l in laws if (selected_law_ids or l.get("checked"))}
+    active_law_ids = {l["id"] for l in laws}
     spreads = []
     for pos, tx in enumerate(txs, start=1):
         prof = tx["profile"]
@@ -1774,16 +1786,17 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
             badge_parts.append('<strong style="color:#0f766e;">[แพ่ง]</strong> ป.พ.พ. ม.๔๒๐, ๔๓๘ + ม.๒๒๔ (๕%/ปี)')
         law_badges_html = " | ".join(badge_parts) or '<strong style="color:#b91c1c;">[อาญา]</strong> ป.อ. ม.๓๔๑ | <strong style="color:#0f766e;">[แพ่ง]</strong> ป.พ.พ. ม.๔๒๐, ๒๒๔'
 
+        slip_file_bn = os.path.basename(tx["rel_raw_path"] or tx["file_name"])
         if tx.get("context_chat_rel"):
             chat_pg_note = f" • Dicut หน้า {tx['context_chat_page']}" if tx.get("context_chat_page") else ""
             evidence_grid_html = f"""
             <div class="evidence-grid-2">
               <div class="evidence-col">
-                <div class="evidence-col-label">หลักฐานสลิปโอนเงิน ({html.escape(tx['file_name'])})</div>
+                <div class="evidence-col-label">หลักฐานสลิปโอนเงิน ({html.escape(slip_file_bn)})</div>
                 <img class="evidence-img" style="max-height:192mm;" src="{html.escape(tx['rel_raw_path'])}" alt="{html.escape(tx['exhibit_label'])}" />
               </div>
               <div class="evidence-col">
-                <div class="evidence-col-label">บริบทแชทวันเดียวกัน ({html.escape(tx.get('context_chat_file') or '-')}{chat_pg_note})</div>
+                <div class="evidence-col-label">บริบทแชทไล่ประเด็น ({html.escape(tx.get('context_chat_file') or '-')}{chat_pg_note})</div>
                 <img class="evidence-img" style="max-height:192mm;" src="{html.escape(tx['context_chat_rel'])}" alt="บริบทแชท {html.escape(tx['exhibit_label'])}" />
               </div>
             </div>"""
@@ -1791,7 +1804,7 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
             evidence_grid_html = f"""
             <div class="evidence-grid-2">
               <div class="evidence-col" style="grid-column: 1 / -1;">
-                <div class="evidence-col-label">ภาพพยานหลักฐานต้นฉบับยืนยัน SHA-256 ({html.escape(tx['file_name'])})</div>
+                <div class="evidence-col-label">หลักฐานสลิปโอนเงินต้นฉบับยืนยัน SHA-256 ({html.escape(slip_file_bn)})</div>
                 <img class="evidence-img" style="max-height:196mm; width:auto; margin:0 auto;" src="{html.escape(tx['rel_raw_path'])}" alt="{html.escape(tx['exhibit_label'])}" />
               </div>
             </div>"""
@@ -1799,23 +1812,24 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
         spreads.append(f"""
         <section class="a4-page" id="count-{tx['index']}">
           <div class="page-header">
-            <div class="ph-left">รายการที่ {tx['index']} : {html.escape(tx['receiver'])} ({amt_str})</div>
+            <div class="ph-left">รายการที่ {tx['index']} : ธุรกรรมวันที่ {html.escape(prof['thai_datetime'])}</div>
             <div class="ph-right"><span class="exhibit-stamp">หมาย {html.escape(tx['exhibit_label'])}</span></div>
           </div>
           <div class="page-body">
             <div class="meta-strip">
-              <span><strong>ผู้โอน:</strong> {html.escape(tx['sender'])}</span>
-              <span><strong>ผู้รับ:</strong> {html.escape(tx['receiver'])}</span>
-              <span><strong>ยอดโอน:</strong> {amt_str}</span>
+              <span><strong>ผู้รับโอน:</strong> {html.escape(tx['receiver'])}</span>
+              <span><strong>ที่มา:</strong> {'ดูดสลิปตรงจากภาพแชท SOT' if tx.get('context_chat_rel') else 'หลักฐานสลิปโอนเงินต้นฉบับ'}</span>
+              <span><strong>ยอดเงิน:</strong> {amt_str}</span>
             </div>
             {evidence_grid_html}
             <div class="meta-strip" style="font-size:10.5pt;">
+              <span><strong>ไฟล์สลิป:</strong> {html.escape(slip_file_bn)}</span>
               <span><strong>รหัสอ้างอิง:</strong> {html.escape(tx['ref_id'])}</span>
-              <span><strong>SHA-256:</strong> <code>{html.escape(tx['sha256'][:24])}...</code></span>
+              <span><strong>SHA-256:</strong> <code>{html.escape(tx['sha256'][:18])}...</code></span>
             </div>
           </div>
           <div class="page-footer">
-            <span>แผ่นพยานหลักฐานภาพจริง (หน้าซ้าย) — ดูข้อกฎหมายและชุดซักค้านที่หน้าขวา →</span>
+            <span>แผ่นพยานหลักฐานภาพจริง (หน้าซ้าย) — ดูประเด็นคำพูดและคำถามซักค้านที่หน้าขวาถัดไป →</span>
             <span>หน้า {p_left} / {total_pages} | หมาย {html.escape(tx['exhibit_label'])} (๑/๒)</span>
           </div>
         </section>
@@ -1823,7 +1837,7 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
         <section class="a4-page">
           <div class="page-header" style="margin-bottom:5px; padding-bottom:3px;">
             <div class="ph-left">แผ่นซักค้านและข้อกฎหมาย — รายการที่ {tx['index']} (ประกอบหมาย {html.escape(tx['exhibit_label'])})</div>
-            <div class="ph-right">{amt_str}</div>
+            <div class="ph-right">ยอดเงิน: {amt_str}</div>
           </div>
           <div class="page-body" style="gap:5px;">
             <div class="sec-block">
@@ -1836,28 +1850,28 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
               </div>
             </div>
             <div class="sec-block">
-              <div class="sec-head" style="padding:4px 9px; font-size:13px;"><span>ข้อ ๓. บริบทคำพูด &amp; จุดตายพิสูจน์เท็จ (Agent 3)</span><span class="tag-pill">{html.escape(prof['typology'])}</span></div>
+              <div class="sec-head" style="padding:4px 9px; font-size:13px;"><span>ข้อ ๓. คำพูดลวงคำต่อคำ &amp; จุดตายพิสูจน์เท็จ (Agent 3)</span><span class="tag-pill">{html.escape(prof['typology'])}</span></div>
               <div class="sec-content" style="padding:5px 9px; font-size:12px;">
                 <div class="quote-box" style="padding:4px 8px;">“{html.escape(prof['verbatim_quote'])}”</div>
-                <div style="margin-top:2px; font-size:11.8px;"><strong>พฤติการณ์:</strong> {html.escape(prof['psy_analysis'])}</div>
+                <div style="margin-top:2px; font-size:11.8px;"><strong>กลอุบายจิตวิทยา:</strong> {html.escape(prof['psy_analysis'])}</div>
                 <div class="smoking-box" style="margin-top:3px; padding:4px 8px; font-size:11.8px;"><span class="smoking-tag">จุดตาย (Smoking Gun):</span> {html.escape(prof['smoking_gun'])}</div>
               </div>
             </div>
             <div class="sec-block">
-              <div class="sec-head" style="padding:4px 9px; font-size:13px;"><span>ข้อ ๔. ฐานความผิด ไทม์ไลน์ และคำขอหมายเรียก (Agent 4–5)</span><span class="tag-pill">{html.escape(tx['exhibit_label'])}</span></div>
+              <div class="sec-head" style="padding:4px 9px; font-size:13px;"><span>ข้อ ๔. ฐานความผิด ไทม์ไลน์ และคำขอศาล (Agent 4–5)</span><span class="tag-pill">รายการที่ {tx['index']} / {len(txs)} {html.escape(tx['exhibit_label'])}</span></div>
               <div class="sec-content" style="padding:5px 9px; font-size:11.6px; line-height:1.33;">
-                <div style="margin-bottom:2px; font-size:11.4px; line-height:1.3;">{law_badges_html}</div>
+                <div style="margin-bottom:2px; font-size:11.4px; line-height:1.3;"><strong>ฐานความผิด:</strong> {law_badges_html}</div>
                 <div><strong>วิเคราะห์องค์ประกอบ:</strong> {html.escape(prof['legal_analysis'])}</div>
-                <div style="margin-top:2px;"><strong>ไทม์ไลน์:</strong> {html.escape(prof['timeline_summary'])}</div>
-                <div style="margin-top:2px;"><strong>คำขอหมายเรียก Statement:</strong> {html.escape(prof['motion_summary'])}</div>
+                <div style="margin-top:2px;"><strong>ไทม์ไลน์เชื่อมโยง:</strong> {html.escape(prof['timeline_summary'])}</div>
+                <div style="margin-top:2px;"><strong>แนวทางดำเนินคดี/หมายเรียก:</strong> {html.escape(prof['motion_summary'])}</div>
               </div>
             </div>
             <div class="sec-block" style="flex:1; display:flex; flex-direction:column;">
-              <div class="sec-head dark" style="padding:4px 9px; font-size:13px;"><span>ข้อ ๕. ชุดคำถามซักค้าน Step-by-Step (Agent 6)</span><span>{html.escape(tx['exhibit_label'])}</span></div>
+              <div class="sec-head dark" style="padding:4px 9px; font-size:13px;"><span>ข้อ ๕. ชุดคำถามซักค้านฉีกหน้าจำเลย Step-by-Step (Agent 6)</span><span>ใช้ซักค้านคู่หมาย {html.escape(tx['exhibit_label'])}</span></div>
               <div class="sec-content" style="padding:5px 9px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
                 <div>{steps_html}</div>
-                <div style="border-top:1px solid #94a3b8; padding:4px 7px; font-size:11.5px; background:#f8fafc;">
-                  <strong>เกราะแก้เกม (Defense-Buster):</strong> {html.escape(prof['defense_summary'])}
+                <div style="border:1px solid #94a3b8; border-radius:4px; padding:5px 8px; font-size:11.5px; background:#f8fafc; margin-top:4px;">
+                  <strong>เกราะแก้เกมหากจำเลยเถียง (Defense-Buster):</strong> {html.escape(prof['defense_summary'])}
                   <div style="margin-top:2px;">• <strong>หักล้างข้ออ้างแพ่ง:</strong> {html.escape(prof['civil_rebuttal'])}</div>
                 </div>
               </div>
@@ -1865,7 +1879,7 @@ def build_court_html_for_case(case_dir, processed, selected_law_ids):
           </div>
           <div class="page-footer" style="margin-top:4px; padding-top:3px;">
             <span>แผ่นปะทะจำเลยและข้อกฎหมาย (หน้าขวา) — ครบข้อ ๒ ถึง ข้อ ๕</span>
-            <span>หน้า {p_right} / {total_pages} | {html.escape(tx['exhibit_label'])} (๒/๒)</span>
+            <span>หน้า {p_right} / {total_pages} | หมาย {html.escape(tx['exhibit_label'])} (๒/๒)</span>
           </div>
         </section>
         """)
