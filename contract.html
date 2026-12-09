@@ -8,8 +8,9 @@
   <style>
     :root {
       --bg: #09090b;
-      --card: #18181b;
-      --panel: #111114;
+      --card: #121216;
+      --panel: #18191f;
+      --panel-sub: #0f1015;
       --border: #27272a;
       --border-hi: #3f3f46;
       --text: #f4f4f5;
@@ -26,25 +27,28 @@
 
     body {
       margin: 0;
-      padding: 24px 14px 48px 14px;
-      background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 52%);
+      padding: 24px 14px 56px 14px;
+      background: radial-gradient(circle at 80% 0%, rgba(14, 165, 233, 0.09) 0%, transparent 45%), var(--bg);
       color: var(--text);
       font-family: "Sarabun", "Tahoma", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
       line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
     }
 
     .wrap {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
     }
 
     .hero {
-      background: linear-gradient(135deg, rgba(24, 24, 27, 0.96), rgba(9, 9, 11, 0.98));
+      background: linear-gradient(160deg, rgba(24, 24, 27, 0.96), rgba(15, 16, 21, 0.98));
       border: 1px solid var(--border-hi);
       border-radius: 16px;
-      padding: 22px 24px;
+      padding: 20px 22px;
       margin-bottom: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
     }
 
     .badge {
@@ -53,28 +57,28 @@
       gap: 6px;
       padding: 3px 10px;
       border-radius: 9999px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.1);
       color: var(--gold);
     }
 
     .badge-sky {
-      border-color: rgba(56, 189, 248, 0.4);
-      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
       color: var(--sky);
     }
 
     .badge-ok {
-      border-color: rgba(52, 211, 153, 0.45);
-      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(52, 211, 153, 0.4);
+      background: rgba(16, 185, 129, 0.12);
       color: var(--emerald);
     }
 
     .badge-err {
-      border-color: rgba(251, 113, 133, 0.5);
-      background: rgba(244, 63, 94, 0.15);
+      border-color: rgba(251, 113, 133, 0.45);
+      background: rgba(244, 63, 94, 0.12);
       color: var(--rose);
     }
 
@@ -89,15 +93,19 @@
     .sec-title {
       font-size: 15.5px;
       font-weight: 800;
-      color: var(--gold);
-      margin: 0 0 12px 0;
+      color: #fafafa;
+      margin: 0 0 14px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
+      padding-bottom: 10px;
+    }
+
+    .sec-title>span:first-child {
+      color: var(--gold);
     }
 
     .grid2 {
@@ -114,10 +122,10 @@
 
     label.lbl {
       display: block;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: #d4d4d8;
-      margin-bottom: 4px;
+      color: #e4e4e7;
+      margin-bottom: 5px;
     }
 
     input[type="text"],
@@ -126,39 +134,50 @@
     input[type="date"],
     select {
       width: 100%;
-      background: var(--panel);
+      background: var(--panel-sub);
       border: 1px solid var(--border-hi);
       border-radius: 9px;
       padding: 9px 11px;
       color: var(--text);
       font-size: 13.5px;
       font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    input:focus {
-      outline: 2px solid var(--sky);
-      border-color: transparent;
+    input:hover:not([readonly]),
+    select:hover {
+      border-color: #52525b;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
     }
 
     input[readonly] {
       color: var(--emerald);
       font-weight: 700;
-      background: rgba(9, 9, 11, 0.85);
+      background: rgba(9, 9, 11, 0.72);
+      border-color: var(--border);
+      cursor: default;
     }
 
     .drop {
-      border: 2px dashed #52525b;
+      border: 1.5px dashed #52525b;
       border-radius: 12px;
-      padding: 18px;
+      padding: 18px 16px;
       text-align: center;
-      background: var(--panel);
+      background: var(--panel-sub);
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
     }
 
     .drop:hover {
       border-color: var(--sky);
-      background: rgba(56, 189, 248, 0.06);
+      background: rgba(56, 189, 248, 0.08);
+      transform: translateY(-1px);
     }
 
     table {
@@ -170,20 +189,21 @@
 
     th,
     td {
-      border: 1px solid var(--border-hi);
-      padding: 7px 9px;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
       text-align: left;
     }
 
     th {
-      background: #0f172a;
+      background: #141720;
       color: #cbd5e1;
-      font-size: 11.5px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .mono {
       font-family: ui-monospace, Consolas, monospace;
-      font-size: 11px;
+      font-size: 11.5px;
       word-break: break-all;
       color: var(--sky);
     }
@@ -194,7 +214,7 @@
       align-items: flex-start;
       padding: 13px 14px;
       border: 1px solid var(--border-hi);
-      background: var(--panel);
+      background: var(--panel-sub);
       border-radius: 11px;
       margin-bottom: 10px;
       cursor: pointer;
@@ -211,7 +231,7 @@
     }
 
     .clause.is-missing {
-      border-color: rgba(251, 113, 133, 0.55);
+      border-color: rgba(251, 113, 133, 0.45);
     }
 
     .clause input[type="checkbox"] {
@@ -227,20 +247,20 @@
       margin-bottom: 12px;
       padding: 12px 15px;
       border-radius: 11px;
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      background: rgba(127, 29, 29, 0.22);
-      font-size: 12.8px;
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      background: rgba(127, 29, 29, 0.2);
+      font-size: 13px;
       color: #fecaca;
     }
 
     .validation-gate.is-ready {
-      border-color: rgba(52, 211, 153, 0.55);
-      background: rgba(6, 78, 59, 0.28);
+      border-color: rgba(52, 211, 153, 0.5);
+      background: rgba(6, 78, 59, 0.25);
       color: #d1fae5;
     }
 
     .clause strong {
-      color: #fef3c7;
+      color: #fafafa;
       display: block;
       margin-bottom: 3px;
       font-size: 13.5px;
@@ -255,21 +275,32 @@
 
     .btn-submit {
       width: 100%;
+      min-height: 52px;
       padding: 14px 20px;
       border-radius: 12px;
-      border: 0;
-      background: linear-gradient(135deg, #10b981, #0284c7);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: linear-gradient(135deg, #10b981 0%, #0284c7 100%);
       color: #ffffff;
       font-size: 16px;
       font-weight: 800;
+      font-family: inherit;
       cursor: pointer;
-      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.3);
-      transition: transform 0.15s, opacity 0.15s;
+      box-shadow: 0 12px 32px rgba(16, 185, 129, 0.28);
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 38px rgba(16, 185, 129, 0.4);
     }
 
     .btn-submit:disabled {
-      opacity: 0.55;
+      opacity: 0.48;
       cursor: not-allowed;
+      background: #27272a;
+      border-color: #3f3f46;
+      color: #a1a1aa;
+      box-shadow: none;
     }
 
     .btn-sm {
@@ -280,11 +311,14 @@
       color: #f4f4f5;
       font-size: 12.5px;
       font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
     }
 
     .btn-sm:hover {
       background: #3f3f46;
+      border-color: #71717a;
     }
 
     .status-box {
@@ -298,33 +332,34 @@
 
     .pkg-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
       margin-bottom: 14px;
     }
 
     .pkg-card {
       position: relative;
       background: var(--panel);
-      border: 1.5px solid var(--border-hi);
-      border-radius: 13px;
-      padding: 15px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 15px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 12px;
       transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s, background 0.2s;
     }
 
     .pkg-card:hover {
-      border-color: var(--sky);
+      border-color: #52525b;
       transform: translateY(-2px);
     }
 
     .pkg-card.is-selected {
       border-color: var(--gold);
-      background: linear-gradient(180deg, rgba(251, 191, 36, 0.09) 0%, rgba(17, 17, 20, 0.98) 100%);
-      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45), 0 14px 30px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.08) 0%, rgba(24, 25, 31, 0.98) 100%);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.4), 0 14px 32px rgba(0, 0, 0, 0.45);
     }
 
     .pkg-head {
@@ -335,41 +370,41 @@
 
     .pkg-tag {
       display: inline-block;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 9999px;
       margin-bottom: 6px;
       letter-spacing: 0.02em;
     }
 
     .pkg-tag-starter {
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.12);
       color: var(--sky);
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
     .pkg-tag-standard {
-      background: rgba(251, 191, 36, 0.16);
+      background: rgba(251, 191, 36, 0.14);
       color: var(--gold);
-      border: 1px solid rgba(251, 191, 36, 0.5);
+      border: 1px solid rgba(251, 191, 36, 0.45);
     }
 
     .pkg-tag-pro {
-      background: rgba(52, 211, 153, 0.15);
+      background: rgba(52, 211, 153, 0.12);
       color: var(--emerald);
-      border: 1px solid rgba(52, 211, 153, 0.45);
+      border: 1px solid rgba(52, 211, 153, 0.35);
     }
 
     .pkg-title {
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 800;
-      color: #f4f4f5;
+      color: #fafafa;
       margin: 0;
     }
 
     .pkg-price {
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 900;
       color: var(--gold);
       margin: 4px 0 2px 0;
@@ -377,18 +412,18 @@
     }
 
     .pkg-cap {
-      font-size: 11.8px;
+      font-size: 12px;
       color: #93c5fd;
       font-weight: 700;
     }
 
     .pkg-list {
-      margin: 0 0 10px 0;
+      margin: 0;
       padding: 0;
       list-style: none;
-      font-size: 12px;
+      font-size: 12.4px;
       color: #d4d4d8;
-      line-height: 1.5;
+      line-height: 1.52;
     }
 
     .pkg-list li {
@@ -406,32 +441,46 @@
       font-weight: 800;
     }
 
-    .pkg-upgrade-box {
+    .btn-showcase {
+      width: 100%;
       margin-top: auto;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px dashed rgba(56, 189, 248, 0.45);
-      border-radius: 9px;
-      padding: 9px 10px;
-      font-size: 11.5px;
-      color: #cbd5e1;
-      line-height: 1.48;
-    }
-
-    .pkg-upgrade-box.is-top {
-      border-color: rgba(52, 211, 153, 0.5);
-      background: rgba(6, 78, 59, 0.22);
-      color: #d1fae5;
-    }
-
-    .pkg-upgrade-title {
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 13px;
       font-weight: 800;
-      color: #7dd3fc;
-      margin-bottom: 4px;
-      display: block;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
     }
 
-    .pkg-upgrade-box.is-top .pkg-upgrade-title {
-      color: #6ee7b7;
+    .btn-showcase:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-showcase-starter {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.3), rgba(14, 165, 233, 0.14));
+      border: 1.5px solid #38bdf8;
+      color: #e0f2fe;
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.16);
+    }
+
+    .btn-showcase-standard {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.34), rgba(245, 158, 11, 0.16));
+      border: 1.5px solid #fbbf24;
+      color: #fef3c7;
+      box-shadow: 0 6px 18px rgba(251, 191, 36, 0.2);
+    }
+
+    .btn-showcase-pro {
+      background: linear-gradient(135deg, rgba(5, 150, 105, 0.34), rgba(16, 185, 129, 0.16));
+      border: 1.5px solid #34d399;
+      color: #d1fae5;
+      box-shadow: 0 6px 18px rgba(52, 211, 153, 0.18);
     }
 
     .addon-bar {
@@ -445,12 +494,16 @@
       display: flex;
       gap: 10px;
       align-items: flex-start;
-      padding: 11px 13px;
+      padding: 12px 13px;
       border-radius: 10px;
-      border: 1px solid var(--border-hi);
-      background: #0f172a;
+      border: 1px solid var(--border);
+      background: var(--panel-sub);
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s;
+    }
+
+    .addon-card:hover {
+      border-color: var(--border-hi);
     }
 
     .addon-card.is-active {
@@ -470,24 +523,47 @@
     .matrix-wrap {
       margin-top: 12px;
       overflow-x: auto;
-      border: 1px solid var(--border-hi);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      background: #0b0f17;
+      background: var(--panel-sub);
     }
 
     .matrix-wrap table {
       margin-top: 0;
-      font-size: 11.8px;
+      font-size: 12.2px;
+      min-width: 620px;
     }
 
     .matrix-wrap th {
-      background: #111827;
+      background: #141720;
       color: #f8fafc;
       white-space: nowrap;
     }
 
     .matrix-wrap td.col-hi {
-      background: rgba(251, 191, 36, 0.06);
+      background: rgba(251, 191, 36, 0.05);
+    }
+
+    .target-row-grid {
+      display: grid;
+      grid-template-columns: minmax(180px, 1.4fr) minmax(180px, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 14px 10px 40px 10px;
+      }
+
+      .hero,
+      .sec {
+        padding: 14px 14px;
+      }
+
+      .target-row-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .pw-wrap {
@@ -728,29 +804,22 @@
                 </div>
                 <div class="pkg-cap">ไม่เกิน 300 ไฟล์ • สลิป ≤ 15 • บุคคลเป้าหมาย 1 คน</div>
               </div>
-              <div style="font-size:11.5px;font-weight:800;color:#fde68a;margin-bottom:5px;">
+              <div style="font-size:12px;font-weight:800;color:#e4e4e7;margin-bottom:6px;">
                 สิ่งที่คุณจะได้รับ:</div>
               <ul class="pkg-list">
                 <li>รวมเล่มเอกสาร PDF <strong>หมวด 0–4 (5 หมวดพื้นฐาน)</strong></li>
                 <li>ภาพแชทจัดหน้า A4 พร้อมพิมพ์ (ไม่ตัดกลางข้อความ)</li>
                 <li>แผนผังสรุปคดีแบบเปิดดูออฟไลน์ (ไม่ต้องใช้อินเทอร์เน็ต)</li>
                 <li>ไฟล์ข้อความแชทคัดแยกคำสำคัญประกอบคดี</li>
-                <li>ระบุ<strong>บุคคลเป้าหมายได้ 1 คน</strong> + เก็บข้อมูลสำรองไว้ให้ฟรี 30 วัน
-                  (ใช้ต่อยอดหากส่งหลักฐานเพิ่มภายหลัง)</li>
+                <li>ระบุ<strong>บุคคลเป้าหมายได้ 1 คน</strong> + สำรองข้อมูลฟรี 30 วัน</li>
                 <li>ส่วนเกิน: +500 บ. / 100 ไฟล์</li>
               </ul>
             </div>
-            <div class="pkg-upgrade-box">
-              <span class="pkg-upgrade-title">⬆️ เลือกแพ็กเกจ Standard (7,900 บ.) ได้อะไรเพิ่ม?</span>
-              • เพิ่มโควตาเป็น <strong>1,500 ไฟล์</strong> / สลิป <strong>40 รายการ</strong> / บุคคลเป้าหมาย <strong>3
-                คน</strong><br>
-              • ปลดล็อกเพิ่ม <strong>หมวด 5–8 (รวม 9/13 หมวด)</strong>: ใบสรุปเส้นทางเงิน + บัญชีแฮช SHA-256<br>
-              • เพิ่มระบบคัดกรองซ้ำ SSOT + ผังเงิน 4 เลน, ยอดสุทธิ Net Loss &amp; ข้อกฎหมายครบ 9 หมวด
-            </div>
-            <button type="button" class="btn-sm"
-              style="margin-top:9px;width:100%;background:rgba(56,189,248,0.14);border-color:#38bdf8;color:#7dd3fc;padding:8px 10px;"
-              onclick="event.stopPropagation();openPackageShowcase('starter')">👁️ ดูตัวอย่างเอกสารจริง (ได้ 5/13 หมวด •
-              หมวด 0–4)</button>
+            <button type="button" class="btn-showcase btn-showcase-starter"
+              onclick="event.stopPropagation();openPackageShowcase('starter')">
+              <span>👁️ ดูตัวอย่าง เอกสารจริง 5 หมวด</span>
+              <span aria-hidden="true">➔</span>
+            </button>
           </div>
 
           <!-- Package 2: Standard -->
@@ -763,28 +832,21 @@
                 </div>
                 <div class="pkg-cap">301 – 1,500 ไฟล์ • สลิป ≤ 40 • บุคคลเป้าหมายสูงสุด 3 คน</div>
               </div>
-              <div style="font-size:11.5px;font-weight:800;color:#fde68a;margin-bottom:5px;">
+              <div style="font-size:12px;font-weight:800;color:#fde68a;margin-bottom:6px;">
                 สิ่งที่คุณจะได้รับ:</div>
               <ul class="pkg-list">
-                <li><strong>ครบทุกอย่างใน Starter (หมวด 0–4) + เพิ่มหมวด 5–8 (รวม 9/13 หมวด)</strong></li>
-                <li>ขยายรองรับ 301 – 1,500 ไฟล์ / สลิป 40 รายการ + คัดกรองซ้ำ SSOT (หมวด 7)</li>
-                <li><strong>หมวด 5–6:</strong> ใบสรุปเส้นทางการเงินแยกผู้รับโอน + บัญชีแฮช SHA-256 ครบทุกไฟล์</li>
-                <li><strong>หมวด 8:</strong> ระบุบุคคลเป้าหมายสูงสุด 3 คน + ผังเงิน 4 เลน &amp; ยอดสุทธิ Net Loss</li>
-                <li>วิเคราะห์ข้อกฎหมายครบ 9 หมวด (หมวด 3 ฉบับเต็ม) &amp; ภาพ 2 หน้าคู่ (หมวด 4)</li>
+                <li><strong>ครบทุกอย่างใน Starter + เพิ่มหมวด 5–8 (รวม 9 หมวด)</strong></li>
+                <li>ขยายรองรับ 301 – 1,500 ไฟล์ / สลิป 40 รายการ + คัดกรองซ้ำ SSOT</li>
+                <li><strong>หมวด 5–6:</strong> ใบสรุปเส้นทางการเงิน + บัญชีแฮช SHA-256 ครบทุกไฟล์</li>
+                <li><strong>หมวด 8:</strong> คัดแยกผู้รับโอน 3 คน + ผังเงิน 4 เลน &amp; ยอดสุทธิ Net Loss</li>
+                <li>วิเคราะห์ข้อกฎหมายครบ 9 หมวด + ภาพ 2 หน้าคู่</li>
               </ul>
             </div>
-            <div class="pkg-upgrade-box">
-              <span class="pkg-upgrade-title">⬆️ เลือกแพ็กเกจ Forensic Pro (14,900 บ.) ได้อะไรเพิ่ม?</span>
-              • เพิ่มโควตาเป็น <strong>3,500 ไฟล์</strong> / <strong>สลิป &amp; บุคคลเป้าหมายไม่จำกัด</strong><br>
-              • ปลดล็อกเพิ่ม <strong>4 หมวดใหญ่ (หมวด 9, 10, 11, 12 — ครบ 13/13 หมวด)</strong>:<br>
-              &nbsp;&nbsp;– คำพูดลวงคำต่อคำ (Smoking Gun) + <strong>แฟ้มแยกฟ้องรายบุคคล + ปปง.</strong><br>
-              &nbsp;&nbsp;– วิเคราะห์สลิป 6 มิติ + <strong>สคริปต์ซักค้าน 4 จังหวะ &amp; จุดพิรุธข้ามไฟล์</strong>
-            </div>
-            <button type="button" class="btn-sm"
-              style="margin-top:9px;width:100%;background:rgba(245,158,11,0.16);border-color:#fbbf24;color:#fde68a;padding:8px 10px;"
-              onclick="event.stopPropagation();openPackageShowcase('standard')">👁️ ดูตัวอย่างเอกสารจริง (ได้ 9/13 หมวด
-              •
-              หมวด 0–8)</button>
+            <button type="button" class="btn-showcase btn-showcase-standard"
+              onclick="event.stopPropagation();openPackageShowcase('standard')">
+              <span>👁️ ดูตัวอย่าง เอกสารจริง 9 หมวด</span>
+              <span aria-hidden="true">➔</span>
+            </button>
           </div>
 
           <!-- Package 3: Forensic Pro -->
@@ -797,27 +859,23 @@
                 </div>
                 <div class="pkg-cap">1,501 – 3,500 ไฟล์ • บุคคลเป้าหมายไม่จำกัดจำนวน</div>
               </div>
-              <div style="font-size:11.5px;font-weight:800;color:#fde68a;margin-bottom:5px;">
+              <div style="font-size:12px;font-weight:800;color:#a7f3d0;margin-bottom:6px;">
                 สิ่งที่คุณจะได้รับ:</div>
               <ul class="pkg-list">
-                <li><strong>ครบทุกอย่างใน Standard + ปลดล็อกครบ 13/13 หมวด (หมวด 0–12)</strong></li>
-                <li>รองรับ 1,501 – 3,500 ไฟล์ (หลายห้อง/หลายชุด) &amp; บุคคลเป้าหมาย<strong>ไม่จำกัด</strong></li>
-                <li><strong>หมวด 9:</strong> นิติวิทยาศาสตร์ภาษา คำพูดลวงคำต่อคำ &amp; จุดตาย (Smoking Gun)</li>
-                <li><strong>หมวด 10:</strong> แฟ้มฟ้องแยกรายบุคคล + หมายเรียก Statement &amp; คำร้อง ปปง.</li>
-                <li><strong>หมวด 11:</strong> วิเคราะห์พฤติกรรมสลิป 6 มิติ (Whale / Velocity / Tamper Guard)</li>
-                <li><strong>หมวด 12:</strong> สคริปต์ซักค้าน 4 จังหวะ + Flip แพ่งเป็นอาญา + พิรุธข้ามไฟล์ (.json/.md)
-                </li>
+                <li><strong>ครบทุกอย่างใน Standard + ปลดล็อกครบ 12 หมวด (0–12)</strong></li>
+                <li>รองรับ 1,501 – 3,500 ไฟล์ (หลายชุดแชท) &amp; เป้าหมาย<strong>ไม่จำกัด</strong></li>
+                <li><strong>หมวด 9:</strong> คำพูดลวงคำต่อคำ &amp; จุดตาย (Smoking Gun)</li>
+                <li><strong>หมวด 10:</strong> แฟ้มแยกรายบุคคล + หมายเรียก Statement &amp; ปปง.</li>
+                <li><strong>หมวด 11:</strong> วิเคราะห์พฤติกรรมสลิป 6 มิติ (Whale / Velocity)</li>
+                <li><strong>หมวด 12:</strong> ซักค้าน 4 จังหวะ + Flip แพ่งเป็นอาญา + พิรุธข้ามไฟล์</li>
                 <li>ส่วนเกิน: +3,000 บ. / 1,000 ไฟล์</li>
               </ul>
             </div>
-            <div class="pkg-upgrade-box is-top">
-              <span class="pkg-upgrade-title">🏆 แพ็กเกจสูงสุด (ครบทุกหมวด 0–12)</span>
-              ครอบคลุมอาวุธชั้นศาลครบทั้ง 13 หมวด + แฟ้มแยกฟ้องรายบุคคลเต็มรูปแบบของระบบ
-            </div>
-            <button type="button" class="btn-sm"
-              style="margin-top:9px;width:100%;background:rgba(16,185,129,0.18);border-color:#34d399;color:#6ee7b7;padding:8px 10px;"
-              onclick="event.stopPropagation();openPackageShowcase('forensic_pro')">👁️ ดูตัวอย่างเอกสารจริง (ครบ 13/13
-              หมวด • หมวด 0–12)</button>
+            <button type="button" class="btn-showcase btn-showcase-pro"
+              onclick="event.stopPropagation();openPackageShowcase('forensic_pro')">
+              <span>👁️ ดูตัวอย่าง เอกสารจริง 12 หมวด</span>
+              <span aria-hidden="true">➔</span>
+            </button>
           </div>
         </div>
 
@@ -883,8 +941,8 @@
         <!-- ตารางเปรียบเทียบแบบกระชับ -->
         <details class="matrix-wrap" open>
           <summary
-            style="padding:9px 12px;cursor:pointer;font-size:12.5px;font-weight:800;color:#7dd3fc;background:#0f172a;">
-            📊 เปรียบเทียบความแตกต่างทั้ง 3 แพ็กเกจ
+            style="padding:10px 14px;cursor:pointer;font-size:13px;font-weight:800;color:#7dd3fc;background:#141720;">
+            📊 เปรียบเทียบความแตกต่างทั้ง 3 แพ็กเกจ (อัปเดตตามโครงสร้าง 5 / 9 / 12 หมวด)
           </summary>
           <table>
             <thead>
@@ -896,6 +954,12 @@
               </tr>
             </thead>
             <tbody>
+              <tr>
+                <td><strong>จำนวนหมวดเอกสารในเล่ม</strong></td>
+                <td><strong>5 หมวด (หมวด 0–4)</strong></td>
+                <td class="col-hi"><strong>9 หมวด (หมวด 0–8)</strong></td>
+                <td><strong>ครบ 12 หมวด (หมวด 0–12)</strong></td>
+              </tr>
               <tr>
                 <td><strong>โควตาภาพแชท / เอกสาร</strong></td>
                 <td>ไม่เกิน 300 ไฟล์</td>
@@ -915,28 +979,22 @@
                 <td><strong>ไม่จำกัดจำนวน</strong></td>
               </tr>
               <tr>
-                <td><strong>ไฟล์รวมเล่ม PDF + แชท A4 + แผนผังออฟไลน์</strong></td>
-                <td>✓ ครบชุด</td>
-                <td class="col-hi">✓ ครบชุด</td>
-                <td>✓ ครบชุด (แยกหมวดหลายแชท)</td>
+                <td><strong>รวมเล่ม PDF + แชท A4 + แผนผังออฟไลน์ (หมวด 0–4)</strong></td>
+                <td>✓ ครบชุด (กฎหมายหลัก)</td>
+                <td class="col-hi"><strong>✓ ครบชุด + กฎหมายครบ 9 หมวด</strong></td>
+                <td><strong>✓ ครบชุด + กฎหมายครบ 9 หมวด</strong></td>
               </tr>
               <tr>
-                <td><strong>คัดแยกบัญชีผู้รับโอน &amp; ข้อกฎหมาย 9 หมวด</strong></td>
-                <td>พื้นฐาน (1–2 บัญชี)</td>
-                <td class="col-hi"><strong>✓ ครบเครือข่าย + 9 หมวด</strong></td>
-                <td><strong>✓ ครบเครือข่าย + 9 หมวด</strong></td>
+                <td><strong>สรุปเส้นทางเงิน, SHA-256, SSOT &amp; ผัง 4 เลน (หมวด 5–8)</strong></td>
+                <td>—</td>
+                <td class="col-hi"><strong>✓ ครบชุด (รวม Net Loss)</strong></td>
+                <td><strong>✓ ครบชุด (รวม Net Loss)</strong></td>
               </tr>
               <tr>
-                <td><strong>แฟ้มหลักฐานแยกรายบุคคล</strong></td>
+                <td><strong>Smoking Gun, แฟ้มแยกรายบุคคล/ปปง., 6 มิติ &amp; ซักค้าน 4 จังหวะ (หมวด 9–12)</strong></td>
                 <td>—</td>
                 <td class="col-hi">—</td>
-                <td><strong>✓ แยกเฉพาะบุคคลแต่ละราย</strong></td>
-              </tr>
-              <tr>
-                <td><strong>สรุปจุดขัดแย้งข้ามแชท &amp; ข้อมูลขออายัดบัญชี</strong></td>
-                <td>—</td>
-                <td class="col-hi">ข้อมูลเบื้องต้น</td>
-                <td><strong>✓ ครบชุดเตรียมยื่นคำขอ</strong></td>
+                <td><strong>✓ ครบเต็มรูปแบบ (พร้อมพิรุธข้ามไฟล์)</strong></td>
               </tr>
               <tr>
                 <td><strong>สำรองข้อมูล 30 วัน &amp; ส่วนเกิน</strong></td>
@@ -1026,10 +1084,9 @@
             <div>
               <label class="lbl" style="margin:0;font-size:13px;color:#fde68a;">🎯 บุคคลเป้าหมายในคดี *
                 (บังคับกรอกทั้งชื่อ–นามสกุล ให้ตรงกับชื่อผู้รับโอนบนสลิป)</label>
-              <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">
-                ต้องกรอกอย่างน้อย 1 รายชื่อ <strong style="color:#f8fafc;">(ครบทั้งชื่อและนามสกุล)</strong>
-                และตรงกับผู้รับโอนในสลิปหลักฐาน — ช่องสถานะด้านขวาปล่อยเป็น
-                <strong style="color:#cbd5e1;">“ให้ระบบวิเคราะห์อัตโนมัติ”</strong> ได้เลย หรือระบุบทบาทเพิ่มได้ครับ
+              <div style="font-size:12px;color:#a1a1aa;margin-top:2px;">
+                กรอกอย่างน้อย 1 รายชื่อ <strong style="color:#f4f4f5;">(ครบทั้งชื่อและนามสกุล)</strong>
+                ให้ตรงกับผู้รับโอนในสลิปหลักฐาน (เลือกบทบาทเพิ่มเติมได้จากตัวเลือกด้านขวา)
               </div>
             </div>
             <span id="targetQuotaBadge" class="badge badge-sky">Standard: สูงสุด 3 คน</span>
@@ -1461,11 +1518,12 @@
       }
       wrap.innerHTML = window.__targetPersons.map((t, idx) => `
         <div style="display:flex;flex-direction:column;gap:3px;">
-          <div style="display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(180px,1fr) auto;gap:8px;align-items:center;">
+          <div class="target-row-grid">
             <input type="text" placeholder="กรอกชื่อ และ นามสกุล * (ให้ตรงกับผู้รับโอนในสลิป)"
               value="${esc(t.name)}" oninput="updateTargetRow(${idx}, 'name', this.value)" />
             <select onchange="updateTargetRow(${idx}, 'role', this.value)">
-              ${Object.entries(TARGET_ROLE_LABELS).map(([k, lbl]) =>
+              <option value="auto" hidden ${t.role === 'auto' ? 'selected' : ''}>🤖 วิเคราะห์อัตโนมัติ (ค่าเริ่มต้น)</option>
+              ${Object.entries(TARGET_ROLE_LABELS).filter(([k]) => k !== 'auto').map(([k, lbl]) =>
         `<option value="${k}" ${t.role === k ? 'selected' : ''}>${esc(lbl)}</option>`
       ).join('')}
             </select>
