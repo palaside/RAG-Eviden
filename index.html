@@ -13224,23 +13224,41 @@
       const rowsHtml = contracts.length ? contracts.map(c => {
         const sv = c.slip_verification || {};
         const em = c.email_alert || {};
+        const st = c.status || 'PENDING_OWNER_REVIEW';
+        const isAccepted = st === 'ACCEPTED_IN_PROGRESS';
+        const isRejected = st === 'REJECTED_SLIP_MISMATCH';
+        const stBadge = isAccepted
+          ? `<span style="padding:2px 8px;border-radius:6px;background:#10b981;color:#052e16;font-weight:800;font-size:11px;">🟢 รับงานแล้ว (เริ่มนับเวลา)</span>`
+          : isRejected
+            ? `<span style="padding:2px 8px;border-radius:6px;background:#f43f5e;color:#fff;font-weight:800;font-size:11px;">❌ สลิปไม่ตรง</span>`
+            : `<span style="padding:2px 8px;border-radius:6px;background:#fbbf24;color:#0f172a;font-weight:800;font-size:11px;">🟡 รอตรวจยอด &amp; กดรับงาน</span>`;
+        const lockPwHtml = c.lock_password
+          ? `<span style="padding:2px 8px;border-radius:6px;background:rgba(244,63,94,0.18);border:1px solid rgba(251,113,133,0.45);color:#fecdd3;font-family:monospace;font-size:11.5px;font-weight:800;">🔑 รหัสล็อคไฟล์: ${a6Esc(c.lock_password)}</span>`
+          : `<span style="font-size:11px;color:#64748b;">(ไม่ได้ตั้งรหัสไฟล์)</span>`;
         return `
-          <div style="background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-            <div style="min-width:260px;flex:1;">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-                <span style="padding:2px 8px;border-radius:6px;background:#10b981;color:#052e16;font-family:monospace;font-weight:800;font-size:12px;">${a6Esc(c.control_no || c.contract_id)}</span>
+          <div style="background:#0f172a;border:1px solid ${isAccepted ? '#10b981' : isRejected ? '#f43f5e' : '#f59e0b'};border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div style="min-width:280px;flex:1;">
+              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px;">
+                ${c.queue_no ? `<span style="padding:2px 8px;border-radius:6px;background:#38bdf8;color:#082f49;font-family:monospace;font-weight:800;font-size:12px;">${a6Esc(c.queue_no)}</span>` : ''}
+                <span style="padding:2px 8px;border-radius:6px;background:#1e293b;color:#e2e8f0;font-family:monospace;font-weight:700;font-size:11.5px;">${a6Esc(c.control_no || c.contract_id)}</span>
+                ${stBadge}
                 ${c.package_name ? `<span style="padding:2px 7px;border-radius:6px;background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.4);color:#fde68a;font-size:11px;font-weight:700;">${a6Esc(c.package_name)}${c.rush_48h ? ' ⚡48ชม.' : ''}</span>` : ''}
-                <span style="font-size:12px;font-weight:700;color:#fbbf24;">฿${Number(c.contract_fee || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}</span>
-                <span style="font-size:11px;color:#38bdf8;">[${a6Esc(sv.mode || 'LOCAL')}] Ref: ${a6Esc(sv.ref_id || '-')}</span>
-                <span style="font-size:11px;color:${em.email_sent ? '#34d399' : '#94a3b8'};">${em.email_sent ? '📧 ส่งเมลแล้ว' : '📝 เมลคิว/Local'}</span>
+                <span style="font-size:12px;font-weight:800;color:#fbbf24;">฿${Number(c.contract_fee || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}</span>
               </div>
-              <div style="font-size:13.5px;font-weight:700;color:#f8fafc;">ผู้ว่าจ้าง: ${a6Esc(c.client_name)} (${a6Esc(c.client_phone)} • ${a6Esc(c.client_email)})</div>
-              <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">
-                ส่งวันที่: ${a6Esc(c.submitted_date_th)} • กำหนดรับ (≤7 วัน): <strong style="color:#fde047;">${a6Esc(c.due_date_th)}</strong> • ไฟล์ ${(c.evidence_files || []).length} ไฟล์ • ติ๊กครบ 3 ข้อ ✓
+              <div style="font-size:13.5px;font-weight:700;color:#f8fafc;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span>ผู้ว่าจ้าง: ${a6Esc(c.client_name)} (${a6Esc(c.client_phone)} • ${a6Esc(c.client_email)})</span>
+                ${lockPwHtml}
+              </div>
+              <div style="font-size:11.5px;color:#94a3b8;margin-top:4px;line-height:1.5;">
+                สลิป: <span style="color:#38bdf8;">[${a6Esc(sv.mode || 'LOCAL')}] ยอด ฿${Number(sv.amount || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} • Ref: ${a6Esc(sv.ref_id || '-')}</span> • ไฟล์ ${(c.evidence_files || []).length} ไฟล์ • ${em.email_sent ? '📧 ส่งเมลแล้ว' : '📝 เมล Local'}<br>
+                ส่งเข้าคิว: ${a6Esc(c.submitted_date_th)} • ${c.sla_started ? `เริ่มนับเวลา: <strong style="color:#34d399;">${a6Esc(c.accepted_at_th)}</strong> ➔ กำหนดส่ง: <strong style="color:#fde047;">${a6Esc(c.due_date_th)}</strong>` : `<strong style="color:#fbbf24;">ยังไม่เริ่มนับเวลา (รอตรวจสลิป &amp; กดรับงาน)</strong>`}
               </div>
             </div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <button type="button" onclick="loadClientContractIntoApp('${a6Esc(c.contract_id)}')" style="padding:8px 14px;border-radius:8px;background:linear-gradient(135deg,#0284c7,#10b981);color:#fff;font-weight:700;font-size:12px;border:0;cursor:pointer;">⚡ นำเข้าไฟล์เข้าสายพาน</button>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <a href="/api/contract/slip-image?id=${encodeURIComponent(c.contract_id)}" target="_blank" style="padding:7px 11px;border-radius:8px;background:#1e293b;border:1px solid #475569;color:#e2e8f0;font-weight:700;font-size:11.5px;text-decoration:none;">🧾 ดูรูปสลิป</a>
+              ${!isAccepted ? `<button type="button" onclick="acceptClientContract('${a6Esc(c.contract_id)}')" style="padding:7px 12px;border-radius:8px;background:#10b981;color:#052e16;font-weight:800;font-size:12px;border:0;cursor:pointer;">✅ ยืนยันสลิปตรง &amp; รับงาน (เริ่มนับเวลา)</button>` : ''}
+              ${!isAccepted && !isRejected ? `<button type="button" onclick="rejectClientContract('${a6Esc(c.contract_id)}')" style="padding:7px 11px;border-radius:8px;background:#991b1b;color:#fecaca;font-weight:700;font-size:11.5px;border:0;cursor:pointer;">❌ สลิปไม่ตรง</button>` : ''}
+              <button type="button" onclick="loadClientContractIntoApp('${a6Esc(c.contract_id)}')" style="padding:7px 13px;border-radius:8px;background:linear-gradient(135deg,#0284c7,#10b981);color:#fff;font-weight:700;font-size:12px;border:0;cursor:pointer;">⚡ นำเข้าไฟล์เข้าสายพาน</button>
             </div>
           </div>`;
       }).join('') : '<div style="text-align:center;padding:26px;color:#64748b;font-size:13px;">ยังไม่มีคำร้องใบสัญญาจ้างจากลูกค้า — แชร์ลิงก์หน้า <code>/contract</code> ให้ลูกค้ากรอกและส่งสลิปเข้ามาได้เลยครับ</div>';
@@ -13305,6 +13323,40 @@
         openClientContractsModal();
       } catch (err) {
         showEventToast('บันทึกตั้งค่าไม่สำเร็จ', String(err.message || err), 'error');
+      }
+    }
+
+    async function acceptClientContract(contractId) {
+      try {
+        const res = await fetch('/api/contract/accept', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contract_id: contractId })
+        });
+        const d = await res.json();
+        if (!res.ok || !d.ok) throw new Error(d.error || 'ACCEPT_FAILED');
+        showEventToast('✅ ยืนยันรับงาน & เริ่มนับเวลาแล้ว', `เลขควบคุม ${d.contract?.control_no || '-'} • กำหนดส่ง ${d.contract?.due_date_th || '-'}`, 'success');
+        openClientContractsModal();
+      } catch (err) {
+        showEventToast('ยืนยันรับงานไม่สำเร็จ', String(err.message || err), 'error');
+      }
+    }
+
+    async function rejectClientContract(contractId) {
+      const reason = prompt('ระบุเหตุผลที่สลิป/ยอดเงินไม่ตรงกัน:', 'ยอดเงินโอนในบัญชีธนาคารไม่ตรงกับสลิปที่ส่งมา');
+      if (!reason) return;
+      try {
+        const res = await fetch('/api/contract/reject', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contract_id: contractId, reason })
+        });
+        const d = await res.json();
+        if (!res.ok || !d.ok) throw new Error(d.error || 'REJECT_FAILED');
+        showEventToast('❌ บันทึกปฏิเสธสลิปเรียบร้อย', 'ส่งแจ้งเตือนให้ลูกค้าทราบแล้ว', 'warning');
+        openClientContractsModal();
+      } catch (err) {
+        showEventToast('ทำรายการไม่สำเร็จ', String(err.message || err), 'error');
       }
     }
 

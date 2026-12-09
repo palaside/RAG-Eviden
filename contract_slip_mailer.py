@@ -429,17 +429,60 @@ def verify_slip(slip_path, expected_amount, ledger_path, record_to_ledger=False,
     return result
 
 
+def _dispatch_email(env, to_addr, subject, plain_body, html_body, preview_path):
+    gmail_user = env.get("GMAIL_USER", "").strip()
+    gmail_pass = env.get("GMAIL_APP_PASSWORD", "").strip()
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = gmail_user or "noreply@digitalevidence.local"
+    msg["To"] = to_addr or "owner@digitalevidence.local"
+    msg.set_content(plain_body)
+    msg.add_alternative(html_body, subtype="html")
+
+    with open(preview_path, "wb") as ef:
+        ef.write(bytes(msg))
+
+    if not (gmail_user and gmail_pass and to_addr):
+        return {
+            "email_sent": False,
+            "email_status": "SAVED_LOCAL_PREVIEW_ONLY",
+            "email_reason": "ยังไม่ได้กรอก GMAIL_USER / GMAIL_APP_PASSWORD หรืออีเมลปลายทาง",
+            "preview_file": os.path.basename(preview_path),
+        }
+
+    try:
+        ctx = ssl.create_default_context()
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20, context=ctx) as server:
+            server.login(gmail_user, gmail_pass)
+            server.send_message(msg)
+        return {
+            "email_sent": True,
+            "email_status": "GMAIL_SMTP_SENT",
+            "sent_to": to_addr,
+            "preview_file": os.path.basename(preview_path),
+        }
+    except Exception as e:
+        return {
+            "email_sent": False,
+            "email_status": "SMTP_SEND_FAILED",
+            "email_reason": str(e),
+            "preview_file": os.path.basename(preview_path),
+        }
+
+
 def send_contract_email_alert(contract_meta, contract_dir):
     env = load_dotenv_dict()
     gmail_user = env.get("GMAIL_USER", "").strip()
-    gmail_pass = env.get("GMAIL_APP_PASSWORD", "").strip()
     to_email = env.get("ALERT_TO_EMAIL", "").strip() or gmail_user
 
     cid = contract_meta.get("contract_id", "-")
+    queue_no = contract_meta.get("queue_no") or "-"
     ctrl_no = contract_meta.get("control_no", "-")
     client_name = contract_meta.get("client_name", "-")
     client_phone = contract_meta.get("client_phone", "-")
     client_email = contract_meta.get("client_email", "-")
+    lock_pw = contract_meta.get("lock_password") or ""
+    pw_owner_txt = lock_pw if lock_pw else "(ลูกค้าไม่ได้ตั้งรหัส)"
     fee = float(contract_meta.get("contract_fee") or 0.0)
     pkg_name = contract_meta.get("package_name") or "-"
     fee_bd = contract_meta.get("fee_breakdown") or "-"
@@ -449,7 +492,6 @@ def send_contract_email_alert(contract_meta, contract_dir):
     deliv_plain = "\n".join(f"  ✓ {d}" for d in deliv_items) or "  -"
     deliv_html = "".join(f"<li>{html_lib.escape(str(d))}</li>" for d in deliv_items)
     sent_date = contract_meta.get("submitted_date_th", "-")
-    due_date = contract_meta.get("due_date_th", "-")
     slip = contract_meta.get("slip_verification") or {}
     files = contract_meta.get("evidence_files") or []
 
@@ -466,16 +508,17 @@ def send_contract_email_alert(contract_meta, contract_dir):
         for i, f in enumerate(files)
     )
 
-    subject = f"[DIGITAL EVIDENCE] คำร้องสัญญาจ้างใหม่ {ctrl_no} — {pkg_name} — {client_name} (฿{fee:,.2f})"
+    subject = f"[DIGITAL EVIDENCE] คิวใหม่ {queue_no} — {pkg_name} — {client_name} (฿{fee:,.2f})"
     plain_body = (
-        f"มีการส่งใบสัญญาว่าจ้างใหม่เข้าสู่ระบบ DIGITAL EVIDENCE\n"
+        f"มีคำร้องสัญญาว่าจ้างใหม่เข้าสู่คิว DIGITAL EVIDENCE (รอผู้จัดทำตรวจยอดและกดยืนยันรับงาน)\n"
         f"=====================================================\n"
-        f"รหัสสัญญา: {cid} | เลขควบคุม: {ctrl_no}\n"
+        f"ลำดับคิว: {queue_no} | รหัสสัญญา: {cid} | เลขควบคุม: {ctrl_no}\n"
         f"ผู้ว่าจ้าง: {client_name} | โทร/Line: {client_phone} | อีเมล: {client_email}\n"
+        f"🔑 รหัสผ่านล็อคไฟล์ที่ลูกค้าตั้ง (เฉพาะหลังบ้าน): {pw_owner_txt}\n"
         f"แพ็กเกจ: {pkg_name}{bk_txt} ({rush_txt})\n"
         f"ค่าสัญญาจ้างสุทธิ: {fee:,.2f} บาท ({fee_bd})\n"
-        f"วันที่ส่งไฟล์: {sent_date} | กำหนดรับงาน: {due_date}\n"
-        f"ผลตรวจสลิป: {slip.get('mode', '-')} | ผ่าน={slip.get('passed')} | ยอด={slip.get('amount', 0):,.2f} บ. | Ref={slip.get('ref_id') or '-'}\n"
+        f"วันที่ส่งเข้าคิว: {sent_date} (กำหนดส่งยังไม่เริ่มนับ — เริ่มนับเมื่อผู้จัดทำกดยืนยันรับงาน)\n"
+        f"ผลตรวจสลิปเบื้องต้น: {slip.get('mode', '-')} | ผ่าน={slip.get('passed')} | ยอด={slip.get('amount', 0):,.2f} บ. | Ref={slip.get('ref_id') or '-'}\n"
         f"ติ๊กยืนยันท้ายสัญญาครบทั้ง 3 ข้อ: YES (เวลา: {contract_meta.get('consent_timestamp', '-')})\n"
         f"\nขอบเขตงานที่ต้องส่งมอบตามแพ็กเกจ:\n{deliv_plain}\n"
         f"\nรายการไฟล์หลักฐานต้นฉบับ ({len(files)} ไฟล์):\n{files_text}\n"
@@ -483,14 +526,15 @@ def send_contract_email_alert(contract_meta, contract_dir):
     html_body = f"""<!DOCTYPE html>
 <html lang="th"><body style="font-family:Sarabun,Tahoma,sans-serif;background:#f8fafc;padding:20px;color:#0f172a;">
   <div style="max-width:720px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:20px;">
-    <h2 style="margin:0 0 8px 0;color:#0f172a;">📄 แจ้งเตือนใบสัญญาว่าจ้างใหม่ — DIGITAL EVIDENCE</h2>
-    <p style="margin:0 0 14px 0;color:#475569;font-size:13px;">รหัสสัญญา: <strong>{html_lib.escape(cid)}</strong> | เลขควบคุม: <strong>{html_lib.escape(ctrl_no)}</strong></p>
+    <h2 style="margin:0 0 8px 0;color:#0f172a;">📄 คำร้องใหม่เข้าคิว {html_lib.escape(str(queue_no))} — DIGITAL EVIDENCE</h2>
+    <p style="margin:0 0 14px 0;color:#b45309;font-size:13px;font-weight:700;">🟡 สถานะ: รอผู้จัดทำตรวจสอบยอดเงินจริงกับสลิป แล้วกดยืนยันรับงานในระบบหลังบ้านเพื่อเริ่มนับเวลา</p>
     <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px;">
+      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ลำดับคิว / รหัสสัญญา</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(str(queue_no))}</strong> | {html_lib.escape(cid)}</td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ผู้ว่าจ้าง / ผู้แจ้ง</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(client_name)}</strong> (โทร/Line: {html_lib.escape(client_phone)} • อีเมล: {html_lib.escape(client_email)})</td></tr>
+      <tr><th style="text-align:left;padding:6px;background:#fef3c7;border:1px solid #cbd5e1;">🔑 รหัสผ่านล็อคไฟล์ (เฉพาะหลังบ้าน)</th><td style="padding:6px;background:#fffbeb;border:1px solid #cbd5e1;"><code style="font-size:14px;font-weight:800;color:#991b1b;">{html_lib.escape(pw_owner_txt)}</code></td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">แพ็กเกจที่เลือก</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(str(pkg_name))}</strong>{html_lib.escape(bk_txt)} • {html_lib.escape(rush_txt)}</td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ค่าสัญญาจ้างสุทธิ</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{fee:,.2f} บาท</strong> <span style="font-size:11.5px;color:#475569;">({html_lib.escape(str(fee_bd))})</span></td></tr>
-      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">วันส่งไฟล์ / กำหนดรับ</th><td style="padding:6px;border:1px solid #cbd5e1;">ส่งวันที่ {html_lib.escape(sent_date)} ➔ <strong>รับงานไม่เกินวันที่ {html_lib.escape(due_date)}</strong> ({html_lib.escape(rush_txt)})</td></tr>
-      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ผลตรวจสลิปค่าจ้าง</th><td style="padding:6px;border:1px solid #cbd5e1;">โหมด: <strong>{html_lib.escape(str(slip.get('mode', '-')))}</strong> | ยอดบนสลิป: {float(slip.get('amount') or 0):,.2f} บ. | Ref: <code>{html_lib.escape(str(slip.get('ref_id') or '-'))}</code> | ผู้รับ: {html_lib.escape(str(slip.get('receiver_note') or '-'))}</td></tr>
+      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ผลตรวจสลิปเบื้องต้น</th><td style="padding:6px;border:1px solid #cbd5e1;">โหมด: <strong>{html_lib.escape(str(slip.get('mode', '-')))}</strong> | ยอดบนสลิป: {float(slip.get('amount') or 0):,.2f} บ. | Ref: <code>{html_lib.escape(str(slip.get('ref_id') or '-'))}</code> | ผู้รับ: {html_lib.escape(str(slip.get('receiver_note') or '-'))}</td></tr>
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ยืนยันเงื่อนไข 3 ข้อท้ายสัญญา</th><td style="padding:6px;border:1px solid #cbd5e1;color:#047857;"><strong>✓ ลูกค้าติ๊กยืนยันครบทั้ง 3 ข้อแล้ว</strong> ({html_lib.escape(str(contract_meta.get('consent_timestamp', '-')))})</td></tr>
     </table>
     {f'<div style="margin-bottom:12px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;"><strong>ขอบเขตที่ลูกค้าเลือก:</strong><ul style="margin:4px 0 0 18px;padding:0;">{deliv_html}</ul></div>' if deliv_html else ''}
@@ -502,48 +546,118 @@ def send_contract_email_alert(contract_meta, contract_dir):
   </div>
 </body></html>"""
 
-    msg = EmailMessage()
-    msg["Subject"] = subject
-    msg["From"] = gmail_user or "noreply@digitalevidence.local"
-    msg["To"] = to_email or "owner@digitalevidence.local"
-    msg.set_content(plain_body)
-    msg.add_alternative(html_body, subtype="html")
+    owner_res = _dispatch_email(
+        env, to_email, subject, plain_body, html_body,
+        os.path.join(contract_dir, "email_alert_preview.eml")
+    )
 
-    preview_path = os.path.join(contract_dir, "email_alert_preview.eml")
-    with open(preview_path, "wb") as ef:
-        ef.write(bytes(msg))
+    # Auto-Ack to client (NEVER includes raw lock_password)
+    ack_subject = f"[DIGITAL EVIDENCE] ได้รับข้อมูลเข้าคิว {queue_no} แล้ว — รอผู้จัดทำตรวจสอบสลิปและตอบรับงาน"
+    pw_mask_client = "ตั้งรหัสผ่านล็อคไฟล์ไว้แล้ว (ซ่อนรหัสเพื่อความปลอดภัย)" if lock_pw else "ไม่ได้ตั้งรหัสผ่าน"
+    ack_plain = (
+        f"เรียนคุณ {client_name}\n\n"
+        f"DIGITAL EVIDENCE ได้รับข้อมูลและไฟล์หลักฐานของท่านเข้าสู่ระบบคิวเรียบร้อยแล้ว:\n"
+        f"- ลำดับคิว: {queue_no} | รหัสสัญญา: {cid}\n"
+        f"- แพ็กเกจ: {pkg_name} | ยอดค่าบริการ: {fee:,.2f} บาท\n"
+        f"- รหัสผ่านล็อคไฟล์: {pw_mask_client}\n"
+        f"- ผลสแกนสลิปอัตโนมัติเบื้องต้น: {slip.get('mode', '-')} | ยอด {float(slip.get('amount') or 0):,.2f} บ. | Ref: {slip.get('ref_id') or '-'}\n\n"
+        f"หมายเหตุสำคัญ: ขณะนี้อยู่ระหว่างรอผู้จัดทำตรวจสอบยอดเงินจริงกับสลิปของท่าน\n"
+        f"ระยะเวลาส่งมอบ ({rush_txt}) จะเริ่มนับตั้งแต่วินาทีที่ผู้จัดทำตรวจยอดตรงกันและส่งอีเมลยืนยันรับงานกลับไปหาท่านครับ\n"
+    )
+    ack_html = f"""<!DOCTYPE html>
+<html lang="th"><body style="font-family:Sarabun,Tahoma,sans-serif;background:#f8fafc;padding:20px;color:#0f172a;">
+  <div style="max-width:680px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:20px;">
+    <h2 style="margin:0 0 8px 0;color:#0f172a;">🟡 ได้รับข้อมูลเข้าคิว {html_lib.escape(str(queue_no))} แล้ว — DIGITAL EVIDENCE</h2>
+    <p style="font-size:13.5px;color:#334155;">เรียนคุณ <strong>{html_lib.escape(client_name)}</strong>, ระบบได้รับไฟล์หลักฐานและข้อมูลสัญญาของท่านเข้าสู่คิวเรียบร้อยแล้ว ดังนี้:</p>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;">
+      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ลำดับคิว / รหัสสัญญา</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(str(queue_no))}</strong> ({html_lib.escape(cid)})</td></tr>
+      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">แพ็กเกจ / ค่าบริการ</th><td style="padding:6px;border:1px solid #cbd5e1;">{html_lib.escape(str(pkg_name))} • <strong>{fee:,.2f} บาท</strong> ({html_lib.escape(rush_txt)})</td></tr>
+      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ผลสแกนสลิปเบื้องต้น</th><td style="padding:6px;border:1px solid #cbd5e1;">{html_lib.escape(str(slip.get('mode', '-')))} | ยอด {float(slip.get('amount') or 0):,.2f} บ. | Ref: <code>{html_lib.escape(str(slip.get('ref_id') or '-'))}</code></td></tr>
+      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">รหัสผ่านล็อคไฟล์</th><td style="padding:6px;border:1px solid #cbd5e1;">{html_lib.escape(pw_mask_client)}</td></tr>
+    </table>
+    <div style="padding:12px;background:#fffbeb;border:1px solid #f59e0b;border-radius:8px;font-size:12.8px;color:#92400e;">
+      <strong>⏳ สถานะปัจจุบัน:</strong> รอผู้จัดทำตรวจสอบยอดเงินจริงกับสลิปของท่าน — <strong>ระยะเวลาส่งมอบจะเริ่มนับเมื่อผู้จัดทำตรวจสอบตรงกันและส่งอีเมลตอบรับงานกลับไปหาท่านอย่างเป็นทางการครับ</strong>
+    </div>
+  </div>
+</body></html>"""
 
-    if not (gmail_user and gmail_pass and to_email):
-        return {
-            "email_sent": False,
-            "email_status": "SAVED_LOCAL_PREVIEW_ONLY",
-            "email_reason": "ยังไม่ได้กรอก GMAIL_USER / GMAIL_APP_PASSWORD ในระบบ",
-            "preview_file": os.path.basename(preview_path),
-        }
+    client_ack_res = _dispatch_email(
+        env, client_email, ack_subject, ack_plain, ack_html,
+        os.path.join(contract_dir, "client_ack_preview.eml")
+    )
+    owner_res["client_ack"] = client_ack_res
+    return owner_res
 
-    try:
-        ctx = ssl.create_default_context()
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20, context=ctx) as server:
-            server.login(gmail_user, gmail_pass)
-            server.send_message(msg)
-        return {
-            "email_sent": True,
-            "email_status": "GMAIL_SMTP_SENT",
-            "sent_to": to_email,
-            "preview_file": os.path.basename(preview_path),
-        }
-    except Exception as e:
-        return {
-            "email_sent": False,
-            "email_status": "SMTP_SEND_FAILED",
-            "email_reason": str(e),
-            "preview_file": os.path.basename(preview_path),
-        }
+
+def send_contract_accept_email(contract_meta, contract_dir):
+    env = load_dotenv_dict()
+    cid = contract_meta.get("contract_id", "-")
+    queue_no = contract_meta.get("queue_no") or "-"
+    ctrl_no = contract_meta.get("control_no", "-")
+    client_name = contract_meta.get("client_name", "-")
+    client_email = contract_meta.get("client_email", "-")
+    fee = float(contract_meta.get("contract_fee") or 0.0)
+    pkg_name = contract_meta.get("package_name") or "-"
+    rush_txt = "⚡ งานด่วนไม่เกิน 48 ชม." if contract_meta.get("rush_48h") else "มาตรฐานไม่เกิน 7 วัน"
+    accepted_at_th = contract_meta.get("accepted_at_th") or "-"
+    due_date_th = contract_meta.get("due_date_th") or "-"
+    slip = contract_meta.get("slip_verification") or {}
+
+    subject = f"[DIGITAL EVIDENCE] ✅ ยืนยันสลิปตรงกัน & เริ่มนับเวลางาน {queue_no} (ส่งภายใน {due_date_th})"
+    plain = (
+        f"เรียนคุณ {client_name}\n\n"
+        f"ผู้จัดทำ DIGITAL EVIDENCE ได้ตรวจสอบสลิปและยอดเงินโอนจำนวน {fee:,.2f} บาท เรียบร้อยแล้วตรงกันครบถ้วน\n"
+        f"ขอยืนยันการรับงานเข้าสู่ระบบอย่างเป็นทางการ และเริ่มนับระยะเวลาส่งมอบตั้งแต่เวลานี้เป็นต้นไป:\n"
+        f"- ลำดับคิว: {queue_no} | เลขควบคุม: {ctrl_no} | รหัสสัญญา: {cid}\n"
+        f"- แพ็กเกจ: {pkg_name} ({rush_txt})\n"
+        f"- อ้างอิงสลิปที่ตรวจผ่าน: {slip.get('ref_id') or '-'} (ยอด {float(slip.get('amount') or fee):,.2f} บ.)\n"
+        f"- วันเวลาที่ตอบรับงานและเริ่มนับเวลา: {accepted_at_th}\n"
+        f"- กำหนดส่งมอบงานไม่เกิน: {due_date_th}\n"
+    )
+    html_body = f"""<!DOCTYPE html>
+<html lang="th"><body style="font-family:Sarabun,Tahoma,sans-serif;background:#f8fafc;padding:20px;color:#0f172a;">
+  <div style="max-width:680px;margin:0 auto;background:#fff;border:2px solid #10b981;border-radius:10px;padding:20px;">
+    <h2 style="margin:0 0 8px 0;color:#065f46;">✅ ยืนยันตรวจสอบสลิปตรงกัน &amp; เริ่มนับเวลารับงาน ({html_lib.escape(str(queue_no))})</h2>
+    <p style="font-size:13.5px;color:#334155;">เรียนคุณ <strong>{html_lib.escape(client_name)}</strong>, ผู้จัดทำได้ตรวจสอบยอดเงินโอนในบัญชีกับสลิปของท่านเรียบร้อยแล้วตรงกันครบถ้วน และยืนยันรับงานอย่างเป็นทางการดังนี้:</p>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;">
+      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ลำดับคิว / เลขควบคุมงาน</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(str(queue_no))}</strong> | เลขควบคุม: <strong>{html_lib.escape(str(ctrl_no))}</strong></td></tr>
+      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">แพ็กเกจ / ยอดเงินที่ตรวจตรงกัน</th><td style="padding:6px;border:1px solid #cbd5e1;">{html_lib.escape(str(pkg_name))} • <strong>{fee:,.2f} บาท</strong> (Ref: <code>{html_lib.escape(str(slip.get('ref_id') or '-'))}</code>)</td></tr>
+      <tr><th style="text-align:left;padding:6px;background:#ecfdf5;border:1px solid #cbd5e1;">⏱️ เวลาตอบรับงาน (เริ่มนับเวลา)</th><td style="padding:6px;background:#ecfdf5;border:1px solid #cbd5e1;"><strong style="color:#065f46;">{html_lib.escape(str(accepted_at_th))}</strong></td></tr>
+      <tr><th style="text-align:left;padding:6px;background:#fefce8;border:1px solid #cbd5e1;">📅 กำหนดส่งมอบงาน ({html_lib.escape(rush_txt)})</th><td style="padding:6px;background:#fefce8;border:1px solid #cbd5e1;"><strong style="color:#92400e;">ไม่เกินวันที่ {html_lib.escape(str(due_date_th))}</strong></td></tr>
+    </table>
+  </div>
+</body></html>"""
+    return _dispatch_email(env, client_email, subject, plain, html_body, os.path.join(contract_dir, "client_accepted_preview.eml"))
+
+
+def send_contract_reject_email(contract_meta, contract_dir):
+    env = load_dotenv_dict()
+    cid = contract_meta.get("contract_id", "-")
+    queue_no = contract_meta.get("queue_no") or "-"
+    client_name = contract_meta.get("client_name", "-")
+    client_email = contract_meta.get("client_email", "-")
+    reason = contract_meta.get("reject_reason") or "รายละเอียดสลิปหรือยอดโอนไม่ตรงกับข้อมูลในบัญชี"
+
+    subject = f"[DIGITAL EVIDENCE] ❌ แจ้งผลการตรวจสอบสลิปไม่ตรงกัน — คิว {queue_no}"
+    plain = (
+        f"เรียนคุณ {client_name}\n\n"
+        f"ผู้จัดทำตรวจสอบรายการในคิว {queue_no} (รหัสสัญญา {cid}) พบว่ายอดเงิน/สลิปยังไม่ถูกต้อง:\n"
+        f"เหตุผล: {reason}\n\nกรุณาติดต่อผู้จัดทำหรืออัปโหลดสลิปใหม่ครับ"
+    )
+    html_body = f"""<!DOCTYPE html>
+<html lang="th"><body style="font-family:Sarabun,Tahoma,sans-serif;background:#f8fafc;padding:20px;color:#0f172a;">
+  <div style="max-width:680px;margin:0 auto;background:#fff;border:2px solid #ef4444;border-radius:10px;padding:20px;">
+    <h2 style="margin:0 0 8px 0;color:#991b1b;">❌ แจ้งผลตรวจสลิปคิว {html_lib.escape(str(queue_no))}</h2>
+    <p style="font-size:13.5px;color:#334155;">เรียนคุณ <strong>{html_lib.escape(client_name)}</strong>, ระบบยังไม่สามารถยืนยันรับงานได้ เนื่องจาก:</p>
+    <div style="padding:12px;background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;color:#991b1b;font-weight:700;">{html_lib.escape(str(reason))}</div>
+  </div>
+</body></html>"""
+    return _dispatch_email(env, client_email, subject, plain, html_body, os.path.join(contract_dir, "client_rejected_preview.eml"))
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=["verify_slip", "send_email"])
+    ap.add_argument("action", choices=["verify_slip", "send_email", "send_accept_email", "send_reject_email"])
     ap.add_argument("--slip-path", default="")
     ap.add_argument("--expected-amount", type=float, default=0.0)
     ap.add_argument("--ledger-path", default="")
@@ -566,6 +680,16 @@ def main():
         with open(args.meta_file, "r", encoding="utf-8") as f:
             meta = json.load(f)
         res = send_contract_email_alert(meta, args.contract_dir)
+        print(json.dumps(res, ensure_ascii=False))
+    elif args.action == "send_accept_email":
+        with open(args.meta_file, "r", encoding="utf-8") as f:
+            meta = json.load(f)
+        res = send_contract_accept_email(meta, args.contract_dir)
+        print(json.dumps(res, ensure_ascii=False))
+    elif args.action == "send_reject_email":
+        with open(args.meta_file, "r", encoding="utf-8") as f:
+            meta = json.load(f)
+        res = send_contract_reject_email(meta, args.contract_dir)
         print(json.dumps(res, ensure_ascii=False))
 
 

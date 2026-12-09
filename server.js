@@ -109,11 +109,73 @@ const BACKUPS_DIR = path.join(__dirname, 'Knowledge', 'BACKUPS');
 const BACKUP_COUNTER_FILE = path.join(BACKUPS_DIR, 'counter_state.json');
 const CONTRACTS_DIR = path.join(__dirname, 'Knowledge', 'CONTRACTS');
 const SLIP_LEDGER_FILE = path.join(CONTRACTS_DIR, 'slip_ledger.json');
+const QUEUE_STATE_FILE = path.join(CONTRACTS_DIR, 'queue_state.json');
 const BACKUP_TTL_DAYS = 30;
 const BACKUP_TTL_MS = BACKUP_TTL_DAYS * 24 * 60 * 60 * 1000;
 
 function ensureContractsDir() {
   fs.mkdirSync(CONTRACTS_DIR, { recursive: true });
+}
+
+// FIFO Promise Mutex so concurrent client contract submissions never collide
+let contractQueueMutex = Promise.resolve();
+function withContractQueueLock(fn) {
+  const run = contractQueueMutex.then(fn, fn);
+  contractQueueMutex = run.catch(() => {});
+  return run;
+}
+
+function writeJsonAtomic(filePath, obj) {
+  const tmpPath = `${filePath}.tmp_${Date.now()}_${Math.random().toString(16).slice(2, 8)}`;
+  fs.writeFileSync(tmpPath, JSON.stringify(obj, null, 2), 'utf8');
+  fs.renameSync(tmpPath, filePath);
+}
+
+function reserveNextQueueTicket() {
+  ensureContractsDir();
+  const yr = defaultBuddhistYear();
+  let st = { year: yr, seq: 0 };
+  try {
+    if (fs.existsSync(QUEUE_STATE_FILE)) {
+      const raw = JSON.parse(fs.readFileSync(QUEUE_STATE_FILE, 'utf8'));
+      st.seq = Math.max(0, Math.floor(Number(raw.seq) || 0));
+      st.year = Number(raw.year) || yr;
+    }
+  } catch (_) { }
+  if (st.year !== yr) {
+    st.year = yr;
+    st.seq = 0;
+  }
+  st.seq += 1;
+  st.updated_at = new Date().toISOString();
+  writeJsonAtomic(QUEUE_STATE_FILE, st);
+  return {
+    queue_seq: st.seq,
+    queue_no: `Q-${String(st.seq).padStart(3, '0')}/${st.year}`
+  };
+}
+
+function listAllContracts() {
+  ensureContractsDir();
+  const list = [];
+  for (const entry of fs.readdirSync(CONTRACTS_DIR, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
+    const mp = path.join(CONTRACTS_DIR, entry.name, 'contract_meta.json');
+    if (!fs.existsSync(mp)) continue;
+    try {
+      list.push(JSON.parse(fs.readFileSync(mp, 'utf8')));
+    } catch (_) { }
+  }
+  list.sort((a, b) => String(b.consent_timestamp || '').localeCompare(String(a.consent_timestamp || '')));
+  return list;
+}
+
+function safeContractPublicView(meta) {
+  const clone = { ...meta };
+  const hasPw = Boolean(clone.lock_password && String(clone.lock_password).length > 0);
+  delete clone.lock_password;
+  clone.has_lock_password = hasPw;
+  return clone;
 }
 
 function runPythonContractMailer(action, args = []) {
@@ -1031,16 +1093,92 @@ const server = http.createServer((req, res) => {
     const cfg = readIntegrationConfigSnapshot();
     const cur = readCounterState();
     const nextControlNo = formatControlNo(cur.seq + 1, cur.year);
+    const allContracts = listAllContracts();
+    const pendingCount = allContracts.filter(x => x.status === 'PENDING_OWNER_REVIEW').length;
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({
       ok: true,
       next_control_no: nextControlNo,
+      pending_queue_count: pendingCount,
       expected_bank_name: cfg.expected_bank_name,
       expected_receiver_name: cfg.expected_receiver_name,
       expected_receiver_acct: cfg.expected_receiver_acct,
       bank_api_configured: cfg.bank_api_configured,
       gmail_configured: cfg.gmail_configured
     }));
+    return;
+  }
+
+  if (reqPath === '/api/contract/status' && req.method === 'GET') {
+    const statusUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+    const qId = String(statusUrl.searchParams.get('id') || '').trim();
+    if (!qId) {
+      res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: 'MISSING_ID' }));
+      return;
+    }
+    const all = listAllContracts();
+    const match = all.find(c =>
+      String(c.contract_id || '').toLowerCase() === qId.toLowerCase() ||
+      String(c.queue_no || '').toLowerCase() === qId.toLowerCase() ||
+      String(c.control_no || '').toLowerCase() === qId.toLowerCase()
+    );
+    if (!match) {
+      res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: 'NOT_FOUND' }));
+      return;
+    }
+    const pendingAhead = all.filter(c =>
+      c.status === 'PENDING_OWNER_REVIEW' &&
+      Number(c.queue_seq || 0) > 0 &&
+      Number(c.queue_seq || 0) < Number(match.queue_seq || Number.MAX_SAFE_INTEGER)
+    ).length;
+    const sv = match.slip_verification || {};
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({
+      ok: true,
+      contract_id: match.contract_id,
+      queue_no: match.queue_no || '-',
+      control_no: match.control_no || 'รอออกเลขเมื่อกดรับงาน',
+      status: match.status || 'PENDING_OWNER_REVIEW',
+      ahead_count: pendingAhead,
+      package_name: match.package_name || '-',
+      contract_fee: match.contract_fee || 0,
+      rush_48h: Boolean(match.rush_48h),
+      sla_started: Boolean(match.sla_started),
+      submitted_date_th: match.submitted_date_th || '-',
+      accepted_at_th: match.accepted_at_th || null,
+      due_date_th: match.due_date_th || '-',
+      slip_status_text: sv.passed ? `${sv.mode || 'QR PASS'} (${sv.ref_id || '-'})` : 'รอตรวจสอบ'
+    }));
+    return;
+  }
+
+  if (reqPath === '/api/contract/slip-image' && req.method === 'GET') {
+    const slipUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+    const cid = safeCaseId(slipUrl.searchParams.get('id') || '');
+    const mp = path.join(CONTRACTS_DIR, cid, 'contract_meta.json');
+    if (!fs.existsSync(mp)) {
+      res.writeHead(404);
+      res.end('NOT_FOUND');
+      return;
+    }
+    try {
+      const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+      const slipFile = path.join(CONTRACTS_DIR, cid, 'slip', path.basename(meta.slip_filename || ''));
+      if (!fs.existsSync(slipFile)) {
+        res.writeHead(404);
+        res.end('SLIP_NOT_FOUND');
+        return;
+      }
+      const ext = path.extname(slipFile).toLowerCase();
+      const mime = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
+      res.writeHead(200, { 'Content-Type': mime });
+      fs.createReadStream(slipFile).pipe(res);
+    } catch (_) {
+      res.writeHead(500);
+      res.end('ERROR');
+    }
     return;
   }
 
@@ -1075,7 +1213,7 @@ const server = http.createServer((req, res) => {
   }
 
   if (reqPath === '/api/contract/submit' && req.method === 'POST') {
-    (async () => {
+    withContractQueueLock(async () => {
       try {
         ensureContractsDir();
         const body = await readJsonBody(req);
@@ -1085,6 +1223,12 @@ const server = http.createServer((req, res) => {
           res.end(JSON.stringify({ ok: false, error: 'CONSENT_INCOMPLETE', error_detail: 'ต้องติ๊กยอมรับเงื่อนไขท้ายสัญญาครบทั้ง 3 ข้อ' }));
           return;
         }
+        const rawLockPw = String(body.lock_password || '').trim();
+        if (rawLockPw && !/^[A-Za-z0-9]+$/.test(rawLockPw)) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'INVALID_LOCK_PASSWORD', error_detail: 'รหัสผ่านล็อคไฟล์อนุญาตเฉพาะตัวเลขและภาษาอังกฤษเท่านั้น' }));
+          return;
+        }
         const evFiles = Array.isArray(body.evidence_files) ? body.evidence_files : [];
         if (evFiles.length === 0) {
           res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -1092,7 +1236,7 @@ const server = http.createServer((req, res) => {
           return;
         }
 
-        const contractId = `CTR_${Date.now()}`;
+        const contractId = `CTR_${Date.now()}_${Math.random().toString(16).slice(2, 6)}`;
         const contractDir = path.join(CONTRACTS_DIR, contractId);
         const filesDir = path.join(contractDir, 'files');
         const slipDir = path.join(contractDir, 'slip');
@@ -1110,7 +1254,7 @@ const server = http.createServer((req, res) => {
         const slipPath = path.join(slipDir, safeSlip);
         fs.writeFileSync(slipPath, Buffer.from(slipB64, 'base64'));
 
-        // Verify slip and record in slip_ledger.json
+        // Verify slip and record in slip_ledger.json (protected inside queue mutex!)
         const fee = Number(body.contract_fee || 0);
         const slipRes = await runPythonContractMailer('verify_slip', [
           '--slip-path', slipPath,
@@ -1146,18 +1290,19 @@ const server = http.createServer((req, res) => {
           });
         }
 
-        const curCounter = readCounterState();
-        const nextCtrl = formatControlNo(curCounter.seq + 1, curCounter.year);
+        const qTicket = reserveNextQueueTicket();
         const now = new Date();
         const isRush48h = Boolean(body.rush_48h);
-        const due = new Date(now.getTime() + (isRush48h ? 2 : 7) * 24 * 60 * 60 * 1000);
 
         const contractMeta = {
           contract_id: contractId,
-          control_no: nextCtrl,
+          queue_seq: qTicket.queue_seq,
+          queue_no: qTicket.queue_no,
+          control_no: `รอตรวจรับงาน (${qTicket.queue_no})`,
           client_name: String(body.client_name || '').trim(),
           client_phone: String(body.client_phone || '').trim(),
           client_email: String(body.client_email || '').trim(),
+          lock_password: rawLockPw,
           evidence_kind: String(body.evidence_kind || 'แชทสนทนา + สลิปโอนเงิน'),
           package_id: String(body.package_id || 'standard'),
           package_name: String(body.package_name || 'Standard (สำนวนมาตรฐาน)'),
@@ -1169,9 +1314,12 @@ const server = http.createServer((req, res) => {
           fee_breakdown: String(body.fee_breakdown || '').trim(),
           contract_fee: fee,
           submitted_date: body.submitted_date || now.toISOString().slice(0, 10),
-          due_date: body.due_date || due.toISOString().slice(0, 10),
-          submitted_date_th: now.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' }),
-          due_date_th: due.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' }),
+          due_date: null,
+          submitted_date_th: now.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' น.',
+          due_date_th: `เริ่มนับเมื่อผู้จัดทำตรวจสลิปตรงกันและกดรับงาน (${isRush48h ? 'ไม่เกิน 48 ชม.' : 'ไม่เกิน 7 วัน'})`,
+          sla_started: false,
+          accepted_at: null,
+          accepted_at_th: null,
           client_signature: String(body.client_signature || '').trim(),
           notes: String(body.notes || '').trim(),
           consents: cons,
@@ -1179,11 +1327,11 @@ const server = http.createServer((req, res) => {
           evidence_files: savedEvidence,
           slip_filename: safeSlip,
           slip_verification: slipRes,
-          status: 'SUBMITTED_PAID'
+          status: 'PENDING_OWNER_REVIEW'
         };
 
         const metaFile = path.join(contractDir, 'contract_meta.json');
-        fs.writeFileSync(metaFile, JSON.stringify(contractMeta, null, 2), 'utf8');
+        writeJsonAtomic(metaFile, contractMeta);
 
         let emailRes = { email_sent: false, email_status: 'NOT_SENT' };
         try {
@@ -1195,30 +1343,115 @@ const server = http.createServer((req, res) => {
           emailRes = { email_sent: false, email_status: 'ERROR', email_reason: eMail.message };
         }
         contractMeta.email_alert = emailRes;
-        fs.writeFileSync(metaFile, JSON.stringify(contractMeta, null, 2), 'utf8');
+        writeJsonAtomic(metaFile, contractMeta);
 
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ ok: true, contract: contractMeta, email: emailRes }));
+        res.end(JSON.stringify({ ok: true, contract: safeContractPublicView(contractMeta), email: emailRes }));
       } catch (err) {
         res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ ok: false, error: err.message }));
       }
-    })();
+    });
+    return;
+  }
+
+  if (reqPath === '/api/contract/accept' && req.method === 'POST') {
+    withContractQueueLock(async () => {
+      try {
+        const body = await readJsonBody(req);
+        const contractId = safeCaseId(body.contract_id);
+        const contractDir = path.join(CONTRACTS_DIR, contractId);
+        const mp = path.join(contractDir, 'contract_meta.json');
+        if (!fs.existsSync(mp)) {
+          res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'CONTRACT_NOT_FOUND' }));
+          return;
+        }
+        const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+        if (meta.status === 'ACCEPTED_IN_PROGRESS' && meta.sla_started) {
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: true, contract: meta, already_accepted: true }));
+          return;
+        }
+        const now = new Date();
+        const isRush = Boolean(meta.rush_48h);
+        const due = new Date(now.getTime() + (isRush ? 2 : 7) * 24 * 60 * 60 * 1000);
+        const counterRes = stepCounterState('inc');
+
+        meta.control_no = counterRes.control_no;
+        meta.status = 'ACCEPTED_IN_PROGRESS';
+        meta.sla_started = true;
+        meta.accepted_at = now.toISOString();
+        meta.accepted_at_th = now.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' น.';
+        meta.due_date = due.toISOString().slice(0, 10);
+        meta.due_date_th = due.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' น.';
+        writeJsonAtomic(mp, meta);
+
+        let acceptEmail = { email_sent: false, email_status: 'NOT_SENT' };
+        try {
+          acceptEmail = await runPythonContractMailer('send_accept_email', [
+            '--contract-dir', contractDir,
+            '--meta-file', mp
+          ]);
+        } catch (eMail) {
+          acceptEmail = { email_sent: false, email_status: 'ERROR', email_reason: eMail.message };
+        }
+        meta.accept_email_alert = acceptEmail;
+        writeJsonAtomic(mp, meta);
+
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: true, contract: meta, accept_email: acceptEmail }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    });
+    return;
+  }
+
+  if (reqPath === '/api/contract/reject' && req.method === 'POST') {
+    withContractQueueLock(async () => {
+      try {
+        const body = await readJsonBody(req);
+        const contractId = safeCaseId(body.contract_id);
+        const contractDir = path.join(CONTRACTS_DIR, contractId);
+        const mp = path.join(contractDir, 'contract_meta.json');
+        if (!fs.existsSync(mp)) {
+          res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'CONTRACT_NOT_FOUND' }));
+          return;
+        }
+        const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+        meta.status = 'REJECTED_SLIP_MISMATCH';
+        meta.sla_started = false;
+        meta.reject_reason = String(body.reason || 'สลิปหรือยอดเงินไม่ตรงกับรายการในบัญชีธนาคาร').trim();
+        meta.rejected_at = new Date().toISOString();
+        writeJsonAtomic(mp, meta);
+
+        let rejectEmail = { email_sent: false, email_status: 'NOT_SENT' };
+        try {
+          rejectEmail = await runPythonContractMailer('send_reject_email', [
+            '--contract-dir', contractDir,
+            '--meta-file', mp
+          ]);
+        } catch (eMail) {
+          rejectEmail = { email_sent: false, email_status: 'ERROR', email_reason: eMail.message };
+        }
+        meta.reject_email_alert = rejectEmail;
+        writeJsonAtomic(mp, meta);
+
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: true, contract: meta, reject_email: rejectEmail }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    });
     return;
   }
 
   if (reqPath === '/api/contract/list' && req.method === 'GET') {
-    ensureContractsDir();
-    const list = [];
-    for (const entry of fs.readdirSync(CONTRACTS_DIR, { withFileTypes: true })) {
-      if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
-      const mp = path.join(CONTRACTS_DIR, entry.name, 'contract_meta.json');
-      if (!fs.existsSync(mp)) continue;
-      try {
-        list.push(JSON.parse(fs.readFileSync(mp, 'utf8')));
-      } catch (_) { }
-    }
-    list.sort((a, b) => String(b.consent_timestamp || '').localeCompare(String(a.consent_timestamp || '')));
+    const list = listAllContracts();
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({ ok: true, contracts: list }));
     return;
