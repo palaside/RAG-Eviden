@@ -4415,7 +4415,7 @@
     body,
     html {
       background-color: #070a0f;
-      background-image: radial-gradient(circle at 15% 15%, var(--bg-glow-cyan) 0, transparent 45%), radial-gradient(circle at 85% 20%, var(--bg-glow-purple) 0, transparent 40%), radial-gradient(circle at 50% 80%, var(--bg-glow-emerald) 0, transparent 50%), linear-gradient(180deg, #070a0fb8 0, #0b0f17d1 100%), url(/BG.png);
+      background-image: radial-gradient(circle at 15% 15%, var(--bg-glow-cyan) 0, transparent 45%), radial-gradient(circle at 85% 20%, var(--bg-glow-purple) 0, transparent 40%), radial-gradient(circle at 50% 80%, var(--bg-glow-emerald) 0, transparent 50%), linear-gradient(180deg, #070a0fb8 0, #0b0f17d1 100%);
       width: 100%;
       height: 100%;
       color: var(--glass-text-on-glass);
@@ -9587,8 +9587,23 @@
 
       renderStagingBufferCards();
       reconcileAndRenderTask0();
+      if (typeof setWorkflowStepperStage === 'function') setWorkflowStepperStage(3);
       if (switchTabRaw) switchCourtTab('raw');
       renderEvidenceCanvas(currentCanvasPage);
+    }
+
+    function setWorkflowStepperStage(activeStage) {
+      const n = Math.max(1, Math.min(4, Number(activeStage) || 2));
+      for (let i = 1; i <= 4; i++) {
+        const item = document.getElementById(`stepItem${i}`);
+        const badge = document.getElementById(`stepBadge${i}`);
+        if (!item || !badge) continue;
+        const done = i < n || (n === 4 && i === 4);
+        const cur = i === n && n < 4;
+        item.className = `flex shrink-0 items-center gap-2 whitespace-nowrap font-semibold cursor-pointer transition-colors ${done ? 'text-emerald-400' : (cur ? 'text-sky-400' : 'text-slate-500')}`;
+        badge.className = `w-5 h-5 rounded-full border flex items-center justify-center text-[11px] font-bold ${done ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-400' : (cur ? 'bg-sky-500/20 border-sky-400/60 text-sky-400' : 'bg-white/5 border-white/10 text-slate-500')}`;
+        badge.innerText = done ? '✓' : String(i);
+      }
     }
 
     async function triggerProcessEvidence(fromSortGate = false) {
@@ -9617,6 +9632,7 @@
           body: JSON.stringify({
             caseId: window.LiveCaseId,
             case_no: getActiveCaseNo(),
+            plaintiff_name: (window.ActiveJobSpec && window.ActiveJobSpec.client_name) || '',
             ordered_ids: orderedIds,
             selected_pois: selectedPois,
             job_spec: window.ActiveJobSpec || null,
@@ -9630,6 +9646,7 @@
 
         applyProcessedPipelineToUi(data, { switchTabRaw: true });
         syncControlCounterAndBackups();
+        if (typeof setWorkflowStepperStage === 'function') setWorkflowStepperStage(3);
         if (window.ActiveJobSpec) {
           renderActiveJobSpecBanner(window.ActiveJobSpec, true);
         }
@@ -10598,7 +10615,53 @@
     // =========================================================================
     // TASK 3 AGGREGATOR & TARGETS ENGINE (EVENT-DRIVEN PURE ZERO STATE)
     // =========================================================================
+    window.Task3SelectedTargets = window.Task3SelectedTargets || new Set();
+
+    function renderTask3SelectedTargetsList() {
+      const box = document.getElementById('task3SelectedTargetsList');
+      if (!box) return;
+      const selected = window.Task3SelectedTargets ? Array.from(window.Task3SelectedTargets) : [];
+      if (selected.length === 0) {
+        box.className = 'p-2.5 rounded-xl border border-white/10 bg-black/20 text-center text-xs text-slate-400';
+        box.innerText = 'ยังไม่มีรายชื่อบุคคลที่เลือกหรือเพิ่มด้วยตนเอง';
+        return;
+      }
+      box.className = 'p-2 rounded-xl border border-sky-400/35 bg-sky-950/25 flex flex-wrap gap-1.5 text-xs';
+      box.innerHTML = selected.map(name => `
+        <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:rgba(14,165,233,0.2);border:1px solid rgba(56,189,248,0.45);color:#bae6fd;font-weight:700;font-size:11px;">
+          🎯 ${a6Esc(name)}
+          <button type="button" onclick="toggleTask3Target('${a6Esc(name).replace(/'/g, "\\'")}')" style="background:transparent;border:0;color:#fecaca;cursor:pointer;font-weight:800;padding:0 2px;">✕</button>
+        </span>
+      `).join('');
+    }
+
+    function toggleTask3Target(name) {
+      const clean = String(name || '').trim();
+      if (!clean) return;
+      window.Task3SelectedTargets = window.Task3SelectedTargets || new Set();
+      if (window.Task3SelectedTargets.has(clean)) {
+        window.Task3SelectedTargets.delete(clean);
+      } else {
+        window.Task3SelectedTargets.add(clean);
+      }
+      renderTask3SelectedTargetsList();
+      reconcileAndRenderTask0();
+    }
+
+    function addTask3CustomTarget() {
+      const inp = document.getElementById('task3CustomInput');
+      if (!inp) return;
+      const clean = String(inp.value || '').trim();
+      if (!clean) return;
+      window.Task3SelectedTargets = window.Task3SelectedTargets || new Set();
+      window.Task3SelectedTargets.add(clean);
+      inp.value = '';
+      renderTask3SelectedTargetsList();
+      reconcileAndRenderTask0();
+    }
+
     function executeTask3Aggregator() {
+      renderTask3SelectedTargetsList();
       const countEl = document.getElementById('task3RecipientCount');
       const cardsSlot = document.getElementById('task3RecipientCards');
       if (!cardsSlot) return;
@@ -13229,6 +13292,7 @@
           if (typeof reconcileAndRenderTask0 === 'function') reconcileAndRenderTask0();
         }
         syncControlCounterAndBackups();
+        if (typeof setWorkflowStepperStage === 'function') setWorkflowStepperStage(4);
 
         showEventToast(
           '📑 แพ็คชุดเอกสารส่งลูกค้า & สำรอง BackUp สำเร็จ!',
@@ -13255,13 +13319,15 @@
     // 30-DAY CUSTOMER DATABASE BACKUP VAULT (MarkItDown .md + JSON Restore)
     // =========================================================================
     async function openBackupVaultModal() {
+      const staleContracts = document.getElementById('clientContractsModal');
+      if (staleContracts) staleContracts.remove();
       const data = await syncControlCounterAndBackups();
       const list = (data && data.backups) || [];
       let modal = document.getElementById('backupVaultModal');
       if (!modal) {
         modal = document.createElement('div');
         modal.id = 'backupVaultModal';
-        modal.style.cssText = 'position:fixed;inset:0;z-index:10300;background:rgba(2,6,23,0.88);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;';
+        modal.style.cssText = 'position:fixed;inset:0;z-index:10360;background:rgba(2,6,23,0.88);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;';
         document.body.appendChild(modal);
       }
       const rowsHtml = list.length > 0 ? list.map(b => {
@@ -13348,6 +13414,13 @@
         if (window.ActiveJobSpec && data.control_no) {
           window.ActiveJobSpec.control_no = data.control_no;
           window.ActiveJobSpec.control_no_assigned = Boolean(data.meta && data.meta.control_no_assigned);
+        }
+        const restoredTargets = (window.ActiveJobSpec && Array.isArray(window.ActiveJobSpec.target_persons)) ? window.ActiveJobSpec.target_persons : [];
+        if (restoredTargets.length > 0) {
+          window.Task3SelectedTargets = window.Task3SelectedTargets || new Set();
+          window.Task3SelectedTargets.clear();
+          restoredTargets.forEach(t => { if (t && t.name) window.Task3SelectedTargets.add(String(t.name).trim()); });
+          if (typeof renderTask3SelectedTargetsList === 'function') renderTask3SelectedTargetsList();
         }
         renderActiveJobSpecBanner(window.ActiveJobSpec, Boolean(data.processed));
         setActiveCaseNo(data.control_no || '000/2569');
@@ -13477,6 +13550,7 @@
           }, 450);
         }
         if (data.control_no) setActiveCaseNo(data.control_no);
+        if (typeof setWorkflowStepperStage === 'function') setWorkflowStepperStage(4);
         await openBackupVaultModal();
         showEventToast(
           '📑 ส่งออก PDF จากหน้า BackUp เรียบร้อย!',
@@ -13510,10 +13584,14 @@
     // CLIENT CONTRACT INBOX + GMAIL SMTP & BANK SLIP API CONFIG MODAL
     // =========================================================================
     async function openClientContractsModal() {
+      const staleBackup = document.getElementById('backupVaultModal');
+      if (staleBackup) staleBackup.remove();
+      window.__integrationsAdminPinConfigured = false;
       const [cRes, sRes] = await Promise.all([
         fetch('/api/contract/list').then(r => r.json()).catch(() => ({ contracts: [] })),
         fetch('/api/settings/integrations').then(r => r.json()).catch(() => ({}))
       ]);
+      window.__integrationsAdminPinConfigured = Boolean(sRes.admin_pin_configured);
       const contracts = cRes.contracts || [];
       const cBadge = document.getElementById('contractCountBadge');
       if (cBadge) cBadge.innerText = String(contracts.length);
@@ -13543,8 +13621,8 @@
               : isRejected
                 ? `<span style="padding:2px 8px;border-radius:6px;background:#f43f5e;color:#fff;font-weight:800;font-size:11px;">❌ สลิปไม่ตรง</span>`
                 : `<span style="padding:2px 8px;border-radius:6px;background:#fbbf24;color:#0f172a;font-weight:800;font-size:11px;">🟡 รอตรวจยอด &amp; กดรับงาน</span>`;
-        const lockPwHtml = c.lock_password
-          ? `<span style="padding:2px 8px;border-radius:6px;background:rgba(244,63,94,0.18);border:1px solid rgba(251,113,133,0.45);color:#fecdd3;font-family:monospace;font-size:11.5px;font-weight:800;">🔑 รหัสล็อคไฟล์: ${a6Esc(c.lock_password)}</span>`
+        const lockPwHtml = c.has_lock_password
+          ? `<span id="lockPwSlot_${a6Esc(c.contract_id)}" style="display:inline-flex;align-items:center;gap:5px;"><span style="padding:2px 8px;border-radius:6px;background:rgba(244,63,94,0.18);border:1px solid rgba(251,113,133,0.45);color:#fecdd3;font-size:11px;font-weight:700;">🔒 ตั้งรหัสล็อคไฟล์ (ซ่อนด้วย PIN)</span><button type="button" onclick="revealContractLockPassword('${a6Esc(c.contract_id)}', this)" style="padding:2px 8px;border-radius:6px;background:#1e293b;border:1px solid #fbbf24;color:#fde68a;font-size:11px;font-weight:700;cursor:pointer;">👁️ ดูรหัส (PIN)</button></span>`
           : `<span style="font-size:11px;color:#64748b;">(ไม่ได้ตั้งรหัสไฟล์)</span>`;
         const targetsHtml = Array.isArray(c.target_persons) && c.target_persons.length
           ? `🎯 เป้าหมาย (${c.target_persons.length}): ` + c.target_persons.map(t => `<span style="padding:1px 6px;border-radius:5px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#bae6fd;font-size:11px;">${a6Esc(t.name)} <em style="color:#94a3b8;">(${a6Esc(t.role_label || t.role || 'อัตโนมัติ')})</em></span>`).join(' ')
@@ -13574,7 +13652,9 @@
               <a href="/api/contract/slip-image?id=${encodeURIComponent(c.contract_id)}" target="_blank" style="padding:7px 11px;border-radius:8px;background:#1e293b;border:1px solid #475569;color:#e2e8f0;font-weight:700;font-size:11.5px;text-decoration:none;">🧾 ดูรูปสลิป</a>
               ${!isAccepted ? `<button type="button" onclick="acceptClientContract('${a6Esc(c.contract_id)}')" style="padding:7px 12px;border-radius:8px;background:#10b981;color:#052e16;font-weight:800;font-size:12px;border:0;cursor:pointer;">✅ ยืนยันสลิปตรง &amp; รับงาน (เริ่มนับเวลา)</button>` : ''}
               ${!isAccepted && !isRejected ? `<button type="button" onclick="rejectClientContract('${a6Esc(c.contract_id)}')" style="padding:7px 11px;border-radius:8px;background:#991b1b;color:#fecaca;font-weight:700;font-size:11.5px;border:0;cursor:pointer;">❌ สลิปไม่ตรง</button>` : ''}
-              <button type="button" onclick="loadClientContractIntoApp('${a6Esc(c.contract_id)}')" style="padding:7px 13px;border-radius:8px;background:linear-gradient(135deg,#0284c7,#10b981);color:#fff;font-weight:700;font-size:12px;border:0;cursor:pointer;">📋 โหลดใบสเป็คเข้าแอป (รอประมวลผล)</button>
+              ${isAccepted
+                ? `<button type="button" onclick="loadClientContractIntoApp('${a6Esc(c.contract_id)}')" style="padding:7px 13px;border-radius:8px;background:linear-gradient(135deg,#0284c7,#10b981);color:#fff;font-weight:700;font-size:12px;border:0;cursor:pointer;">📋 โหลดใบสเป็คเข้าแอป (รอประมวลผล)</button>`
+                : `<button type="button" disabled title="ต้องกด 'ยืนยันสลิปตรง &amp; รับงาน' ก่อนจึงจะโหลดใบสเป็คเข้าแอปได้" style="padding:7px 13px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#64748b;font-weight:700;font-size:12px;cursor:not-allowed;opacity:0.65;">🔒 รอรับงานก่อนโหลดเข้าแอป</button>`}
             </div>
           </div>`;
       }).join('') : '<div style="text-align:center;padding:26px;color:#64748b;font-size:13px;">ยังไม่มีคำร้องใบสัญญาจ้างจากลูกค้า — แชร์ลิงก์หน้า <code>/contract</code> ให้ลูกค้ากรอกและส่งสลิปเข้ามาได้เลยครับ</div>';
@@ -13603,6 +13683,7 @@
                 <div><label style="color:#94a3b8;display:block;">อีเมลปลายทางรับแจ้งเตือน</label><input id="cfgAlertTo" type="email" value="${a6Esc(sRes.alert_to_email || '')}" placeholder="เหมือน Gmail ผู้ส่ง" style="width:100%;background:#050811;border:1px solid #334155;border-radius:6px;padding:6px 8px;color:#fff;"></div>
                 <div><label style="color:#94a3b8;display:block;">SlipOK Branch ID ${sRes.slipok_configured ? '✅' : ''}</label><input id="cfgSlipOkBranch" type="text" placeholder="เสียบเมื่อพร้อมตรวจธนาคารจริง" style="width:100%;background:#050811;border:1px solid #334155;border-radius:6px;padding:6px 8px;color:#fff;"></div>
                 <div><label style="color:#94a3b8;display:block;">SlipOK / EasySlip API Key</label><input id="cfgSlipOkKey" type="password" placeholder="SLIPOK_API_KEY (ถ้ามี)" style="width:100%;background:#050811;border:1px solid #334155;border-radius:6px;padding:6px 8px;color:#fff;"></div>
+                <div><label style="color:#94a3b8;display:block;">Admin PIN (ดูรหัสล็อคไฟล์ &amp; AI) ${sRes.admin_pin_configured ? '✅(ตั้งแล้ว)' : '⚠️(ยังไม่ตั้ง)'}</label><input id="cfgAdminPin" type="password" placeholder="ตั้งรหัส PIN 4–8 หลัก (เว้นว่างถ้าไม่เปลี่ยน)" style="width:100%;background:#050811;border:1px solid #334155;border-radius:6px;padding:6px 8px;color:#fff;"></div>
               </div>
               <div style="margin-top:10px;text-align:right;">
                 <button type="button" onclick="saveClientContractIntegrations()" style="padding:7px 14px;border-radius:8px;background:#f59e0b;color:#0f172a;font-weight:800;font-size:12px;border:0;cursor:pointer;">💾 บันทึกการตั้งค่าลง .env</button>
@@ -13616,6 +13697,29 @@
         </div>`;
     }
 
+    async function revealContractLockPassword(contractId, btnEl) {
+      const pin = prompt('🔑 กรอกรหัส Admin PIN เพื่อเปิดดูรหัสผ่านล็อคไฟล์ของลูกค้า:');
+      if (!pin) return;
+      try {
+        const res = await fetch('/api/contract/reveal-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contract_id: contractId, pin })
+        });
+        const d = await res.json();
+        if (!res.ok || !d.ok) {
+          throw new Error(d.message || d.error || 'REVEAL_PASSWORD_FAILED');
+        }
+        const slot = document.getElementById(`lockPwSlot_${contractId}`);
+        if (slot) {
+          slot.innerHTML = `<span style="padding:2px 8px;border-radius:6px;background:rgba(16,185,129,0.2);border:1px solid #34d399;color:#a7f3d0;font-family:monospace;font-size:11.5px;font-weight:800;">🔑 รหัสล็อคไฟล์: ${a6Esc(d.lock_password || '-')}</span>`;
+        }
+        showEventToast('🔓 ตรวจสอบ Admin PIN สำเร็จ', 'แสดงรหัสผ่านล็อคไฟล์ชั่วคราวแล้ว', 'success');
+      } catch (err) {
+        showEventToast('ไม่สามารถเปิดดูรหัสผ่านได้', String(err.message || err), 'error');
+      }
+    }
+
     async function saveClientContractIntegrations() {
       const payload = {
         EXPECTED_BANK_NAME: document.getElementById('cfgBankName')?.value || '',
@@ -13625,8 +13729,14 @@
         GMAIL_APP_PASSWORD: document.getElementById('cfgGmailPass')?.value || '',
         ALERT_TO_EMAIL: document.getElementById('cfgAlertTo')?.value || '',
         SLIPOK_BRANCH_ID: document.getElementById('cfgSlipOkBranch')?.value || '',
-        SLIPOK_API_KEY: document.getElementById('cfgSlipOkKey')?.value || ''
+        SLIPOK_API_KEY: document.getElementById('cfgSlipOkKey')?.value || '',
+        ADMIN_PIN: document.getElementById('cfgAdminPin')?.value || ''
       };
+      if (payload.ADMIN_PIN && window.__integrationsAdminPinConfigured) {
+        const curPin = prompt('กรุณากรอก Admin PIN เดิมเพื่อยืนยันการเปลี่ยน PIN ใหม่:');
+        if (!curPin) return;
+        payload.current_admin_pin = curPin;
+      }
       try {
         const res = await fetch('/api/settings/integrations', {
           method: 'POST',
@@ -13634,8 +13744,8 @@
           body: JSON.stringify(payload)
         });
         const d = await res.json();
-        if (!res.ok || !d.ok) throw new Error(d.error || 'SAVE_FAILED');
-        showEventToast('💾 บันทึกการตั้งค่า Gmail & บัญชีรับเงินสำเร็จ', 'ระบบพร้อมใช้งานกับหน้าสัญญา /contract แล้ว', 'success');
+        if (!res.ok || !d.ok) throw new Error(d.message || d.error || 'SAVE_FAILED');
+        showEventToast('💾 บันทึกการตั้งค่า Gmail, PIN & บัญชีรับเงินสำเร็จ', 'ระบบพร้อมใช้งานกับหน้าสัญญา /contract แล้ว', 'success');
         openClientContractsModal();
       } catch (err) {
         showEventToast('บันทึกตั้งค่าไม่สำเร็จ', String(err.message || err), 'error');
@@ -13685,7 +13795,7 @@
           body: JSON.stringify({ contract_id: contractId })
         });
         const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || 'LOAD_CONTRACT_FAILED');
+        if (!res.ok || !data.ok) throw new Error(data.message || data.error || 'LOAD_CONTRACT_FAILED');
 
         window.LiveCaseId = data.caseId;
         window.LiveRestoredFromBackup = false;
@@ -13699,13 +13809,15 @@
 
         const passEl = document.getElementById('exportPasswordInput');
         if (passEl) {
-          passEl.value = (window.ActiveJobSpec && window.ActiveJobSpec.lock_password) || (data.contract && data.contract.lock_password) || '';
+          passEl.value = '';
+          const hasContractLock = Boolean((window.ActiveJobSpec && window.ActiveJobSpec.has_lock_password) || (data.contract && data.contract.has_lock_password));
+          passEl.placeholder = hasContractLock ? '🔒 ใช้รหัสจากใบสเป็คอัตโนมัติ (ปลอดภัย)' : 'ระบุรหัสล็อค PDF (ถ้าต้องการ)';
         }
         const specTargets = (data.contract && Array.isArray(data.contract.target_persons)) ? data.contract.target_persons : [];
-        if (specTargets.length > 0 && window.Task3SelectedTargets && typeof window.Task3SelectedTargets.clear === 'function') {
-          window.Task3SelectedTargets.clear();
-          specTargets.forEach(t => { if (t && t.name) window.Task3SelectedTargets.add(t.name); });
-        }
+        window.Task3SelectedTargets = window.Task3SelectedTargets || new Set();
+        window.Task3SelectedTargets.clear();
+        specTargets.forEach(t => { if (t && t.name) window.Task3SelectedTargets.add(String(t.name).trim()); });
+        if (typeof renderTask3SelectedTargetsList === 'function') renderTask3SelectedTargetsList();
 
         const recs = (data.intake && data.intake.records) || [];
         Task0EvidenceRegistry = recs.map((rec) => ({
@@ -13750,6 +13862,7 @@
         renderActiveJobSpecBanner(window.ActiveJobSpec, false);
         renderStagingBufferCards();
         reconcileAndRenderTask0();
+        if (typeof setWorkflowStepperStage === 'function') setWorkflowStepperStage(2);
         switchCourtTab('raw');
         renderEvidenceCanvas(0);
         const hasRisk = Task0EvidenceRegistry.some(r => String(r.sortConfidence || '').startsWith('RED'));

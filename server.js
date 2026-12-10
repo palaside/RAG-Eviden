@@ -466,6 +466,7 @@ function readIntegrationConfigSnapshot() {
     slipok_configured: Boolean((envNow.SLIPOK_API_KEY || process.env.SLIPOK_API_KEY) && (envNow.SLIPOK_BRANCH_ID || process.env.SLIPOK_BRANCH_ID)),
     easyslip_configured: Boolean(envNow.EASYSLIP_API_KEY || process.env.EASYSLIP_API_KEY),
     thunder_configured: Boolean(envNow.THUNDER_API_KEY || process.env.THUNDER_API_KEY),
+    admin_pin_configured: Boolean(getAdminPin()),
     bank_api_configured: Boolean(
       ((envNow.SLIPOK_API_KEY || process.env.SLIPOK_API_KEY) && (envNow.SLIPOK_BRANCH_ID || process.env.SLIPOK_BRANCH_ID)) ||
       envNow.EASYSLIP_API_KEY || process.env.EASYSLIP_API_KEY ||
@@ -659,7 +660,7 @@ function saveCaseBackupSnapshot(caseDir, cid, controlNo, statusTag, extraMeta = 
       created_at: new Date(nowMs).toISOString(),
       expires_at_ms: nowMs + BACKUP_TTL_MS,
       expires_at: new Date(nowMs + BACKUP_TTL_MS).toISOString(),
-      plaintiff_name: proc.plaintiff_name || jobSpec.client_name || 'ผู้เสียหาย',
+      plaintiff_name: (jobSpec && jobSpec.client_name) || proc.plaintiff_name || 'ผู้เสียหาย',
       defendant_name: proc.defendant_name || (proc.recipients && proc.recipients[0] && proc.recipients[0].name) || (jobSpec.target_persons && jobSpec.target_persons[0] && jobSpec.target_persons[0].name) || 'รอระบุคู่กรณี',
       tx_count: (proc.transactions || []).length,
       total_files: (proc.metrics && proc.metrics.total_files) || (proc.records || []).length || 0,
@@ -1097,12 +1098,26 @@ const server = http.createServer((req, res) => {
         const caseDir = path.join(LIVE_CASES_DIR, cid);
         fs.mkdirSync(caseDir, { recursive: true });
         const payloadFile = path.join(caseDir, 'lock_payload.json');
+        const specFile = path.join(caseDir, 'job_spec.json');
+        let existingSpec = null;
+        if (fs.existsSync(specFile)) {
+          try { existingSpec = JSON.parse(fs.readFileSync(specFile, 'utf8')); } catch (_) { }
+        }
+        const mergedSpec = payload.job_spec ? { ...(existingSpec || {}), ...payload.job_spec } : existingSpec;
+        if (mergedSpec && !mergedSpec.lock_password) {
+          const recoveredPw = resolveServerContractPassword(caseDir, mergedSpec);
+          if (recoveredPw) {
+            mergedSpec.lock_password = recoveredPw;
+            mergedSpec.has_lock_password = true;
+          }
+        }
+        if (mergedSpec) {
+          payload.job_spec = mergedSpec;
+          fs.writeFileSync(specFile, JSON.stringify(mergedSpec, null, 2), 'utf8');
+        }
         fs.writeFileSync(payloadFile, JSON.stringify(payload, null, 2), 'utf8');
         const out = await runPythonFlow('lock_and_process', caseDir, ['--payload-file', payloadFile]);
         out.caseId = cid;
-        if (payload.job_spec) {
-          fs.writeFileSync(path.join(caseDir, 'job_spec.json'), JSON.stringify(payload.job_spec, null, 2), 'utf8');
-        }
         const backupMeta = saveCaseBackupSnapshot(caseDir, cid, payload.case_no || out.case_no, 'PROCESSED_READY', {
           control_no_assigned: Boolean(payload.control_no_assigned || out.control_no_assigned)
         });
@@ -1110,6 +1125,7 @@ const server = http.createServer((req, res) => {
           out.backup_id = backupMeta.backup_id;
           out.control_no = backupMeta.control_no;
         }
+        if (out.job_spec) out.job_spec = safeJobSpecPublicView(out.job_spec);
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify(out));
       } catch (err) {
@@ -1120,6 +1136,36 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  function resolveServerContractPassword(caseDir, specObj) {
+    if (specObj && specObj.lock_password) return String(specObj.lock_password).trim();
+    try {
+      const sp = path.join(caseDir, 'job_spec.json');
+      if (fs.existsSync(sp)) {
+        const s = JSON.parse(fs.readFileSync(sp, 'utf8'));
+        if (s && s.lock_password) return String(s.lock_password).trim();
+      }
+    } catch (_) { }
+    try {
+      const bp = path.join(caseDir, 'backup_meta.json');
+      if (fs.existsSync(bp)) {
+        const b = JSON.parse(fs.readFileSync(bp, 'utf8'));
+        if (b && b.lock_password) return String(b.lock_password).trim();
+      }
+    } catch (_) { }
+    const cidRef = (specObj && specObj.contract_id) || '';
+    if (cidRef) {
+      try {
+        const cmp = path.join(CONTRACTS_DIR, safeCaseId(cidRef), 'contract_meta.json');
+        if (fs.existsSync(cmp)) {
+          const cm = JSON.parse(fs.readFileSync(cmp, 'utf8'));
+          if (cm && cm.lock_password) return String(cm.lock_password).trim();
+          if (cm && cm.job_spec && cm.job_spec.lock_password) return String(cm.job_spec.lock_password).trim();
+        }
+      } catch (_) { }
+    }
+    return '';
+  }
+
   async function executePdfExportForCase(caseDir, cid, payload = {}) {
     const procJsonPath = path.join(caseDir, 'processed_pipeline.json');
     const specJsonPath = path.join(caseDir, 'job_spec.json');
@@ -1127,10 +1173,11 @@ const server = http.createServer((req, res) => {
     if (fs.existsSync(procJsonPath)) {
       try { pObj = JSON.parse(fs.readFileSync(procJsonPath, 'utf8')); } catch (_) { }
     }
-    let specObj = payload.job_spec || null;
-    if (!specObj && fs.existsSync(specJsonPath)) {
-      try { specObj = JSON.parse(fs.readFileSync(specJsonPath, 'utf8')); } catch (_) { }
-    }
+    let specObj = fs.existsSync(specJsonPath)
+      ? (() => { try { return JSON.parse(fs.readFileSync(specJsonPath, 'utf8')); } catch (_) { return null; } })()
+      : null;
+    if (!specObj && payload.job_spec) specObj = payload.job_spec;
+    else if (specObj && payload.job_spec) specObj = { ...specObj, ...payload.job_spec, lock_password: specObj.lock_password || payload.job_spec.lock_password || '' };
     if (!specObj && pObj && pObj.job_spec) specObj = pObj.job_spec;
 
     const alreadyAssigned = Boolean(
@@ -1153,7 +1200,7 @@ const server = http.createServer((req, res) => {
       officialControlNo = activeCounter.control_no;
     }
 
-    const effectivePw = String(payload.password || (specObj && specObj.lock_password) || '').trim();
+    const effectivePw = String(payload.password || resolveServerContractPassword(caseDir, specObj) || '').trim();
     const exportPayload = {
       ...payload,
       case_no: officialControlNo,
@@ -1345,14 +1392,20 @@ const server = http.createServer((req, res) => {
         if (processed) {
           processed.caseId = restoredCid;
           processed.restored_from_backup = id;
+          if (processed.job_spec) processed.job_spec = safeJobSpecPublicView(processed.job_spec);
         }
+        const safeMeta = { ...meta };
+        const metaHasPw = Boolean(safeMeta.has_lock_password || (safeMeta.lock_password && String(safeMeta.lock_password).length > 0));
+        delete safeMeta.lock_password;
+        safeMeta.has_lock_password = metaHasPw;
+        if (safeMeta.job_spec) safeMeta.job_spec = safeJobSpecPublicView(safeMeta.job_spec);
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({
           ok: true,
           caseId: restoredCid,
           backup_id: id,
           control_no: meta.control_no || (processed && processed.case_no) || '000/2569',
-          meta,
+          meta: safeMeta,
           processed,
           intake
         }));
@@ -1883,7 +1936,7 @@ const server = http.createServer((req, res) => {
         const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
         if (meta.status === 'ACCEPTED_IN_PROGRESS' && meta.sla_started) {
           res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-          res.end(JSON.stringify({ ok: true, contract: meta, already_accepted: true }));
+          res.end(JSON.stringify({ ok: true, contract: safeContractPublicView(meta), already_accepted: true }));
           return;
         }
         const now = new Date();
@@ -1924,7 +1977,7 @@ const server = http.createServer((req, res) => {
         writeJsonAtomic(mp, meta);
 
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ ok: true, contract: meta, accept_email: acceptEmail }));
+        res.end(JSON.stringify({ ok: true, contract: safeContractPublicView(meta), accept_email: acceptEmail }));
       } catch (err) {
         res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ ok: false, error: err.message }));
@@ -1975,9 +2028,48 @@ const server = http.createServer((req, res) => {
   }
 
   if (reqPath === '/api/contract/list' && req.method === 'GET') {
-    const list = listAllContracts();
+    const list = listAllContracts().map(safeContractPublicView);
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({ ok: true, contracts: list }));
+    return;
+  }
+
+  if (reqPath === '/api/contract/reveal-password' && req.method === 'POST') {
+    (async () => {
+      try {
+        const body = await readJsonBody(req);
+        const contractId = safeCaseId(body.contract_id);
+        const mp = path.join(CONTRACTS_DIR, contractId, 'contract_meta.json');
+        if (!fs.existsSync(mp)) {
+          res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'CONTRACT_NOT_FOUND' }));
+          return;
+        }
+        const expectedPin = getAdminPin();
+        if (!expectedPin) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({
+            ok: false,
+            error: 'ADMIN_PIN_NOT_CONFIGURED',
+            message: 'กรุณาตั้งค่า Admin PIN ในกล่อง ⚙️ ตั้งค่าด้านบนก่อน เพื่อปลดล็อคดูรหัสผ่านลูกค้า'
+          }));
+          return;
+        }
+        const pin = body.pin || req.headers['x-admin-pin'] || '';
+        if (!verifyAdminPin(pin)) {
+          res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'INVALID_ADMIN_PIN', message: 'รหัส Admin PIN ไม่ถูกต้อง' }));
+          return;
+        }
+        const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+        const pw = String(meta.lock_password || (meta.job_spec && meta.job_spec.lock_password) || '').trim();
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: true, contract_id: contractId, has_lock_password: Boolean(pw), lock_password: pw }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    })();
     return;
   }
 
@@ -1994,6 +2086,15 @@ const server = http.createServer((req, res) => {
           return;
         }
         const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+        if (!['ACCEPTED_IN_PROGRESS', 'PDF_EXPORTED'].includes(meta.status) || !meta.sla_started) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({
+            ok: false,
+            error: 'CONTRACT_NOT_ACCEPTED_YET',
+            message: 'กรุณากด "✅ ยืนยันสลิปตรง & รับงาน" ก่อนโหลดใบสเป็คเข้าแอป'
+          }));
+          return;
+        }
         const newCid = safeCaseId(`${meta.control_no || 'CTR'}_${Date.now().toString().slice(-6)}`);
         const caseDir = path.join(LIVE_CASES_DIR, newCid);
         const rawDir = path.join(caseDir, 'raw');
@@ -2019,8 +2120,8 @@ const server = http.createServer((req, res) => {
           caseId: newCid,
           control_no: meta.control_no,
           control_no_assigned: Boolean(meta.control_no_assigned),
-          contract: meta,
-          job_spec: jobSpec,
+          contract: safeContractPublicView(meta),
+          job_spec: safeJobSpecPublicView(jobSpec),
           intake
         }));
       } catch (err) {
@@ -2044,11 +2145,20 @@ const server = http.createServer((req, res) => {
         const allowed = [
           'GMAIL_USER', 'GMAIL_APP_PASSWORD', 'ALERT_TO_EMAIL',
           'EXPECTED_BANK_NAME', 'EXPECTED_RECEIVER_NAME', 'EXPECTED_RECEIVER_ACCT',
-          'SLIPOK_API_KEY', 'SLIPOK_BRANCH_ID', 'EASYSLIP_API_KEY', 'THUNDER_API_KEY'
+          'SLIPOK_API_KEY', 'SLIPOK_BRANCH_ID', 'EASYSLIP_API_KEY', 'THUNDER_API_KEY',
+          'ADMIN_PIN'
         ];
         const updates = {};
         for (const k of allowed) {
           if (typeof body[k] === 'string' && body[k].trim() !== '') {
+            if (k === 'ADMIN_PIN' && getAdminPin()) {
+              const curPin = body.current_admin_pin || req.headers['x-admin-pin'] || '';
+              if (!verifyAdminPin(curPin)) {
+                res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+                res.end(JSON.stringify({ ok: false, error: 'INVALID_ADMIN_PIN', message: 'กรุณายืนยันรหัส Admin PIN เดิมให้ถูกต้องก่อนเปลี่ยน PIN ใหม่' }));
+                return;
+              }
+            }
             updates[k] = k === 'GMAIL_APP_PASSWORD' ? body[k].replace(/\s+/g, '').trim() : body[k].trim();
           }
         }

@@ -38,7 +38,8 @@
     }
 
     .wrap {
-      max-width: 940px;
+      max-width: 1020px;
+      width: 100%;
       margin: 0 auto;
     }
 
@@ -110,14 +111,32 @@
 
     .grid2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
+      align-items: stretch;
     }
 
     .grid3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
+      align-items: stretch;
+    }
+
+    .grid2>div,
+    .grid3>div {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .grid2>div>label.lbl,
+    .grid3>div>label.lbl {
+      flex: 1 0 auto;
+      display: flex;
+      align-items: flex-end;
+      line-height: 1.35;
+      margin-bottom: 6px;
     }
 
     label.lbl {
@@ -134,10 +153,12 @@
     input[type="date"],
     select {
       width: 100%;
+      min-height: 41px;
+      height: 41px;
       background: var(--panel-sub);
       border: 1px solid var(--border-hi);
       border-radius: 9px;
-      padding: 9px 11px;
+      padding: 8px 11px;
       color: var(--text);
       font-size: 13.5px;
       font-family: inherit;
@@ -551,6 +572,23 @@
       align-items: center;
     }
 
+    .matrix-wrap {
+      overflow-x: auto;
+    }
+
+    @media (max-width: 780px) {
+      .grid2,
+      .grid3 {
+        grid-template-columns: 1fr;
+      }
+
+      .grid2>div>label.lbl,
+      .grid3>div>label.lbl {
+        flex: 0 0 auto;
+        display: block;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 14px 10px 40px 10px;
@@ -729,6 +767,9 @@
         <div id="pwStatusHint" style="font-size:11.8px;color:#94a3b8;margin-top:6px;">
           🔒 รหัสจะแสดงเป็นเครื่องหมาย <code>*</code> บนหน้านี้ (กดรูป 👁️ ค้างไว้เพื่อตรวจดู)
           และจะไม่แสดงตัวเลขบนใบสัญญาจ้าง — เห็นเฉพาะเจ้าหน้าที่หลังบ้านเพื่อใช้ตั้งรหัสล็อคไฟล์ให้คุณเท่านั้น
+        </div>
+        <div id="pwInvalidAlert" style="display:none;margin-top:6px;padding:7px 11px;border-radius:8px;background:rgba(245,158,11,0.12);border:1px solid rgba(251,191,36,0.55);color:#fde68a;font-size:12px;font-weight:700;">
+          ⚠️ บล็อคอักขระพิเศษ/สัญลักษณ์แล้ว — กรุณากรอกเฉพาะตัวเลข 0–9 และตัวอักษรภาษาอังกฤษ A–Z เท่านั้น (เช่น <code>! @ # $</code> ใช้ไม่ได้)
         </div>
       </section>
 
@@ -1270,11 +1311,12 @@
       const displayed = String(el.value || '');
       const hint = document.getElementById('pwStatusHint');
 
+      const pwAlert = document.getElementById('pwInvalidAlert');
+      let blockedCharDetected = false;
+
       if (window.__pwReveal[slot]) {
         const cleaned = displayed.replace(/[^A-Za-z0-9]/g, '');
-        if (cleaned !== displayed && hint) {
-          hint.innerHTML = '<span style="color:#fbbf24;">⚠️ อนุญาตเฉพาะตัวเลข 0–9 และตัวอักษรภาษาอังกฤษ A–Z เท่านั้น</span>';
-        }
+        if (cleaned !== displayed) blockedCharDetected = true;
         window.__pwReal[slot] = cleaned;
         el.value = cleaned;
       } else {
@@ -1294,9 +1336,7 @@
         }
         insertedRaw = displayed.slice(i, j + 1);
         const insertedClean = insertedRaw.replace(/[^A-Za-z0-9]/g, '');
-        if (insertedRaw !== insertedClean && hint) {
-          hint.innerHTML = '<span style="color:#fbbf24;">⚠️ อนุญาตเฉพาะตัวเลข 0–9 และตัวอักษรภาษาอังกฤษ A–Z เท่านั้น</span>';
-        }
+        if (insertedRaw !== insertedClean) blockedCharDetected = true;
         const safePrefix = Math.min(prefixStars, oldReal.length);
         const safeSuffixStart = Math.max(safePrefix, oldReal.length - suffixStars);
         const nextReal = oldReal.slice(0, safePrefix) + insertedClean + oldReal.slice(safeSuffixStart);
@@ -1306,6 +1346,20 @@
           const nextPos = Math.min(el.value.length, safePrefix + insertedClean.length);
           el.setSelectionRange(nextPos, nextPos);
         } catch (_) { }
+      }
+
+      if (pwAlert) {
+        if (blockedCharDetected) {
+          pwAlert.style.display = 'block';
+          pwAlert.innerHTML = '⚠️ บล็อคอักขระพิเศษ/สัญลักษณ์ที่ไม่รองรับแล้ว — กรุณากรอกเฉพาะ <strong>ตัวเลข 0–9 และตัวอักษรภาษาอังกฤษ A–Z</strong> เท่านั้น (ตามเงื่อนไขรหัสผ่านด้านบน)';
+          clearTimeout(window.__pwInvalidTimer);
+          window.__pwInvalidTimer = setTimeout(() => {
+            if (pwAlert) pwAlert.style.display = 'none';
+          }, 8000);
+        } else if (!(window.__pwReal[1] || '') && !(window.__pwReal[2] || '')) {
+          clearTimeout(window.__pwInvalidTimer);
+          pwAlert.style.display = 'none';
+        }
       }
 
       const p1 = window.__pwReal[1] || '';
@@ -1797,8 +1851,8 @@
       const lbl = document.getElementById('dueDateLabel');
       if (lbl) {
         lbl.innerText = isRush
-          ? 'กำหนดรับไฟล์งานโดยประมาณ (⚡ งานด่วนไม่เกิน 48 ชม. นับจากผู้จัดทำกดรับงาน)'
-          : 'กำหนดรับไฟล์งานโดยประมาณ (ไม่เกิน 7 วัน นับจากผู้จัดทำกดรับงาน)';
+          ? 'กำหนดรับงาน (⚡ ด่วน ≤ 48 ชม. นับจากรับงาน)'
+          : 'กำหนดรับไฟล์งาน (≤ 7 วัน นับจากรับงาน)';
       }
       const c3Title = document.getElementById('clause3Title');
       const c3Days = document.getElementById('clause3DaysText');

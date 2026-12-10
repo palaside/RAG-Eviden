@@ -1270,9 +1270,6 @@ def cmd_lock_and_process(case_dir, payload):
     ordered_ids = payload.get("ordered_ids") or []
     ordered_shas = payload.get("ordered_shas") or []
     case_no = (payload.get("case_no") or "012/2569").strip()
-    plaintiff_name = (payload.get("plaintiff_name") or "").strip()
-    defendant_name = (payload.get("defendant_name") or "").strip()
-    selected_pois = set(payload.get("selected_pois") or [])
     job_spec = payload.get("job_spec")
     if not isinstance(job_spec, dict) or not job_spec:
         spec_path = os.path.join(case_dir, "job_spec.json")
@@ -1281,6 +1278,15 @@ def cmd_lock_and_process(case_dir, payload):
                 job_spec = json.load(open(spec_path, encoding="utf-8"))
             except Exception:
                 job_spec = None
+
+    spec_client_name = (job_spec.get("client_name") or "").strip() if isinstance(job_spec, dict) else ""
+    spec_targets = (job_spec.get("target_persons") or []) if isinstance(job_spec, dict) else []
+    spec_first_target = (spec_targets[0].get("name") or "").strip() if spec_targets and isinstance(spec_targets[0], dict) else ""
+    plaintiff_name = spec_client_name or (payload.get("plaintiff_name") or "").strip()
+    defendant_name = (payload.get("defendant_name") or "").strip() or spec_first_target
+    selected_pois = set(payload.get("selected_pois") or [])
+    if not selected_pois and spec_targets:
+        selected_pois = {str(t.get("name") or "").strip() for t in spec_targets if isinstance(t, dict) and str(t.get("name") or "").strip()}
 
     ordered_records = []
     seen_lock_sha = set()
@@ -2505,23 +2511,44 @@ def cmd_export_pdf(case_dir, payload):
         fdoc.close()
 
     # Also build complete Customer ZIP bundle (PDF + LAWYER_CASE_MINDMAP.html + Knowledge .md/.json + WebP Viewer)
-    with zipfile.ZipFile(bundle_zip, "w", zipfile.ZIP_DEFLATED) as zf:
-        zf.write(final_pdf, os.path.basename(final_pdf))
-        if os.path.exists(mindmap_html_path):
-            zf.write(mindmap_html_path, "LAWYER_CASE_MINDMAP.html")
-        for rel_extra in (
-            processed.get("markitdown_rel"),
-            processed.get("legal_triggers_rel"),
-            processed.get("dicut_webp_viewer"),
-        ):
-            if rel_extra:
-                abs_extra = os.path.join(case_dir, rel_extra)
-                if os.path.exists(abs_extra):
-                    zf.write(abs_extra, rel_extra)
-        webp_dir = os.path.join(case_dir, "a4_webp")
-        if os.path.isdir(webp_dir):
-            for fn in sorted(os.listdir(webp_dir)):
-                zf.write(os.path.join(webp_dir, fn), f"a4_webp/{fn}")
+    # Lock ZIP with the same password as PDF when password is provided
+    bundle_rel_items = [os.path.basename(final_pdf)]
+    if os.path.exists(mindmap_html_path):
+        bundle_rel_items.append("LAWYER_CASE_MINDMAP.html")
+    for rel_extra in (
+        processed.get("markitdown_rel"),
+        processed.get("legal_triggers_rel"),
+        processed.get("dicut_webp_viewer"),
+    ):
+        if rel_extra:
+            abs_extra = os.path.join(case_dir, rel_extra)
+            if os.path.exists(abs_extra):
+                bundle_rel_items.append(rel_extra)
+    webp_dir = os.path.join(case_dir, "a4_webp")
+    if os.path.isdir(webp_dir):
+        for fn in sorted(os.listdir(webp_dir)):
+            bundle_rel_items.append(f"a4_webp/{fn}")
+
+    if os.path.exists(bundle_zip):
+        os.remove(bundle_zip)
+
+    zip_encrypted = False
+    if password:
+        seven_zip = shutil.which("7z") or r"C:\Program Files\7-Zip\7z.exe"
+        if not os.path.exists(seven_zip):
+            raise FileNotFoundError("7-Zip executable not found for encrypted customer ZIP packaging")
+        subprocess.run(
+            [seven_zip, "a", "-tzip", "-mem=AES256", f"-p{password}", "-y", bundle_zip, *bundle_rel_items],
+            cwd=case_dir,
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        zip_encrypted = True
+    else:
+        with zipfile.ZipFile(bundle_zip, "w", zipfile.ZIP_DEFLATED) as zf:
+            for rel_item in bundle_rel_items:
+                zf.write(os.path.join(case_dir, rel_item), rel_item)
 
     return {
         "status": "PDF_EXPORTED",
@@ -2533,6 +2560,7 @@ def cmd_export_pdf(case_dir, payload):
         "pdf_pages": pdf_pages,
         "type3_pages": type3,
         "encrypted_aes256": encrypted,
+        "zip_encrypted_aes256": zip_encrypted,
         "size_kb": round(os.path.getsize(final_pdf) / 1024.0, 1),
     }
 
