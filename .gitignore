@@ -72,3 +72,6 @@ node_modules/
 # PR Lens upstream & write previews
 pr-lens/
 .pr-lens/
+
+# Portable Tunnel Binary
+cloudflared.exe

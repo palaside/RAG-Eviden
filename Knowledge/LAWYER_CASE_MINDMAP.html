@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="th" class="dark">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,7 +21,7 @@
       --zinc-300: #d4d4d8;
       --zinc-200: #e4e4e7;
       --zinc-100: #f4f4f5;
-      --zinc-50:  #fafafa;
+      --zinc-50: #fafafa;
       --emerald-400: #34d399;
       --emerald-500: #10b981;
       --amber-400: #fbbf24;
@@ -32,7 +33,11 @@
       --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
     html {
       scroll-behavior: smooth;
@@ -53,61 +58,239 @@
     }
 
     /* Tailwind Utility Equivalents */
-    .mx-auto { margin-left: auto; margin-right: auto; }
-    .max-w-5xl { max-width: 64rem; }
-    .px-4 { padding-left: 1rem; padding-right: 1rem; }
-    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
-    .p-4 { padding: 1rem; }
-    .p-5 { padding: 1.25rem; }
-    .p-6 { padding: 1.5rem; }
-    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
-    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
-    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
-    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
-    .mb-2 { margin-bottom: 0.5rem; }
-    .mb-3 { margin-bottom: 0.75rem; }
-    .mb-4 { margin-bottom: 1rem; }
-    .mb-6 { margin-bottom: 1.5rem; }
-    .mt-2 { margin-top: 0.5rem; }
-    .mt-3 { margin-top: 0.75rem; }
-    .mt-4 { margin-top: 1rem; }
-    .gap-2 { gap: 0.5rem; }
-    .gap-3 { gap: 0.75rem; }
-    .gap-4 { gap: 1rem; }
-    .flex { display: flex; }
-    .inline-flex { display: inline-flex; }
-    .grid { display: grid; }
-    .items-center { align-items: center; }
-    .items-start { align-items: flex-start; }
-    .justify-between { justify-content: space-between; }
-    .flex-wrap { flex-wrap: wrap; }
-    .flex-col { flex-direction: column; }
-    .w-full { width: 100%; }
-    .text-xs { font-size: 0.75rem; line-height: 1.1rem; }
-    .text-sm { font-size: 0.875rem; line-height: 1.35rem; }
-    .text-base { font-size: 1rem; line-height: 1.5rem; }
-    .text-lg { font-size: 1.125rem; line-height: 1.65rem; }
-    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
-    .font-medium { font-weight: 500; }
-    .font-semibold { font-weight: 600; }
-    .font-bold { font-weight: 700; }
-    .tracking-tight { letter-spacing: -0.015em; }
-    .rounded-lg { border-radius: var(--radius-lg); }
-    .rounded-xl { border-radius: var(--radius-xl); }
-    .rounded-full { border-radius: 9999px; }
-    .border { border-width: 1px; border-style: solid; }
-    .bg-zinc-950 { background-color: var(--zinc-950); }
-    .bg-zinc-900 { background-color: var(--zinc-900); }
-    .bg-zinc-800 { background-color: var(--zinc-800); }
-    .border-zinc-800 { border-color: var(--zinc-800); }
-    .border-zinc-700 { border-color: var(--zinc-700); }
-    .text-zinc-100 { color: var(--zinc-100); }
-    .text-zinc-200 { color: var(--zinc-200); }
-    .text-zinc-300 { color: var(--zinc-300); }
-    .text-zinc-400 { color: var(--zinc-400); }
-    .text-zinc-500 { color: var(--zinc-500); }
-    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .mx-auto {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .max-w-5xl {
+      max-width: 64rem;
+    }
+
+    .px-4 {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    .py-8 {
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+    }
+
+    .p-4 {
+      padding: 1rem;
+    }
+
+    .p-5 {
+      padding: 1.25rem;
+    }
+
+    .p-6 {
+      padding: 1.5rem;
+    }
+
+    .px-3 {
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+
+    .py-1 {
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+    }
+
+    .px-5 {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
+    .py-4 {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+
+    .mb-2 {
+      margin-bottom: 0.5rem;
+    }
+
+    .mb-3 {
+      margin-bottom: 0.75rem;
+    }
+
+    .mb-4 {
+      margin-bottom: 1rem;
+    }
+
+    .mb-6 {
+      margin-bottom: 1.5rem;
+    }
+
+    .mt-2 {
+      margin-top: 0.5rem;
+    }
+
+    .mt-3 {
+      margin-top: 0.75rem;
+    }
+
+    .mt-4 {
+      margin-top: 1rem;
+    }
+
+    .gap-2 {
+      gap: 0.5rem;
+    }
+
+    .gap-3 {
+      gap: 0.75rem;
+    }
+
+    .gap-4 {
+      gap: 1rem;
+    }
+
+    .flex {
+      display: flex;
+    }
+
+    .inline-flex {
+      display: inline-flex;
+    }
+
+    .grid {
+      display: grid;
+    }
+
+    .items-center {
+      align-items: center;
+    }
+
+    .items-start {
+      align-items: flex-start;
+    }
+
+    .justify-between {
+      justify-content: space-between;
+    }
+
+    .flex-wrap {
+      flex-wrap: wrap;
+    }
+
+    .flex-col {
+      flex-direction: column;
+    }
+
+    .w-full {
+      width: 100%;
+    }
+
+    .text-xs {
+      font-size: 0.75rem;
+      line-height: 1.1rem;
+    }
+
+    .text-sm {
+      font-size: 0.875rem;
+      line-height: 1.35rem;
+    }
+
+    .text-base {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+
+    .text-lg {
+      font-size: 1.125rem;
+      line-height: 1.65rem;
+    }
+
+    .text-xl {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+    }
+
+    .text-2xl {
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
+
+    .font-medium {
+      font-weight: 500;
+    }
+
+    .font-semibold {
+      font-weight: 600;
+    }
+
+    .font-bold {
+      font-weight: 700;
+    }
+
+    .tracking-tight {
+      letter-spacing: -0.015em;
+    }
+
+    .rounded-lg {
+      border-radius: var(--radius-lg);
+    }
+
+    .rounded-xl {
+      border-radius: var(--radius-xl);
+    }
+
+    .rounded-full {
+      border-radius: 9999px;
+    }
+
+    .border {
+      border-width: 1px;
+      border-style: solid;
+    }
+
+    .bg-zinc-950 {
+      background-color: var(--zinc-950);
+    }
+
+    .bg-zinc-900 {
+      background-color: var(--zinc-900);
+    }
+
+    .bg-zinc-800 {
+      background-color: var(--zinc-800);
+    }
+
+    .border-zinc-800 {
+      border-color: var(--zinc-800);
+    }
+
+    .border-zinc-700 {
+      border-color: var(--zinc-700);
+    }
+
+    .text-zinc-100 {
+      color: var(--zinc-100);
+    }
+
+    .text-zinc-200 {
+      color: var(--zinc-200);
+    }
+
+    .text-zinc-300 {
+      color: var(--zinc-300);
+    }
+
+    .text-zinc-400 {
+      color: var(--zinc-400);
+    }
+
+    .text-zinc-500 {
+      color: var(--zinc-500);
+    }
+
+    .font-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
 
     /* Badges & Chips */
     .badge {
@@ -123,10 +306,30 @@
       color: var(--zinc-200);
       white-space: nowrap;
     }
-    .badge-amber { border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.12); color: #fcd34d; }
-    .badge-emerald { border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.12); color: #6ee7b7; }
-    .badge-sky { border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.12); color: #7dd3fc; }
-    .badge-rose { border-color: rgba(251, 113, 133, 0.4); background: rgba(251, 113, 133, 0.12); color: #fda4af; }
+
+    .badge-amber {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fcd34d;
+    }
+
+    .badge-emerald {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+    }
+
+    .badge-sky {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+    }
+
+    .badge-rose {
+      border-color: rgba(251, 113, 133, 0.4);
+      background: rgba(251, 113, 133, 0.12);
+      color: #fda4af;
+    }
 
     /* Accordion Core Component Styling (Header/Trigger + Smooth Panel + 180deg Icon) */
     .acc-item {
@@ -136,6 +339,7 @@
       overflow: hidden;
       transition: border-color 220ms ease, box-shadow 220ms ease;
     }
+
     .acc-item[data-open="true"] {
       border-color: var(--zinc-600);
       box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
@@ -146,6 +350,7 @@
       border-color: var(--zinc-700);
       border-radius: var(--radius-lg);
     }
+
     .acc-item.level-2[data-open="true"] {
       border-color: var(--amber-500);
       box-shadow: 0 8px 20px -10px rgba(245, 158, 11, 0.2);
@@ -156,6 +361,7 @@
       border-color: var(--zinc-800);
       border-radius: var(--radius-lg);
     }
+
     .acc-item.level-3[data-open="true"] {
       border-color: var(--sky-400);
     }
@@ -176,9 +382,11 @@
       font-family: inherit;
       transition: background-color 180ms ease;
     }
+
     .acc-trigger:hover {
       background-color: rgba(63, 63, 70, 0.35);
     }
+
     .acc-trigger:focus-visible {
       outline: 2px solid var(--amber-400);
       outline-offset: -2px;
@@ -193,7 +401,8 @@
       transform: rotate(0deg);
       transition: transform 320ms var(--ease-out-expo), color 200ms ease;
     }
-    .acc-item[data-open="true"] > .acc-trigger .acc-chevron {
+
+    .acc-item[data-open="true"]>.acc-trigger .acc-chevron {
       transform: rotate(180deg);
       color: var(--zinc-100);
     }
@@ -207,63 +416,270 @@
         grid-template-rows 340ms var(--ease-out-expo),
         opacity 260ms ease;
     }
-    .acc-item[data-open="true"] > .acc-panel-wrap {
+
+    .acc-item[data-open="true"]>.acc-panel-wrap {
       grid-template-rows: 1fr;
       opacity: 1;
     }
+
     .acc-panel-inner {
       overflow: hidden;
     }
+
     .acc-panel-body {
       padding: 0 1.25rem 1.25rem 1.25rem;
       border-top: 1px solid rgba(63, 63, 70, 0.5);
       padding-top: 1rem;
     }
 
-    /* Mind Map Node Interactive Cards */
-    .mindmap-grid {
+    /* 30% Left Mind-Map Tree + 70% Right Connected Detail Canvas */
+    .split-wrap {
+      max-width: 82rem;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .split-shell {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: minmax(265px, 30%) minmax(0, 70%);
+      gap: 0.85rem;
+      align-items: start;
     }
-    @media (max-width: 820px) {
-      .mindmap-grid { grid-template-columns: 1fr; }
-    }
-    .mm-node {
+
+    .tree-pane {
       background: var(--zinc-900);
       border: 1px solid var(--zinc-800);
+      border-radius: var(--radius-xl);
+      padding: 0.85rem;
+      position: sticky;
+      top: 0.75rem;
+      max-height: calc(100vh - 1.5rem);
+      overflow-y: auto;
+    }
+
+    .detail-pane {
+      background: var(--zinc-900);
+      border: 1px solid var(--zinc-800);
+      border-radius: var(--radius-xl);
+      padding: 1.15rem 1.25rem;
+      min-height: 32rem;
+    }
+
+    .tree-root-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.65rem 0.75rem;
       border-radius: var(--radius-lg);
-      padding: 0.875rem 1rem;
+      border: 1px solid var(--zinc-700);
+      background: var(--zinc-950);
+      color: var(--zinc-100);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .tree-root-btn:hover {
+      border-color: var(--zinc-500);
+    }
+
+    .tree-root-btn.active {
+      border-color: var(--amber-400);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fef3c7;
+    }
+
+    .tree-trunk {
+      margin: 0.55rem 0 0 0.7rem;
+      padding-left: 0.85rem;
+      border-left: 2px solid var(--zinc-700);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .tree-branch {
+      position: relative;
+    }
+
+    .tree-branch::before {
+      content: "";
+      position: absolute;
+      left: -0.85rem;
+      top: 1rem;
+      width: 0.7rem;
+      height: 2px;
+      background: var(--zinc-700);
+    }
+
+    .branch-btn {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--zinc-800);
+      background: var(--zinc-950);
+      color: var(--zinc-200);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .branch-btn:hover {
+      border-color: var(--zinc-600);
+      background: #1f1f23;
+    }
+
+    .branch-btn.active {
+      border-color: var(--sky-400);
+      background: rgba(56, 189, 248, 0.12);
+      color: #fff;
+    }
+
+    .branch-chev {
+      font-size: 0.7rem;
+      color: var(--zinc-400);
+      transition: transform 180ms ease;
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .branch-btn.expanded .branch-chev {
+      transform: rotate(90deg);
+      color: var(--amber-400);
+    }
+
+    .branch-sub {
+      display: none;
+      margin: 0.35rem 0 0.15rem 0.65rem;
+      padding-left: 0.65rem;
+      border-left: 1.5px dashed var(--zinc-700);
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .branch-sub.open {
+      display: flex;
+    }
+
+    .leaf-btn {
+      position: relative;
+      width: 100%;
+      padding: 0.42rem 0.55rem;
+      border-radius: 0.5rem;
+      border: 1px solid transparent;
+      background: rgba(24, 24, 27, 0.7);
+      color: var(--zinc-300);
+      font-size: 0.78rem;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .leaf-btn::before {
+      content: "";
+      position: absolute;
+      left: -0.65rem;
+      top: 0.85rem;
+      width: 0.52rem;
+      height: 1.5px;
+      background: var(--zinc-700);
+    }
+
+    .leaf-btn:hover {
+      background: var(--zinc-800);
+      border-color: var(--zinc-700);
+      color: #fff;
+    }
+
+    .leaf-btn.active {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: var(--amber-400);
+      color: #fef3c7;
+      font-weight: 700;
+    }
+
+    .leaf-meta {
+      font-size: 0.69rem;
+      color: var(--zinc-400);
+      font-weight: 500;
+    }
+
+    .crumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      color: var(--zinc-400);
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--zinc-800);
+      margin-bottom: 0.85rem;
+    }
+
+    .flow-chain {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 0.85rem 0;
+    }
+
+    .flow-box {
+      background: var(--zinc-950);
+      border: 1px solid var(--zinc-800);
+      border-radius: var(--radius-lg);
+      padding: 0.65rem 0.75rem;
+    }
+
+    .mm-node {
+      background: var(--zinc-950);
+      border: 1px solid var(--zinc-800);
+      border-radius: var(--radius-lg);
+      padding: 0.65rem 0.75rem;
       cursor: pointer;
       text-align: left;
       color: inherit;
       font-family: inherit;
       transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
     }
+
     .mm-node:hover {
-      transform: translateY(-2px);
-      border-color: var(--zinc-500);
-      background: #1f1f23;
+      border-color: var(--sky-400);
     }
+
     .mm-node.active {
       border-color: var(--amber-400);
       background: rgba(245, 158, 11, 0.08);
     }
-    .mm-subchip {
-      display: inline-block;
-      margin-top: 0.35rem;
-      margin-right: 0.35rem;
-      padding: 0.15rem 0.55rem;
-      font-size: 0.72rem;
-      border-radius: 0.375rem;
-      background: var(--zinc-800);
-      border: 1px solid var(--zinc-700);
-      color: var(--zinc-300);
-      cursor: pointer;
-    }
-    .mm-subchip:hover {
-      border-color: var(--sky-400);
-      color: #fff;
+
+    @media (max-width: 820px) {
+
+      .split-shell,
+      .flow-chain {
+        grid-template-columns: 1fr;
+      }
+
+      .tree-pane {
+        position: static;
+        max-height: none;
+      }
     }
 
     /* File Cards */
@@ -272,9 +688,13 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.75rem;
     }
+
     @media (max-width: 680px) {
-      .files-grid { grid-template-columns: 1fr; }
+      .files-grid {
+        grid-template-columns: 1fr;
+      }
     }
+
     .file-card {
       background: var(--zinc-900);
       border: 1px solid var(--zinc-700);
@@ -285,6 +705,7 @@
       justify-content: space-between;
       gap: 0.75rem;
     }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -302,20 +723,36 @@
       font-family: inherit;
       transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
     }
-    .btn:hover { background: var(--zinc-700); border-color: var(--zinc-500); }
-    .btn:active { transform: scale(0.98); }
+
+    .btn:hover {
+      background: var(--zinc-700);
+      border-color: var(--zinc-500);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
     .btn-primary {
       background: #f4f4f5;
       color: #09090b;
       border-color: #f4f4f5;
     }
-    .btn-primary:hover { background: #ffffff; border-color: #ffffff; }
+
+    .btn-primary:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+
     .btn-amber {
       background: rgba(245, 158, 11, 0.16);
       border-color: rgba(245, 158, 11, 0.45);
       color: #fcd34d;
     }
-    .btn-amber:hover { background: rgba(245, 158, 11, 0.25); }
+
+    .btn-amber:hover {
+      background: rgba(245, 158, 11, 0.25);
+    }
 
     .toast {
       position: fixed;
@@ -327,14 +764,18 @@
       padding: 0.65rem 1rem;
       border-radius: 0.625rem;
       font-size: 0.82rem;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.6);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
       opacity: 0;
       transform: translateY(8px);
       pointer-events: none;
       transition: opacity 200ms ease, transform 200ms ease;
       z-index: 60;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     /* Modal Document Viewer */
     .modal-backdrop {
@@ -347,7 +788,11 @@
       padding: 1rem;
       z-index: 50;
     }
-    .modal-backdrop.open { display: flex; }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
     .modal-shell {
       width: 100%;
       max-width: 72rem;
@@ -358,8 +803,9 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
     }
+
     .modal-head {
       display: flex;
       align-items: center;
@@ -369,6 +815,7 @@
       border-bottom: 1px solid var(--zinc-800);
       gap: 0.75rem;
     }
+
     .modal-frame {
       flex: 1;
       width: 100%;
@@ -377,12 +824,24 @@
     }
 
     @media print {
-      body { background: #fff; color: #000; }
-      .acc-panel-wrap { grid-template-rows: 1fr !important; opacity: 1 !important; }
-      .btn, .no-print { display: none !important; }
+      body {
+        background: #fff;
+        color: #000;
+      }
+
+      .acc-panel-wrap {
+        grid-template-rows: 1fr !important;
+        opacity: 1 !important;
+      }
+
+      .btn,
+      .no-print {
+        display: none !important;
+      }
     }
   </style>
 </head>
+
 <body>
   <div id="app"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -683,13 +1142,16 @@
     };
 
     // =========================================================================
-    // 2. REACT-STYLE SINGLE-OPEN STATE CONTROLLER (ZERO EXTERNAL RUNTIME NEEDED)
+    // 2. 30% LEFT MIND-MAP TREE + 70% RIGHT CONNECTED DETAIL CONTROLLER (UNCHANGED CASE_DATA)
     // =========================================================================
     const state = {
-      openMainIndex: 0,      // Level 1 Single-Open: 0 | 1 | 2 | null
-      openProfileIndex: 0,   // Level 2 (Session 1) Single-Open: 0 | 1 | 2 | null
-      openRangeIndex: 0,     // Level 3 (Profile 1) Single-Open: 0 | 1 | 2 | null
-      openPersonIndex: null  // Level 2 (Targets) Single-Open: 0 | 1 | 2 | 3 | null
+      activeNodeId: "v1-set1",
+      expanded: {
+        session1: true,
+        "prof-0": true,
+        session2: true,
+        targets: true
+      }
     };
 
     function escapeHtml(str) {
@@ -698,10 +1160,6 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
-    }
-
-    function chevronSvg() {
-      return `<svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
     }
 
     function showToast(msg) {
@@ -731,8 +1189,8 @@
       return `
         <div class="files-grid">
           ${files.map((f) => {
-            const fastTarget = f.fastPath || f.htmlPath || f.path;
-            return `
+        const fastTarget = f.fastPath || f.htmlPath || f.path;
+        return `
             <div class="file-card">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2">
@@ -743,384 +1201,382 @@
               </div>
               <div class="flex flex-wrap items-center gap-2 pt-2">
                 <a class="btn btn-primary" href="${escapeHtml(fastTarget)}" target="_blank" rel="noopener">เปิดไฟล์</a>
+                <button type="button" class="btn" data-preview-title="${escapeHtml(f.name)}" data-preview-path="${escapeHtml(fastTarget)}">เปิดในหน้าต่างนี้</button>
               </div>
             </div>
           `;
-          }).join("")}
+      }).join("")}
         </div>
       `;
     }
 
-    function renderAccordionItem({ id, levelClass, isOpen, groupName, index, titleHtml, subHtml, badgeHtml, bodyHtml }) {
-      const triggerId = `${id}-trigger`;
-      const panelId = `${id}-panel`;
-      return `
-        <div class="acc-item ${levelClass || ""}" data-open="${isOpen ? "true" : "false"}" id="${id}">
-          <div
-            id="${triggerId}"
-            class="acc-trigger"
-            role="button"
-            tabindex="0"
-            aria-expanded="${isOpen ? "true" : "false"}"
-            aria-controls="${panelId}"
-            data-acc-group="${groupName}"
-            data-acc-index="${index}"
-          >
-            <div class="flex flex-col gap-1" style="min-width: 0; flex: 1;">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-base font-bold text-zinc-100">${titleHtml}</span>
-                ${badgeHtml || ""}
-              </div>
-              ${subHtml ? `<div class="text-xs text-zinc-400">${subHtml}</div>` : ""}
-            </div>
-            ${chevronSvg()}
-          </div>
-          <div id="${panelId}" class="acc-panel-wrap" role="region" aria-labelledby="${triggerId}">
-            <div class="acc-panel-inner">
-              <div class="acc-panel-body">
-                ${bodyHtml}
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderProfileContent(prof) {
-      if (prof.ranges) {
-        const rangeItems = prof.ranges.map((rng, rIdx) => {
-          const isOpen = state.openRangeIndex === rIdx;
-          return renderAccordionItem({
-            id: rng.id,
-            levelClass: "level-3",
-            isOpen,
-            groupName: "range",
-            index: rIdx,
-            titleHtml: escapeHtml(rng.dateRange),
-            badgeHtml: `<span class="badge badge-sky font-mono">${escapeHtml(rng.tag)}</span>`,
-            subHtml: escapeHtml(rng.stats),
-            bodyHtml: renderFileCards(rng.files)
-          });
-        }).join("");
-
-        return `
-          <p class="text-xs text-zinc-400 mb-3">${escapeHtml(prof.note)}</p>
-          <div class="flex flex-col gap-2">
-            ${rangeItems}
-          </div>
-        `;
-      }
-
-      return `
-        <p class="text-xs text-zinc-400 mb-3">${escapeHtml(prof.note)}</p>
-        ${renderFileCards(prof.files)}
-      `;
-    }
-
-    function renderApp() {
-      const ov = CASE_DATA.overview;
+    function getTreeModel() {
       const s1 = CASE_DATA.session1;
       const s2 = CASE_DATA.session2;
       const tg = CASE_DATA.targets;
 
-      // Build Section 1 Body
-      const profilesHtml = s1.profiles.map((prof, pIdx) => {
-        const isOpen = state.openProfileIndex === pIdx;
-        return renderAccordionItem({
+      const s1Profiles = s1.profiles.map((prof) => {
+        if (prof.ranges) {
+          return {
+            id: prof.id,
+            title: prof.label,
+            meta: prof.badge,
+            crumb: ["โครงสร้างคดี", s1.title, prof.label],
+            headline: `${prof.label} — ${prof.subtitle}`,
+            badgeHtml: `<span class="badge badge-amber">${escapeHtml(prof.badge)}</span>`,
+            chain: [
+              ["ห้วงเวลา", "19 ม.ค. 68 – 2 ต.ค. 68"],
+              ["ชุดไฟล์ย่อย", `${prof.ranges.length} ชุด (V1 Set 1–3)`],
+              ["รูปแบบเอกสาร", "WebP A4 เบาพิเศษ + HTML Vector"]
+            ],
+            bodyHtml: `
+              <div class="p-4 rounded-lg border border-zinc-800 bg-zinc-950 mb-4 text-sm text-zinc-300">${escapeHtml(prof.note)}</div>
+              <div class="flex flex-col gap-3">
+                ${prof.ranges.map((r) => `
+                  <div class="p-4 rounded-lg border border-zinc-800 bg-zinc-950">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <strong class="text-zinc-100">${escapeHtml(r.dateRange)}</strong>
+                      <div class="flex items-center gap-2">
+                        <span class="badge badge-sky font-mono">${escapeHtml(r.tag)}</span>
+                        <button type="button" class="btn btn-amber" data-select-node="${escapeHtml(r.id)}">ดูรายละเอียดชุดนี้ ➔</button>
+                      </div>
+                    </div>
+                    <div class="text-xs text-zinc-400">${escapeHtml(r.stats)}</div>
+                  </div>
+                `).join("")}
+              </div>`,
+            children: prof.ranges.map((rng) => ({
+              id: rng.id,
+              title: `${rng.tag} (${rng.dateRange.replace("วันที่ ", "")})`,
+              meta: rng.stats,
+              crumb: ["โครงสร้างคดี", s1.title, prof.label, rng.tag],
+              headline: `${rng.dateRange} (${rng.tag})`,
+              badgeHtml: `<span class="badge badge-sky font-mono">${escapeHtml(rng.tag)}</span>`,
+              chain: [
+                ["โปรไฟล์ต้นทาง", prof.label],
+                ["ห้วงเวลา", rng.dateRange],
+                ["ปริมาณ & กระทง", rng.stats]
+              ],
+              bodyHtml: `
+                <div class="p-3 rounded-lg border border-zinc-800 bg-zinc-950 mb-4 text-xs text-zinc-300">${escapeHtml(prof.note)}</div>
+                ${renderFileCards(rng.files)}
+              `
+            }))
+          };
+        }
+
+        return {
           id: prof.id,
-          levelClass: "level-2",
-          isOpen,
-          groupName: "profile",
-          index: pIdx,
-          titleHtml: escapeHtml(prof.label),
+          title: `${prof.label} (${prof.files[0].name.split("_")[0]})`,
+          meta: prof.badge,
+          crumb: ["โครงสร้างคดี", s1.title, prof.label],
+          headline: `${prof.label} — ${prof.subtitle}`,
           badgeHtml: `<span class="badge badge-amber">${escapeHtml(prof.badge)}</span>`,
-          subHtml: escapeHtml(prof.subtitle),
-          bodyHtml: renderProfileContent(prof)
-        });
-      }).join("");
+          chain: [
+            ["ห้วงเวลา", prof.subtitle],
+            ["สาระสำคัญ", prof.badge],
+            ["รูปแบบไฟล์", "WebP A4 + HTML Vector"]
+          ],
+          bodyHtml: `
+            <div class="p-4 rounded-lg border border-zinc-800 bg-zinc-950 mb-4 text-sm text-zinc-300">${escapeHtml(prof.note)}</div>
+            ${renderFileCards(prof.files)}
+          `
+        };
+      });
 
-      const s1Body = `
-        <div class="p-4 rounded-lg border border-zinc-800 bg-zinc-950 mb-4">
-          <div class="text-xs font-bold text-amber-400 mb-1" style="color: var(--amber-400);">คำอธิบายจากผู้เสียหาย (บริบทการคุยครั้งที่ 1)</div>
-          <p class="text-sm text-zinc-200" style="margin:0;">"${escapeHtml(s1.explanation)}"</p>
-        </div>
-        <div class="text-xs text-zinc-400 mb-2 font-semibold">เลือกโปรไฟล์ไลน์ที่ต้องการตรวจสอบ (Single-Open Accordion — เปิดได้ทีละ 1 โปรไฟล์):</div>
-        <div class="flex flex-col gap-3">
-          ${profilesHtml}
-        </div>
-      `;
-
-      // Build Section 2 Body
-      const s2Body = `
-        <div class="p-4 rounded-lg border border-zinc-800 bg-zinc-950 mb-4">
-          <p class="text-sm text-zinc-200" style="margin:0;">${escapeHtml(s2.explanation)}</p>
-        </div>
-        ${renderFileCards(s2.files)}
-      `;
-
-      // Build Section 3 Body (4 People Single-Open Accordion)
-      const peopleHtml = tg.people.map((p, idx) => {
-        const isOpen = state.openPersonIndex === idx;
-        const pBody = `
-          <div class="p-3 rounded-lg border border-zinc-800 bg-zinc-900 mb-3 text-xs text-zinc-300">
-            <div class="mb-1"><strong class="text-zinc-100">ข้อมูลเบาะแสจากผู้เสียหาย:</strong> "${escapeHtml(p.userNote)}"</div>
-            <div class="flex flex-wrap gap-3 mt-2 text-zinc-400">
-              <span><strong>บัญชีปลายทาง:</strong> <span class="font-mono text-zinc-200">${escapeHtml(p.account)}</span></span>
-              <span><strong>ช่วงวันที่โอน:</strong> ${escapeHtml(p.dates)}</span>
+      return [
+        {
+          id: "session1",
+          title: s1.title,
+          meta: s1.badge,
+          crumb: ["โครงสร้างคดี", s1.title],
+          headline: `${s1.title} — ${s1.period}`,
+          badgeHtml: `<span class="badge badge-amber">${escapeHtml(s1.badge)}</span>`,
+          chain: [
+            ["ห้วงเวลาหลัก", "19 ม.ค. 68 – 20 พ.ย. 68"],
+            ["จำนวนโปรไฟล์", "3 โปรไฟล์ไลน์ส่วนตัว"],
+            ["ยอดรวมในห้วงนี้", "114 กระทง (610,063.00 บ.)"]
+          ],
+          bodyHtml: `
+            <div class="p-4 rounded-lg border border-zinc-800 bg-zinc-950 mb-4">
+              <div class="text-xs font-bold mb-1" style="color: var(--amber-400);">คำอธิบายจากผู้เสียหาย (บริบทการคุยครั้งที่ 1)</div>
+              <p class="text-sm text-zinc-200" style="margin:0;">"${escapeHtml(s1.explanation)}"</p>
             </div>
-          </div>
-          ${renderFileCards([
-            {
-              kind: `COURT DOCUMENT — ${p.code}`,
-              name: p.htmlPath.split('/').pop() + ` (HTML Vector เบาพิเศษ)`,
-              fastLabel: "เปิดฉบับเบา (HTML Vector)",
-              fastPath: p.htmlPath,
-              path: p.pdfPath,
-              htmlPath: p.htmlPath,
-              meta: `${p.counts} • ยอดเฉพาะบุคคล ${p.amount} • โหลดทันที (< 0.05 MB เทียบ PDF ${p.pdfMeta})`,
-              primary: true
-            }
-          ])}
-        `;
-        return renderAccordionItem({
-          id: p.id,
-          levelClass: "level-2",
-          isOpen,
-          groupName: "person",
-          index: idx,
-          titleHtml: escapeHtml(p.displayFile),
-          badgeHtml: `<span class="badge badge-rose">${escapeHtml(p.counts)} • ${escapeHtml(p.amount)}</span>`,
-          subHtml: escapeHtml(p.userNote),
-          bodyHtml: pBody
-        });
-      }).join("");
-
-      const s3Body = `
-        <div class="p-4 rounded-lg border border-zinc-800 bg-zinc-950 mb-4">
-          <p class="text-sm text-zinc-200" style="margin:0;">${escapeHtml(tg.explanation)}</p>
-        </div>
-        <div class="flex flex-col gap-3">
-          ${peopleHtml}
-        </div>
-      `;
-
-      // Render Full Page
-      document.getElementById("app").innerHTML = `
-        <main class="mx-auto max-w-5xl px-4 py-8">
-          <!-- Header Hero -->
-          <header class="p-6 rounded-xl border border-zinc-800 bg-zinc-900 mb-6">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="badge badge-emerald">STANDALONE CASE MIND MAP • OFFLINE 100%</span>
-              <span class="badge font-mono">Design Token: Zinc (#18181b) • WAI-ARIA Button</span>
-            </div>
-            <h1 class="text-2xl font-bold tracking-tight text-zinc-100 mb-2" style="margin-top:0;">${escapeHtml(ov.title)}</h1>
-            <p class="text-sm text-zinc-400 mb-4" style="margin-top:0;">${escapeHtml(ov.subtitle)}</p>
-
-            <!-- Summary Notes (from user's outline) -->
-            <div class="p-4 rounded-lg border border-zinc-800 bg-zinc-950 mb-4 text-sm text-zinc-300">
-              <div class="font-bold text-zinc-100 mb-1">ก่อนอื่นขออธิบาย การคุยแบบเต็มๆ แบ่งเป็น 2 ครั้ง:</div>
-              <ul style="margin: 0; padding-left: 1.25rem;">
-                ${ov.summaryNotes.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}
-              </ul>
-            </div>
-
-            <!-- Verified Metrics -->
-            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem;">
-              ${ov.metrics.map((m) => `
-                <div class="p-3 rounded-lg border border-zinc-800 bg-zinc-950">
-                  <div class="text-xs text-zinc-400">${escapeHtml(m.label)}</div>
-                  <div class="text-base font-bold text-zinc-100 mt-1">${escapeHtml(m.value)}</div>
+            <div class="flex flex-col gap-2">
+              ${s1.profiles.map((p) => `
+                <div class="p-3 rounded-lg border border-zinc-800 bg-zinc-950 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-zinc-100 text-sm">${escapeHtml(p.label)} <span class="badge badge-amber">${escapeHtml(p.badge)}</span></div>
+                    <div class="text-xs text-zinc-400 mt-1">${escapeHtml(p.subtitle)}</div>
+                  </div>
+                  <button type="button" class="btn btn-amber" data-select-node="${escapeHtml(p.id)}">เปิดดูในสายพาน ➔</button>
                 </div>
+              `).join("")}
+            </div>`,
+          children: s1Profiles
+        },
+        {
+          id: "session2",
+          title: s2.title,
+          meta: s2.badge,
+          crumb: ["โครงสร้างคดี", s2.title],
+          headline: `${s2.title} — ${s2.period}`,
+          badgeHtml: `<span class="badge badge-sky">${escapeHtml(s2.badge)}</span>`,
+          chain: [
+            ["วันเวลาสนทนา", s2.period],
+            ["ชุดเอกสาร", "V4_Chat4 (วันเดียวและวันสุดท้าย)"],
+            ["ผลทางกฎหมาย", "รับสภาพหนี้ 700,000 บ. + ท้าฟ้องศาล"]
+          ],
+          bodyHtml: `
+            <div class="p-4 rounded-lg border border-zinc-800 bg-zinc-950 mb-4">
+              <p class="text-sm text-zinc-200" style="margin:0;">${escapeHtml(s2.explanation)}</p>
+            </div>
+            ${renderFileCards(s2.files)}`
+        },
+        {
+          id: "targets",
+          title: tg.title,
+          meta: tg.badge,
+          crumb: ["โครงสร้างคดี", tg.title],
+          headline: `${tg.title} — ${tg.period}`,
+          badgeHtml: `<span class="badge badge-rose">${escapeHtml(tg.badge)}</span>`,
+          chain: [
+            ["จำนวนเป้าหมายร่วม", "4 รายชื่อ (+ตัวการหลัก)"],
+            ["ยอดรวม 4 บัญชีนี้", "75,000.00 บาท"],
+            ["ฐานความผิด", "ป.อ. ม.83/86 + พ.ร.ก.บัญชีม้า ม.9"]
+          ],
+          bodyHtml: `
+            <div class="p-4 rounded-lg border border-zinc-800 bg-zinc-950 mb-4">
+              <p class="text-sm text-zinc-200" style="margin:0;">${escapeHtml(tg.explanation)}</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              ${tg.people.map((p) => `
+                <div class="p-3 rounded-lg border border-zinc-800 bg-zinc-950 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-zinc-100 text-sm">${escapeHtml(p.displayFile)} <span class="badge badge-rose">${escapeHtml(p.counts)} • ${escapeHtml(p.amount)}</span></div>
+                    <div class="text-xs text-zinc-400 mt-1">${escapeHtml(p.userNote)}</div>
+                  </div>
+                  <button type="button" class="btn btn-amber" data-select-node="${escapeHtml(p.id)}">เปิดดู COURT DOCUMENT ➔</button>
+                </div>
+              `).join("")}
+            </div>`,
+          children: tg.people.map((p) => ({
+            id: p.id,
+            title: p.name,
+            meta: `${p.counts} • ${p.amount}`,
+            crumb: ["โครงสร้างคดี", tg.title, p.name],
+            headline: `${p.displayFile} (${p.code})`,
+            badgeHtml: `<span class="badge badge-rose">${escapeHtml(p.counts)} • ${escapeHtml(p.amount)}</span>`,
+            chain: [
+              ["เบาะแสจากผู้เสียหาย", p.userNote],
+              ["บัญชีปลายทาง", p.account],
+              ["ช่วงวันที่โอน", p.dates]
+            ],
+            bodyHtml: `
+              <div class="p-3 rounded-lg border border-zinc-800 bg-zinc-950 mb-4 text-xs text-zinc-300">
+                <div class="mb-1"><strong class="text-zinc-100">ข้อมูลเบาะแสจากผู้เสียหาย:</strong> "${escapeHtml(p.userNote)}"</div>
+                <div class="flex flex-wrap gap-3 mt-2 text-zinc-400">
+                  <span><strong>บัญชีปลายทาง:</strong> <span class="font-mono text-zinc-200">${escapeHtml(p.account)}</span></span>
+                  <span><strong>ช่วงวันที่โอน:</strong> ${escapeHtml(p.dates)}</span>
+                </div>
+              </div>
+              ${renderFileCards([
+              {
+                kind: `COURT DOCUMENT — ${p.code}`,
+                name: p.htmlPath.split('/').pop() + ` (HTML Vector เบาพิเศษ)`,
+                fastLabel: "เปิดฉบับเบา (HTML Vector)",
+                fastPath: p.htmlPath,
+                path: p.pdfPath,
+                htmlPath: p.htmlPath,
+                meta: `${p.counts} • ยอดเฉพาะบุคคล ${p.amount} • โหลดทันที (< 0.05 MB เทียบ PDF ${p.pdfMeta})`,
+                primary: true
+              }
+            ])}`
+          }))
+        }
+      ];
+    }
+
+    function findNodeRecursive(nodes, targetId) {
+      for (const n of nodes) {
+        if (n.id === targetId) return n;
+        if (n.children) {
+          const hit = findNodeRecursive(n.children, targetId);
+          if (hit) return hit;
+        }
+      }
+      return null;
+    }
+
+    function expandAncestors(nodes, targetId) {
+      for (const n of nodes) {
+        if (n.id === targetId) return true;
+        if (n.children && expandAncestors(n.children, targetId)) {
+          state.expanded[n.id] = true;
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function renderTreeBranch(node) {
+      const hasChildren = Array.isArray(node.children) && node.children.length > 0;
+      const isExp = Boolean(state.expanded[node.id]);
+      const isAct = state.activeNodeId === node.id;
+
+      if (!hasChildren) {
+        return `
+          <button type="button" class="leaf-btn ${isAct ? "active" : ""}" data-node-id="${escapeHtml(node.id)}">
+            <span>${escapeHtml(node.title)}</span>
+            <span class="leaf-meta">${escapeHtml(node.meta)}</span>
+          </button>`;
+      }
+
+      return `
+        <div class="tree-branch">
+          <button type="button" class="branch-btn ${isExp ? "expanded" : ""} ${isAct ? "active" : ""}"
+            aria-expanded="${isExp ? "true" : "false"}" data-branch-id="${escapeHtml(node.id)}">
+            <div>
+              <div>${escapeHtml(node.title)}</div>
+              <div class="leaf-meta">${escapeHtml(node.meta)}</div>
+            </div>
+            <span class="branch-chev">▶</span>
+          </button>
+          <div class="branch-sub ${isExp ? "open" : ""}">
+            ${node.children.map((child) => renderTreeBranch(child)).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderApp() {
+      const ov = CASE_DATA.overview;
+      const treeNodes = getTreeModel();
+
+      const rootOverview = {
+        id: "root",
+        crumb: ["โครงสร้างคดี", "ภาพรวมทั้งหมด"],
+        headline: ov.title,
+        badgeHtml: `<span class="badge badge-emerald">STANDALONE CASE MIND MAP • OFFLINE 100%</span>`,
+        chain: [
+          ["ครั้งที่ 1 (3 โปรไฟล์)", "19 ม.ค. 68 – 20 พ.ย. 68 • 114 กระทง"],
+          ["ครั้งที่ 2 (ปิดยอด)", "16 ธ.ค. 68 • เจรจารับสภาพหนี้ 700,000 บ."],
+          ["บุคคลฟ้องร้องร่วม", "4 รายชื่อเป้าหมาย (+ตัวการหลัก)"]
+        ],
+        bodyHtml: `
+          <div class="p-4 rounded-lg border border-zinc-800 bg-zinc-950 mb-4 text-sm text-zinc-300">
+            <div class="font-bold text-zinc-100 mb-1">ก่อนอื่นขออธิบาย การคุยแบบเต็มๆ แบ่งเป็น 2 ครั้ง:</div>
+            <ul style="margin: 0; padding-left: 1.25rem;">
+              ${ov.summaryNotes.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem;">
+            <button type="button" class="mm-node" data-select-node="session1">
+              <div class="text-xs font-bold" style="color: var(--amber-400);">กิ่งที่ 1 • V1–V3</div>
+              <div class="text-sm font-bold text-zinc-100 mt-1">การคุยครั้งที่ 1 (3 โปรไฟล์)</div>
+            </button>
+            <button type="button" class="mm-node" data-select-node="session2">
+              <div class="text-xs font-bold" style="color: var(--sky-400);">กิ่งที่ 2 • V4_Chat4</div>
+              <div class="text-sm font-bold text-zinc-100 mt-1">การคุยครั้งที่ 2 (16 ธ.ค. 68)</div>
+            </button>
+            <button type="button" class="mm-node" data-select-node="targets">
+              <div class="text-xs font-bold" style="color: var(--rose-400);">กิ่งที่ 3 • 4 รายชื่อ</div>
+              <div class="text-sm font-bold text-zinc-100 mt-1">บุคคลที่ต้องการให้ฟ้องร้อง</div>
+            </button>
+          </div>`
+      };
+
+      const activeNode = state.activeNodeId === "root"
+        ? rootOverview
+        : (findNodeRecursive(treeNodes, state.activeNodeId) || rootOverview);
+
+      document.getElementById("app").innerHTML = `
+        <div class="split-wrap">
+          <!-- Top Bar -->
+          <header class="p-4 rounded-xl border border-zinc-800 bg-zinc-900">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="badge badge-emerald">STANDALONE CASE MIND MAP • OFFLINE 100%</span>
+              <div class="flex items-center gap-2">
+                <span class="badge font-mono">WebP A4 + HTML Vector • 30% / 70%</span>
+                <button type="button" class="btn no-print" id="btn-print">พิมพ์หน้านี้ (Print)</button>
+              </div>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight text-zinc-100" style="margin:0 0 0.25rem 0;">${escapeHtml(ov.title)}</h1>
+            <p class="text-xs text-zinc-400" style="margin:0 0 0.75rem 0;">${escapeHtml(ov.subtitle)}</p>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.6rem;">
+              ${ov.metrics.map((m, idx) => `
+                <button type="button" class="p-3 rounded-lg border border-zinc-800 bg-zinc-950 text-left" style="cursor:pointer;font-family:inherit;" data-select-node="${idx === 3 ? "targets" : "session1"}">
+                  <div class="text-xs text-zinc-400">${escapeHtml(m.label)}</div>
+                  <div class="text-sm font-bold text-zinc-100 mt-1">${escapeHtml(m.value)}</div>
+                </button>
               `).join("")}
             </div>
           </header>
 
-          <!-- Interactive Mind Map Quick Navigator -->
-          <section aria-label="โครงสร้าง Mind Map แบบโต้ตอบ" class="mb-6">
-            <div class="flex items-center justify-between mb-2">
-              <h2 class="text-sm font-bold text-zinc-300" style="margin:0;">มายแมพโครงสร้างคดี (คลิกหัวข้อเพื่อกระโดดและกางรายการอัตโนมัติ)</h2>
-              <span class="text-xs text-zinc-500">Single-Open Mode: เปิดดูได้ทีละ 1 กิ่ง</span>
-            </div>
-            <div class="mindmap-grid">
-              <div class="mm-node ${state.openMainIndex === 0 ? "active" : ""}" data-jump-main="0">
-                <div class="text-xs text-amber-400 font-bold" style="color: var(--amber-400);">กิ่งที่ 1 • 19 ม.ค. – 20 พ.ย. 68</div>
-                <div class="text-base font-bold text-zinc-100 mt-1">การคุยครั้งที่ 1 (3 โปรไฟล์ไลน์)</div>
-                <div class="mt-2">
-                  <span class="mm-subchip" data-jump-main="0" data-jump-profile="0">โปรไฟล์ 1 (V1: 3 ชุด)</span>
-                  <span class="mm-subchip" data-jump-main="0" data-jump-profile="1">โปรไฟล์ 2 (V2)</span>
-                  <span class="mm-subchip" data-jump-main="0" data-jump-profile="2">โปรไฟล์ 3 (V3)</span>
-                </div>
+          <!-- Main 30% Left Tree + 70% Right Detail -->
+          <div class="split-shell">
+            <aside class="tree-pane" aria-label="โครงสร้าง Mind Map โซนซ้าย 30%">
+              <div class="text-xs font-bold text-zinc-400 mb-2">โครงสร้างสายพาน (คลิกแตกหัวข้อ)</div>
+              <button type="button" class="tree-root-btn ${state.activeNodeId === "root" ? "active" : ""}" data-select-node="root">
+                <span>📌 ภาพรวมโครงสร้างคดี</span>
+                <span class="badge badge-amber">3 กิ่ง</span>
+              </button>
+              <div class="tree-trunk" role="tree">
+                ${treeNodes.map((branch) => renderTreeBranch(branch)).join("")}
               </div>
+            </aside>
 
-              <div class="mm-node ${state.openMainIndex === 1 ? "active" : ""}" data-jump-main="1">
-                <div class="text-xs font-bold" style="color: var(--sky-400);">กิ่งที่ 2 • 16 ธ.ค. 68</div>
-                <div class="text-base font-bold text-zinc-100 mt-1">การคุยครั้งที่ 2 (วันสุดท้าย)</div>
-                <div class="mt-2">
-                  <span class="mm-subchip" data-jump-main="1">V4_Chat4 • รับสภาพหนี้ 7 แสน</span>
-                </div>
+            <main class="detail-pane" aria-label="รายละเอียดและไฟล์ WebP/Vector โซนขวา 70%">
+              <div class="crumb">
+                <span>📍 เส้นทางสายพาน:</span>
+                ${activeNode.crumb.map((c, i) => `${i > 0 ? "<span>➔</span>" : ""}<span class="${i === activeNode.crumb.length - 1 ? "badge badge-sky" : ""}">${escapeHtml(c)}</span>`).join("")}
               </div>
-
-              <div class="mm-node ${state.openMainIndex === 2 ? "active" : ""}" data-jump-main="2">
-                <div class="text-xs font-bold" style="color: var(--rose-400);">กิ่งที่ 3 • บัญชีร่วมเครือข่าย</div>
-                <div class="text-base font-bold text-zinc-100 mt-1">บุคคลที่ต้องการให้ฟ้องร้อง (4 ราย)</div>
-                <div class="mt-2">
-                  <span class="mm-subchip" data-jump-main="2" data-jump-person="0">01 ปรียชาติ (แมว)</span>
-                  <span class="mm-subchip" data-jump-main="2" data-jump-person="1">02 วันวิศา (ส้ม)</span>
-                  <span class="mm-subchip" data-jump-main="2" data-jump-person="2">03 ทัศติการ</span>
-                  <span class="mm-subchip" data-jump-main="2" data-jump-person="3">06 ณัชชา (แม็ก)</span>
-                </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h2 class="text-lg font-bold text-zinc-100" style="margin:0;">${escapeHtml(activeNode.headline)}</h2>
+                ${activeNode.badgeHtml || ""}
               </div>
-            </div>
-          </section>
+              <div class="flow-chain">
+                ${activeNode.chain.map((st, idx) => `
+                  <div class="flow-box">
+                    <div class="text-xs font-bold" style="color: var(--sky-400);">ส่วนที่ ${idx + 1} • ${escapeHtml(st[0])}</div>
+                    <div class="text-sm font-semibold text-zinc-100 mt-1">${escapeHtml(st[1])}</div>
+                  </div>
+                `).join("")}
+              </div>
+              ${activeNode.bodyHtml}
+            </main>
+          </div>
 
-          <!-- Main 3-Section Single-Open Accordion -->
-          <section aria-label="สารบัญหลักฐานแบบ Accordion">
-            <div class="flex flex-col gap-4">
-              ${renderAccordionItem({
-                id: s1.id,
-                levelClass: "",
-                isOpen: state.openMainIndex === 0,
-                groupName: "main",
-                index: 0,
-                titleHtml: escapeHtml(s1.title),
-                badgeHtml: `<span class="badge badge-amber">${escapeHtml(s1.badge)}</span>`,
-                subHtml: escapeHtml(s1.period),
-                bodyHtml: s1Body
-              })}
-
-              ${renderAccordionItem({
-                id: s2.id,
-                levelClass: "",
-                isOpen: state.openMainIndex === 1,
-                groupName: "main",
-                index: 1,
-                titleHtml: escapeHtml(s2.title),
-                badgeHtml: `<span class="badge badge-sky">${escapeHtml(s2.badge)}</span>`,
-                subHtml: escapeHtml(s2.period),
-                bodyHtml: s2Body
-              })}
-
-              ${renderAccordionItem({
-                id: tg.id,
-                levelClass: "",
-                isOpen: state.openMainIndex === 2,
-                groupName: "main",
-                index: 2,
-                titleHtml: escapeHtml(tg.title),
-                badgeHtml: `<span class="badge badge-rose">${escapeHtml(tg.badge)}</span>`,
-                subHtml: escapeHtml(tg.period),
-                bodyHtml: s3Body
-              })}
-            </div>
-          </section>
-
-          <!-- Footer Guide -->
-          <footer class="mt-6 p-4 rounded-xl border border-zinc-800 bg-zinc-900 text-xs text-zinc-400 flex flex-wrap items-center justify-between gap-2">
+          <footer class="p-4 rounded-xl border border-zinc-800 bg-zinc-900 text-xs text-zinc-400 flex flex-wrap items-center justify-between gap-2">
             <div>
               <strong class="text-zinc-200">คำแนะนำการใช้งานแบบออฟไลน์:</strong>
-              ไฟล์นี้ทำงานได้ทันทีโดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต รองรับคีย์บอร์ด (<span class="font-mono">Tab / Enter / Space / ArrowUp / ArrowDown</span>) • หากส่งโฟลเดอร์ <span class="font-mono">Knowledge</span> ให้ทนาย จะกดเปิดดู PDF/HTML สำนวนได้ครบทุกไฟล์
+              ไฟล์นี้ทำงานได้ทันทีโดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต • หากส่งโฟลเดอร์ <span class="font-mono">Knowledge</span> ให้ทนาย จะกดเปิดดูไฟล์ WebP A4 และ HTML Vector ได้ครบทุกไฟล์
             </div>
-            <button type="button" class="btn no-print" id="btn-print">พิมพ์หน้านี้ (Print)</button>
           </footer>
-        </main>
+        </div>
       `;
 
-      bindEvents();
+      bindEvents(treeNodes);
     }
 
-    function syncAccordionDom() {
-      const groupToStateKey = {
-        main: "openMainIndex",
-        profile: "openProfileIndex",
-        range: "openRangeIndex",
-        person: "openPersonIndex"
-      };
-      document.querySelectorAll("[data-acc-group]").forEach((trigger) => {
-        const group = trigger.getAttribute("data-acc-group");
-        const idx = Number(trigger.getAttribute("data-acc-index"));
-        const isOpen = state[groupToStateKey[group]] === idx;
-        const item = trigger.closest(".acc-item");
-        if (item) item.setAttribute("data-open", isOpen ? "true" : "false");
-        trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      });
-      document.querySelectorAll(".mm-node[data-jump-main]").forEach((node) => {
-        const m = Number(node.getAttribute("data-jump-main"));
-        node.classList.toggle("active", state.openMainIndex === m);
-      });
-    }
-
-    function toggleGroup(groupName, idx) {
-      if (groupName === "main") {
-        state.openMainIndex = state.openMainIndex === idx ? null : idx;
-      } else if (groupName === "profile") {
-        state.openProfileIndex = state.openProfileIndex === idx ? null : idx;
-      } else if (groupName === "range") {
-        state.openRangeIndex = state.openRangeIndex === idx ? null : idx;
-      } else if (groupName === "person") {
-        state.openPersonIndex = state.openPersonIndex === idx ? null : idx;
-      }
-      syncAccordionDom();
-    }
-
-    function bindEvents() {
-      // Accordion trigger clicks & full keyboard navigation (Enter, Space, Arrows, Home, End)
-      document.querySelectorAll("[data-acc-group]").forEach((el) => {
-        el.addEventListener("click", () => {
-          const group = el.getAttribute("data-acc-group");
-          const idx = Number(el.getAttribute("data-acc-index"));
-          toggleGroup(group, idx);
-        });
-
-        el.addEventListener("keydown", (e) => {
-          const group = el.getAttribute("data-acc-group");
-          const idx = Number(el.getAttribute("data-acc-index"));
-          const peers = Array.from(document.querySelectorAll(`[data-acc-group="${group}"]`));
-
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            toggleGroup(group, idx);
-          } else if (e.key === "ArrowDown") {
-            e.preventDefault();
-            const nextPeer = peers[(idx + 1) % peers.length];
-            if (nextPeer) nextPeer.focus();
-          } else if (e.key === "ArrowUp") {
-            e.preventDefault();
-            const prevPeer = peers[(idx - 1 + peers.length) % peers.length];
-            if (prevPeer) prevPeer.focus();
-          } else if (e.key === "Home") {
-            e.preventDefault();
-            if (peers[0]) peers[0].focus();
-          } else if (e.key === "End") {
-            e.preventDefault();
-            if (peers[peers.length - 1]) peers[peers.length - 1].focus();
-          }
+    function bindEvents(treeNodes) {
+      document.querySelectorAll("[data-branch-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-branch-id");
+          state.expanded[id] = !state.expanded[id];
+          state.activeNodeId = id;
+          renderApp();
         });
       });
 
-      // Mind Map Jump Shortcuts
-      document.querySelectorAll("[data-jump-main]").forEach((el) => {
-        el.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const m = Number(el.getAttribute("data-jump-main"));
-          state.openMainIndex = m;
-          if (el.hasAttribute("data-jump-profile")) {
-            state.openProfileIndex = Number(el.getAttribute("data-jump-profile"));
-          }
-          if (el.hasAttribute("data-jump-person")) {
-            state.openPersonIndex = Number(el.getAttribute("data-jump-person"));
-          }
-          syncAccordionDom();
-          const targetId = el.hasAttribute("data-jump-profile")
-            ? `prof-${el.getAttribute("data-jump-profile")}`
-            : el.hasAttribute("data-jump-person")
-              ? `person-${el.getAttribute("data-jump-person")}`
-              : `main-${m}`;
-          const targetEl = document.getElementById(targetId);
-          if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      document.querySelectorAll("[data-node-id], [data-select-node]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-node-id") || btn.getAttribute("data-select-node");
+          state.activeNodeId = id;
+          expandAncestors(treeNodes, id);
+          renderApp();
         });
       });
 
-      // Preview buttons
       document.querySelectorAll("[data-preview-path]").forEach((btn) => {
         btn.addEventListener("click", () => {
           openPreviewModal(btn.getAttribute("data-preview-title"), btn.getAttribute("data-preview-path"));
@@ -1144,4 +1600,5 @@
     renderApp();
   </script>
 </body>
+
 </html>

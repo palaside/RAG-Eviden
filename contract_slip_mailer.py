@@ -510,6 +510,8 @@ def verify_slip(slip_path, expected_amount, ledger_path, record_to_ledger=False,
         "qr_valid_format": qr_valid,
         "qr_bank": (qr_info or {}).get("bank_name", ""),
         "ref_id": effective_ref,
+        "ocr_ref_id": str(ocr_info.get("ocr_ref_id") or ""),
+        "qr_ref_id": str((qr_info or {}).get("qr_ref_id") or ""),
         "amount": effective_amt,
         "expected_amount": exp_amt,
         "amount_ok": amount_ok,
@@ -633,6 +635,16 @@ def send_contract_email_alert(contract_meta, contract_dir):
     files = contract_meta.get("evidence_files") or []
     job_spec = contract_meta.get("job_spec") or {}
     spec_id = job_spec.get("spec_id") or f"SPEC-{cid[-6:].upper()}"
+    slip_ref_exact = str(job_spec.get("slip_ref_id") or slip.get("ref_id") or "").strip()
+    slip_ocr_ref = str(job_spec.get("slip_ocr_ref_id") or slip.get("ocr_ref_id") or "").strip()
+    slip_ocr_extra_html = (
+        f" <span style='color:#475569;font-size:11.5px;'>(พิมพ์บนภาพสลิป: <code>{html_lib.escape(slip_ocr_ref)}</code>)</span>"
+        if slip_ocr_ref and slip_ocr_ref != slip_ref_exact else ""
+    )
+    approve_url = str(contract_meta.get("approve_url") or "").strip()
+    approve_url_public = str(contract_meta.get("approve_url_public") or "").strip()
+    approve_url_lan = str(contract_meta.get("approve_url_lan") or "").strip()
+    approve_url_local = str(contract_meta.get("approve_url_local") or approve_url or "").strip()
     c_key = contract_meta.get("customer_key") or job_spec.get("customer_key") or ""
     c_key_pat = contract_meta.get("customer_key_pattern") or job_spec.get("customer_key_pattern") or "000-DDMMYY-HHMM-00000-00-XXXX"
     c_key_display = c_key if c_key else f"ออกรหัสจริงเมื่อกดรับงาน ({c_key_pat})"
@@ -664,29 +676,77 @@ def send_contract_email_alert(contract_meta, contract_dir):
         for i, f in enumerate(files)
     )
 
-    subject = f"[DIGITAL EVIDENCE] ใบสเป็ค {spec_id} | คิว {queue_no} — {pkg_name} — {client_name} (฿{fee:,.2f})"
+    subject = f"[DIGITAL EVIDENCE] ใบสเป็ค {spec_id} | คิว {queue_no} | Ref:{slip_ref_exact or '-'} — {client_name} (฿{fee:,.2f})"
+    approve_lines = []
+    if approve_url_public:
+        approve_lines.append(f"- 🌐 นอกบ้าน / มือถือ 4G/5G: {approve_url_public}")
+    if approve_url_lan:
+        approve_lines.append(f"- 📶 มือถือ (Wi-Fi เดียวกัน): {approve_url_lan}")
+    if approve_url_local:
+        approve_lines.append(f"- 🖥️ บนเครื่องคอมนี้: {approve_url_local}")
+    approve_plain = ("\nลิงก์ Approve รับงานอัตโนมัติ (เลือกตามช่องทางที่เปิดอ่านเมล):\n" + "\n".join(approve_lines) + "\n") if approve_lines else ""
     plain_body = (
         f"มีใบสเป็คงาน & สัญญาว่าจ้างใหม่เข้าสู่คิว DIGITAL EVIDENCE (รอผู้จัดทำตรวจยอดและกดยืนยันรับงาน)\n"
         f"=====================================================\n"
         f"รหัสใบสเป็ค: {spec_id} | ลำดับคิว: {queue_no} | รหัสสัญญา: {cid} | เลขควบคุม: {ctrl_no}\n"
+        f"เลขอ้างอิงสลิปในใบสเป็ค (ตรงกันทุกตัวอักษร): {slip_ref_exact or '-'}\n"
         f"รหัสลูกค้า (30 วัน): {c_key_display}\n"
         f"ผู้ว่าจ้าง: {client_name} | โทร/Line: {client_phone} | อีเมล: {client_email}\n"
         f"🔑 รหัสผ่านล็อคไฟล์ที่ลูกค้าตั้ง (เฉพาะหลังบ้าน): {pw_owner_txt}\n"
         f"แพ็กเกจ: {pkg_name}{bk_txt} ({rush_txt})\n"
         f"ค่าสัญญาจ้างสุทธิ: {fee:,.2f} บาท ({fee_bd})\n"
         f"วันที่ส่งเข้าคิว: {sent_date} (กำหนดส่งยังไม่เริ่มนับ — เริ่มนับเมื่อผู้จัดทำกดยืนยันรับงาน)\n"
-        f"ผลตรวจสลิปเบื้องต้น: {slip.get('mode', '-')} | ผ่าน={slip.get('passed')} | ยอด={slip.get('amount', 0):,.2f} บ. | Ref={slip.get('ref_id') or '-'}\n"
+        f"ผลตรวจสลิปเบื้องต้น: {slip.get('mode', '-')} | ผ่าน={slip.get('passed')} | ยอด={slip.get('amount', 0):,.2f} บ. | Ref={slip_ref_exact or '-'}\n"
         f"ติ๊กยืนยันท้ายสัญญาครบทั้ง 3 ข้อ: YES (เวลา: {contract_meta.get('consent_timestamp', '-')})\n"
+        f"{approve_plain}"
         f"\n[JOB SPEC] สเป็คการทำงานตามแพ็กเกจที่ระบบหลังบ้านจะรันอัตโนมัติ:\n{spec_plain}\n"
         f"\nบุคคลเป้าหมายที่ลูกค้าระบุ ({len(targets)} รายชื่อ):\n{targets_plain}\n"
         f"\nขอบเขตงานที่ต้องส่งมอบตามแพ็กเกจ:\n{deliv_plain}\n"
         f"\nรายการไฟล์หลักฐานต้นฉบับ ({len(files)} ไฟล์):\n{files_text}\n"
     )
+    btn_items_html = []
+    if approve_url_public:
+        btn_items_html.append(
+            f'<a href="{html_lib.escape(approve_url_public, quote=True)}" target="_blank" rel="noopener" '
+            f'style="display:inline-block;margin:4px 5px;padding:11px 18px;background:#059669;color:#ffffff;font-size:14px;font-weight:800;text-decoration:none;border-radius:8px;">'
+            f'🌐 Approve นอกบ้าน (4G/5G)</a>'
+        )
+    if approve_url_lan:
+        btn_items_html.append(
+            f'<a href="{html_lib.escape(approve_url_lan, quote=True)}" target="_blank" rel="noopener" '
+            f'style="display:inline-block;margin:4px 5px;padding:11px 16px;background:#0284c7;color:#ffffff;font-size:13.5px;font-weight:800;text-decoration:none;border-radius:8px;">'
+            f'📶 Approve มือถือ (Wi-Fi เดียวกัน)</a>'
+        )
+    if approve_url_local:
+        btn_items_html.append(
+            f'<a href="{html_lib.escape(approve_url_local, quote=True)}" target="_blank" rel="noopener" '
+            f'style="display:inline-block;margin:4px 5px;padding:11px 16px;background:#1e293b;color:#ffffff;font-size:13.5px;font-weight:800;text-decoration:none;border-radius:8px;">'
+            f'🖥️ Approve บนคอมเครื่องนี้</a>'
+        )
+    btns_block_html = (
+        '<div style="text-align:center;">' + "".join(btn_items_html) + '</div>'
+        '<div style="font-size:11.5px;color:#047857;text-align:center;margin-top:6px;">เลือกกดปุ่มตามอุปกรณ์ที่เปิดอีเมล ➔ เปิดหน้า "ตรวจสลิป &amp; Confirm 1 ที" (ป้องกันบอทเมลกดลั่น + รองรับ Admin PIN) เมื่อ Confirm แล้วระบบจะรับงานและรันเข้า BackUp อัตโนมัติ</div>'
+    ) if btn_items_html else ''
+
+    approve_card_html = f"""
+    <div style="margin:0 0 16px 0;padding:14px 16px;background:#ecfdf5;border:2px solid #10b981;border-radius:10px;">
+      <div style="font-size:13px;font-weight:800;color:#065f46;margin-bottom:6px;">
+        🧾 เลขอ้างอิงสลิปในใบสเป็ค (เทียบกับแอปธนาคารให้ตรงทุกตัวอักษร):
+      </div>
+      <div style="padding:8px 12px;background:#ffffff;border:1px dashed #059669;border-radius:8px;margin-bottom:10px;">
+        <code style="font-size:17px;font-weight:900;color:#0f172a;letter-spacing:0.4px;">{html_lib.escape(slip_ref_exact or '-')}</code>{slip_ocr_extra_html}
+        <div style="font-size:12px;color:#334155;margin-top:4px;">
+          ยอดบนสลิป: <strong style="color:#047857;">{float(slip.get('amount') or 0):,.2f} บาท</strong> • ธนาคาร: <strong>{html_lib.escape(str(slip.get('bank_detected') or '-'))}</strong> • คิว: <strong>{html_lib.escape(str(queue_no))}</strong>
+        </div>
+      </div>
+      {btns_block_html}
+    </div>"""
     html_body = f"""<!DOCTYPE html>
 <html lang="th"><body style="font-family:Sarabun,Tahoma,sans-serif;background:#f8fafc;padding:20px;color:#0f172a;">
   <div style="max-width:720px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:20px;">
     <h2 style="margin:0 0 8px 0;color:#0f172a;">📋 ใบสเป็คงาน {html_lib.escape(str(spec_id))} • คิว {html_lib.escape(str(queue_no))} — DIGITAL EVIDENCE</h2>
-    <p style="margin:0 0 14px 0;color:#b45309;font-size:13px;font-weight:700;">🟡 สถานะ: รอผู้จัดทำตรวจสอบยอดเงินจริงกับสลิป แล้วกดรับงาน / กดประมวลผลตามใบสเป็คในระบบหลังบ้าน</p>
+    <p style="margin:0 0 12px 0;color:#b45309;font-size:13px;font-weight:700;">🟡 สถานะ: รอผู้จัดทำตรวจสอบยอดเงินจริงกับสลิป แล้วกด Approve เพื่อเริ่มรับงานและประมวลผลอัตโนมัติ</p>
+    {approve_card_html}
     <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px;">
       <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">รหัสใบสเป็ค / คิว</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(str(spec_id))}</strong> • คิว <strong>{html_lib.escape(str(queue_no))}</strong> | {html_lib.escape(cid)}</td></tr>
       <tr><th style="text-align:left;padding:6px;background:#eff6ff;border:1px solid #cbd5e1;">🏷️ รหัสลูกค้า (30 วัน)</th><td style="padding:6px;background:#f8fafc;border:1px solid #cbd5e1;"><code>{html_lib.escape(str(c_key_display))}</code></td></tr>

@@ -1,9 +1,10 @@
 const http = require('http');
 const https = require('https');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
-const { exec } = require('child_process');
+const { exec, spawn } = require('child_process');
 
 const PORT = process.env.PORT || 3333;
 const HOST = process.env.HOST || '0.0.0.0';
@@ -336,6 +337,183 @@ function verifyCustomerKeyAccess({ customer_key, client_email, client_phone }) {
   };
 }
 
+function getLanIpAddresses() {
+  const results = [];
+  try {
+    const nets = os.networkInterfaces();
+    for (const [ifName, entries] of Object.entries(nets)) {
+      if (!Array.isArray(entries)) continue;
+      if (/vethernet|wsl|hyper-v|vmware|virtualbox|vbox|loopback|docker/i.test(ifName)) continue;
+      for (const net of entries) {
+        const fam = typeof net.family === 'string' ? net.family : (net.family === 4 ? 'IPv4' : '');
+        if (fam !== 'IPv4' || net.internal) continue;
+        if (net.address.startsWith('169.254.') || net.address.startsWith('127.')) continue;
+        const score = /wi-?fi|wlan/i.test(ifName) ? 3 : (/ethernet|eth/i.test(ifName) ? 2 : 1);
+        results.push({ iface: ifName, ip: net.address, score });
+      }
+    }
+    results.sort((a, b) => b.score - a.score);
+  } catch (_) { }
+  return results;
+}
+
+const tunnelState = {
+  installed: false,
+  binaryPath: '',
+  status: 'IDLE',
+  url: '',
+  pid: null,
+  lastError: '',
+  proc: null
+};
+
+function findCloudflaredBinary() {
+  const candidates = [
+    process.env.CLOUDFLARED_PATH || '',
+    path.join(process.env.ProgramFiles || 'C:\\Program Files', 'cloudflared', 'cloudflared.exe'),
+    path.join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'cloudflared', 'cloudflared.exe'),
+    path.join(process.env.LOCALAPPDATA || '', 'Microsoft', 'WinGet', 'Links', 'cloudflared.exe'),
+    path.join(__dirname, 'cloudflared.exe')
+  ].filter(Boolean);
+  for (const p of candidates) {
+    try { if (fs.existsSync(p)) return p; } catch (_) { }
+  }
+  const pathDirs = String(process.env.PATH || '').split(path.delimiter).filter(Boolean);
+  const exeName = process.platform === 'win32' ? 'cloudflared.exe' : 'cloudflared';
+  for (const dir of pathDirs) {
+    const full = path.join(dir, exeName);
+    try { if (fs.existsSync(full)) return full; } catch (_) { }
+  }
+  return '';
+}
+
+function startCloudflaredTunnel() {
+  if (getEnvValue(['DISABLE_AUTO_TUNNEL']) === '1') {
+    tunnelState.status = 'DISABLED';
+    return;
+  }
+  const bin = findCloudflaredBinary();
+  tunnelState.binaryPath = bin;
+  tunnelState.installed = Boolean(bin);
+  if (!bin) {
+    tunnelState.status = 'NOT_INSTALLED';
+    return;
+  }
+  if (tunnelState.proc) return;
+  tunnelState.status = 'STARTING';
+  tunnelState.lastError = '';
+  try {
+    const child = spawn(bin, ['tunnel', '--url', `http://127.0.0.1:${PORT}`, '--no-autoupdate'], {
+      stdio: ['ignore', 'pipe', 'pipe'],
+      windowsHide: true
+    });
+    tunnelState.proc = child;
+    tunnelState.pid = child.pid;
+    const onChunk = (buf) => {
+      const txt = String(buf || '');
+      const m = txt.match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/i);
+      if (m && m[0]) {
+        tunnelState.url = m[0].trim();
+        tunnelState.status = 'ONLINE';
+        console.log(`🌐 [CLOUDFLARED 4G/5G TUNNEL READY] ${tunnelState.url}`);
+      }
+    };
+    child.stdout.on('data', onChunk);
+    child.stderr.on('data', onChunk);
+    child.on('error', (err) => {
+      tunnelState.status = 'ERROR';
+      tunnelState.lastError = err.message;
+      tunnelState.proc = null;
+    });
+    child.on('exit', (code) => {
+      if (tunnelState.status !== 'STOPPED') {
+        tunnelState.status = code === 0 ? 'STOPPED' : 'EXITED';
+      }
+      tunnelState.proc = null;
+      tunnelState.pid = null;
+    });
+  } catch (err) {
+    tunnelState.status = 'ERROR';
+    tunnelState.lastError = err.message;
+  }
+}
+
+function stopCloudflaredTunnel() {
+  if (tunnelState.proc) {
+    tunnelState.status = 'STOPPED';
+    try { tunnelState.proc.kill(); } catch (_) { }
+    tunnelState.proc = null;
+  }
+}
+process.on('exit', stopCloudflaredTunnel);
+process.on('SIGINT', () => { stopCloudflaredTunnel(); process.exit(0); });
+process.on('SIGTERM', () => { stopCloudflaredTunnel(); process.exit(0); });
+
+function getChannelUrlsSnapshot() {
+  const lans = getLanIpAddresses();
+  const primaryLanIp = lans.length ? lans[0].ip : '';
+  const configuredPublic = getEnvValue(['PUBLIC_BASE_URL']);
+  const publicUrl = configuredPublic
+    ? configuredPublic.replace(/\/+$/, '')
+    : (tunnelState.url || '');
+  return {
+    local_url: `http://localhost:${PORT}`,
+    lan_ip: primaryLanIp,
+    lan_url: primaryLanIp ? `http://${primaryLanIp}:${PORT}` : '',
+    public_url: publicUrl,
+    tunnel_url: tunnelState.url || '',
+    tunnel_status: tunnelState.status,
+    cloudflared_installed: Boolean(tunnelState.installed || findCloudflaredBinary())
+  };
+}
+
+function getPublicBaseUrl(reqHost) {
+  const snap = getChannelUrlsSnapshot();
+  if (snap.public_url) return snap.public_url;
+  if (reqHost && !/^(localhost|127\.0\.0\.1)/i.test(reqHost)) {
+    return `http://${reqHost}`;
+  }
+  return snap.lan_url || snap.local_url;
+}
+
+function buildContractApproveUrls(contractId, slipRefId, approveToken, reqHost) {
+  const pathSuffix = `/contract/approve/${encodeURIComponent(contractId)}/${encodeURIComponent(approveToken)}`;
+  const snap = getChannelUrlsSnapshot();
+  const localUrl = `${snap.local_url}${pathSuffix}`;
+  const lanUrl = snap.lan_url ? `${snap.lan_url}${pathSuffix}` : '';
+  const pubBase = snap.public_url || (reqHost && !/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/i.test(reqHost) ? `http://${reqHost}` : '');
+  const publicUrl = pubBase ? `${pubBase}${pathSuffix}` : '';
+  return {
+    approve_url_local: localUrl,
+    approve_url_lan: lanUrl,
+    approve_url_public: publicUrl,
+    approve_url: publicUrl || lanUrl || localUrl
+  };
+}
+
+function computeContractApproveToken(contractId, slipRefId, nonce) {
+  const payload = `${String(contractId || '')}|${String(slipRefId || '')}|${String(nonce || '')}`;
+  return crypto.createHmac('sha256', getCustomerKeySecret()).update(payload).digest('hex');
+}
+
+function verifyContractApproveToken(meta, candidateToken) {
+  if (!meta || !meta.approve_nonce || !candidateToken) return false;
+  const slipRef = String((meta.job_spec && meta.job_spec.slip_ref_id) || (meta.slip_verification && meta.slip_verification.ref_id) || '');
+  const expected = computeContractApproveToken(meta.contract_id, slipRef, meta.approve_nonce);
+  const a = Buffer.from(String(candidateToken || '').trim(), 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+function escapeApproveHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function buildCanonicalJobSpec(meta, incomingSpec = null) {
   const pkgId = String((meta && meta.package_id) || (incomingSpec && incomingSpec.package_id) || 'standard');
   const isStdOrPro = pkgId === 'standard' || pkgId === 'forensic_pro';
@@ -349,6 +527,10 @@ function buildCanonicalJobSpec(meta, incomingSpec = null) {
   const seqHint = existingSeqMatch ? existingSeqMatch[1] : '000';
   const cKey = String((meta && meta.customer_key) || (incomingSpec && incomingSpec.customer_key) || '').trim();
   const cPattern = (meta && meta.customer_key_pattern) || (incomingSpec && incomingSpec.customer_key_pattern) || buildCustomerKeyPattern(pkgId, isBk, isRush, seqHint);
+  const sv = (meta && meta.slip_verification) || {};
+  const exactSlipRef = String(sv.ref_id || (incomingSpec && incomingSpec.slip_ref_id) || '');
+  const ocrSlipRef = String(sv.ocr_ref_id || (incomingSpec && incomingSpec.slip_ocr_ref_id) || '');
+  const qrSlipRef = String(sv.qr_ref_id || (incomingSpec && incomingSpec.slip_qr_ref_id) || '');
   return {
     spec_version: '1.0',
     spec_id: specId,
@@ -380,6 +562,12 @@ function buildCanonicalJobSpec(meta, incomingSpec = null) {
     existing_customer_key: String((meta && meta.existing_customer_key) || ''),
     estimated_file_count: Number((meta && meta.estimated_file_count) || 0),
     contract_fee: Number((meta && meta.contract_fee) || 0),
+    slip_ref_id: exactSlipRef,
+    slip_ocr_ref_id: ocrSlipRef,
+    slip_qr_ref_id: qrSlipRef,
+    slip_amount: Number(sv.amount || (incomingSpec && incomingSpec.slip_amount) || 0),
+    slip_bank: String(sv.bank_detected || (incomingSpec && incomingSpec.slip_bank) || ''),
+    slip_sha256: String(sv.sha256 || (incomingSpec && incomingSpec.slip_sha256) || ''),
     target_persons: Array.isArray(meta && meta.target_persons) ? meta.target_persons : [],
     notes: String((meta && meta.notes) || ''),
     has_lock_password: Boolean(rawPw),
@@ -392,6 +580,11 @@ function safeContractPublicView(meta) {
   const clone = { ...meta };
   const hasPw = Boolean(clone.lock_password && String(clone.lock_password).length > 0);
   delete clone.lock_password;
+  delete clone.approve_nonce;
+  delete clone.approve_url;
+  delete clone.approve_url_local;
+  delete clone.approve_url_lan;
+  delete clone.approve_url_public;
   clone.has_lock_password = hasPw;
   if (clone.job_spec) clone.job_spec = safeJobSpecPublicView(clone.job_spec);
   return clone;
@@ -467,6 +660,8 @@ function readIntegrationConfigSnapshot() {
     easyslip_configured: Boolean(envNow.EASYSLIP_API_KEY || process.env.EASYSLIP_API_KEY),
     thunder_configured: Boolean(envNow.THUNDER_API_KEY || process.env.THUNDER_API_KEY),
     admin_pin_configured: Boolean(getAdminPin()),
+    public_base_url: envNow.PUBLIC_BASE_URL || process.env.PUBLIC_BASE_URL || '',
+    channels: getChannelUrlsSnapshot(),
     bank_api_configured: Boolean(
       ((envNow.SLIPOK_API_KEY || process.env.SLIPOK_API_KEY) && (envNow.SLIPOK_BRANCH_ID || process.env.SLIPOK_BRANCH_ID)) ||
       envNow.EASYSLIP_API_KEY || process.env.EASYSLIP_API_KEY ||
@@ -652,6 +847,9 @@ function saveCaseBackupSnapshot(caseDir, cid, controlNo, statusTag, extraMeta = 
       package_id: extraMeta.package_id || jobSpec.package_id || '',
       package_name: extraMeta.package_name || jobSpec.package_name || '',
       spec_id: extraMeta.spec_id || jobSpec.spec_id || '',
+      slip_ref_id: String(extraMeta.slip_ref_id || jobSpec.slip_ref_id || ''),
+      slip_ocr_ref_id: String(extraMeta.slip_ocr_ref_id || jobSpec.slip_ocr_ref_id || ''),
+      slip_amount: Number(extraMeta.slip_amount || jobSpec.slip_amount || 0),
       has_lock_password: Boolean(rawPw || jobSpec.has_lock_password),
       lock_password: rawPw,
       job_spec: safeJobSpecPublicView(jobSpec),
@@ -1892,7 +2090,15 @@ const server = http.createServer((req, res) => {
           control_no_assigned: false,
           status: 'PENDING_OWNER_REVIEW'
         };
+        const approveNonce = crypto.randomBytes(12).toString('hex');
+        contractMeta.approve_nonce = approveNonce;
         contractMeta.job_spec = buildCanonicalJobSpec(contractMeta, body.job_spec);
+        const approveToken = computeContractApproveToken(contractId, contractMeta.job_spec.slip_ref_id, approveNonce);
+        const appUrls = buildContractApproveUrls(contractId, contractMeta.job_spec.slip_ref_id, approveToken, req.headers.host);
+        contractMeta.approve_url = appUrls.approve_url;
+        contractMeta.approve_url_local = appUrls.approve_url_local;
+        contractMeta.approve_url_lan = appUrls.approve_url_lan;
+        contractMeta.approve_url_public = appUrls.approve_url_public;
 
         const metaFile = path.join(contractDir, 'contract_meta.json');
         const specFile = path.join(contractDir, 'job_spec.json');
@@ -1921,7 +2127,425 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  if (reqPath === '/api/contract/accept' && req.method === 'POST') {
+  async function acceptContractRecord(contractDir, mp) {
+    const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+    if ((meta.status === 'ACCEPTED_IN_PROGRESS' || meta.status === 'PDF_EXPORTED') && meta.sla_started) {
+      return { meta, already_accepted: true, accept_email: meta.accept_email_alert || { email_sent: false, email_status: 'ALREADY_ACCEPTED' } };
+    }
+    const now = new Date();
+    const isRush = Boolean(meta.rush_48h);
+    const due = new Date(now.getTime() + (isRush ? 2 : 7) * 24 * 60 * 60 * 1000);
+    const counterRes = stepCounterState('inc');
+
+    meta.control_no = counterRes.control_no;
+    meta.control_no_assigned = true;
+    meta.customer_key = generateCustomerKey(
+      counterRes.seq,
+      now,
+      meta.package_id,
+      Boolean(meta.is_backup_update),
+      Boolean(meta.rush_48h)
+    );
+    meta.customer_key_expires_ms = now.getTime() + BACKUP_TTL_MS;
+    meta.status = 'ACCEPTED_IN_PROGRESS';
+    meta.sla_started = true;
+    meta.accepted_at = now.toISOString();
+    meta.accepted_at_th = now.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' น.';
+    meta.due_date = due.toISOString().slice(0, 10);
+    meta.due_date_th = due.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' น.';
+    meta.job_spec = buildCanonicalJobSpec(meta, meta.job_spec);
+    writeJsonAtomic(mp, meta);
+    writeJsonAtomic(path.join(contractDir, 'job_spec.json'), meta.job_spec);
+
+    let acceptEmail = { email_sent: false, email_status: 'NOT_SENT' };
+    try {
+      acceptEmail = await runPythonContractMailer('send_accept_email', [
+        '--contract-dir', contractDir,
+        '--meta-file', mp
+      ]);
+    } catch (eMail) {
+      acceptEmail = { email_sent: false, email_status: 'ERROR', email_reason: eMail.message };
+    }
+    meta.accept_email_alert = acceptEmail;
+    writeJsonAtomic(mp, meta);
+    return { meta, already_accepted: false, accept_email: acceptEmail };
+  }
+
+  async function autoProcessAcceptedContract(contractDir, mp, meta) {
+    const newCid = safeCaseId(`${meta.control_no || 'CTR'}_${Date.now().toString().slice(-6)}`);
+    const caseDir = path.join(LIVE_CASES_DIR, newCid);
+    const rawDir = path.join(caseDir, 'raw');
+    fs.mkdirSync(rawDir, { recursive: true });
+    const filesDir = path.join(contractDir, 'files');
+    if (fs.existsSync(filesDir)) copyDirRecursiveSync(filesDir, rawDir);
+    if (Array.isArray(meta.target_persons) && meta.target_persons.length > 0) {
+      writeJsonAtomic(path.join(caseDir, 'contract_targets.json'), {
+        contract_id: meta.contract_id,
+        queue_no: meta.queue_no || '',
+        target_persons: meta.target_persons
+      });
+    }
+    const jobSpec = buildCanonicalJobSpec(meta, meta.job_spec);
+    writeJsonAtomic(path.join(caseDir, 'job_spec.json'), jobSpec);
+    meta.loaded_case_id = newCid;
+    writeJsonAtomic(mp, meta);
+
+    const intake = await runPythonFlow('intake_ocr', caseDir, ['--engine', 'auto']);
+    const recs = (intake && Array.isArray(intake.records)) ? intake.records : [];
+    const orderedIds = recs.map((r, i) => r.item_id || `EV-${r.seq_no || (i + 1)}-${String(r.sha256 || '000000').slice(0, 6)}`);
+    const selectedPois = Array.isArray(meta.target_persons)
+      ? meta.target_persons.map(t => String((t && t.name) || '').trim()).filter(Boolean)
+      : [];
+    const lockPayload = {
+      caseId: newCid,
+      case_no: meta.control_no || '000/2569',
+      plaintiff_name: meta.client_name || '',
+      ordered_ids: orderedIds,
+      selected_pois: selectedPois,
+      job_spec: jobSpec,
+      control_no_assigned: Boolean(meta.control_no_assigned)
+    };
+    const lockPayloadFile = path.join(caseDir, 'lock_payload.json');
+    writeJsonAtomic(lockPayloadFile, lockPayload);
+    const processed = await runPythonFlow('lock_and_process', caseDir, ['--payload-file', lockPayloadFile]);
+    processed.caseId = newCid;
+    const backupMeta = saveCaseBackupSnapshot(caseDir, newCid, meta.control_no || processed.case_no, 'PROCESSED_READY', {
+      control_no_assigned: Boolean(meta.control_no_assigned || processed.control_no_assigned)
+    });
+    const latestMeta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+    if (backupMeta) latestMeta.backup_id = backupMeta.backup_id;
+    latestMeta.pipeline_ready = true;
+    latestMeta.auto_processed_via_email = true;
+    latestMeta.auto_processed_at = new Date().toISOString();
+    writeJsonAtomic(mp, latestMeta);
+    return {
+      caseId: newCid,
+      backup_id: (backupMeta && backupMeta.backup_id) || '',
+      control_no: latestMeta.control_no,
+      metrics: processed.metrics || {},
+      has_sort_risk: recs.some(r => String(r.sort_confidence || '').startsWith('RED')),
+      meta: latestMeta
+    };
+  }
+
+  function buildContractApprovePageHtml(meta, token, errReason = '') {
+    if (errReason || !meta) {
+      return `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Approve คำร้อง — ไม่ถูกต้อง</title></head>
+      <body style="margin:0;padding:32px 16px;background:#09090b;color:#f4f4f5;font-family:Sarabun,Tahoma,sans-serif;">
+        <div style="max-width:580px;margin:40px auto;background:#18181b;border:1.5px solid #ef4444;border-radius:14px;padding:24px;">
+          <h2 style="margin:0 0 10px 0;color:#fb7185;">⛔ ลิงก์ Approve ไม่ถูกต้องหรือหมดสิทธิ์ใช้งาน</h2>
+          <p style="color:#d4d4d8;font-size:14px;">${escapeApproveHtml(errReason || 'ไม่พบคำร้องสัญญาหรือลายเซ็น Token ไม่ตรงกัน')}</p>
+          <a href="/" style="display:inline-block;margin-top:12px;padding:9px 16px;border-radius:8px;background:#0284c7;color:#fff;text-decoration:none;font-weight:700;">← กลับหน้าหลักแอป</a>
+        </div>
+      </body></html>`;
+    }
+    const sv = meta.slip_verification || {};
+    const spec = meta.job_spec || {};
+    const exactRef = String(spec.slip_ref_id || sv.ref_id || '');
+    const ocrRef = String(spec.slip_ocr_ref_id || sv.ocr_ref_id || '');
+    const needPin = Boolean(getAdminPin());
+    const alreadyDone = Boolean(meta.pipeline_ready && (meta.status === 'ACCEPTED_IN_PROGRESS' || meta.status === 'PDF_EXPORTED'));
+    const isRejected = meta.status === 'REJECTED_SLIP_MISMATCH';
+    const targetsHtml = (meta.target_persons || []).map((t, i) => `<div>${i + 1}. <strong>${escapeApproveHtml(t.name)}</strong> (${escapeApproveHtml(t.role_label || t.role || 'อัตโนมัติ')})</div>`).join('') || '-';
+    const filesHtml = (meta.evidence_files || []).map((f, i) => `<div style="font-size:12px;color:#cbd5e1;">${i + 1}. ${escapeApproveHtml(f.name)} (${escapeApproveHtml(f.size_kb)} KB) • <code style="color:#7dd3fc;">${escapeApproveHtml(String(f.sha256 || '').slice(0, 18))}...</code></div>`).join('') || '-';
+    return `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>ตรวจสลิป &amp; Confirm Approve — ${escapeApproveHtml(meta.queue_no || meta.contract_id)}</title>
+    <style>
+      body{margin:0;padding:22px 14px 48px;background:#09090b;color:#f4f4f5;font-family:Sarabun,Tahoma,system-ui,sans-serif;font-size:14px;line-height:1.55;}
+      .wrap{max-width:940px;margin:0 auto;}
+      .card{background:#121216;border:1px solid #27272a;border-radius:14px;padding:18px 20px;margin-bottom:14px;}
+      .grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:14px;}
+      @media(max-width:780px){.grid{grid-template-columns:1fr;}}
+      code{font-family:ui-monospace,Consolas,monospace;}
+      input{width:100%;box-sizing:border-box;background:#09090b;border:1px solid #3f3f46;border-radius:9px;padding:10px 12px;color:#f8fafc;font-size:14px;}
+      .btn{border:0;border-radius:10px;padding:12px 18px;font-weight:800;font-size:14.5px;cursor:pointer;font-family:inherit;}
+      .btn-ok{background:linear-gradient(135deg,#10b981,#0284c7);color:#fff;width:100%;}
+      .btn-ok:disabled{opacity:.5;cursor:not-allowed;}
+      .btn-no{background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;width:100%;margin-top:8px;font-size:13px;padding:9px 14px;}
+    </style></head><body>
+    <div class="wrap">
+      <div class="card" style="border-color:${alreadyDone ? '#10b981' : isRejected ? '#ef4444' : '#38bdf8'};">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <div style="font-size:12px;font-weight:800;color:#fbbf24;">DIGITAL EVIDENCE • OWNER APPROVAL GATE</div>
+            <h1 style="margin:2px 0 0;font-size:20px;">🛡️ ตรวจสลิปเทียบเลขอ้างอิง &amp; กด Confirm รับงานอัตโนมัติ</h1>
+          </div>
+          <a href="/" style="padding:7px 14px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;text-decoration:none;font-weight:700;font-size:12.5px;">🏠 เปิดแอปหลัก</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <div class="card" style="border-color:#10b981;background:rgba(6,78,59,0.16);">
+            <div style="font-size:12.5px;font-weight:800;color:#6ee7b7;margin-bottom:6px;">🧾 เลขอ้างอิงสลิปในใบสเป็ค (ต้องตรงกันทุกตัวอักษร)</div>
+            <div style="padding:10px 14px;background:#09090b;border:1.5px dashed #34d399;border-radius:10px;">
+              <div style="font-size:20px;font-weight:900;color:#fde047;word-break:break-all;"><code id="specExactRefCode">${escapeApproveHtml(exactRef || '-')}</code></div>
+              ${ocrRef && ocrRef !== exactRef ? `<div style="font-size:12px;color:#93c5fd;margin-top:4px;">พิมพ์บนสลิป: <code>${escapeApproveHtml(ocrRef)}</code></div>` : ''}
+              <div style="font-size:13px;color:#e2e8f0;margin-top:6px;">ยอดโอนบนสลิป: <strong style="color:#34d399;">฿${Number(sv.amount || spec.slip_amount || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}</strong> (ค่าจ้าง ฿${Number(meta.contract_fee || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })})</div>
+              <div style="font-size:12px;color:#cbd5e1;">ผู้รับเงิน: ${escapeApproveHtml(sv.receiver_note || '-')} • ธนาคาร: ${escapeApproveHtml(sv.bank_detected || '-')}</div>
+            </div>
+            ${!alreadyDone && !isRejected ? `
+            <div style="margin-top:12px;">
+              <label style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:4px;">วางหรือพิมพ์เลข Ref จากแอปธนาคารเพื่อเทียบอักขระต่ออักขระ (ไม่บังคับ):</label>
+              <input id="refCompareInput" type="text" placeholder="ถ้ากรอก ต้องตรงกับ ${escapeApproveHtml(exactRef || 'Ref')} ทุกตัวอักษร" oninput="checkExactRefMatch()" />
+              <div id="refCompareMsg" style="font-size:12px;margin-top:5px;color:#94a3b8;">⏳ เทียบยอดเงินและ Ref ด้านบนกับ Notification แอปธนาคารของคุณ</div>
+            </div>` : ''}
+          </div>
+
+          <div class="card">
+            <div style="font-size:13px;font-weight:800;color:#38bdf8;margin-bottom:8px;">📋 รายละเอียดใบสเป็ค (${escapeApproveHtml(spec.spec_id || '-')} • คิว ${escapeApproveHtml(meta.queue_no || '-')})</div>
+            <div><strong>ผู้ว่าจ้าง:</strong> ${escapeApproveHtml(meta.client_name)} (${escapeApproveHtml(meta.client_phone)} • ${escapeApproveHtml(meta.client_email)})</div>
+            <div style="margin-top:4px;"><strong>แพ็กเกจ:</strong> ${escapeApproveHtml(meta.package_name)} ${meta.rush_48h ? '⚡ 48 ชม.' : ''}</div>
+            <div style="margin-top:4px;"><strong>ล็อคไฟล์:</strong> ${meta.lock_password ? '<span style="color:#34d399;">🔒 ตั้งรหัสล็อคไฟล์ไว้แล้ว (ซ่อนค่าจริง)</span>' : 'ไม่ได้ตั้งรหัส'}</div>
+            <div style="margin-top:8px;"><strong>🎯 บุคคลเป้าหมาย:</strong>${targetsHtml}</div>
+            <div style="margin-top:8px;"><strong>📁 ไฟล์หลักฐาน (${(meta.evidence_files || []).length} ไฟล์):</strong>${filesHtml}</div>
+          </div>
+
+          <div class="card" id="actionPanelCard">
+            ${alreadyDone ? `
+              <div style="padding:12px;border-radius:10px;background:rgba(16,185,129,0.16);border:1px solid #34d399;color:#a7f3d0;">
+                <div style="font-weight:800;font-size:15px;">✅ อนุมัติรับงาน &amp; ประมวลผลเข้า BackUp เรียบร้อยแล้ว!</div>
+                <div style="margin-top:6px;font-size:13px;">เลขควบคุม: <strong>${escapeApproveHtml(meta.control_no)}</strong> • รหัสลูกค้า 30 วัน: <code>${escapeApproveHtml(meta.customer_key)}</code></div>
+                <div style="margin-top:10px;"><a href="/?open=backup" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#0284c7;color:#fff;font-weight:800;text-decoration:none;">🗄️ เปิดหน้า BackUp เพื่อกดออก PDF</a></div>
+              </div>
+            ` : isRejected ? `
+              <div style="padding:12px;border-radius:10px;background:rgba(244,63,94,0.16);border:1px solid #ef4444;color:#fecaca;">
+                ❌ รายการนี้ถูกปฏิเสธแล้ว: ${escapeApproveHtml(meta.reject_reason || '-')}
+              </div>
+            ` : `
+              <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin-bottom:10px;font-size:13px;">
+                <input id="chkVerifySlip" type="checkbox" style="width:18px;height:18px;margin-top:2px;accent-color:#10b981;" onchange="updateApproveBtnState()" />
+                <span>ข้าพเจ้าตรวจแอปธนาคารแล้ว พบยอดเงิน <strong>฿${Number(meta.contract_fee || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}</strong> และเลข Ref ตรงกับใบสเป็คครบถ้วน</span>
+              </label>
+              ${needPin ? `
+              <div style="margin-bottom:10px;">
+                <label style="display:block;font-size:12px;font-weight:700;color:#fbbf24;margin-bottom:4px;">🔑 Admin PIN (บังคับกรอกเพื่อยืนยัน Approve):</label>
+                <input id="approvePinInput" type="password" placeholder="กรอก Admin PIN" oninput="updateApproveBtnState()" />
+              </div>` : ''}
+              <button type="button" id="btnConfirmApprove" class="btn btn-ok" disabled onclick="runApproveAndProcess()">
+                ✅ ยืนยัน Approve — รับงาน &amp; ประมวลผลเข้า BackUp อัตโนมัติ
+              </button>
+              <button type="button" id="btnRejectApprove" class="btn btn-no" onclick="runRejectContract()">
+                ❌ สลิป/ยอดเงินไม่ตรง — ปฏิเสธคำร้อง
+              </button>
+              <div id="approveProgressBox" style="display:none;margin-top:12px;padding:12px;border-radius:10px;background:#0f172a;border:1px solid #38bdf8;font-size:13px;"></div>
+            `}
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div style="font-size:13px;font-weight:800;color:#fbbf24;margin-bottom:8px;">🧾 ภาพสลิปโอนเงินที่ลูกค้าแนบมา</div>
+            <img src="/api/contract/slip-image?id=${encodeURIComponent(meta.contract_id)}" alt="Payment Slip" style="width:100%;border-radius:10px;border:1px solid #334155;background:#fff;" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const SPEC_CONTRACT_ID = ${JSON.stringify(meta.contract_id)};
+      const SPEC_TOKEN = ${JSON.stringify(token)};
+      const SPEC_EXACT_REF = ${JSON.stringify(exactRef)};
+      const NEED_PIN = ${JSON.stringify(needPin)};
+
+      function checkExactRefMatch() {
+        const inp = document.getElementById('refCompareInput');
+        const msg = document.getElementById('refCompareMsg');
+        if (!inp || !msg) return true;
+        const val = String(inp.value || '').trim();
+        if (!val) {
+          msg.style.color = '#94a3b8';
+          msg.innerText = '⏳ เทียบยอดเงินและ Ref ด้านบนกับ Notification แอปธนาคารของคุณ';
+          updateApproveBtnState();
+          return true;
+        }
+        if (val === SPEC_EXACT_REF) {
+          msg.style.color = '#34d399';
+          msg.innerText = '✅ เลข Ref ตรงกับในใบสเป็ค 100% ทุกตัวอักษร';
+          updateApproveBtnState();
+          return true;
+        }
+        msg.style.color = '#fb7185';
+        msg.innerText = '❌ เลข Ref ที่กรอกไม่ตรงกับใบสเป็ค (' + val.length + ' vs ' + SPEC_EXACT_REF.length + ' ตัวอักษร)';
+        updateApproveBtnState();
+        return false;
+      }
+
+      function updateApproveBtnState() {
+        const btn = document.getElementById('btnConfirmApprove');
+        if (!btn) return;
+        const chk = document.getElementById('chkVerifySlip')?.checked;
+        const typedRef = String(document.getElementById('refCompareInput')?.value || '').trim();
+        const refOk = !typedRef || typedRef === SPEC_EXACT_REF;
+        const pinOk = !NEED_PIN || Boolean(String(document.getElementById('approvePinInput')?.value || '').trim());
+        btn.disabled = !(chk && refOk && pinOk);
+      }
+
+      async function runApproveAndProcess() {
+        const btn = document.getElementById('btnConfirmApprove');
+        const rej = document.getElementById('btnRejectApprove');
+        const box = document.getElementById('approveProgressBox');
+        if (btn) btn.disabled = true;
+        if (rej) rej.disabled = true;
+        if (box) {
+          box.style.display = 'block';
+          box.innerHTML = '⏳ <strong>กำลังดำเนินการอัตโนมัติ...</strong> ออกเลขควบคุม + ส่งอีเมลตอบรับลูกค้า + หั่นแชท Dicut &amp; บันทึกลง BackUp (รอสักครู่)';
+        }
+        try {
+          const res = await fetch('/api/contract/approve-and-process', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contract_id: SPEC_CONTRACT_ID,
+              token: SPEC_TOKEN,
+              expected_ref_id: SPEC_EXACT_REF,
+              typed_ref_id: String(document.getElementById('refCompareInput')?.value || '').trim(),
+              pin: String(document.getElementById('approvePinInput')?.value || '').trim()
+            })
+          });
+          const d = await res.json();
+          if (!res.ok || !d.ok) throw new Error(d.message || d.error || 'APPROVE_FAILED');
+          box.style.borderColor = '#10b981';
+          box.style.background = 'rgba(16,185,129,0.14)';
+          box.innerHTML = \`
+            <div style="font-size:15px;font-weight:800;color:#6ee7b7;">✅ อนุมัติรับงาน &amp; ประมวลผลเสร็จเรียบร้อยแล้ว!</div>
+            <div style="margin-top:6px;line-height:1.6;">
+              • เลขควบคุม: <strong>\${d.control_no}</strong> | รหัสลูกค้า 30 วัน: <code>\${d.customer_key}</code><br>
+              • Ref สลิปที่จับคู่: <code>\${d.slip_ref_id || '-'}</code><br>
+              • ผลประมวลผล: แชท \${d.metrics?.dicut_pages ?? 0} หน้า • สลิปยืนยัน \${d.metrics?.verified_counts ?? 0} รายการ (สุทธิ ฿\${Number(d.metrics?.net_verified_thb || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })})<br>
+              • สถานะ BackUp: <strong style="color:#34d399;">✅ เรียบร้อย (พร้อมออก PDF)</strong>
+            </div>
+            <div style="margin-top:12px;">
+              <a href="/?open=backup" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#0284c7;color:#fff;font-weight:800;text-decoration:none;">🗄️ เปิดหน้า BackUp เพื่อกดออก PDF</a>
+            </div>\`;
+        } catch (err) {
+          box.style.borderColor = '#ef4444';
+          box.innerHTML = '<span style="color:#fb7185;font-weight:700;">❌ ดำเนินการไม่สำเร็จ: ' + String(err.message || err).replace(/</g, '&lt;') + '</span>';
+          if (btn) btn.disabled = false;
+          if (rej) rej.disabled = false;
+        }
+      }
+
+      async function runRejectContract() {
+        const reason = prompt('ระบุเหตุผลที่สลิป/ยอดเงินไม่ตรงกัน:', 'ยอดเงินโอนหรือเลขอ้างอิงสลิปในบัญชีธนาคารไม่ตรงกับใบสเป็ค');
+        if (!reason) return;
+        try {
+          const res = await fetch('/api/contract/approve-reject', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contract_id: SPEC_CONTRACT_ID,
+              token: SPEC_TOKEN,
+              reason,
+              pin: String(document.getElementById('approvePinInput')?.value || '').trim()
+            })
+          });
+          const d = await res.json();
+          if (!res.ok || !d.ok) throw new Error(d.message || d.error || 'REJECT_FAILED');
+          location.reload();
+        } catch (err) {
+          alert('ปฏิเสธไม่สำเร็จ: ' + (err.message || err));
+        }
+      }
+    </script></body></html>`;
+  }
+
+  if ((reqPath === '/contract/approve' || reqPath.startsWith('/contract/approve/')) && req.method === 'GET') {
+    const cleanReqUrl = String(req.url || '').replace(/&amp;/gi, '&');
+    const u = new URL(cleanReqUrl, `http://${req.headers.host || 'localhost'}`);
+    let rawCid = u.searchParams.get('cid') || '';
+    let token = String(u.searchParams.get('token') || u.searchParams.get('amp;token') || '').trim();
+    if (!rawCid && reqPath.startsWith('/contract/approve/')) {
+      const segs = reqPath.slice('/contract/approve/'.length).split('/').filter(Boolean);
+      rawCid = decodeURIComponent(segs[0] || '');
+      if (!token && segs[1]) token = decodeURIComponent(segs[1]).trim();
+    }
+    const cid = safeCaseId(rawCid);
+    const mp = path.join(CONTRACTS_DIR, cid, 'contract_meta.json');
+    if (!cid || !fs.existsSync(mp)) {
+      console.warn(`[APPROVE_GET] 404 host=${req.headers.host} cid=${cid || '-'}`);
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(buildContractApprovePageHtml(null, '', 'ไม่พบข้อมูลสัญญาในระบบ'));
+      return;
+    }
+    const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+    const tokenValid = verifyContractApproveToken(meta, token);
+    if (!tokenValid) {
+      console.warn(`[APPROVE_GET] 403 host=${req.headers.host} cid=${cid} tokenLen=${token.length}`);
+      res.writeHead(403, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(buildContractApprovePageHtml(null, '', 'รหัสลายเซ็น Approve Token ไม่ถูกต้องหรือถูกปลอมแปลง'));
+      return;
+    }
+    console.log(`[APPROVE_GET] 200 host=${req.headers.host} cid=${cid}`);
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(buildContractApprovePageHtml(meta, token, ''));
+    return;
+  }
+
+  if (reqPath === '/api/contract/approve-and-process' && req.method === 'POST') {
+    withContractQueueLock(async () => {
+      try {
+        const body = await readJsonBody(req);
+        const contractId = safeCaseId(body.contract_id);
+        const contractDir = path.join(CONTRACTS_DIR, contractId);
+        const mp = path.join(contractDir, 'contract_meta.json');
+        if (!fs.existsSync(mp)) {
+          res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'CONTRACT_NOT_FOUND' }));
+          return;
+        }
+        const metaInitial = JSON.parse(fs.readFileSync(mp, 'utf8'));
+        if (!verifyContractApproveToken(metaInitial, body.token)) {
+          res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'INVALID_APPROVE_TOKEN', message: 'ลายเซ็นยืนยัน Approve จากอีเมลไม่ถูกต้อง' }));
+          return;
+        }
+        if (getAdminPin() && !verifyAdminPin(body.pin || req.headers['x-admin-pin'] || '')) {
+          res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'INVALID_ADMIN_PIN', message: 'รหัส Admin PIN ไม่ถูกต้อง' }));
+          return;
+        }
+        if (metaInitial.status === 'REJECTED_SLIP_MISMATCH') {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'CONTRACT_REJECTED', message: 'คำร้องนี้ถูกปฏิเสธไปแล้ว' }));
+          return;
+        }
+        const specRef = String((metaInitial.job_spec && metaInitial.job_spec.slip_ref_id) || (metaInitial.slip_verification && metaInitial.slip_verification.ref_id) || '');
+        if (body.expected_ref_id !== undefined && String(body.expected_ref_id) !== specRef) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'SLIP_REF_MISMATCH', message: 'เลขอ้างอิงสลิปไม่ตรงกับใบสเป็คทุกตัวอักษร' }));
+          return;
+        }
+        if (body.typed_ref_id && String(body.typed_ref_id).trim() !== specRef) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'SLIP_REF_TYPED_MISMATCH', message: 'เลขอ้างอิงที่พิมพ์ตรวจสอบไม่ตรงกับใบสเป็คทุกตัวอักษร' }));
+          return;
+        }
+
+        const accRes = await acceptContractRecord(contractDir, mp);
+        const procRes = await autoProcessAcceptedContract(contractDir, mp, accRes.meta);
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({
+          ok: true,
+          already_accepted: accRes.already_accepted,
+          accept_email: accRes.accept_email,
+          caseId: procRes.caseId,
+          backup_id: procRes.backup_id,
+          control_no: procRes.control_no,
+          customer_key: procRes.meta.customer_key,
+          slip_ref_id: specRef,
+          metrics: procRes.metrics,
+          has_sort_risk: procRes.has_sort_risk,
+          contract: safeContractPublicView(procRes.meta),
+          app_backup_url: '/?open=backup'
+        }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    });
+    return;
+  }
+
+  if (reqPath === '/api/contract/approve-reject' && req.method === 'POST') {
     withContractQueueLock(async () => {
       try {
         const body = await readJsonBody(req);
@@ -1934,50 +2558,54 @@ const server = http.createServer((req, res) => {
           return;
         }
         const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
-        if (meta.status === 'ACCEPTED_IN_PROGRESS' && meta.sla_started) {
-          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-          res.end(JSON.stringify({ ok: true, contract: safeContractPublicView(meta), already_accepted: true }));
+        if (!verifyContractApproveToken(meta, body.token)) {
+          res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'INVALID_APPROVE_TOKEN' }));
           return;
         }
-        const now = new Date();
-        const isRush = Boolean(meta.rush_48h);
-        const due = new Date(now.getTime() + (isRush ? 2 : 7) * 24 * 60 * 60 * 1000);
-        const counterRes = stepCounterState('inc');
-
-        meta.control_no = counterRes.control_no;
-        meta.control_no_assigned = true;
-        meta.customer_key = generateCustomerKey(
-          counterRes.seq,
-          now,
-          meta.package_id,
-          Boolean(meta.is_backup_update),
-          Boolean(meta.rush_48h)
-        );
-        meta.customer_key_expires_ms = now.getTime() + BACKUP_TTL_MS;
-        meta.status = 'ACCEPTED_IN_PROGRESS';
-        meta.sla_started = true;
-        meta.accepted_at = now.toISOString();
-        meta.accepted_at_th = now.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' น.';
-        meta.due_date = due.toISOString().slice(0, 10);
-        meta.due_date_th = due.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' น.';
-        meta.job_spec = buildCanonicalJobSpec(meta, meta.job_spec);
-        writeJsonAtomic(mp, meta);
-        writeJsonAtomic(path.join(contractDir, 'job_spec.json'), meta.job_spec);
-
-        let acceptEmail = { email_sent: false, email_status: 'NOT_SENT' };
-        try {
-          acceptEmail = await runPythonContractMailer('send_accept_email', [
-            '--contract-dir', contractDir,
-            '--meta-file', mp
-          ]);
-        } catch (eMail) {
-          acceptEmail = { email_sent: false, email_status: 'ERROR', email_reason: eMail.message };
+        if (getAdminPin() && !verifyAdminPin(body.pin || req.headers['x-admin-pin'] || '')) {
+          res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'INVALID_ADMIN_PIN', message: 'รหัส Admin PIN ไม่ถูกต้อง' }));
+          return;
         }
-        meta.accept_email_alert = acceptEmail;
+        meta.status = 'REJECTED_SLIP_MISMATCH';
+        meta.sla_started = false;
+        meta.reject_reason = String(body.reason || 'สลิปหรือยอดเงินไม่ตรงกับรายการในบัญชีธนาคาร').trim();
+        meta.rejected_at = new Date().toISOString();
         writeJsonAtomic(mp, meta);
-
+        let rejectEmail = { email_sent: false, email_status: 'NOT_SENT' };
+        try {
+          rejectEmail = await runPythonContractMailer('send_reject_email', ['--contract-dir', contractDir, '--meta-file', mp]);
+        } catch (eMail) {
+          rejectEmail = { email_sent: false, email_status: 'ERROR', email_reason: eMail.message };
+        }
+        meta.reject_email_alert = rejectEmail;
+        writeJsonAtomic(mp, meta);
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ ok: true, contract: safeContractPublicView(meta), accept_email: acceptEmail }));
+        res.end(JSON.stringify({ ok: true, contract: safeContractPublicView(meta), reject_email: rejectEmail }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    });
+    return;
+  }
+
+  if (reqPath === '/api/contract/accept' && req.method === 'POST') {
+    withContractQueueLock(async () => {
+      try {
+        const body = await readJsonBody(req);
+        const contractId = safeCaseId(body.contract_id);
+        const contractDir = path.join(CONTRACTS_DIR, contractId);
+        const mp = path.join(contractDir, 'contract_meta.json');
+        if (!fs.existsSync(mp)) {
+          res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: 'CONTRACT_NOT_FOUND' }));
+          return;
+        }
+        const { meta, already_accepted, accept_email } = await acceptContractRecord(contractDir, mp);
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: true, contract: safeContractPublicView(meta), already_accepted, accept_email }));
       } catch (err) {
         res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ ok: false, error: err.message }));
@@ -2146,7 +2774,7 @@ const server = http.createServer((req, res) => {
           'GMAIL_USER', 'GMAIL_APP_PASSWORD', 'ALERT_TO_EMAIL',
           'EXPECTED_BANK_NAME', 'EXPECTED_RECEIVER_NAME', 'EXPECTED_RECEIVER_ACCT',
           'SLIPOK_API_KEY', 'SLIPOK_BRANCH_ID', 'EASYSLIP_API_KEY', 'THUNDER_API_KEY',
-          'ADMIN_PIN'
+          'ADMIN_PIN', 'PUBLIC_BASE_URL'
         ];
         const updates = {};
         for (const k of allowed) {
@@ -2351,11 +2979,14 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
+  const ch = getChannelUrlsSnapshot();
   console.log(`\n======================================================`);
   console.log(`🚀 DIGITAL EVIDENCE SUITE V.2 SERVER IS LIVE!`);
-  console.log(`👉 Bind: http://${HOST}:${PORT}/ (Local: http://localhost:${PORT}/)`);
+  console.log(`👉 Local (PC): http://localhost:${PORT}/`);
+  if (ch.lan_url) console.log(`📶 Wi-Fi (Mobile): ${ch.lan_url}/`);
   console.log(`🔒 AI API Switch: OFF (Manual ON + 5-Min Idle Auto-Cutoff)`);
   console.log(`🤖 Gemini Multimodal OCR API: POST http://localhost:${PORT}/api/gemini-ocr`);
   console.log(`⚡ DETECT -> TASK 9 Pipeline: POST http://localhost:${PORT}/api/run-pipeline`);
   console.log(`======================================================\n`);
+  startCloudflaredTunnel();
 });

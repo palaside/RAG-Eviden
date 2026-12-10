@@ -2409,6 +2409,12 @@
         evidence_files_count: files.length,
         evidence_files: files,
         slip_name: window.__lastSlipFile?.name || '',
+        slip_ref_id: String(window.__lastSlipVerify?.ref_id || ''),
+        slip_ocr_ref_id: String(window.__lastSlipVerify?.ocr_ref_id || ''),
+        slip_qr_ref_id: String(window.__lastSlipVerify?.qr_ref_id || ''),
+        slip_amount: Number(window.__lastSlipVerify?.amount || 0),
+        slip_bank: String(window.__lastSlipVerify?.bank_detected || ''),
+        slip_sha256: String(window.__lastSlipVerify?.sha256 || ''),
         slip_verification_preview: window.__lastSlipVerify || null
       };
     }
@@ -2449,6 +2455,10 @@
             <div><strong style="color:#fde68a;">${esc(spec.package_name)}</strong>${spec.rush_48h ? ' <span class="badge badge-warn">⚡ ด่วน 48 ชม.</span>' : ''}</div>
             <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">ประเภทหลักฐาน: ${esc(spec.evidence_kind)} (${spec.evidence_files_count} ไฟล์)</div>
             ${spec.is_backup_update && spec.existing_customer_key ? `<div style="font-size:12px;color:#7dd3fc;">อ้างอิงรหัสลูกค้าเดิม: <code>${esc(spec.existing_customer_key)}</code> (เลขควบคุม ${esc(spec.existing_control_no || '-')})</div>` : ''}
+            <div style="margin-top:6px;padding:6px 9px;border-radius:8px;background:rgba(16,185,129,0.12);border:1px dashed rgba(52,211,153,0.45);font-size:12px;">
+              <strong style="color:#6ee7b7;">🧾 เลขอ้างอิงสลิป (ตรงทุกตัวอักษร):</strong> <code style="color:#fde047;font-weight:800;">${esc(spec.slip_ref_id || '-')}</code>
+              ${spec.slip_ocr_ref_id && spec.slip_ocr_ref_id !== spec.slip_ref_id ? `<div style="font-size:11px;color:#93c5fd;">พิมพ์บนสลิป: <code>${esc(spec.slip_ocr_ref_id)}</code></div>` : ''}
+            </div>
             <div style="margin-top:6px;font-size:15px;font-weight:900;color:#34d399;">฿${Number(spec.contract_fee || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</div>
             <div style="font-size:11px;color:#94a3b8;">${esc(spec.fee_breakdown)}</div>
           </div>

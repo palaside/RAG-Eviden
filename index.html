@@ -9010,8 +9010,12 @@
       }
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      syncControlCounterAndBackups();
+    document.addEventListener('DOMContentLoaded', async () => {
+      await syncControlCounterAndBackups();
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.get('open') === 'backup') {
+        openBackupVaultModal();
+      }
     });
 
     function fileToDataUrl(file) {
@@ -13344,6 +13348,9 @@
         const cKeyBadge = b.customer_key
           ? `<span style="padding:2px 7px;border-radius:6px;background:rgba(37,99,235,0.22);border:1px solid rgba(96,165,250,0.45);color:#bfdbfe;font-family:monospace;font-size:10.5px;font-weight:700;">🔑 ${a6Esc(b.customer_key)}</span>`
           : '';
+        const refBadge = b.slip_ref_id
+          ? `<span style="padding:2px 7px;border-radius:6px;background:rgba(16,185,129,0.16);border:1px solid rgba(52,211,153,0.4);color:#6ee7b7;font-family:monospace;font-size:10.5px;font-weight:700;">🧾 Ref: ${a6Esc(b.slip_ref_id)}</span>`
+          : '';
         return `
           <div style="background:#0f172a;border:1px solid ${b.status_tag === 'PDF_EXPORTED' ? '#10b981' : '#334155'};border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
             <div style="min-width:260px;flex:1;">
@@ -13352,6 +13359,7 @@
                 ${statusBadge}
                 ${pkgBadge}
                 ${cKeyBadge}
+                ${refBadge}
                 ${lockBadge}
                 <span style="font-size:11px;color:#fda4af;font-family:monospace;">⏳ เหลืออายุ ${b.days_left ?? 30}/30 วัน</span>
               </div>
@@ -13499,7 +13507,8 @@
         ? '<span style="padding:2px 8px;border-radius:6px;background:rgba(16,185,129,0.22);border:1px solid #34d399;color:#6ee7b7;font-weight:800;">✅ ประมวลผลเรียบร้อย — เข้า BackUp พร้อมออก PDF</span>'
         : '<span style="padding:2px 8px;border-radius:6px;background:rgba(245,158,11,0.22);border:1px solid #fbbf24;color:#fde68a;font-weight:800;">⏳ รอคุณกดประมวลผลตามใบสเป็ค</span>';
       const keyStr = spec.customer_key || spec.customer_key_pattern || '-';
-      txtEl.innerHTML = `${statusChip} • <strong style="color:#fde68a;">${a6Esc(spec.spec_id || spec.queue_no || '-')}</strong> • เลขควบคุม: <code>${a6Esc(spec.control_no || '-')}</code> • รหัสลูกค้า 30 วัน: <code style="color:#93c5fd;">${a6Esc(keyStr)}</code> • แพ็กเกจ: <strong style="color:#7dd3fc;">${a6Esc(spec.package_name || spec.package_id || '-')}</strong> • เป้าหมาย: <strong>${a6Esc(targets)}</strong>${spec.has_lock_password ? ' • 🔒 <em>มีรหัสล็อคไฟล์ตามสเป็ค</em>' : ''}`;
+      const slipRefHtml = spec.slip_ref_id ? ` • 🧾 Ref สลิป: <code style="color:#6ee7b7;font-weight:800;">${a6Esc(spec.slip_ref_id)}</code>` : '';
+      txtEl.innerHTML = `${statusChip} • <strong style="color:#fde68a;">${a6Esc(spec.spec_id || spec.queue_no || '-')}</strong> • เลขควบคุม: <code>${a6Esc(spec.control_no || '-')}</code> • รหัสลูกค้า 30 วัน: <code style="color:#93c5fd;">${a6Esc(keyStr)}</code>${slipRefHtml} • แพ็กเกจ: <strong style="color:#7dd3fc;">${a6Esc(spec.package_name || spec.package_id || '-')}</strong> • เป้าหมาย: <strong>${a6Esc(targets)}</strong>${spec.has_lock_password ? ' • 🔒 <em>มีรหัสล็อคไฟล์ตามสเป็ค</em>' : ''}`;
       if (btnRun) {
         btnRun.innerText = isProcessed ? '🔄 ประมวลผลซ้ำตามใบสเป็ค' : '⚡ ประมวลผลตามใบสเป็ค';
       }
@@ -13659,12 +13668,21 @@
           </div>`;
       }).join('') : '<div style="text-align:center;padding:26px;color:#64748b;font-size:13px;">ยังไม่มีคำร้องใบสัญญาจ้างจากลูกค้า — แชร์ลิงก์หน้า <code>/contract</code> ให้ลูกค้ากรอกและส่งสลิปเข้ามาได้เลยครับ</div>';
 
+      const ch = sRes.channels || {};
+      const chLocalPortal = `${ch.local_url || window.location.origin}/contract`;
+      const chLanPortal = ch.lan_url ? `${ch.lan_url}/contract` : '';
+      const chPublicPortal = ch.public_url ? `${ch.public_url}/contract` : '';
+
       modal.innerHTML = `
         <div style="width:100%;max-width:1020px;max-height:90vh;background:#090d16;border:1px solid #34d399;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.85);color:#f8fafc;">
           <div style="padding:14px 20px;background:#0f172a;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
             <div>
               <div style="font-size:16px;font-weight:800;color:#34d399;">📋 คำร้องใบสัญญาจ้างลูกค้า (/contract) + ตั้งค่า Gmail &amp; ตรวจสลิป</div>
-              <div style="font-size:12px;color:#94a3b8;">หน้าลูกค้าแยกอิสระ (ลูกค้ามองไม่เห็นระบบหลังบ้าน): <a href="/contract" target="_blank" style="color:#38bdf8;text-decoration:underline;">${a6Esc(portalUrl)}</a></div>
+              <div style="font-size:11.8px;color:#94a3b8;display:flex;gap:10px;flex-wrap:wrap;margin-top:3px;">
+                <span>🖥️ คอม: <a href="${a6Esc(chLocalPortal)}" target="_blank" style="color:#38bdf8;text-decoration:underline;">${a6Esc(chLocalPortal)}</a></span>
+                ${chLanPortal ? `<span>📶 Wi-Fi: <a href="${a6Esc(chLanPortal)}" target="_blank" style="color:#7dd3fc;text-decoration:underline;">${a6Esc(chLanPortal)}</a></span>` : ''}
+                ${chPublicPortal ? `<span>🌐 4G/5G Tunnel: <a href="${a6Esc(chPublicPortal)}" target="_blank" style="color:#34d399;font-weight:700;text-decoration:underline;">${a6Esc(chPublicPortal)}</a></span>` : `<span style="color:#fbbf24;">⏳ 4G/5G Tunnel: ${a6Esc(ch.tunnel_status || 'STARTING')}</span>`}
+              </div>
             </div>
             <div style="display:flex;gap:8px;">
               <a href="/contract" target="_blank" style="padding:6px 12px;border-radius:8px;background:#0284c7;color:#fff;font-weight:700;font-size:12px;text-decoration:none;">🔗 เปิดหน้าสัญญา (/contract)</a>
@@ -13684,6 +13702,7 @@
                 <div><label style="color:#94a3b8;display:block;">SlipOK Branch ID ${sRes.slipok_configured ? '✅' : ''}</label><input id="cfgSlipOkBranch" type="text" placeholder="เสียบเมื่อพร้อมตรวจธนาคารจริง" style="width:100%;background:#050811;border:1px solid #334155;border-radius:6px;padding:6px 8px;color:#fff;"></div>
                 <div><label style="color:#94a3b8;display:block;">SlipOK / EasySlip API Key</label><input id="cfgSlipOkKey" type="password" placeholder="SLIPOK_API_KEY (ถ้ามี)" style="width:100%;background:#050811;border:1px solid #334155;border-radius:6px;padding:6px 8px;color:#fff;"></div>
                 <div><label style="color:#94a3b8;display:block;">Admin PIN (ดูรหัสล็อคไฟล์ &amp; AI) ${sRes.admin_pin_configured ? '✅(ตั้งแล้ว)' : '⚠️(ยังไม่ตั้ง)'}</label><input id="cfgAdminPin" type="password" placeholder="ตั้งรหัส PIN 4–8 หลัก (เว้นว่างถ้าไม่เปลี่ยน)" style="width:100%;background:#050811;border:1px solid #334155;border-radius:6px;padding:6px 8px;color:#fff;"></div>
+                <div><label style="color:#94a3b8;display:block;">Public Base URL (ถ้ามีโดเมนถาวร)</label><input id="cfgPublicBaseUrl" type="text" value="${a6Esc(sRes.public_base_url || '')}" placeholder="เว้นว่าง = ใช้ Auto Cloudflare Tunnel" style="width:100%;background:#050811;border:1px solid #334155;border-radius:6px;padding:6px 8px;color:#fff;"></div>
               </div>
               <div style="margin-top:10px;text-align:right;">
                 <button type="button" onclick="saveClientContractIntegrations()" style="padding:7px 14px;border-radius:8px;background:#f59e0b;color:#0f172a;font-weight:800;font-size:12px;border:0;cursor:pointer;">💾 บันทึกการตั้งค่าลง .env</button>
@@ -13730,7 +13749,8 @@
         ALERT_TO_EMAIL: document.getElementById('cfgAlertTo')?.value || '',
         SLIPOK_BRANCH_ID: document.getElementById('cfgSlipOkBranch')?.value || '',
         SLIPOK_API_KEY: document.getElementById('cfgSlipOkKey')?.value || '',
-        ADMIN_PIN: document.getElementById('cfgAdminPin')?.value || ''
+        ADMIN_PIN: document.getElementById('cfgAdminPin')?.value || '',
+        PUBLIC_BASE_URL: document.getElementById('cfgPublicBaseUrl')?.value || ''
       };
       if (payload.ADMIN_PIN && window.__integrationsAdminPinConfigured) {
         const curPin = prompt('กรุณากรอก Admin PIN เดิมเพื่อยืนยันการเปลี่ยน PIN ใหม่:');
