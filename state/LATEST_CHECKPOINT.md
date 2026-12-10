@@ -1,20 +1,19 @@
-# 📌 LATEST CHECKPOINT: ชวกม.2
-> **Timestamp:** 2026-11-17T21:35:00+07:00 | **Status:** IMMORTAL STATE ACHIEVED
+# 📌 LATEST_CHECKPOINT — ชวกม.2 (DIGITAL EVIDENCE)
 
-## 1. จุดค้างงานและสถานะล่าสุด (Current Progress)
-- [x] สำนวนพยานหลักฐานและบทสนทนา 106 ภาพ สกัดเสร็จสมบูรณ์ 100%
-- [x] สร้าง Searchable PDF ฝัง Text Layer ภาษาไทยสำเร็จ (`FINAL_EVIDENCE_JINNIPHA_Searchable.pdf`)
-- [x] ร้อยเรียงไทม์ไลน์ 188 เหตุการณ์ลงใน `COURT_TIMELINE_DOSSIER.md`
-- [x] วิเคราะห์จับคู่ข้อกฎหมายแพ่ง-อาญา 90 จุดลงใน `LEGAL_TRIAGE_DOSSIER.md`
-- [x] สรุปองค์ความรู้ 8 หมวดหมู่ลงใน `Knowledge.md`
-- [x] แช่แข็งสถานะโปรเจกต์ (SAVE Protocol) พร้อม 1-Click Launchers 3 ตัว
+- **Last Updated:** 2026-12-11T05:04:00+07:00
+- **Git Remote:** `https://github.com/palaside/RAG-Eviden.git` (Branch: `main`)
+- **Live Server:** `node server.js` on `http://localhost:3333` (`ADMIN_PIN=1453`, Public/Admin Shield active)
 
-## 2. กฎเหล็กที่ตกลงกัน (Governing Rules)
-- ยึดหลัก **Zero-AI-Hallucination**: ข้อมูลทุกบรรทัดต้องตรงกับภาพพิกเซลต้นฉบับ 100%
-- คุ้มกันข้อมูลบุคคลด้วย PDPA Shield ผ่าน `.gitignore` ห้ามหลุดขึ้น Public Git
-- ใช้ฟอนต์ `tahoma.ttf` ในการฝัง Text Layer เพื่อความเข้ากันได้กับโปรแกรมอ่าน PDF ทั่วโลก
+## ✅ Completed in This Session
+1. **9:16 Launch Video (`launch_video_9x16_remotion.mp4`):** Rendered 83.05s (`1080×1920`, 30fps) via OpenMontage Remotion Composer using user's trimmed Thai voiceover (`vo_trim_raw.wav`) + ducked BGM + SFX + synced Thai subtitles across 6 scenes.
+2. **Standalone Packages Guide (`showcase_demo/standalone_packages_guide.html`):** Single-file HTML with Starter (5) / Standard (9) / Forensic Pro (13) package tabs, plain-Thai explanations, and 1:1 Lightbox zoom.
+3. **14 Solo Demo JPGs (`showcase_demo/pages_jpg/`):** Exported `00_สารบัญรวม_12_หมวด.jpg` through `13_หมวด_12_Agent6_ซักค้าน4จังหวะ.jpg` (each `.a4-page` solo, full-card).
+4. **Individual Dossiers (`EDOK_NUI/INDIVIDUAL_DOSSIERS/`):** Committed & pushed 12 files (`6a5a65e`).
 
-## 3. สิ่งที่ต้องทำต่อไปในทันที (Immediate Next Steps)
-- ผู้ใช้สั่งพิมพ์เอกสารพยานหลักฐาน (`FINAL_EVIDENCE_JINNIPHA_Searchable.pdf` และ `LEGAL_TRIAGE_DOSSIER.md`)
-- ขอ Bank Statement ย้อนหลังช่วงเกิดเหตุจากแอปธนาคาร
-- ดำเนินการยื่นเรื่องต่อพนักงานสอบสวน (คดีฉ้อโกง) หรือ นิติกรศาลแขวง (คดีมโนสาเร่)
+## 🔒 Active Rules & Constraints
+- **Packages:** Starter `3,900` (0–4) | Standard `7,900` (0–8) | Forensic Pro `14,900` (0–12).
+- **PDPA:** Demo files use synthetic names (`นายสมชาย ใจดี`, `นาย ก. นามสมมติ`); `.gitignore` blocks real case data/videos/JPGs.
+- **Email & Approve:** Single Gmail `palaside@gmail.com` with `slip_ref_id` matching & Approve confirm flow.
+
+## 🚀 Immediate Next Steps
+- Test `showcase_demo/standalone_packages_guide.html` & `contract.html` on live server (`http://localhost:3333`) or publish launch video (`launch_video_9x16_remotion.mp4`) to social channels.
