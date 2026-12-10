@@ -2608,7 +2608,7 @@
               <tr><th>แพ็กเกจที่เลือก &amp; ประเภทงาน</th><td><strong>${esc(c.package_name || '-')}</strong> (${esc(c.evidence_kind)})${c.is_backup_update && c.existing_control_no ? ` • อ้างอิงเลขเดิม: <strong>${esc(c.existing_control_no)}</strong>` : ''}</td></tr>
               <tr><th>ค่าบริการสุทธิ</th><td><strong>${Number(c.contract_fee || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</strong> <span style="font-size:11.5px;color:#475569;">(${esc(c.fee_breakdown || '-')})</span></td></tr>
               <tr><th>ผลตรวจสลิปเบื้องต้น</th><td>สถานะ: <strong>${esc(c.slip_verification?.mode || '-')}</strong> • ยอด: ${Number(c.slip_verification?.amount || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บ. • Ref: <code>${esc(c.slip_verification?.ref_id || '-')}</code> <em>(รอผู้จัดทำตรวจยอดจริง)</em></td></tr>
-              <tr><th>สถานะอีเมลตอบรับ</th><td>ผู้จัดทำ: ${data.email?.email_sent ? `แจ้งแล้ว (${esc(data.email.sent_to)})` : esc(data.email?.email_status || 'LOCAL')} • ผู้ว่าจ้าง (Auto-Ack): ${data.email?.client_ack?.email_sent ? 'ส่งเข้าอีเมลท่านแล้ว' : esc(data.email?.client_ack?.email_status || 'LOCAL')}</td></tr>
+              <tr><th>สถานะอีเมลตอบรับ</th><td>ผู้จัดทำ: ${data.email?.email_sent ? `แจ้งใบสเป็คแล้ว (${esc(data.email.sent_to)})` : esc(data.email?.email_status || 'LOCAL')} • ผู้ว่าจ้าง: ${data.email?.client_ack?.email_sent ? 'ส่งเข้าอีเมลท่านแล้ว' : 'รอส่งอีเมลยืนยันพร้อมรหัสลูกค้า 30 วันหลังผู้จัดทำตรวจสอบสลิป (ดูคิวบนหน้านี้ได้เลย)'}</td></tr>
             </table>
             ${delivList.length ? `
               <div style="margin-top:12px;padding:10px 12px;border:1px solid #94a3b8;background:#f8fafc;font-size:12px;line-height:1.5;">

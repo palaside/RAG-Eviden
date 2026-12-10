@@ -12,6 +12,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timedelta
 from email.message import EmailMessage
+from email.utils import make_msgid
 
 import cv2
 import numpy as np
@@ -537,13 +538,53 @@ def verify_slip(slip_path, expected_amount, ledger_path, record_to_ledger=False,
     return result
 
 
-def _dispatch_email(env, to_addr, subject, plain_body, html_body, preview_path):
+def _build_contract_msgid(contract_id, suffix="spec"):
+    h = hashlib.sha256(f"{contract_id}:{suffix}".encode("utf-8")).hexdigest()[:24]
+    clean_suf = re.sub(r"[^a-z0-9.]", "", str(suffix or "spec").lower()) or "spec"
+    return f"<{h}.{clean_suf}@digitalevidence.app>"
+
+
+def _build_thread_reply_meta(env, contract_meta):
+    """Build RFC-5322 Gmail thread reply headers linking back to the initial Spec Alert email."""
+    gmail_user = env.get("GMAIL_USER", "").strip()
+    owner_email = (env.get("ALERT_TO_EMAIL", "").strip() or gmail_user).lower()
+    client_email = str(contract_meta.get("client_email") or "").strip()
+    same_mailbox = (not client_email) or (bool(owner_email) and client_email.lower() == owner_email)
+
+    alert_info = contract_meta.get("email_alert") or {}
+    cid = contract_meta.get("contract_id", "-")
+    orig_msg_id = str(alert_info.get("message_id") or _build_contract_msgid(cid, "spec")).strip()
+    orig_subj = str(alert_info.get("subject") or "").strip()
+    if not orig_subj:
+        spec_id = (contract_meta.get("job_spec") or {}).get("spec_id") or f"SPEC-{cid[-6:].upper()}"
+        queue_no = contract_meta.get("queue_no") or "-"
+        slip_ref = str((contract_meta.get("job_spec") or {}).get("slip_ref_id") or (contract_meta.get("slip_verification") or {}).get("ref_id") or "-").strip()
+        fee = float(contract_meta.get("contract_fee") or 0.0)
+        client_name = contract_meta.get("client_name", "-")
+        orig_subj = f"[DIGITAL EVIDENCE] ใบสเป็ค {spec_id} | คิว {queue_no} | Ref:{slip_ref} — {client_name} (฿{fee:,.2f})"
+    reply_subj = orig_subj if orig_subj.lower().startswith("re:") else f"Re: {orig_subj}"
+    return {
+        "owner_email": env.get("ALERT_TO_EMAIL", "").strip() or gmail_user,
+        "same_mailbox": same_mailbox,
+        "in_reply_to": orig_msg_id,
+        "references": orig_msg_id,
+        "reply_subject": reply_subj,
+    }
+
+
+def _dispatch_email(env, to_addr, subject, plain_body, html_body, preview_path, message_id="", in_reply_to="", references=""):
     gmail_user = env.get("GMAIL_USER", "").strip()
     gmail_pass = env.get("GMAIL_APP_PASSWORD", "").replace(" ", "").strip()
+    msg_id = message_id or make_msgid(domain="digitalevidence.app")
     msg = EmailMessage()
     msg["Subject"] = subject
     msg["From"] = gmail_user or "noreply@digitalevidence.local"
     msg["To"] = to_addr or "owner@digitalevidence.local"
+    msg["Message-ID"] = msg_id
+    if in_reply_to:
+        msg["In-Reply-To"] = in_reply_to
+    if references:
+        msg["References"] = references
     msg.set_content(plain_body)
     msg.add_alternative(html_body, subtype="html")
 
@@ -556,6 +597,8 @@ def _dispatch_email(env, to_addr, subject, plain_body, html_body, preview_path):
             "email_status": "SAVED_LOCAL_PREVIEW_ONLY",
             "email_reason": "ยังไม่ได้กรอก GMAIL_USER / GMAIL_APP_PASSWORD หรืออีเมลปลายทาง",
             "preview_file": os.path.basename(preview_path),
+            "message_id": msg_id,
+            "subject": subject,
         }
 
     last_err = None
@@ -578,6 +621,8 @@ def _dispatch_email(env, to_addr, subject, plain_body, html_body, preview_path):
                 "email_status": "GMAIL_SMTP_SENT",
                 "sent_to": to_addr,
                 "preview_file": os.path.basename(preview_path),
+                "message_id": msg_id,
+                "subject": subject,
             }
         except smtplib.SMTPAuthenticationError as auth_e:
             return {
@@ -585,6 +630,8 @@ def _dispatch_email(env, to_addr, subject, plain_body, html_body, preview_path):
                 "email_status": "SMTP_AUTH_FAILED",
                 "email_reason": f"ชื่ออีเมลหรือ App Password 16 หลักไม่ถูกต้อง ({auth_e.smtp_code}: {auth_e.smtp_error.decode('utf-8', 'ignore') if isinstance(auth_e.smtp_error, bytes) else auth_e.smtp_error})",
                 "preview_file": os.path.basename(preview_path),
+                "message_id": msg_id,
+                "subject": subject,
             }
         except Exception as e:
             last_err = e
@@ -597,6 +644,8 @@ def _dispatch_email(env, to_addr, subject, plain_body, html_body, preview_path):
         "email_status": "SMTP_SEND_FAILED",
         "email_reason": err_txt,
         "preview_file": os.path.basename(preview_path),
+        "message_id": msg_id,
+        "subject": subject,
     }
 
 
@@ -771,47 +820,55 @@ def send_contract_email_alert(contract_meta, contract_dir):
   </div>
 </body></html>"""
 
+    spec_msg_id = _build_contract_msgid(cid, "spec")
     owner_res = _dispatch_email(
         env, to_email, subject, plain_body, html_body,
-        os.path.join(contract_dir, "email_alert_preview.eml")
+        os.path.join(contract_dir, "email_alert_preview.eml"),
+        message_id=spec_msg_id,
     )
-
-    # Auto-Ack to client (NEVER includes raw lock_password)
-    ack_subject = f"[DIGITAL EVIDENCE] ได้รับข้อมูลเข้าคิว {queue_no} แล้ว — รอผู้จัดทำตรวจสอบสลิปและตอบรับงาน"
-    pw_mask_client = "ตั้งรหัสผ่านล็อคไฟล์ไว้แล้ว (ซ่อนรหัสเพื่อความปลอดภัย)" if lock_pw else "ไม่ได้ตั้งรหัสผ่าน"
-    ack_plain = (
-        f"เรียนคุณ {client_name}\n\n"
-        f"DIGITAL EVIDENCE ได้รับข้อมูลและไฟล์หลักฐานของท่านเข้าสู่ระบบคิวเรียบร้อยแล้ว:\n"
-        f"- ลำดับคิว: {queue_no} | รหัสสัญญา: {cid}\n"
-        f"- แพ็กเกจ: {pkg_name} | ยอดค่าบริการ: {fee:,.2f} บาท\n"
-        f"- รหัสผ่านล็อคไฟล์: {pw_mask_client}\n"
-        f"- ผลสแกนสลิปอัตโนมัติเบื้องต้น: {slip.get('mode', '-')} | ยอด {float(slip.get('amount') or 0):,.2f} บ. | Ref: {slip.get('ref_id') or '-'}\n\n"
-        f"หมายเหตุสำคัญ: ขณะนี้อยู่ระหว่างรอผู้จัดทำตรวจสอบยอดเงินจริงกับสลิปของท่าน\n"
-        f"ระยะเวลาส่งมอบ ({rush_txt}) จะเริ่มนับตั้งแต่วินาทีที่ผู้จัดทำตรวจยอดตรงกันและส่งอีเมลยืนยันรับงานกลับไปหาท่านครับ\n"
-    )
-    ack_html = f"""<!DOCTYPE html>
-<html lang="th"><body style="font-family:Sarabun,Tahoma,sans-serif;background:#f8fafc;padding:20px;color:#0f172a;">
-  <div style="max-width:680px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:20px;">
-    <h2 style="margin:0 0 8px 0;color:#0f172a;">🟡 ได้รับข้อมูลเข้าคิว {html_lib.escape(str(queue_no))} แล้ว — DIGITAL EVIDENCE</h2>
-    <p style="font-size:13.5px;color:#334155;">เรียนคุณ <strong>{html_lib.escape(client_name)}</strong>, ระบบได้รับไฟล์หลักฐานและข้อมูลสัญญาของท่านเข้าสู่คิวเรียบร้อยแล้ว ดังนี้:</p>
-    <table style="width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;">
-      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ลำดับคิว / รหัสสัญญา</th><td style="padding:6px;border:1px solid #cbd5e1;"><strong>{html_lib.escape(str(queue_no))}</strong> ({html_lib.escape(cid)})</td></tr>
-      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">แพ็กเกจ / ค่าบริการ</th><td style="padding:6px;border:1px solid #cbd5e1;">{html_lib.escape(str(pkg_name))} • <strong>{fee:,.2f} บาท</strong> ({html_lib.escape(rush_txt)})</td></tr>
-      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">ผลสแกนสลิปเบื้องต้น</th><td style="padding:6px;border:1px solid #cbd5e1;">{html_lib.escape(str(slip.get('mode', '-')))} | ยอด {float(slip.get('amount') or 0):,.2f} บ. | Ref: <code>{html_lib.escape(str(slip.get('ref_id') or '-'))}</code></td></tr>
-      <tr><th style="text-align:left;padding:6px;background:#f1f5f9;border:1px solid #cbd5e1;">รหัสผ่านล็อคไฟล์</th><td style="padding:6px;border:1px solid #cbd5e1;">{html_lib.escape(pw_mask_client)}</td></tr>
-    </table>
-    <div style="padding:12px;background:#fffbeb;border:1px solid #f59e0b;border-radius:8px;font-size:12.8px;color:#92400e;">
-      <strong>⏳ สถานะปัจจุบัน:</strong> รอผู้จัดทำตรวจสอบยอดเงินจริงกับสลิปของท่าน — <strong>ระยะเวลาส่งมอบจะเริ่มนับเมื่อผู้จัดทำตรวจสอบตรงกันและส่งอีเมลตอบรับงานกลับไปหาท่านอย่างเป็นทางการครับ</strong>
-    </div>
-  </div>
-</body></html>"""
-
-    client_ack_res = _dispatch_email(
-        env, client_email, ack_subject, ack_plain, ack_html,
-        os.path.join(contract_dir, "client_ack_preview.eml")
-    )
-    owner_res["client_ack"] = client_ack_res
+    # No separate Queue-Ack email on submit; customer reviews queue & spec live on web,
+    # and receives 1 official confirmation email once approved.
+    owner_res["client_ack"] = {
+        "email_sent": False,
+        "email_status": "CONSOLIDATED_ON_APPROVE",
+    }
     return owner_res
+
+
+def _send_threaded_decision_emails(env, contract_meta, contract_dir, client_subject, client_plain, client_html, client_preview_name, owner_note_plain, owner_note_html, msg_tag):
+    """Reply inside the existing Spec thread for owner, while sending clean standalone mail when client uses a different address."""
+    cid = contract_meta.get("contract_id", "-")
+    client_email = str(contract_meta.get("client_email") or "").strip()
+    tinfo = _build_thread_reply_meta(env, contract_meta)
+
+    if tinfo["same_mailbox"]:
+        target = client_email or tinfo["owner_email"]
+        res = _dispatch_email(
+            env, target, tinfo["reply_subject"], client_plain, client_html,
+            os.path.join(contract_dir, client_preview_name),
+            message_id=_build_contract_msgid(cid, msg_tag),
+            in_reply_to=tinfo["in_reply_to"],
+            references=tinfo["references"],
+        )
+        res["threaded_reply"] = True
+        return res
+
+    client_res = _dispatch_email(
+        env, client_email, client_subject, client_plain, client_html,
+        os.path.join(contract_dir, client_preview_name),
+        message_id=_build_contract_msgid(cid, f"{msg_tag}.client"),
+    )
+    if tinfo["owner_email"]:
+        owner_preview = client_preview_name.replace(".eml", "_owner_thread.eml")
+        owner_reply = _dispatch_email(
+            env, tinfo["owner_email"], tinfo["reply_subject"], owner_note_plain, owner_note_html,
+            os.path.join(contract_dir, owner_preview),
+            message_id=_build_contract_msgid(cid, f"{msg_tag}.owner"),
+            in_reply_to=tinfo["in_reply_to"],
+            references=tinfo["references"],
+        )
+        client_res["owner_thread_reply"] = owner_reply
+    return client_res
 
 
 def send_contract_accept_email(contract_meta, contract_dir):
@@ -855,7 +912,23 @@ def send_contract_accept_email(contract_meta, contract_dir):
     </table>
   </div>
 </body></html>"""
-    return _dispatch_email(env, client_email, subject, plain, html_body, os.path.join(contract_dir, "client_accepted_preview.eml"))
+    owner_note_plain = (
+        f"[อัปเดตสถานะในใบสเป็คเดิม]\n"
+        f"✅ ยืนยันรับงานแล้ว — เลขควบคุม: {ctrl_no} | รหัสลูกค้า: {c_key}\n"
+        f"เวลาเริ่มนับงาน: {accepted_at_th} | กำหนดส่งไม่เกิน: {due_date_th}\n"
+        f"ส่งอีเมลยืนยันให้ลูกค้า ({client_name} <{client_email}>) เรียบร้อยแล้ว\n"
+    )
+    owner_note_html = (
+        f"<div style='font-family:Sarabun,Tahoma,sans-serif;padding:14px;border:2px solid #10b981;border-radius:10px;background:#ecfdf5;color:#065f46;'>"
+        f"<strong>✅ อัปเดตสถานะ: ยืนยันรับงาน &amp; ส่งเข้า BackUp แล้ว</strong><br>"
+        f"เลขควบคุม: <strong>{html_lib.escape(str(ctrl_no))}</strong> • รหัสลูกค้า 30 วัน: <code>{html_lib.escape(str(c_key))}</code><br>"
+        f"ส่งอีเมลแจ้งลูกค้า ({html_lib.escape(client_name)} &lt;{html_lib.escape(client_email)}&gt;) เรียบร้อยแล้ว</div>"
+    )
+    return _send_threaded_decision_emails(
+        env, contract_meta, contract_dir,
+        subject, plain, html_body, "client_accepted_preview.eml",
+        owner_note_plain, owner_note_html, "accept",
+    )
 
 
 def send_contract_reject_email(contract_meta, contract_dir):
@@ -863,7 +936,6 @@ def send_contract_reject_email(contract_meta, contract_dir):
     cid = contract_meta.get("contract_id", "-")
     queue_no = contract_meta.get("queue_no") or "-"
     client_name = contract_meta.get("client_name", "-")
-    client_email = contract_meta.get("client_email", "-")
     reason = contract_meta.get("reject_reason") or "รายละเอียดสลิปหรือยอดโอนไม่ตรงกับข้อมูลในบัญชี"
 
     subject = f"[DIGITAL EVIDENCE] ❌ แจ้งผลการตรวจสอบสลิปไม่ตรงกัน — คิว {queue_no}"
@@ -880,7 +952,13 @@ def send_contract_reject_email(contract_meta, contract_dir):
     <div style="padding:12px;background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;color:#991b1b;font-weight:700;">{html_lib.escape(str(reason))}</div>
   </div>
 </body></html>"""
-    return _dispatch_email(env, client_email, subject, plain, html_body, os.path.join(contract_dir, "client_rejected_preview.eml"))
+    owner_note_plain = f"[อัปเดตสถานะในใบสเป็คเดิม]\n❌ ปฏิเสธคำร้องคิว {queue_no} แล้ว เหตุผล: {reason}\n"
+    owner_note_html = f"<div style='font-family:Sarabun,Tahoma,sans-serif;padding:12px;border:2px solid #ef4444;border-radius:8px;background:#fef2f2;color:#991b1b;'><strong>❌ ปฏิเสธคำร้องคิว {html_lib.escape(str(queue_no))} แล้ว</strong><br>เหตุผล: {html_lib.escape(str(reason))}</div>"
+    return _send_threaded_decision_emails(
+        env, contract_meta, contract_dir,
+        subject, plain, html_body, "client_rejected_preview.eml",
+        owner_note_plain, owner_note_html, "reject",
+    )
 
 
 def main():
