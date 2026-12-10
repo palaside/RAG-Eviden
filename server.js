@@ -101,6 +101,72 @@ function verifyAdminPin(candidatePin) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+function isPrivateOrLoopbackIp(ipRaw) {
+  const ip = String(ipRaw || '').trim().replace(/^::ffff:/i, '').replace(/^\[|\]$/g, '').toLowerCase();
+  if (!ip) return false;
+  if (ip === '127.0.0.1' || ip === '::1' || ip === 'localhost') return true;
+  if (/^192\.168\.\d+\.\d+$/.test(ip)) return true;
+  if (/^10\.\d+\.\d+\.\d+$/.test(ip)) return true;
+  if (/^172\.(1[6-9]|2\d|3[0-1])\.\d+\.\d+$/.test(ip)) return true;
+  return false;
+}
+
+function isDirectLocalOrLanRequest(req) {
+  const h = (req && req.headers) || {};
+  const hasProxyHeader = Boolean(
+    h['cf-ray'] ||
+    h['cf-connecting-ip'] ||
+    h['cf-visitor'] ||
+    h['cdn-loop'] ||
+    h['x-forwarded-for'] ||
+    h['x-forwarded-host'] ||
+    h['x-forwarded-proto'] ||
+    h['forwarded']
+  );
+  if (hasProxyHeader) return false;
+  const remoteIp = req && req.socket && req.socket.remoteAddress;
+  if (!isPrivateOrLoopbackIp(remoteIp)) return false;
+  const rawHost = String(h.host || '').trim();
+  const hostNoPort = rawHost.startsWith('[')
+    ? rawHost.slice(1, rawHost.indexOf(']') > 0 ? rawHost.indexOf(']') : rawHost.length)
+    : rawHost.split(':')[0];
+  return isPrivateOrLoopbackIp(hostNoPort);
+}
+
+function isPublicPortalAllowedRequest(rawReqPath, method) {
+  let cleanPath = String(rawReqPath || '/');
+  try {
+    cleanPath = decodeURIComponent(cleanPath);
+  } catch (_) {
+    return false;
+  }
+  if (cleanPath.includes('..') || cleanPath.includes('\\') || cleanPath.includes('\0')) return false;
+
+  const m = String(method || 'GET').toUpperCase();
+  if (m === 'GET' || m === 'HEAD') {
+    if (cleanPath === '/contract' || cleanPath === '/contract/' || cleanPath === '/contract.html') return true;
+    if (cleanPath === '/favicon.ico') return true;
+    if (cleanPath.startsWith('/showcase_demo/')) return true;
+    if (cleanPath === '/api/contract/config' || cleanPath === '/api/contract/status' || cleanPath === '/api/contract/slip-image') return true;
+    if (cleanPath === '/contract/approve' || cleanPath.startsWith('/contract/approve/')) return true;
+    return false;
+  }
+  if (m === 'POST') {
+    if (
+      cleanPath === '/api/contract/verify-customer-key' ||
+      cleanPath === '/api/contract/verify-slip' ||
+      cleanPath === '/api/contract/scan-receivers' ||
+      cleanPath === '/api/contract/submit' ||
+      cleanPath === '/api/contract/approve-and-process' ||
+      cleanPath === '/api/contract/approve-reject'
+    ) {
+      return true;
+    }
+    return false;
+  }
+  return false;
+}
+
 setInterval(refreshAiSwitch, 1000).unref();
 
 // PDPA Storage Cleanup: remove expired runtime case folders in Knowledge/LIVE_CASES/
@@ -994,6 +1060,43 @@ const server = http.createServer((req, res) => {
   const reqPath = urlParts[0];
 
   // =========================================================================
+  // PUBLIC / ADMIN ISOLATION SHIELD
+  // Outside traffic (Cloudflare Tunnel / external Host) can ONLY access /contract,
+  // /showcase_demo/*, customer contract APIs, and HMAC-signed /contract/approve/*.
+  // Admin UI (/ /index.html), BackUp, Cases, Knowledge/, Settings stay LAN/localhost only.
+  // =========================================================================
+  const isLocalOrLanViewer = isDirectLocalOrLanRequest(req);
+  if (!isLocalOrLanViewer) {
+    if ((req.method === 'GET' || req.method === 'HEAD') && (reqPath === '/' || reqPath === '' || reqPath === '/index.html')) {
+      res.writeHead(302, { Location: '/contract', 'Cache-Control': 'no-store' });
+      res.end();
+      return;
+    }
+    if (!isPublicPortalAllowedRequest(reqPath, req.method)) {
+      console.warn(`[PUBLIC_SHIELD_BLOCK] 403 ${req.method} ${reqPath} host=${req.headers.host || '-'}`);
+      if (reqPath.startsWith('/api/')) {
+        res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({
+          ok: false,
+          error: 'PUBLIC_ADMIN_BLOCKED',
+          message: 'พื้นที่หลังบ้านจำกัดเฉพาะการใช้งานบนเครื่องคอมหรือ Wi-Fi ภายใน (localhost / LAN) เท่านั้น'
+        }));
+      } else {
+        res.writeHead(403, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(`<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>403 — จำกัดสิทธิ์เฉพาะผู้ดูแลระบบ</title></head>
+        <body style="margin:0;padding:40px 16px;background:#09090b;color:#f4f4f5;font-family:Sarabun,Tahoma,sans-serif;">
+          <div style="max-width:520px;margin:30px auto;background:#18181b;border:1.5px solid #ef4444;border-radius:14px;padding:24px;">
+            <h2 style="margin:0 0 8px;color:#fb7185;">🛡️ จำกัดสิทธิ์เข้าถึงหน้าหลังบ้าน</h2>
+            <p style="color:#d4d4d8;font-size:14px;line-height:1.6;">ระบบเปิดให้บุคคลภายนอกใช้งานเฉพาะหน้าทำสัญญาว่าจ้างและตรวจสถานะคิวเท่านั้น ส่วนระบบจัดการหลักฐานและข้อมูลลูกค้าทั้งหมดจำกัดเฉพาะเครื่องผู้ดูแลระบบภายใน</p>
+            <a href="/contract" style="display:inline-block;margin-top:10px;padding:10px 18px;border-radius:8px;background:#0284c7;color:#fff;text-decoration:none;font-weight:800;">📋 ไปหน้าทำสัญญาว่าจ้าง (/contract)</a>
+          </div>
+        </body></html>`);
+      }
+      return;
+    }
+  }
+
+  // =========================================================================
   // OWNER AI API SWITCH (/api/ai-switch): Manual ON + Auto-Cutoff 5 min idle
   // =========================================================================
   if (reqPath === '/api/ai-switch' && req.method === 'GET') {
@@ -1800,6 +1903,7 @@ const server = http.createServer((req, res) => {
   if (reqPath === '/api/contract/slip-image' && req.method === 'GET') {
     const slipUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     const cid = safeCaseId(slipUrl.searchParams.get('id') || '');
+    const slipToken = String(slipUrl.searchParams.get('token') || '').trim();
     const mp = path.join(CONTRACTS_DIR, cid, 'contract_meta.json');
     if (!fs.existsSync(mp)) {
       res.writeHead(404);
@@ -1808,6 +1912,11 @@ const server = http.createServer((req, res) => {
     }
     try {
       const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+      if (!isLocalOrLanViewer && !verifyContractApproveToken(meta, slipToken)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('FORBIDDEN_TOKEN_REQUIRED');
+        return;
+      }
       const slipFile = path.join(CONTRACTS_DIR, cid, 'slip', path.basename(meta.slip_filename || ''));
       if (!fs.existsSync(slipFile)) {
         res.writeHead(404);
@@ -2228,14 +2337,17 @@ const server = http.createServer((req, res) => {
     };
   }
 
-  function buildContractApprovePageHtml(meta, token, errReason = '') {
+  function buildContractApprovePageHtml(meta, token, errReason = '', isLocalViewer = true) {
     if (errReason || !meta) {
+      const errBackBtn = isLocalViewer
+        ? `<a href="/" style="display:inline-block;margin-top:12px;padding:9px 16px;border-radius:8px;background:#0284c7;color:#fff;text-decoration:none;font-weight:700;">← กลับหน้าหลักแอป</a>`
+        : `<a href="/contract" style="display:inline-block;margin-top:12px;padding:9px 16px;border-radius:8px;background:#0284c7;color:#fff;text-decoration:none;font-weight:700;">← ไปหน้าสัญญาว่าจ้าง (/contract)</a>`;
       return `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Approve คำร้อง — ไม่ถูกต้อง</title></head>
       <body style="margin:0;padding:32px 16px;background:#09090b;color:#f4f4f5;font-family:Sarabun,Tahoma,sans-serif;">
         <div style="max-width:580px;margin:40px auto;background:#18181b;border:1.5px solid #ef4444;border-radius:14px;padding:24px;">
           <h2 style="margin:0 0 10px 0;color:#fb7185;">⛔ ลิงก์ Approve ไม่ถูกต้องหรือหมดสิทธิ์ใช้งาน</h2>
           <p style="color:#d4d4d8;font-size:14px;">${escapeApproveHtml(errReason || 'ไม่พบคำร้องสัญญาหรือลายเซ็น Token ไม่ตรงกัน')}</p>
-          <a href="/" style="display:inline-block;margin-top:12px;padding:9px 16px;border-radius:8px;background:#0284c7;color:#fff;text-decoration:none;font-weight:700;">← กลับหน้าหลักแอป</a>
+          ${errBackBtn}
         </div>
       </body></html>`;
     }
@@ -2248,6 +2360,13 @@ const server = http.createServer((req, res) => {
     const isRejected = meta.status === 'REJECTED_SLIP_MISMATCH';
     const targetsHtml = (meta.target_persons || []).map((t, i) => `<div>${i + 1}. <strong>${escapeApproveHtml(t.name)}</strong> (${escapeApproveHtml(t.role_label || t.role || 'อัตโนมัติ')})</div>`).join('') || '-';
     const filesHtml = (meta.evidence_files || []).map((f, i) => `<div style="font-size:12px;color:#cbd5e1;">${i + 1}. ${escapeApproveHtml(f.name)} (${escapeApproveHtml(f.size_kb)} KB) • <code style="color:#7dd3fc;">${escapeApproveHtml(String(f.sha256 || '').slice(0, 18))}...</code></div>`).join('') || '-';
+    const slipImgUrl = `/api/contract/slip-image?id=${encodeURIComponent(meta.contract_id)}&token=${encodeURIComponent(token)}`;
+    const topRightBadge = isLocalViewer
+      ? `<a href="/" style="padding:7px 14px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;text-decoration:none;font-weight:700;font-size:12.5px;">🏠 เปิดแอปหลัก</a>`
+      : `<span style="padding:6px 12px;border-radius:8px;background:#064e3b;border:1px solid #10b981;color:#a7f3d0;font-weight:700;font-size:12px;">🌐 โหมด Approve นอกบ้าน (4G/5G) • หลังบ้านล็อกเฉพาะ LAN</span>`;
+    const backupLinkBtn = isLocalViewer
+      ? `<a href="/?open=backup" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#0284c7;color:#fff;font-weight:800;text-decoration:none;">🗄️ เปิดหน้า BackUp เพื่อกดออก PDF</a>`
+      : `<span style="display:inline-block;padding:8px 12px;border-radius:8px;background:#0f172a;border:1px solid #38bdf8;color:#7dd3fc;font-size:12.5px;font-weight:700;">🗄️ เซฟเข้าคลัง BackUp บนเครื่องคอมแล้ว (เปิดออก PDF ในวง LAN)</span>`;
     return `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>ตรวจสลิป &amp; Confirm Approve — ${escapeApproveHtml(meta.queue_no || meta.contract_id)}</title>
     <style>
       body{margin:0;padding:22px 14px 48px;background:#09090b;color:#f4f4f5;font-family:Sarabun,Tahoma,system-ui,sans-serif;font-size:14px;line-height:1.55;}
@@ -2269,7 +2388,7 @@ const server = http.createServer((req, res) => {
             <div style="font-size:12px;font-weight:800;color:#fbbf24;">DIGITAL EVIDENCE • OWNER APPROVAL GATE</div>
             <h1 style="margin:2px 0 0;font-size:20px;">🛡️ ตรวจสลิปเทียบเลขอ้างอิง &amp; กด Confirm รับงานอัตโนมัติ</h1>
           </div>
-          <a href="/" style="padding:7px 14px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;text-decoration:none;font-weight:700;font-size:12.5px;">🏠 เปิดแอปหลัก</a>
+          ${topRightBadge}
         </div>
       </div>
 
@@ -2305,7 +2424,7 @@ const server = http.createServer((req, res) => {
               <div style="padding:12px;border-radius:10px;background:rgba(16,185,129,0.16);border:1px solid #34d399;color:#a7f3d0;">
                 <div style="font-weight:800;font-size:15px;">✅ อนุมัติรับงาน &amp; ประมวลผลเข้า BackUp เรียบร้อยแล้ว!</div>
                 <div style="margin-top:6px;font-size:13px;">เลขควบคุม: <strong>${escapeApproveHtml(meta.control_no)}</strong> • รหัสลูกค้า 30 วัน: <code>${escapeApproveHtml(meta.customer_key)}</code></div>
-                <div style="margin-top:10px;"><a href="/?open=backup" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#0284c7;color:#fff;font-weight:800;text-decoration:none;">🗄️ เปิดหน้า BackUp เพื่อกดออก PDF</a></div>
+                <div style="margin-top:10px;">${backupLinkBtn}</div>
               </div>
             ` : isRejected ? `
               <div style="padding:12px;border-radius:10px;background:rgba(244,63,94,0.16);border:1px solid #ef4444;color:#fecaca;">
@@ -2335,7 +2454,7 @@ const server = http.createServer((req, res) => {
         <div>
           <div class="card">
             <div style="font-size:13px;font-weight:800;color:#fbbf24;margin-bottom:8px;">🧾 ภาพสลิปโอนเงินที่ลูกค้าแนบมา</div>
-            <img src="/api/contract/slip-image?id=${encodeURIComponent(meta.contract_id)}" alt="Payment Slip" style="width:100%;border-radius:10px;border:1px solid #334155;background:#fff;" />
+            <img src="${slipImgUrl}" alt="Payment Slip" style="width:100%;border-radius:10px;border:1px solid #334155;background:#fff;" />
           </div>
         </div>
       </div>
@@ -2345,6 +2464,7 @@ const server = http.createServer((req, res) => {
       const SPEC_TOKEN = ${JSON.stringify(token)};
       const SPEC_EXACT_REF = ${JSON.stringify(exactRef)};
       const NEED_PIN = ${JSON.stringify(needPin)};
+      const IS_LOCAL_VIEWER = ${JSON.stringify(Boolean(isLocalViewer))};
 
       function checkExactRefMatch() {
         const inp = document.getElementById('refCompareInput');
@@ -2405,6 +2525,9 @@ const server = http.createServer((req, res) => {
           if (!res.ok || !d.ok) throw new Error(d.message || d.error || 'APPROVE_FAILED');
           box.style.borderColor = '#10b981';
           box.style.background = 'rgba(16,185,129,0.14)';
+          const doneActionHtml = IS_LOCAL_VIEWER
+            ? '<a href="/?open=backup" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#0284c7;color:#fff;font-weight:800;text-decoration:none;">🗄️ เปิดหน้า BackUp เพื่อกดออก PDF</a>'
+            : '<span style="display:inline-block;padding:8px 12px;border-radius:8px;background:#0f172a;border:1px solid #38bdf8;color:#7dd3fc;font-size:12.5px;font-weight:700;">🗄️ เซฟเข้าคลัง BackUp บนเครื่องคอมแล้ว (เปิดออก PDF ในวง LAN)</span>';
           box.innerHTML = \`
             <div style="font-size:15px;font-weight:800;color:#6ee7b7;">✅ อนุมัติรับงาน &amp; ประมวลผลเสร็จเรียบร้อยแล้ว!</div>
             <div style="margin-top:6px;line-height:1.6;">
@@ -2413,9 +2536,7 @@ const server = http.createServer((req, res) => {
               • ผลประมวลผล: แชท \${d.metrics?.dicut_pages ?? 0} หน้า • สลิปยืนยัน \${d.metrics?.verified_counts ?? 0} รายการ (สุทธิ ฿\${Number(d.metrics?.net_verified_thb || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })})<br>
               • สถานะ BackUp: <strong style="color:#34d399;">✅ เรียบร้อย (พร้อมออก PDF)</strong>
             </div>
-            <div style="margin-top:12px;">
-              <a href="/?open=backup" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#0284c7;color:#fff;font-weight:800;text-decoration:none;">🗄️ เปิดหน้า BackUp เพื่อกดออก PDF</a>
-            </div>\`;
+            <div style="margin-top:12px;">\${doneActionHtml}</div>\`;
         } catch (err) {
           box.style.borderColor = '#ef4444';
           box.innerHTML = '<span style="color:#fb7185;font-weight:700;">❌ ดำเนินการไม่สำเร็จ: ' + String(err.message || err).replace(/</g, '&lt;') + '</span>';
@@ -2463,7 +2584,7 @@ const server = http.createServer((req, res) => {
     if (!cid || !fs.existsSync(mp)) {
       console.warn(`[APPROVE_GET] 404 host=${req.headers.host} cid=${cid || '-'}`);
       res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(buildContractApprovePageHtml(null, '', 'ไม่พบข้อมูลสัญญาในระบบ'));
+      res.end(buildContractApprovePageHtml(null, '', 'ไม่พบข้อมูลสัญญาในระบบ', isLocalOrLanViewer));
       return;
     }
     const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
@@ -2471,12 +2592,12 @@ const server = http.createServer((req, res) => {
     if (!tokenValid) {
       console.warn(`[APPROVE_GET] 403 host=${req.headers.host} cid=${cid} tokenLen=${token.length}`);
       res.writeHead(403, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(buildContractApprovePageHtml(null, '', 'รหัสลายเซ็น Approve Token ไม่ถูกต้องหรือถูกปลอมแปลง'));
+      res.end(buildContractApprovePageHtml(null, '', 'รหัสลายเซ็น Approve Token ไม่ถูกต้องหรือถูกปลอมแปลง', isLocalOrLanViewer));
       return;
     }
     console.log(`[APPROVE_GET] 200 host=${req.headers.host} cid=${cid}`);
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end(buildContractApprovePageHtml(meta, token, ''));
+    res.end(buildContractApprovePageHtml(meta, token, '', isLocalOrLanViewer));
     return;
   }
 
