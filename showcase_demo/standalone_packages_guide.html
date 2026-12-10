@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือตัวอย่างเอกสารจำลอง 12 หมวด (แยกตามแพ็กเกจ 5 / 9 / 13 หมวด) — DIGITAL EVIDENCE</title>
+  <style>
+    :root {
+      --bg: #060b16;
+      --card: #0f172a;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --gold: #fbbf24;
+      --sky: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Sarabun', 'Leelawadee UI', 'Tahoma', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #0d1b30 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 80px; }
+    .hero {
+      background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(15,23,42,0.92));
+      border: 1.5px solid rgba(16,185,129,0.45);
+      border-radius: 20px;
+      padding: 26px 24px;
+      margin-bottom: 22px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 26px; color: #fff; }
+    .hero p { margin: 0; color: #cbd5e1; font-size: 15px; }
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(6, 11, 22, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 12px 0;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: #cbd5e1;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--emerald); color: #fff; }
+    .tab-btn.active[data-pkg="starter"] { background: rgba(56,189,248,0.18); border-color: var(--sky); color: #e0f2fe; }
+    .tab-btn.active[data-pkg="standard"] { background: rgba(251,191,36,0.18); border-color: var(--gold); color: #fef3c7; }
+    .tab-btn.active[data-pkg="pro"] { background: rgba(16,185,129,0.2); border-color: var(--emerald); color: #d1fae5; }
+    .summary-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 18px; margin-bottom: 22px; font-size: 14px;
+    }
+    .cat-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 22px;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+    .cat-card.unlocked { border-color: rgba(16,185,129,0.45); }
+    .cat-card.locked { opacity: 0.62; border-color: rgba(251,191,36,0.35); }
+    .cat-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .cat-title { font-size: 19px; font-weight: 800; color: #fff; margin: 0; }
+    .badge {
+      padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    }
+    .badge-ok { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.5); }
+    .badge-lock { background: rgba(251,191,36,0.16); color: #fde68a; border: 1px solid rgba(251,191,36,0.5); }
+    .cat-desc {
+      background: rgba(2, 6, 23, 0.55);
+      border-left: 3px solid var(--emerald);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 14.5px;
+      color: #e2e8f0;
+    }
+    .cat-card.locked .cat-desc { border-left-color: var(--gold); }
+    .demo-img-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      background: #020617;
+    }
+    .demo-img-wrap img {
+      width: 100%; display: block; height: auto;
+    }
+    .zoom-hint {
+      position: absolute; bottom: 10px; right: 12px;
+      background: rgba(2,6,23,0.85); color: #f8fafc;
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    /* Lightbox */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(2, 6, 23, 0.94); padding: 20px;
+      align-items: center; justify-content: center; flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 86vh; border-radius: 10px; border: 1px solid var(--border); }
+    .lightbox-cap { color: #e2e8f0; margin-top: 10px; font-size: 14px; font-weight: 700; }
+    .lightbox-close {
+      position: absolute; top: 16px; right: 20px;
+      background: #ef4444; color: #fff; border: none; border-radius: 999px;
+      padding: 8px 16px; font-weight: 800; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>📁 ตัวอย่างเอกสารจำลองที่จะได้รับ (ครบ 12 หมวด • แยกตามแพ็กเกจ)</h1>
+      <p>ไฟล์ Standalone แสดงหน้าตาเอกสารจริง (ข้อมูลสมมติสาธิตตามมาตรฐาน PDPA 100%) พร้อมคำอธิบายว่าแต่ละหมวดเอาไปใช้ทำอะไรในชั้นพนักงานสอบสวน ทนายความ และศาล</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-pkg="starter" onclick="setPkg('starter')">Starter (3,900 บ.) • 5 หมวด (0–4)</button>
+      <button class="tab-btn" data-pkg="standard" onclick="setPkg('standard')">Standard (7,900 บ.) ⭐ แนะนำ • 9 หมวด (0–8)</button>
+      <button class="tab-btn" data-pkg="pro" onclick="setPkg('pro')">Forensic Pro (14,900 บ.) • ครบ 13 หมวด (0–12)</button>
+    </div>
+
+    <div class="summary-bar" id="summaryBar"></div>
+
+    <div id="cardsContainer"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕ ปิด</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lightbox-cap" id="lbCap"></div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      {
+        id: 'toc', minPkg: 'starter',
+        title: '📑 สารบัญรวมเล่มเอกสารครบทั้ง 12 หมวด (หมวด 0–12)',
+        desc: '<strong>เอาไว้ทำอะไร:</strong> หน้าสารบัญกลางสำหรับเปิดดูภาพรวมทั้งหมดของแฟ้มคดี พร้อมระบุสิทธิ์ของแต่ละแพ็กเกจและลิงก์กระโดดไปยังแต่ละหมวดได้ทันที',
+        img: 'pages_jpg/00_สารบัญรวม_12_หมวด.jpg'
+      },
+      {
+        id: 0, minPkg: 'starter',
+        title: 'หมวด 0 — แผนผังลำดับคดีสำหรับทนาย (Lawyer Case Mind Map + HTML Offline)',
+        desc: '<strong>ได้อะไร & เอาไว้ทำอะไร:</strong> แผนผังลำดับเหตุการณ์คดีแบบ Interactive เปิดดูออฟไลน์ 100% แบ่งฝั่งซ้ายโครงสร้างคดี 30% และฝั่งขวา 70% แสดงรายละเอียดความเชื่อมโยงแชท–สลิป–บุคคลเป้าหมาย ช่วยให้ทนายและศาลเห็นภาพรวมทั้งคดีใน 30 วินาที',
+        img: 'pages_jpg/01_หมวด_0_MindMap.jpg'
+      },
+      {
+        id: 1, minPkg: 'starter',
+        title: 'หมวด 1 — รายงานสรุปแฟ้มพยานหลักฐานดิจิทัล (หน้าปกคดี + ยอดความเสียหายสุทธิ)',
+        desc: '<strong>ได้อะไร & เอาไว้ทำอะไร:</strong> หน้าปกสำนวนและรายงานสรุปคดีอย่างเป็นทางการ แสดงจำนวนไฟล์นำเข้า จำนวนหน้า A4 และยอดความเสียหายสุทธิ ใช้ยื่นประกอบคำร้องทุกข์ต่อพนักงานสอบสวนหรือฟ้องคดี',
+        img: 'pages_jpg/02_หมวด_1_รายงานสรุปคดี.jpg'
+      },
+      {
+        id: 2, minPkg: 'starter',
+        title: 'หมวด 2 — สารบัญสืบค้นเร็ว (ธุรกรรม จ.1–จ.18 ค้นเจอใน 2 วินาที)',
+        desc: '<strong>ได้อะไร & เอาไว้ทำอะไร:</strong> ตารางดัชนีชี้เป้าหมายพยาน (เช่น จ.1 ถึง จ.18) ระบุวัน-เวลา ยอดเงิน ผู้รับโอน และเลขหน้า A4 เพื่อให้ทนายเปิดหน้าพยานหลักฐานระหว่างสืบพยานในศาลได้ทันที',
+        img: 'pages_jpg/03_หมวด_2_สารบัญสืบค้นเร็ว.jpg'
+      },
+      {
+        id: 3, minPkg: 'starter',
+        title: 'หมวด 3 — แฟ้มสำนวนสืบพยานและซักค้าน (สรุปข้อกฎหมายประกอบสำนวน)',
+        desc: '<strong>ได้อะไร & เอาไว้ทำอะไร:</strong> สรุปองค์ประกอบความผิดและข้อกฎหมายที่เกี่ยวข้อง (เช่น ฉ้อโกง ป.อ. ม.341, พ.ร.บ.คอมพิวเตอร์ฯ ม.14(1)) เชื่อมโยงเข้ากับหมายพยานแต่ละจุด เพื่อใช้ร่างคำฟ้องหรือแนวทางนำสืบ',
+        img: 'pages_jpg/04_หมวด_3_สำนวนสืบพยานและซักค้าน.jpg'
+      },
+      {
+        id: 4, minPkg: 'starter',
+        title: 'หมวด 4 — รายการธุรกรรม 2 หน้าคู่ ซ้าย–ขวา (ภาพแชท+สลิป 1:1 เคียงคู่คำให้การ)',
+        desc: '<strong>ได้อะไร & เอาไว้ทำอะไร:</strong> หน้าซ้ายแสดงภาพแชทขยายเต็ม A4 แบบไม่ตัดกลางประโยคคู่กับสลิปโอนเงิน 1:1 ส่วนหน้าขวาสรุปวัน-เวลา ยอดเงิน คำพูดสำคัญ และประเด็นนำสืบของกรรมนั้นๆ อ่านง่ายระดับส่งศาล',
+        img: 'pages_jpg/05_หมวด_4_ธุรกรรม_2_หน้าคู่.jpg'
+      },
+      {
+        id: 5, minPkg: 'standard',
+        title: 'หมวด 5 — ใบสรุปข้อมูลและเส้นทางการเงินที่ตรวจพบ (Executive Summary แยกผู้รับโอน)',
+        desc: '<strong>ได้อะไร & เอาไว้ทำอะไร:</strong> สรุปยอดเงินโอนแยกตามบัญชีผู้รับปลายทางแต่ละราย (ตัวการหลัก / บัญชีที่ 2 / บัญชีที่ 3) พร้อมกลุ่มหมายพยาน ใช้พิสูจน์ว่าเงินไหลไปที่ใครบ้าง',
+        img: 'pages_jpg/06_หมวด_5_สรุปเส้นทางการเงิน.jpg'
+      },
+      {
+        id: 6, minPkg: 'standard',
+        title: 'หมวด 6 — บัญชีคุมพยานหลักฐานดิจิทัล (Forensic Hash Manifest — SHA-256)',
+        desc: '<strong>ได้อะไร & เอาไว้ทำอะไร:</strong> ตารางตรึงลายนิ้วมือดิจิทัล (SHA-256) ของไฟล์ต้นฉบับทุกไฟล์ตามมาตรฐานสากล ISO/IEC 27037 เพื่อยืนยันต่อศาลว่าหลักฐานไม่ถูกตัดต่อหรือแก้ไข',
+        img: 'pages_jpg/07_หมวด_6_บัญชีคุม_SHA256.jpg'
+      },
+      {
+        id: 7, minPkg: 'standard',
+        title: 'หมวด 7 — [SSOT Stream] สายพานคัดกรองความซ้ำซ้อนและล็อกข้อมูลกลางคดี',
+        desc: '<strong>ได้อะไร & เอาไว้ทำอะไร:</strong> รายงานการคัดแยกประเภทไฟล์และตัดสลิปซ้ำ/ภาพซ้ำอัตโนมัติ (Deduplication) ป้องกันการนับยอดเงินความเสียหายเบิ้ล ซึ่งเป็นจุดที่ฝ่ายจำเลยมักใช้โจมตีในศาล',
+        img: 'pages_jpg/08_หมวด_7_SSOT_Stream.jpg'
+      },
+      {
+        id: 8, minPkg: 'standard',
+        title: 'หมวด 8 — [Agent 1 & 2] คลังบุคคลเป้าหมาย + ผังเส้นทางการเงิน 4 เลน + ยอดสุทธิ Net Loss',
+        desc: '<strong>ได้อะไร & เอาไว้ทำอะไร:</strong> แผนผังเครือข่ายผู้รับผลประโยชน์ 4 เลน แยกบทบาทตัวการหลัก–บัญชีม้า–ตัวกลาง พร้อมคำนวณยอดความเสียหายสุทธิ (Net Loss) ที่หักยอดโอนคืน/ซ้ำออกแล้ว',
+        img: 'pages_jpg/09_หมวด_8_Agent1_2_ผังเงิน4เลน.jpg'
+      },
+      {
+        id: 9, minPkg: 'pro',
+        title: 'หมวด 9 — [Agent 3] นิติวิทยาศาสตร์ภาษา คำพูดลวงคำต่อคำ & จุดตาย (Smoking Gun)',
+        desc: '<strong>ได้อะไร & เอาไว้ทำอะไร:</strong> สกัดประโยคหลอกลวงแบบคำต่อคำจากแชท พร้อมวิเคราะห์เจตนาทุจริตชี้จุดตาย (Smoking Gun) เพื่อมัดตัวจำเลยว่ามีเจตนาหลอกลวงมาตั้งแต่ต้น ไม่ใช่แค่ผิดสัญญาทางแพ่ง',
+        img: 'pages_jpg/10_หมวด_9_Agent3_SmokingGun.jpg'
+      },
+      {
+        id: 10, minPkg: 'pro',
+        title: 'หมวด 10 — [Agent 4] แฟ้มฟ้องแยกรายบุคคล + คำขอหมายเรียก Statement + ปปง.',
+        desc: '<strong>ได้อะไร & เอาไว้ทำอะไร:</strong> แยกสำนวนฟ้องเฉพาะบุคคล (Individual Dossiers) รายคน พร้อมข้อมูลสำหรับยื่นขอหมายเรียก Statement ธนาคาร และคำร้องอายัดบัญชี/ส่งเรื่อง ปปง.',
+        img: 'pages_jpg/11_หมวด_10_Agent4_แฟ้มฟ้องรายบุคคล.jpg'
+      },
+      {
+        id: 11, minPkg: 'pro',
+        title: 'หมวด 11 — [Agent 5] Pure Slip SOT (วิเคราะห์สลิป 6 มิติ)',
+        desc: '<strong>ได้อะไร & เอาไว้ทำอะไร:</strong> วิเคราะห์พฤติกรรมการโอนเงินเชิงลึก 6 มิติ (Net Loss, Whale Index, ความถี่การโอน Velocity, Tamper Guard ตรวจจับสลิปปลอม/ซ้ำ)',
+        img: 'pages_jpg/12_หมวด_11_Agent5_PureSlip_6มิติ.jpg'
+      },
+      {
+        id: 12, minPkg: 'pro',
+        title: 'หมวด 12 — [Agent 6] สคริปต์ซักค้าน 4 จังหวะ + พลิกแพ่งเป็นอาญา + ดัชนีพิรุธข้ามไฟล์',
+        desc: '<strong>ได้อะไร & เอาไว้ทำอะไร:</strong> ชุดคำถามซักค้านชี้นำสำหรับทนาย 4 จังหวะ เพื่อต้อนพยานจำเลยให้จนมุมในคอกพยาน พร้อมรายการจุดขัดแย้ง/พิรุธข้ามไฟล์แชทและสลิป (.json / .md)',
+        img: 'pages_jpg/13_หมวด_12_Agent6_ซักค้าน4จังหวะ.jpg'
+      }
+    ];
+
+    const PKG_ORDER = { starter: 1, standard: 2, pro: 3 };
+    const PKG_INFO = {
+      starter: { name: 'Starter (3,900 บ.)', count: '5 หมวด (หมวด 0–4)', quota: 'สูงสุด 300 ไฟล์ • สลิป 15 รายการ • เป้าหมาย 1 คน' },
+      standard: { name: 'Standard (7,900 บ.) ⭐', count: '9 หมวด (หมวด 0–8)', quota: 'สูงสุด 1,500 ไฟล์ • สลิป 40 รายการ • เป้าหมาย 3 คน' },
+      pro: { name: 'Forensic Pro (14,900 บ.)', count: 'ครบ 13 หมวด (หมวด 0–12)', quota: 'สูงสุด 3,500 ไฟล์ • สลิปไม่จำกัด • เป้าหมายไม่จำกัด' }
+    };
+
+    let currentPkg = 'starter';
+
+    function setPkg(pkg) {
+      currentPkg = pkg;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.pkg === pkg);
+      });
+      render();
+    }
+
+    function openLightbox(src, cap) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbCap').textContent = cap;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    function render() {
+      const info = PKG_INFO[currentPkg];
+      document.getElementById('summaryBar').innerHTML = `
+        <div><strong>แพ็กเกจที่เลือก:</strong> <span style="color:#6ee7b7">${info.name}</span> — ปลดล็อก <strong>${info.count}</strong></div>
+        <div style="color:#94a3b8">${info.quota}</div>
+      `;
+
+      const curRank = PKG_ORDER[currentPkg];
+      const html = ITEMS.map(it => {
+        const unlocked = PKG_ORDER[it.minPkg] <= curRank;
+        const badge = unlocked
+          ? `<span class="badge badge-ok">✅ รวมในแพ็กเกจนี้</span>`
+          : `<span class="badge badge-lock">🔒 ปลดล็อกใน ${it.minPkg === 'standard' ? 'Standard (7,900 บ.)' : 'Forensic Pro (14,900 บ.)'}</span>`;
+        return `
+          <div class="cat-card ${unlocked ? 'unlocked' : 'locked'}">
+            <div class="cat-head">
+              <h2 class="cat-title">${it.title}</h2>
+              ${badge}
+            </div>
+            <div class="cat-desc">${it.desc}</div>
+            <div class="demo-img-wrap" onclick="openLightbox('${it.img}', '${it.title.replace(/'/g, "\\'")}')">
+              <img src="${it.img}" alt="${it.title}" loading="lazy" />
+              <span class="zoom-hint">🔍 คลิกเพื่อขยายดูภาพ 1:1</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cardsContainer').innerHTML = html;
+    }
+
+    render();
+  </script>
+</body>
+</html>
