@@ -12781,71 +12781,234 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lawyer Mind Map (Offline) — เรื่องที่ ${a6Esc(caseNo)}</title>
+  <title>Lawyer Mind Map (Offline 30/70) — เรื่องที่ ${a6Esc(caseNo)}</title>
   <style>
-    :root { --z950:#09090b; --z900:#18181b; --z800:#27272a; --z700:#3f3f46; --z400:#a1a1aa; --z100:#f4f4f5; --amb:#fbbf24; }
-    * { box-sizing: border-box; }
-    body { margin:0; padding:24px 16px; background:var(--z950); color:var(--z100); font-family:"Sarabun","Tahoma",sans-serif; line-height:1.55; }
-    .wrap { max-width:960px; margin:0 auto; }
-    .card { background:var(--z900); border:1px solid var(--z800); border-radius:14px; padding:18px; margin-bottom:16px; }
-    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-top:12px; }
-    .kpi { background:var(--z950); border:1px solid var(--z800); border-radius:10px; padding:10px 12px; }
-    .acc { background:var(--z900); border:1px solid var(--z800); border-radius:12px; margin-bottom:10px; overflow:hidden; }
-    .acc[data-open="true"] { border-color:var(--amb); }
-    .trig { width:100%; display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:transparent; border:0; color:var(--z100); font-size:15px; font-weight:700; cursor:pointer; text-align:left; font-family:inherit; }
-    .trig:hover { background:rgba(63,63,70,0.35); }
-    .trig:focus-visible { outline:2px solid var(--amb); outline-offset:-2px; }
-    .chev { width:18px; height:18px; transition:transform 300ms ease; flex-shrink:0; }
-    .acc[data-open="true"] .chev { transform:rotate(180deg); }
-    .panel { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows 320ms cubic-bezier(0.22,1,0.36,1), opacity 240ms ease; }
-    .acc[data-open="true"] .panel { grid-template-rows:1fr; opacity:1; }
-    .inner { overflow:hidden; }
-    .body { padding:0 16px 16px 16px; border-top:1px solid var(--z800); padding-top:12px; font-size:13.5px; color:#d4d4d8; }
+    :root {
+      --z950:#09090b; --z900:#121216; --z850:#18191f; --z800:#27272a; --z700:#3f3f46;
+      --z400:#a1a1aa; --z200:#e4e4e7; --z100:#f4f4f5; --amb:#fbbf24; --sky:#38bdf8;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:12px; background:var(--z950); color:var(--z100); font-family:"Sarabun","Tahoma",sans-serif; font-size:14px; line-height:1.52; font-variant-numeric:tabular-nums; }
+    .wrap { max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
+    .topbar { background:var(--z900); border:1px solid var(--z800); border-radius:12px; padding:12px 14px; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:8px; margin-top:10px; }
+    .kpi { background:var(--z850); border:1px solid var(--z800); border-radius:9px; padding:8px 10px; cursor:pointer; text-align:left; font-family:inherit; color:inherit; }
+    .kpi:hover { border-color:var(--sky); }
+    .split-shell { display:grid; grid-template-columns:minmax(255px, 30%) minmax(0, 70%); gap:12px; align-items:start; }
+    .tree-pane { background:var(--z900); border:1px solid var(--z800); border-radius:12px; padding:12px; position:sticky; top:10px; max-height:calc(100vh - 24px); overflow:auto; }
+    .detail-pane { background:var(--z900); border:1px solid var(--z800); border-radius:12px; padding:16px 18px; min-height:460px; }
+    .tree-root-btn { width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 11px; border-radius:9px; border:1px solid var(--z700); background:var(--z850); color:#fafafa; font-weight:800; font-size:13px; cursor:pointer; font-family:inherit; text-align:left; }
+    .tree-root-btn.is-active { border-color:var(--amb); background:rgba(251,191,36,0.12); color:#fef3c7; }
+    .tree-trunk { margin:8px 0 0 11px; padding-left:12px; border-left:2px solid var(--z700); display:flex; flex-direction:column; gap:6px; }
+    .tree-branch { position:relative; }
+    .tree-branch::before { content:""; position:absolute; left:-12px; top:16px; width:10px; height:2px; background:var(--z700); }
+    .branch-btn { width:100%; display:flex; align-items:flex-start; justify-content:space-between; gap:6px; padding:7px 9px; border-radius:8px; border:1px solid var(--z800); background:var(--z950); color:var(--z200); font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; text-align:left; }
+    .branch-btn:hover { border-color:#52525b; background:var(--z850); }
+    .branch-btn.is-active { border-color:var(--sky); background:rgba(56,189,248,0.12); color:#fff; }
+    .branch-chev { font-size:11px; color:var(--z400); transition:transform 0.2s; margin-top:2px; flex-shrink:0; }
+    .branch-btn.is-expanded .branch-chev { transform:rotate(90deg); color:var(--amb); }
+    .branch-sub { display:none; margin:5px 0 2px 10px; padding-left:10px; border-left:1.5px dashed var(--z700); flex-direction:column; gap:4px; }
+    .branch-sub.is-open { display:flex; }
+    .leaf-btn { position:relative; width:100%; padding:6px 8px; border-radius:7px; border:1px solid transparent; background:rgba(24,25,31,0.65); color:#d4d4d8; font-size:12px; font-family:inherit; text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:1px; }
+    .leaf-btn::before { content:""; position:absolute; left:-10px; top:13px; width:8px; height:1.5px; background:var(--z700); }
+    .leaf-btn:hover { background:var(--z850); border-color:var(--z700); color:#fff; }
+    .leaf-btn.is-active { background:rgba(251,191,36,0.14); border-color:var(--amb); color:#fef3c7; font-weight:700; }
+    .leaf-meta { font-size:10.8px; color:var(--z400); }
+    .crumb { display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:12px; color:var(--z400); padding-bottom:10px; border-bottom:1px solid var(--z800); margin-bottom:12px; }
+    .crumb-pill { padding:2px 8px; border-radius:999px; background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.35); color:#7dd3fc; font-weight:700; font-size:11.5px; }
+    .flow-chain { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin:12px 0; }
+    .flow-node { background:var(--z950); border:1px solid var(--z800); border-radius:10px; padding:10px 11px; }
+    .flow-lbl { font-size:11px; color:var(--sky); font-weight:800; }
+    .flow-val { font-size:13px; color:#fafafa; font-weight:700; margin-top:2px; word-break:break-word; }
     .row { padding:10px 12px; background:var(--z950); border:1px solid var(--z800); border-radius:8px; margin-bottom:8px; }
-    .mono { font-family:ui-monospace,Consolas,monospace; font-size:11.5px; color:var(--z400); }
+    .mono { font-family:ui-monospace,Consolas,monospace; font-size:11.5px; color:var(--z400); word-break:break-all; }
     .badge { display:inline-block; padding:2px 8px; border-radius:9999px; font-size:11.5px; font-weight:700; background:rgba(251,191,36,0.14); color:var(--amb); border:1px solid rgba(251,191,36,0.35); }
+    .btn-link { padding:4px 9px; border-radius:6px; border:1px solid var(--z700); background:var(--z850); color:var(--z200); font-size:11.5px; font-weight:700; cursor:pointer; font-family:inherit; margin:4px 4px 0 0; }
+    .btn-link:hover { border-color:var(--amb); color:#fef3c7; }
+    @media (max-width: 780px) {
+      .split-shell { grid-template-columns:1fr; }
+      .tree-pane { position:static; max-height:none; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap" id="app"></div>
+  <div class="wrap">
+    <div class="topbar" id="topBar"></div>
+    <div class="split-shell">
+      <aside class="tree-pane" aria-label="โครงสร้างคดี Mind Map (โซนซ้าย 30%)">
+        <div style="font-size:11.5px;font-weight:800;color:#a1a1aa;margin-bottom:6px;">โครงสร้างสายพาน (คลิกแตกหัวข้อ)</div>
+        <div id="treeRoot"></div>
+      </aside>
+      <main class="detail-pane" aria-label="รายละเอียดความเชื่อมโยง (โซนขวา 70%)" id="detailPane"></main>
+    </div>
+  </div>
   <script>
     const DATA = ${JSON.stringify(mindData).replace(/</g, '\\u003c')};
-    let openMain = 0;
+    let activeId = (DATA.items && DATA.items.length) ? 'tx_0' : 'root';
+    const expanded = { b_tx: true, b_grp: true, b_law: true };
     function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-    function sync(){
-      document.querySelectorAll('[data-acc]').forEach(el => {
-        const i = Number(el.getAttribute('data-acc'));
-        const on = openMain === i;
-        el.setAttribute('data-open', on ? 'true' : 'false');
-        el.querySelector('[role="button"]').setAttribute('aria-expanded', on ? 'true' : 'false');
-      });
+
+    function buildTree() {
+      const txChildren = (DATA.items || []).map((x, i) => ({
+        id: 'tx_' + i,
+        title: x.label + ' • ' + x.amountStr + ' บ.',
+        meta: x.receiver + ' (' + x.datetime + ')',
+        crumb: ['โครงสร้างคดี', 'ธุรกรรม จ.1–จ.' + Math.max(1, DATA.txCount), x.label],
+        headline: 'รายละเอียด ' + x.label + ' — ' + x.receiver + ' (' + x.amountStr + ' บาท)',
+        chain: [
+          ['วันเวลา & ต้นทาง', x.datetime + ' • ' + (x.fileName || '-')],
+          ['การโอนเงิน & Ref', x.amountStr + ' บาท • ธ.' + (x.bank || '-') + ' (' + (x.refId || '-') + ')'],
+          ['ผู้รับโอน & แฮช', x.receiver + ' • SHA-256 Verified']
+        ],
+        html: '<div class="row"><strong>💬 คำพูดแชทประกอบสลิป:</strong> “' + esc(x.quote) + '”</div>'
+          + '<div class="row"><div class="mono">ไฟล์หลักฐาน: ' + esc(x.fileName) + '<br>SHA-256: ' + esc(x.sha256) + '</div>'
+          + '<div style="margin-top:6px;"><button type="button" class="btn-link" onclick="jumpToReceiver(\\'' + esc(x.receiver) + '\\')">🔗 ไปดูบัญชีผู้รับ: ' + esc(x.receiver) + ' ➔</button></div></div>'
+      }));
+
+      const grpChildren = (DATA.groups || []).map((g, i) => ({
+        id: 'grp_' + i,
+        title: (i + 1) + '. ' + g.name,
+        meta: g.count + ' สลิป • ' + g.totalStr + ' บ.',
+        crumb: ['โครงสร้างคดี', 'บุคคลเป้าหมาย & เส้นทางเงิน', g.name],
+        headline: 'ข้อมูลรายบุคคล: ' + g.name + ' (' + g.count + ' สลิป • ' + g.totalStr + ' บาท)',
+        chain: [
+          ['ธนาคารปลายทาง', g.banks || '-'],
+          ['รายการโอนเชื่อมโยง', g.count + ' รายการ (' + (g.exhibits || '-') + ')'],
+          ['ยอดรวมปลายทาง', g.totalStr + ' บาท']
+        ],
+        html: (DATA.items || []).map((x, idx) => x.receiver === g.name ? '<div class="row"><span class="badge">' + esc(x.label) + '</span> <strong>' + esc(x.amountStr) + ' บ.</strong> (' + esc(x.datetime) + ') <button type="button" class="btn-link" onclick="selectNode(\\'tx_' + idx + '\\')">ดูคำพูด &amp; สลิป ➔</button></div>' : '').join('') || '<div class="row">หมายพยาน: ' + esc(g.exhibits) + '</div>'
+      }));
+
+      return [
+        {
+          id: 'b_tx',
+          title: '1. ธุรกรรม & แชท–สลิป (จ.1–จ.' + Math.max(1, DATA.txCount) + ')',
+          meta: DATA.txCount + ' รายการ • ' + DATA.netStr + ' บ.',
+          crumb: ['โครงสร้างคดี', 'สารบัญลำดับธุรกรรม'],
+          headline: 'ลำดับธุรกรรมยืนยันทั้งหมด (' + DATA.txCount + ' กระทง • ยอดสุทธิ ' + DATA.netStr + ' บาท)',
+          chain: [
+            ['ไฟล์นำเข้า & หั่นแชท', DATA.totalFiles + ' ไฟล์ • Dicut ' + DATA.dicutPages + ' หน้า'],
+            ['จำนวนกระทงสลิป', DATA.txCount + ' รายการยืนยัน'],
+            ['ยอดสุทธิ (กันนับซ้ำ)', DATA.netStr + ' บาท']
+          ],
+          html: txChildren.map((c, idx) => '<div class="row"><button type="button" class="btn-link" onclick="selectNode(\\'tx_' + idx + '\\')">👁️ ' + esc(c.title) + '</button> <span class="leaf-meta">' + esc(c.meta) + '</span></div>').join('') || '<div class="row">ไม่มีรายการธุรกรรม</div>',
+          children: txChildren
+        },
+        {
+          id: 'b_grp',
+          title: '2. บุคคลเป้าหมาย & เส้นทางเงิน (' + DATA.recipientsCount + ' ราย)',
+          meta: 'ยอดสุทธิ ' + DATA.netStr + ' บ.',
+          crumb: ['โครงสร้างคดี', 'บุคคลเป้าหมาย & บัญชีปลายทาง'],
+          headline: 'เครือข่ายผู้รับโอนปลายทาง (' + DATA.recipientsCount + ' รายชื่อ)',
+          chain: [
+            ['จำนวนบุคคลเป้าหมาย', DATA.recipientsCount + ' รายชื่อ'],
+            ['สลิปเชื่อมโยง', DATA.txCount + ' รายการ'],
+            ['ยอดรวมทุกบัญชี', DATA.netStr + ' บาท']
+          ],
+          html: grpChildren.map((c, idx) => '<div class="row"><button type="button" class="btn-link" onclick="selectNode(\\'grp_' + idx + '\\')">🎯 ' + esc(c.title) + '</button> <span class="leaf-meta">' + esc(c.meta) + '</span></div>').join('') || '<div class="row">ยังไม่มีข้อมูลผู้รับโอน</div>',
+          children: grpChildren
+        },
+        {
+          id: 'b_law',
+          title: '3. ข้อกฎหมาย & ดัชนี .json/.md (' + (DATA.triggers || []).length + ' จุด)',
+          meta: (DATA.lawTitles || []).length + ' ฐานความผิด',
+          crumb: ['โครงสร้างคดี', 'ข้อกฎหมาย & ดัชนีคำสำคัญ'],
+          headline: 'ข้อกฎหมายและดัชนีคำสำคัญจากแชท (.json / MarkItDown .md)',
+          chain: [
+            ['สกัดคำจากแชท', (DATA.triggers || []).length + ' จุดเข้าข่าย'],
+            ['ฐานความผิดที่ปรับใช้', (DATA.lawTitles || []).length + ' มาตรา'],
+            ['มาตรฐานศาล', 'ป.วิ.อ. ม.๒๒๖ & SHA-256']
+          ],
+          html: '<div class="row"><strong>มาตราที่เข้าข่าย:</strong> ' + esc((DATA.lawTitles || []).join(' | ') || '-') + '</div>' + ((DATA.triggers || []).map(t => '<div class="row"><span class="badge">' + esc(t.keywords) + '</span> “' + esc(t.text) + '”<div class="mono">ไฟล์: ' + esc(t.fileName) + ' | SHA-256: ' + esc(t.sha256) + '...</div></div>').join('') || '<div class="row">ไม่พบคำสำคัญเพิ่มเติม</div>'),
+          children: [
+            {
+              id: 'law_statutes',
+              title: 'ฐานความผิดที่ปรับใช้ (' + (DATA.lawTitles || []).length + ' ฐาน)',
+              meta: 'ป.อ. / พ.ร.บ.คอมฯ / ปปง.',
+              crumb: ['โครงสร้างคดี', 'ข้อกฎหมาย', 'ฐานความผิดที่ปรับใช้'],
+              headline: 'รายการข้อกฎหมายและมาตราที่ปรับใช้ในสำนวน',
+              chain: [['ข้อหาหลัก', 'ป.อ. ม.341 / ม.91'], ['ระบบคอมพิวเตอร์', 'พ.ร.บ.คอมฯ ม.14(1)'], ['ขยายผลฟอกเงิน', 'พ.ร.ก.บัญชีม้า / ปปง.']],
+              html: (DATA.lawTitles || []).map((lw, i) => '<div class="row"><strong>' + (i + 1) + '.</strong> ' + esc(lw) + '</div>').join('') || '<div class="row">-</div>'
+            },
+            {
+              id: 'law_triggers',
+              title: 'คำสำคัญแชทที่ตรวจพบ (' + (DATA.triggers || []).length + ' จุด)',
+              meta: 'legal_triggers.json & .md',
+              crumb: ['โครงสร้างคดี', 'ข้อกฎหมาย', 'ดัชนีคำสำคัญในแชท'],
+              headline: 'ดัชนีประโยคแชทเข้าข่ายข้อกฎหมาย (' + (DATA.triggers || []).length + ' จุด)',
+              chain: [['ต้นฉบับ MarkItDown', 'Clean .md Ready'], ['ดัชนีคำสำคัญ', (DATA.triggers || []).length + ' รายการ'], ['ตรวจสอบย้อนกลับ', 'SHA-256 Locked']],
+              html: (DATA.triggers || []).map(t => '<div class="row"><span class="badge">' + esc(t.keywords) + '</span> “' + esc(t.text) + '”<div class="mono">ไฟล์: ' + esc(t.fileName) + ' | SHA-256: ' + esc(t.sha256) + '...</div></div>').join('') || '<div class="row">ไม่พบคำสำคัญเพิ่มเติม</div>'
+            }
+          ]
+        }
+      ];
     }
-    const sections = [
-      {
-        title: '1. สรุปรายการธุรกรรม & หลักฐานแชท–สลิป (จ.1 – จ.' + Math.max(1, DATA.txCount) + ')',
-        html: DATA.items.map(x => '<div class="row"><div><span class="badge">' + esc(x.label) + '</span> <strong>' + esc(x.receiver) + '</strong> • ' + esc(x.amountStr) + ' บาท (' + esc(x.datetime) + ')</div><div style="margin-top:4px;">ธนาคาร: ' + esc(x.bank) + ' | Ref: <span class="mono">' + esc(x.refId) + '</span></div><div style="margin-top:4px;">คำพูดแชท: “' + esc(x.quote) + '”</div><div class="mono" style="margin-top:4px;">ไฟล์: ' + esc(x.fileName) + ' | SHA-256: ' + esc(x.sha256) + '</div></div>').join('') || '<div class="row">ไม่มีรายการธุรกรรม</div>'
-      },
-      {
-        title: '2. รายชื่อบุคคล & บัญชีรับโอนปลายทาง (' + DATA.recipientsCount + ' ราย)',
-        html: DATA.groups.map((g,i) => '<div class="row"><strong>' + (i+1) + '. ' + esc(g.name) + '</strong> — ' + g.count + ' สลิป • ยอดรวม <strong>' + esc(g.totalStr) + ' บาท</strong><div class="mono">ธนาคาร: ' + esc(g.banks) + ' | หมายพยาน: ' + esc(g.exhibits) + '</div></div>').join('') || '<div class="row">ยังไม่มีข้อมูลผู้รับโอน</div>'
-      },
-      {
-        title: '3. ประโยคเข้าข่ายข้อกฎหมาย (JSON Legal Triggers & MarkItDown • ' + DATA.triggers.length + ' จุด)',
-        html: '<div style="margin-bottom:8px;"><strong>มาตราที่เข้าข่าย:</strong> ' + esc(DATA.lawTitles.join(' | ') || '-') + '</div>' + (DATA.triggers.map(t => '<div class="row"><span class="badge">' + esc(t.keywords) + '</span> “' + esc(t.text) + '”<div class="mono">ไฟล์: ' + esc(t.fileName) + ' | SHA-256: ' + esc(t.sha256) + '...</div></div>').join('') || '<div class="row">ไม่พบคำสำคัญเพิ่มเติม</div>')
+
+    const TREE = buildTree();
+    const ROOT_NODE = {
+      id: 'root',
+      crumb: ['โครงสร้างคดี', 'ภาพรวมสายพาน End-to-End'],
+      headline: 'ภาพรวมสายพานสำนวนคดี เรื่องที่ ' + (DATA.caseNo || '-') + ' (30% โครงสร้าง / 70% ความเชื่อมโยง)',
+      chain: [
+        ['1. นำเข้า & Dicut', DATA.totalFiles + ' ไฟล์ • ' + DATA.dicutPages + ' หน้า A4'],
+        ['2. กระทง & เส้นทางเงิน', DATA.txCount + ' กระทง • ผู้รับ ' + DATA.recipientsCount + ' ราย'],
+        ['3. ยอดสุทธิ & ข้อกฎหมาย', DATA.netStr + ' บ. • ' + (DATA.triggers || []).length + ' จุดสำคัญ']
+      ],
+      html: '<div class="row">คลิกกิ่งโครงสร้างทาง <strong>โซนซ้าย (30%)</strong> เพื่อแตกกิ่งดูแต่ละกระทง (จ.1–จ.N), รายชื่อบุคคลเป้าหมาย, และดัชนีคำสำคัญกฎหมายทาง <strong>โซนขวา (70%)</strong></div>'
+    };
+
+    function findNode(id) {
+      if (id === 'root') return ROOT_NODE;
+      for (const b of TREE) {
+        if (b.id === id) return b;
+        for (const c of (b.children || [])) if (c.id === id) return c;
       }
-    ];
-    document.getElementById('app').innerHTML =
-      '<div class="card"><span class="badge">OFFLINE LAWYER MIND MAP • ZERO INTERNET</span><h1 style="margin:8px 0 4px 0;font-size:21px;">แผนผังสรุปคดี เรื่องที่ ' + esc(DATA.caseNo) + '</h1><div class="kpis">' +
-      '<div class="kpi"><div class="mono">ไฟล์นำเข้า</div><strong>' + DATA.totalFiles + ' ไฟล์ (Dicut ' + DATA.dicutPages + ' หน้า)</strong></div>' +
-      '<div class="kpi"><div class="mono">ธุรกรรมยืนยัน</div><strong>' + DATA.txCount + ' กระทง</strong></div>' +
-      '<div class="kpi"><div class="mono">ยอดสุทธิ (กันนับซ้ำ)</div><strong style="color:#34d399;">' + esc(DATA.netStr) + ' บาท</strong></div>' +
-      '<div class="kpi"><div class="mono">ผู้รับโอน</div><strong>' + DATA.recipientsCount + ' รายชื่อ</strong></div></div></div>' +
-      sections.map((s, i) => '<div class="acc" data-acc="' + i + '" data-open="' + (i===0?'true':'false') + '"><div class="trig" role="button" tabindex="0" aria-expanded="' + (i===0?'true':'false') + '" data-idx="' + i + '"><span>' + esc(s.title) + '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="panel"><div class="inner"><div class="body">' + s.html + '</div></div></div></div>').join('');
-    document.querySelectorAll('[data-idx]').forEach(btn => {
-      const act = () => { const i = Number(btn.getAttribute('data-idx')); openMain = (openMain === i ? null : i); sync(); };
-      btn.addEventListener('click', act);
-      btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
-    });
+      return ROOT_NODE;
+    }
+    function toggleBranch(bid) { expanded[bid] = !expanded[bid]; activeId = bid; render(); }
+    function selectNode(id) {
+      activeId = id;
+      for (const b of TREE) if (b.id === id || (b.children || []).some(c => c.id === id)) expanded[b.id] = true;
+      render();
+    }
+    function jumpToReceiver(name) {
+      const idx = (DATA.groups || []).findIndex(g => g.name === name);
+      selectNode(idx >= 0 ? ('grp_' + idx) : 'b_grp');
+    }
+
+    function render() {
+      document.getElementById('topBar').innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
+        '<h1 style="margin:0;font-size:17px;color:#fafafa;">🗺️ แผนผังสายพานคดี เรื่องที่ ' + esc(DATA.caseNo) + ' (30% / 70% Mind Map)</h1>' +
+        '<span class="badge">OFFLINE LAWYER MIND MAP • ZERO INTERNET</span></div>' +
+        '<div class="kpis">' +
+        '<button type="button" class="kpi" onclick="selectNode(\\'root\\')"><div class="mono">① ไฟล์นำเข้า ➔ Dicut</div><strong style="color:#fbbf24;">' + DATA.totalFiles + ' ไฟล์ (' + DATA.dicutPages + ' หน้า A4)</strong></button>' +
+        '<button type="button" class="kpi" onclick="selectNode(\\'b_tx\\')"><div class="mono">② ธุรกรรมยืนยัน</div><strong style="color:#38bdf8;">' + DATA.txCount + ' กระทง</strong></button>' +
+        '<button type="button" class="kpi" onclick="selectNode(\\'b_grp\\')"><div class="mono">③ ยอดสุทธิ / ผู้รับโอน</div><strong style="color:#34d399;">' + esc(DATA.netStr) + ' บ. (' + DATA.recipientsCount + ' ราย)</strong></button>' +
+        '<button type="button" class="kpi" onclick="selectNode(\\'b_law\\')"><div class="mono">④ ดัชนีกฎหมาย .json/.md</div><strong style="color:#fbbf24;">' + (DATA.triggers || []).length + ' จุดสำคัญ</strong></button>' +
+        '</div>';
+
+      document.getElementById('treeRoot').innerHTML =
+        '<button type="button" class="tree-root-btn ' + (activeId === 'root' ? 'is-active' : '') + '" onclick="selectNode(\\'root\\')"><span>📌 สายพานสำนวนทั้งหมด</span><span style="font-size:11px;color:#fbbf24;">3 กิ่งหลัก</span></button>' +
+        '<div class="tree-trunk" role="tree">' + TREE.map(b => {
+          const isExp = Boolean(expanded[b.id]);
+          const isAct = activeId === b.id;
+          return '<div class="tree-branch">' +
+            '<button type="button" class="branch-btn ' + (isExp ? 'is-expanded ' : '') + (isAct ? 'is-active' : '') + '" aria-expanded="' + isExp + '" onclick="toggleBranch(\\'' + b.id + '\\')">' +
+            '<div><div>' + esc(b.title) + '</div><div class="leaf-meta">' + esc(b.meta) + '</div></div><span class="branch-chev">▶</span></button>' +
+            '<div class="branch-sub ' + (isExp ? 'is-open' : '') + '">' + (b.children || []).map(c =>
+              '<button type="button" class="leaf-btn ' + (activeId === c.id ? 'is-active' : '') + '" onclick="selectNode(\\'' + c.id + '\\')"><span>' + esc(c.title) + '</span><span class="leaf-meta">' + esc(c.meta) + '</span></button>'
+            ).join('') + '</div></div>';
+        }).join('') + '</div>';
+
+      const node = findNode(activeId);
+      document.getElementById('detailPane').innerHTML =
+        '<div class="crumb"><span>📍 เส้นทางสายพาน:</span>' + node.crumb.map((x, idx) => (idx > 0 ? '<span>➔</span>' : '') + '<span class="' + (idx === node.crumb.length - 1 ? 'crumb-pill' : '') + '">' + esc(x) + '</span>').join('') + '</div>' +
+        '<h2 style="margin:0 0 8px 0;font-size:16.5px;color:#fafafa;">' + esc(node.headline) + '</h2>' +
+        '<div class="flow-chain">' + node.chain.map((st, idx) => '<div class="flow-node"><div class="flow-lbl">ขั้นตอน ' + (idx + 1) + ' • ' + esc(st[0]) + '</div><div class="flow-val">' + esc(st[1]) + '</div></div>').join('') + '</div>' +
+        node.html;
+    }
+    render();
   ${closeTag}
 </body>
 </html>`;

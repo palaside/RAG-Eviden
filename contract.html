@@ -1167,10 +1167,10 @@
         style="padding:12px 18px;background:#0f172a;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <div>
           <h2 id="showcaseModalTitle" style="margin:0;font-size:16px;font-weight:800;color:#38bdf8;">👁️
-            ตัวอย่างเอกสารจริงที่จะได้รับ (จำลองชื่อคู่กรณี 5 รายเพื่อ PDPA 100%)</h2>
-          <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">เคสจริงของผู้ร้อง: <strong
-              style="color:#f8fafc;">นายณัฐชัย รักษาวงษ์</strong> • ชื่อจำลองคู่กรณี: น.ส.จิณห์ เขตการ, นางสาวปรี พลี,
-            น.ส.วัน เขตการ, น.ส.ทัศ เขตการ, ณัช กสิกรรม</div>
+            ตัวอย่างเอกสารจำลองที่จะได้รับ (แยกชุดข้อมูลตามแพ็กเกจ 5 / 9 / 12 หมวด)</h2>
+          <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">กรณีศึกษาจำลอง (Sample Demo): <strong
+              style="color:#f8fafc;">นายสมชาย ใจดี (นามสมมติ)</strong> • คู่กรณีตัวอย่าง: นาย ก. นามสมมติ,
+            น.ส. ข. นามสมมติ, นาย ค. นามสมมติ</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <button type="button" class="btn-sm" id="scPkgStarter" onclick="switchShowcasePackage('starter')">Starter
@@ -1187,10 +1187,10 @@
       <!-- Process Funnel Intro -->
       <div id="showcaseFunnelIntro"
         style="padding:10px 18px;background:rgba(14,165,233,0.09);border-bottom:1px solid #1e293b;font-size:12px;color:#e2e8f0;line-height:1.5;">
-        <strong>📊 เกริ่นกระบวนการแปลงไฟล์จริงของระบบ:</strong> จากภาพแชทแคปยาวและสลิปดิบทั้งหมด <strong
-          style="color:#fde047;">1,261 ไฟล์</strong> ➔ ระบบคัดกรองซ้ำและหั่นอัตโนมัติ (<code>Dicut_Chat</code>
-        ไม่ตัดกลางข้อความ) ได้หน้า <strong style="color:#7dd3fc;"><code>A4_CANVAS</code> 2,630 หน้า</strong> ➔
-        สกัดรายการโอน <strong style="color:#34d399;">จ.1–จ.114 (ยอดรวม 610,063 บ. / สุทธิ 577,653 บ.)</strong>
+        <strong>📊 ตัวอย่างสายพานแปลงไฟล์อัตโนมัติ (Demo Pipeline):</strong> จากภาพแชทแคปยาวและสลิปดิบตัวอย่าง <strong
+          style="color:#fde047;">180 ไฟล์</strong> ➔ ระบบคัดกรองซ้ำและหั่นอัตโนมัติ (<code>Dicut_Chat</code>
+        ไม่ตัดกลางข้อความ) ได้หน้า <strong style="color:#7dd3fc;"><code>A4_CANVAS</code> 420 หน้า</strong> ➔
+        สกัดรายการโอน <strong style="color:#34d399;">จ.1–จ.18 (ยอดรวม 125,000 บ. / สุทธิ 118,500 บ.)</strong>
         พร้อมจัดรวมเล่มครบ <strong style="color:#fde68a;">12 หมวด (หมวด 0–12)</strong>
       </div>
 
@@ -1739,8 +1739,8 @@
         stage.innerHTML = `
           <div style="padding:16px;text-align:center;">
             <div style="max-width:807px;margin:0 auto 10px auto;padding:10px 14px;border-radius:10px;background:#0f172a;border:1px solid #334155;font-size:12px;color:#cbd5e1;text-align:left;">
-              <strong style="color:#fde047;">🔍 ตัวอย่างภาพ A4_CANVAS 1:1 (หน้า 1 จาก 2,630 หน้า):</strong>
-              ใช้ภาพแชทจริงจากคดีของผู้ร้อง (เบลอโมเสกข้อความทั่วไป + ปิดรูปโปรไฟล์/หัวแชท/QR/เลขบัญชี และเปลี่ยนชื่อสลิปเป็นชื่อจำลอง <strong>น.ส.จิณห์ เขตการ</strong>) โดยเปิดคมชัดเฉพาะ <strong>คำพูดลวงคำต่อคำ + จุดตาย (Smoking Gun)</strong> เพื่อให้ตรวจสอบคุณภาพจริงได้ทันที
+              <strong style="color:#fde047;">🔍 ตัวอย่างภาพ A4_CANVAS 1:1 (หน้า 1 จาก 420 หน้าจำลอง):</strong>
+              แสดงตัวอย่างการหั่นหน้าแชท A4 ด้วย <code>Dicut_Chat</code> (เบลอโมเสกข้อความทั่วไป + ปิดโปรไฟล์/หัวแชท/QR/เลขบัญชี และเปิดคมชัดเฉพาะข้อความสาระสำคัญเคียงคู่สลิปจำลอง <strong>นาย ก. นามสมมติ</strong>)
             </div>
             <img src="/showcase_demo/a4_canvas_sample.webp" alt="ตัวอย่าง A4_CANVAS 1:1" style="max-width:100%;width:807px;border-radius:8px;border:1px solid #475569;box-shadow:0 12px 36px rgba(0,0,0,0.6);" />
           </div>`;
@@ -1752,7 +1752,7 @@
             <div style="padding:20px;max-width:860px;margin:0 auto;">
               <div style="padding:14px 16px;border-radius:12px;background:rgba(245,158,11,0.14);border:1px solid #fbbf24;color:#fef3c7;margin-bottom:14px;font-size:13px;">
                 <strong>🔒 โมดูล “แฟ้มฟ้องร้องแยกรายบุคคล (Individual Dossiers)” อยู่ในแพ็กเกจ Forensic Pro (14,900 บ.)</strong><br>
-                แพ็กเกจที่คุณกำลังดูอยู่ (<code>${esc(pkg)}</code>) จะรวมเป็นเล่มหลักฐานรวม — แต่หากต้องการแยกเล่มเฉพาะรายจำเลยทั้ง 5 รายชื่อ คลิกปุ่ม <button type="button" class="btn-sm" style="background:#0284c7;padding:3px 9px;" onclick="switchShowcasePackage('forensic_pro')">ดูสิทธิ์ Forensic Pro</button> (ด้านล่างคือตัวอย่าง 1 หน้าเพื่อให้เห็นภาพครับ):
+                แพ็กเกจที่คุณกำลังดูอยู่ (<code>${esc(pkg)}</code>) จะรวมเป็นเล่มหลักฐานรวม — แต่หากต้องการแยกเล่มเฉพาะผู้รับโอน/คู่กรณีแต่ละราย คลิกปุ่ม <button type="button" class="btn-sm" style="background:#0284c7;padding:3px 9px;" onclick="switchShowcasePackage('forensic_pro')">ดูสิทธิ์ Forensic Pro</button> (ด้านล่างคือตัวอย่าง 1 หน้าเพื่อให้เห็นภาพครับ):
               </div>
               <iframe src="/showcase_demo/individual_binder_sample.html" style="width:100%;height:560px;border:1px solid #334155;border-radius:8px;background:#fff;"></iframe>
             </div>`;

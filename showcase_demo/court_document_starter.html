@@ -8,43 +8,28 @@
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; padding: 0 14px 24px 14px; background: #0f172a; font-family: "Sarabun", "Tahoma", sans-serif; color: #0f172a; }
-    .sticky-nav {
-      position: sticky; top: 0; z-index: 40; max-width: 840px; margin: 0 auto 12px auto;
-      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(8px);
-      border: 1px solid #334155; border-top: 0; border-radius: 0 0 12px 12px;
-      padding: 8px 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.45);
-    }
+    .sticky-nav { position: sticky; top: 0; z-index: 40; max-width: 840px; margin: 0 auto 12px auto; background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(8px); border: 1px solid #334155; border-top: 0; border-radius: 0 0 12px 12px; padding: 8px 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.45); }
     .nav-title { font-size: 11px; color: #7dd3fc; font-weight: 800; margin-bottom: 5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; }
     .nav-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-    .nav-pill {
-      text-decoration: none; font-size: 11px; font-weight: 700; padding: 3px 8px;
-      border-radius: 999px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0;
-      transition: all 0.15s ease;
-    }
-    .nav-pill:hover { border-color: #38bdf8; color: #fff; background: #0284c7; }
+    .nav-pill { text-decoration: none; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; }
     .nav-pill.pill-ok { border-color: #10b981; background: rgba(16,185,129,0.16); color: #a7f3d0; }
     .nav-pill.pill-lock { border-color: #b45309; background: rgba(245,158,11,0.12); color: #fde68a; }
     .a4-page { max-width: 840px; margin: 0 auto 16px auto; background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.45); scroll-margin-top: 86px; position: relative; }
     .a4-page.ch-locked { border: 2px dashed #f59e0b; background: #fffdf5; }
     .page-header { display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:2px solid #0f172a; padding-bottom:6px; margin-bottom:10px; font-size:10.5pt; font-weight:800; color:#0f172a; flex-wrap:wrap; }
-    .ph-right { font-size:8.8pt; }
     .page-footer { display:flex; justify-content:space-between; border-top:1px solid #cbd5e1; margin-top:10px; padding-top:6px; font-size:8.5pt; color:#64748b; flex-wrap:wrap; gap:6px; }
     .cover-box { border:2px solid #0f172a; border-radius:6px; padding:12px; margin-bottom:10px; background:#f8fafc; }
-    .cover-kicker { font-size:8.5pt; font-weight:800; color:#0369a1; letter-spacing:0.4px; }
+    .cover-kicker { font-size:8.5pt; font-weight:800; color:#0369a1; }
     .cover-h1 { margin:2px 0 4px 0; font-size:14.5pt; font-weight:900; }
     .cover-sub { font-size:9.3pt; color:#334155; margin-bottom:8px; }
     .sec-block { border:1px solid #cbd5e1; border-radius:6px; overflow:hidden; margin-bottom:8px; }
-    .sec-head { background:#e2e8f0; color:#0f172a; padding:6px 10px; font-weight:800; font-size:9.5pt; display:flex; justify-content:space-between; }
-    .sec-head.dark { background:#0f172a; color:#fff; }
-    .sec-content { padding:8px 10px; font-size:9.2pt; }
+    .sec-head.dark { background:#0f172a; color:#fff; padding:6px 10px; font-weight:800; font-size:9.5pt; display:flex; justify-content:space-between; }
     .court-table { width:100%; border-collapse:collapse; font-size:8.7pt; }
     .court-table th, .court-table td { border:1px solid #cbd5e1; padding:5px 7px; text-align:left; vertical-align:middle; }
     .court-table th { background:#f1f5f9; font-weight:800; }
-    .toc-row:hover { background:#f0f9ff !important; }
     .chip-ok { display:inline-block; padding:2px 7px; border-radius:5px; background:#dcfce7; color:#166534; font-weight:800; font-size:8.2pt; }
     .chip-lock { display:inline-block; padding:2px 7px; border-radius:5px; background:#fef3c7; color:#92400e; font-weight:800; font-size:8.2pt; }
     .btn-jump { display:inline-block; padding:3px 9px; border-radius:5px; background:#0284c7; color:#fff; text-decoration:none; font-size:8.2pt; font-weight:700; }
-    .btn-jump:hover { background:#0369a1; }
     .lock-overlay-bar { background:#fef3c7; border:1px solid #f59e0b; border-radius:6px; padding:8px 11px; margin-bottom:9px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:9pt; color:#92400e; }
     .btn-upgrade-mini { background:#d97706; color:#fff; text-decoration:none; padding:4px 10px; border-radius:6px; font-size:8.3pt; font-weight:800; white-space:nowrap; }
     .dimmed-preview { opacity: 0.68; filter: grayscale(20%); }
@@ -56,34 +41,27 @@
 <body>
   <div class="sticky-nav">
     <div class="nav-title">
-      <span>📂 แพ็กเกจปัจจุบัน: Starter (คดีขนาดเล็ก • 3,900 บ.) (รวมแล้ว 5/13 หมวด) — คลิกที่หมวดเพื่อดูหน้าตาเอกสารจริง:</span>
-      <span style="color:#fde68a;">PDPA Sanitized • ชื่อจำลอง 5 ราย</span>
+      <span>📂 แพ็กเกจปัจจุบัน: Starter (คดีขนาดเล็ก • 3,900 บ.) (ปลดล็อก 5/13 หมวด) — คลิกดูหน้าตาเอกสารแต่ละหมวด:</span>
+      <span style="color:#fde68a;">Synthetic Demo Data</span>
     </div>
-    <div class="nav-pills">
-      <a href='#toc-top' class='nav-pill active'>📑 สารบัญรวม</a><a href='#ch-0' class='nav-pill pill-ok'>✓ หมวด 0</a><a href='#ch-1' class='nav-pill pill-ok'>✓ หมวด 1</a><a href='#ch-2' class='nav-pill pill-ok'>✓ หมวด 2</a><a href='#ch-3' class='nav-pill pill-ok'>✓ หมวด 3</a><a href='#ch-4' class='nav-pill pill-ok'>✓ หมวด 4</a><a href='#ch-5' class='nav-pill pill-lock'>🔒 หมวด 5</a><a href='#ch-6' class='nav-pill pill-lock'>🔒 หมวด 6</a><a href='#ch-7' class='nav-pill pill-lock'>🔒 หมวด 7</a><a href='#ch-8' class='nav-pill pill-lock'>🔒 หมวด 8</a><a href='#ch-9' class='nav-pill pill-lock'>🔒 หมวด 9</a><a href='#ch-10' class='nav-pill pill-lock'>🔒 หมวด 10</a><a href='#ch-11' class='nav-pill pill-lock'>🔒 หมวด 11</a><a href='#ch-12' class='nav-pill pill-lock'>🔒 หมวด 12</a>
-    </div>
+    <div class="nav-pills"><a href='#toc-top' class='nav-pill active'>📑 สารบัญรวม</a><a href='#ch-0' class='nav-pill pill-ok'>✓ หมวด 0</a><a href='#ch-1' class='nav-pill pill-ok'>✓ หมวด 1</a><a href='#ch-2' class='nav-pill pill-ok'>✓ หมวด 2</a><a href='#ch-3' class='nav-pill pill-ok'>✓ หมวด 3</a><a href='#ch-4' class='nav-pill pill-ok'>✓ หมวด 4</a><a href='#ch-5' class='nav-pill pill-lock'>🔒 หมวด 5</a><a href='#ch-6' class='nav-pill pill-lock'>🔒 หมวด 6</a><a href='#ch-7' class='nav-pill pill-lock'>🔒 หมวด 7</a><a href='#ch-8' class='nav-pill pill-lock'>🔒 หมวด 8</a><a href='#ch-9' class='nav-pill pill-lock'>🔒 หมวด 9</a><a href='#ch-10' class='nav-pill pill-lock'>🔒 หมวด 10</a><a href='#ch-11' class='nav-pill pill-lock'>🔒 หมวด 11</a><a href='#ch-12' class='nav-pill pill-lock'>🔒 หมวด 12</a></div>
   </div>
-
   <section id="toc-top" class="a4-page">
     <div class="page-header">
       <div class="ph-left">สารบัญรวมเล่มเอกสารครบทั้ง 12 หมวด (หมวด 0–12) — แยกสิทธิ์ตามแพ็กเกจ</div>
       <div class="ph-right"><span class="chip-ok">Starter (คดีขนาดเล็ก • 3,900 บ.)</span></div>
     </div>
-    <div style="font-size:9.3pt;color:#334155;margin-bottom:8px;">
-      คลิกปุ่ม <strong>“👁️ ดูหน้าตาเอกสาร”</strong> ในแต่ละแถว หรือเลื่อนลงด้านล่างเพื่อดู <strong>หน้าตาเอกสาร A4 จริงของทุกหมวด (หมวด 0 ถึง หมวด 12)</strong> แยกให้เห็นชัดว่าแพ็กเกจนี้ได้หมวดใดบ้าง และหมวดใดปลดล็อกในแพ็กเกจถัดไป
-    </div>
     <div class="sec-block">
-      <div class="sec-head dark"><span>สารบัญเอกสารทั้งหมด 12 หมวด (หมวด 0 ถึง หมวด 12)</span><span>ปลดล็อก 5/13 หมวดในแพ็กเกจนี้</span></div>
-      <div class="sec-content" style="padding:4px;">
+      <div class="sec-head dark"><span>สารบัญเอกสารทั้งหมด 12 หมวด (หมวด 0 ถึง หมวด 12)</span><span>ปลดล็อก 5/13 หมวด</span></div>
+      <div style="padding:4px;">
         <table class="court-table">
           <thead><tr><th style="width:70px;">หมวด</th><th>ชื่อเอกสารและสิ่งที่ลูกค้าได้รับในหมวดนั้น</th><th style="width:135px;text-align:center;">สิทธิ์แพ็กเกจนี้</th><th style="width:118px;text-align:center;">เปิดดูหน้าตา</th></tr></thead>
-          <tbody><tr class='toc-row' style=''><td style='font-weight:800;white-space:nowrap;'>หมวด 0</td><td>แผนผังลำดับคดีสำหรับทนาย (Lawyer Case Mind Map Overview + HTML Offline)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-ok'>✅ รวมในแพ็กเกจนี้</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-0' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style=''><td style='font-weight:800;white-space:nowrap;'>หมวด 1</td><td>รายงานสรุปแฟ้มพยานหลักฐานดิจิทัล (หน้าปกคดี + ยอดความเสียหายสุทธิ)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-ok'>✅ รวมในแพ็กเกจนี้</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-1' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style=''><td style='font-weight:800;white-space:nowrap;'>หมวด 2</td><td>สารบัญสืบค้นเร็ว — ธุรกรรมที่สอดคล้องกับ SOT (จ.1–จ.114 ค้นเจอใน 2 วิ)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-ok'>✅ รวมในแพ็กเกจนี้</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-2' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style=''><td style='font-weight:800;white-space:nowrap;'>หมวด 3</td><td>แฟ้มสำนวนสืบพยานและซักค้าน (สรุปข้อกฎหมายประกอบสำนวน)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-ok'>✅ รวมในแพ็กเกจนี้</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-3' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style=''><td style='font-weight:800;white-space:nowrap;'>หมวด 4</td><td>รายการธุรกรรม 2 หน้าคู่ ซ้าย–ขวา (ภาพสลิป+แชท เคียงคู่ประเด็นคำให้การ)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-ok'>✅ รวมในแพ็กเกจนี้</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-4' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 5</td><td>ใบสรุปข้อมูลและเส้นทางการเงินที่ตรวจพบ (Executive Summary แยกผู้รับโอน)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Standard</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-5' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 6</td><td>บัญชีคุมพยานหลักฐานดิจิทัล (Forensic Hash Manifest — SHA-256 ครบทุกไฟล์)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Standard</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-6' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 7</td><td>[SSOT Stream] สายพานคัดกรองความซ้ำซ้อนและล็อกข้อมูลกลางคดี</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Standard</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-7' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 8</td><td>[Agent 1 & 2] คลังบุคคลเป้าหมาย + ผังเส้นทางการเงิน 4 เลน + ยอดสุทธิ Net Loss</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Standard</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-8' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 9</td><td>[Agent 3] นิติวิทยาศาสตร์ภาษา คำพูดลวงคำต่อคำ & จุดตาย (Smoking Gun)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Forensic Pro</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-9' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 10</td><td>[Agent 4] แฟ้มฟ้องแยกรายบุคคล (Individual Dossiers 5 เล่ม) + หมายเรียก Statement + ปปง.</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Forensic Pro</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-10' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 11</td><td>[Agent 5] Pure Slip SOT (4 การ์ด 6 มิติ — Net Loss, Whale Index, Velocity, Tamper Guard)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Forensic Pro</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-11' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 12</td><td>[Agent 6] Cross-Exam Simulator 4 จังหวะ + Flip แพ่งเป็นอาญา + ดัชนีพิรุธข้ามไฟล์ (.json/.md)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Forensic Pro</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-12' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr></tbody>
+          <tbody><tr class='toc-row' style=''><td style='font-weight:800;white-space:nowrap;'>หมวด 0</td><td>แผนผังลำดับคดีสำหรับทนาย (Lawyer Case Mind Map Overview + HTML Offline)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-ok'>✅ รวมในแพ็กเกจนี้</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-0' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style=''><td style='font-weight:800;white-space:nowrap;'>หมวด 1</td><td>รายงานสรุปแฟ้มพยานหลักฐานดิจิทัล (หน้าปกคดี + ยอดความเสียหายสุทธิ)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-ok'>✅ รวมในแพ็กเกจนี้</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-1' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style=''><td style='font-weight:800;white-space:nowrap;'>หมวด 2</td><td>สารบัญสืบค้นเร็ว — ธุรกรรมที่สอดคล้องกับ SOT (จ.1–จ.18 ค้นเจอใน 2 วิ)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-ok'>✅ รวมในแพ็กเกจนี้</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-2' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style=''><td style='font-weight:800;white-space:nowrap;'>หมวด 3</td><td>แฟ้มสำนวนสืบพยานและซักค้าน (สรุปข้อกฎหมายประกอบสำนวน)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-ok'>✅ รวมในแพ็กเกจนี้</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-3' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style=''><td style='font-weight:800;white-space:nowrap;'>หมวด 4</td><td>รายการธุรกรรม 2 หน้าคู่ ซ้าย–ขวา (ภาพสลิป+แชท เคียงคู่ประเด็นคำให้การ)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-ok'>✅ รวมในแพ็กเกจนี้</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-4' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 5</td><td>ใบสรุปข้อมูลและเส้นทางการเงินที่ตรวจพบ (Executive Summary แยกผู้รับโอน)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Standard</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-5' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 6</td><td>บัญชีคุมพยานหลักฐานดิจิทัล (Forensic Hash Manifest — SHA-256 ครบทุกไฟล์)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Standard</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-6' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 7</td><td>[SSOT Stream] สายพานคัดกรองความซ้ำซ้อนและล็อกข้อมูลกลางคดี</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Standard</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-7' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 8</td><td>[Agent 1 & 2] คลังบุคคลเป้าหมาย + ผังเส้นทางการเงิน 4 เลน + ยอดสุทธิ Net Loss</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Standard</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-8' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 9</td><td>[Agent 3] นิติวิทยาศาสตร์ภาษา คำพูดลวงคำต่อคำ & จุดตาย (Smoking Gun)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Forensic Pro</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-9' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 10</td><td>[Agent 4] แฟ้มฟ้องแยกรายบุคคล (Individual Dossiers 3 เล่ม) + หมายเรียก Statement + ปปง.</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Forensic Pro</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-10' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 11</td><td>[Agent 5] Pure Slip SOT (4 การ์ด 6 มิติ — Net Loss, Whale Index, Velocity, Tamper Guard)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Forensic Pro</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-11' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr><tr class='toc-row' style='opacity:0.75;background:#fffbeb;'><td style='font-weight:800;white-space:nowrap;'>หมวด 12</td><td>[Agent 6] Cross-Exam Simulator 4 จังหวะ + Flip แพ่งเป็นอาญา + ดัชนีพิรุธข้ามไฟล์ (.json/.md)</td><td style='text-align:center;white-space:nowrap;'><span class='chip-lock'>🔒 Forensic Pro</span></td><td style='text-align:center;white-space:nowrap;'><a href='#ch-12' class='btn-jump'>👁️ ดูหน้าตาเอกสาร</a></td></tr></tbody>
         </table>
       </div>
     </div>
-    <div class="page-footer"><span>ตัวอย่างสารบัญรวมเล่ม COURT_DOCUMENT (PDPA Protected — ใช้ชื่อจำลอง 5 ราย)</span><span>สารบัญกลาง • STARTER</span></div>
+    <div class="page-footer"><span>ตัวอย่างสารบัญรวมเล่ม COURT_DOCUMENT (ข้อมูลสมมติสาธิต)</span><span>สารบัญกลาง • STARTER</span></div>
   </section>
-
   
   <section id="ch-0" class="a4-page ">
     <div class="page-header">
@@ -94,18 +72,18 @@
     <div class="ch-body-wrap ">
       
       <div class="cover-box" style="background:#18181b;color:#f4f4f5;border-color:#3f3f46;">
-        <div style="font-size:8.5pt;color:#7dd3fc;font-weight:800;">OFFLINE INTERACTIVE MIND MAP • แผนผังลำดับคดีสำหรับทนาย</div>
-        <h2 style="margin:4px 0 6px 0;font-size:13pt;color:#fafafa;">LAWYER_CASE_MINDMAP.html (เปิดดูได้โดยไม่ใช้อินเทอร์เน็ต)</h2>
-        <div style="font-size:9pt;color:#d4d4d8;">แยกไทม์ไลน์การคุย 2 ช่วงเวลา (3 โปรไฟล์ไลน์) + แยกบุคคลเป้าหมาย 5 รายชื่อ พร้อมปุ่มเปิดดูภาพแชท WebP A4 และสรุปคำฟ้องในคลิกเดียว</div>
+        <div style="font-size:8.5pt;color:#7dd3fc;font-weight:800;">OFFLINE INTERACTIVE MIND MAP • แผนผังลำดับคดีสำหรับทนาย (30% / 70%)</div>
+        <h2 style="margin:4px 0 6px 0;font-size:13pt;color:#fafafa;">LAWYER_CASE_MINDMAP.html (เปิดดูออฟไลน์ 100% — WebP + HTML Vector)</h2>
+        <div style="font-size:9pt;color:#d4d4d8;">แบ่งหน้าจอซ้าย 30% โครงสร้างแตกกิ่งรายการ — ขวา 70% แสดงรายละเอียดสายพานความเชื่อมโยงและปุ่มเปิดไฟล์ WebP/Vector ทันที</div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;">
-          <div style="background:#27272a;padding:7px;border-radius:6px;border:1px solid #52525b;"><div style="font-size:8pt;color:#a1a1aa;">การคุยครั้งที่ 1 (V1–V3)</div><div style="font-weight:800;color:#fbbf24;">19 ม.ค.–20 พ.ย. 68</div><div style="font-size:8pt;color:#e4e4e7;">2,627 หน้า A4 • 114 กระทง</div></div>
-          <div style="background:#27272a;padding:7px;border-radius:6px;border:1px solid #52525b;"><div style="font-size:8pt;color:#a1a1aa;">การคุยครั้งที่ 2 (V4)</div><div style="font-weight:800;color:#fbbf24;">16 ธ.ค. 68 (วันเดียว)</div><div style="font-size:8pt;color:#e4e4e7;">รับสภาพหนี้ 700,000 บ.</div></div>
-          <div style="background:#27272a;padding:7px;border-radius:6px;border:1px solid #52525b;"><div style="font-size:8pt;color:#a1a1aa;">บุคคลเป้าหมาย (PDPA)</div><div style="font-weight:800;color:#34d399;">5 รายชื่อจำลอง</div><div style="font-size:8pt;color:#e4e4e7;">สุทธิ 577,653.00 บ.</div></div>
+          <div style="background:#27272a;padding:7px;border-radius:6px;border:1px solid #52525b;"><div style="font-size:8pt;color:#a1a1aa;">ชุดแชทตัวอย่าง A</div><div style="font-weight:800;color:#fbbf24;">1–15 พ.ค. 68</div><div style="font-size:8pt;color:#e4e4e7;">310 หน้า A4 • จ.1–จ.14</div></div>
+          <div style="background:#27272a;padding:7px;border-radius:6px;border:1px solid #52525b;"><div style="font-size:8pt;color:#a1a1aa;">ชุดแชทตัวอย่าง B</div><div style="font-weight:800;color:#fbbf24;">18–25 พ.ค. 68</div><div style="font-size:8pt;color:#e4e4e7;">110 หน้า A4 • จ.15–จ.18</div></div>
+          <div style="background:#27272a;padding:7px;border-radius:6px;border:1px solid #52525b;"><div style="font-size:8pt;color:#a1a1aa;">บัญชีรับโอนจำลอง</div><div style="font-weight:800;color:#34d399;">3 รายชื่อสมมติ</div><div style="font-size:8pt;color:#e4e4e7;">สุทธิ 118,500.00 บ.</div></div>
         </div>
       </div>
     </div>
     <div class="page-footer">
-      <span>ตัวอย่างหน้าตาเอกสารจริง: หมวด 0 (STARTER • PDPA Protected — ใช้ชื่อจำลอง 5 ราย)</span>
+      <span>ตัวอย่างหน้าตาเอกสาร (เคสจำลองสาธิต • STARTER)</span>
       <span>MindMap Offline • <a href="#toc-top" style="color:#0284c7;text-decoration:none;font-weight:700;">↑ กลับสารบัญ</a></span>
     </div>
   </section>
@@ -118,44 +96,43 @@
     <div class="ch-body-wrap ">
       
       <div class="cover-box">
-        <div class="cover-kicker">1. รายงานสรุปแฟ้มพยานหลักฐานดิจิทัล • MASTER COURT BOOKLET</div>
+        <div class="cover-kicker">1. รายงานสรุปแฟ้มพยานหลักฐานดิจิทัล • DEMO BOOKLET</div>
         <h1 class="cover-h1">หนังสือรับรองความสมบูรณ์ &amp; รายงานสรุปแฟ้มพยานหลักฐานดิจิทัล</h1>
-        <div class="cover-sub"><strong>เลขเรื่องควบคุม:</strong> DE-DEMO-001 • <strong>ผู้แจ้งข้อมูล:</strong> นายณัฐชัย รักษาวงษ์ • <strong>คู่กรณีหลัก (จำลอง):</strong> น.ส.จิณห์ เขตการ กับพวก</div>
+        <div class="cover-sub"><strong>เลขเรื่องควบคุม:</strong> DE-DEMO-001 • <strong>ผู้แจ้งข้อมูล:</strong> นายสมชาย ใจดี (นามสมมติ) • <strong>คู่กรณีตัวอย่าง:</strong> นาย ก. นามสมมติ กับพวก</div>
         <table class="court-table">
-          <tr><th style="width:32%;">ยอดความเสียหายสุทธิ (Net Loss)</th><td><strong style="color:#047857;font-size:11pt;">577,653.00 บาท</strong> (ยอดโอนรวม 610,063.00 บ. หักโอนคืน 32,410.00 บ.)</td></tr>
-          <tr><th>ปริมาณหลักฐานที่จัดหน้าแล้ว</th><td>ภาพดิบ <strong>1,261 ไฟล์</strong> ➔ แปลงเป็น <strong>2,630 หน้า A4_CANVAS</strong> + สลิปยืนยัน <strong>จ.1–จ.114</strong></td></tr>
-          <tr><th>ประมาณการหน้ากระดาษทั้งเล่ม</th><td>ชุดหลักฐานและคำรับรองมาตรฐานศาล (รองรับพิมพ์ A4 และเลขหน้าคู่ซ้าย–ขวา)</td></tr>
-          <tr><th>คำรับรองมาตรฐาน ISO/IEC 27037</th><td>ไม่ได้ดัดแปลง แก้ไข เพิ่ม–ลบเนื้อหาจากต้นฉบับของผู้ว่าจ้าง ตรวจเทียบค่าแฮช SHA-256 ครบทุกไฟล์</td></tr>
+          <tr><th style="width:32%;">ยอดความเสียหายสุทธิ (Net Loss)</th><td><strong style="color:#047857;font-size:11pt;">118,500.00 บาท</strong> (ยอดโอนรวม 125,000.00 บ. หักโอนคืน 6,500.00 บ.)</td></tr>
+          <tr><th>ปริมาณหลักฐานตัวอย่าง</th><td>ไฟล์ดิบ <strong>180 ไฟล์</strong> ➔ แปลงเป็น <strong>420 หน้า A4_CANVAS</strong> + สลิปยืนยัน <strong>จ.1–จ.18</strong></td></tr>
+          <tr><th>คำรับรองมาตรฐาน ISO/IEC 27037</th><td>ไม่ได้ดัดแปลง แก้ไข เพิ่ม–ลบเนื้อหาจากต้นฉบับ ตรวจเทียบค่าแฮช SHA-256 ครบทุกไฟล์</td></tr>
         </table>
       </div>
     </div>
     <div class="page-footer">
-      <span>ตัวอย่างหน้าตาเอกสารจริง: หมวด 1 (STARTER • PDPA Protected — ใช้ชื่อจำลอง 5 ราย)</span>
+      <span>ตัวอย่างหน้าตาเอกสาร (เคสจำลองสาธิต • STARTER)</span>
       <span>หน้าปก + คำรับรอง • <a href="#toc-top" style="color:#0284c7;text-decoration:none;font-weight:700;">↑ กลับสารบัญ</a></span>
     </div>
   </section>
   <section id="ch-2" class="a4-page ">
     <div class="page-header">
-      <div class="ph-left">หมวด 2 — สารบัญสืบค้นเร็ว — ธุรกรรมที่สอดคล้องกับ SOT (จ.1–จ.114 ค้นเจอใน 2 วิ)</div>
+      <div class="ph-left">หมวด 2 — สารบัญสืบค้นเร็ว — ธุรกรรมที่สอดคล้องกับ SOT (จ.1–จ.18 ค้นเจอใน 2 วิ)</div>
       <div class="ph-right"><span class='chip-ok'>✅ รวมในแพ็กเกจนี้</span></div>
     </div>
     
     <div class="ch-body-wrap ">
       
-      <div style="font-size:9pt;color:#334155;margin-bottom:6px;">สารบัญคลิกข้ามไปตรวจสลิปและแชทแต่ละกระทงได้ใน 2 วินาที (แสดงตัวอย่าง 4 รายการแรกจากทั้งหมด จ.1–จ.114):</div>
+      <div style="font-size:9pt;color:#334155;margin-bottom:6px;">สารบัญคลิกข้ามไปตรวจสลิปและแชทแต่ละกระทงได้ใน 2 วินาที (ตัวอย่าง 4 รายการแรกจาก จ.1–จ.18):</div>
       <table class="court-table">
-        <thead><tr><th style="width:55px;text-align:center;">หมาย</th><th>วัน / เวลาโอน</th><th>ผู้รับโอน (จำลอง)</th><th style="text-align:right;">จำนวนเงิน</th><th>เหตุผลประกอบแชทที่ตรวจพบ</th></tr></thead>
+        <thead><tr><th style="width:55px;text-align:center;">หมาย</th><th>วัน / เวลาโอน</th><th>ผู้รับโอน (นามสมมติ)</th><th style="text-align:right;">จำนวนเงิน</th><th>เหตุผลประกอบแชทตัวอย่าง</th></tr></thead>
         <tbody>
-          <tr><td style="text-align:center;font-weight:800;color:#1d4ed8;">จ.1</td><td>23 ม.ค. 68 • 14:05</td><td>น.ส.จิณห์ เขตการ</td><td style="text-align:right;font-weight:800;">2,000.00 บ.</td><td>อ้างสั่งครีมเงินขาด แฟนอยู่อับสัญญาณ ค่ำๆ คืน</td></tr>
-          <tr><td style="text-align:center;font-weight:800;color:#1d4ed8;">จ.2</td><td>24 ม.ค. 68 • 11:22</td><td>น.ส.จิณห์ เขตการ</td><td style="text-align:right;font-weight:800;">3,000.00 บ.</td><td>อ้างขอยืมหมุนเร่งด่วนแล้วไม่คืนตามกำหนด</td></tr>
-          <tr><td style="text-align:center;font-weight:800;color:#1d4ed8;">จ.4</td><td>23 ม.ค. 68 • 16:40</td><td>น.ส.จิณห์ เขตการ</td><td style="text-align:right;font-weight:800;">2,000.00 บ.</td><td>อ้างเดินชนน้ำหอมแตกใน สนง. ต้องจ่ายด่วน</td></tr>
-          <tr><td style="text-align:center;font-weight:800;color:#1d4ed8;">จ.55</td><td>14 ก.ค. 68 • 19:12</td><td>นางสาวปรี พลี</td><td style="text-align:right;font-weight:800;">4,500.00 บ.</td><td>สั่งโอนเข้าบัญชีพี่สาวคนสนิท (เครือข่ายรับโอน)</td></tr>
+          <tr><td style="text-align:center;font-weight:800;color:#1d4ed8;">จ.1</td><td>12 พ.ค. 68 • 10:15</td><td>นาย ก. นามสมมติ</td><td style="text-align:right;font-weight:800;">5,000.00 บ.</td><td>อ้างเรียกเงินมัดจำสินค้าแล้วไม่จัดส่ง</td></tr>
+          <tr><td style="text-align:center;font-weight:800;color:#1d4ed8;">จ.2</td><td>13 พ.ค. 68 • 14:20</td><td>นาย ก. นามสมมติ</td><td style="text-align:right;font-weight:800;">12,000.00 บ.</td><td>อ้างค่าธรรมเนียมเปิดล็อตสินค้าเพิ่มเติม</td></tr>
+          <tr><td style="text-align:center;font-weight:800;color:#1d4ed8;">จ.8</td><td>16 พ.ค. 68 • 11:05</td><td>น.ส. ข. นามสมมติ</td><td style="text-align:right;font-weight:800;">8,500.00 บ.</td><td>สั่งโอนเข้าบัญชีเครือข่ายผู้ร่วมกระทำผิดที่ 2</td></tr>
+          <tr><td style="text-align:center;font-weight:800;color:#1d4ed8;">จ.15</td><td>20 พ.ค. 68 • 19:40</td><td>นาย ค. นามสมมติ</td><td style="text-align:right;font-weight:800;">2,500.00 บ.</td><td>อ้างค่าปรับเคลียร์ระบบก่อนปิดช่องทางติดต่อ</td></tr>
         </tbody>
       </table>
     </div>
     <div class="page-footer">
-      <span>ตัวอย่างหน้าตาเอกสารจริง: หมวด 2 (STARTER • PDPA Protected — ใช้ชื่อจำลอง 5 ราย)</span>
-      <span>Fast Index จ.1–จ.114 • <a href="#toc-top" style="color:#0284c7;text-decoration:none;font-weight:700;">↑ กลับสารบัญ</a></span>
+      <span>ตัวอย่างหน้าตาเอกสาร (เคสจำลองสาธิต • STARTER)</span>
+      <span>Fast Index จ.1–จ.18 • <a href="#toc-top" style="color:#0284c7;text-decoration:none;font-weight:700;">↑ กลับสารบัญ</a></span>
     </div>
   </section>
   <section id="ch-3" class="a4-page ">
@@ -166,18 +143,18 @@
     
     <div class="ch-body-wrap ">
       
-      <div style="font-size:9pt;margin-bottom:6px;"><strong>ขอบเขตข้อกฎหมายในแพ็กเกจนี้:</strong> <span style="color:#0369a1;font-weight:800;">2 ฐานหลัก (Starter)</span> • รองรับการยื่นพยานอิเล็กทรอนิกส์ตาม ป.วิ.อ. ม.๒๒๖</div>
+      <div style="font-size:9pt;margin-bottom:6px;"><strong>ขอบเขตข้อกฎหมายในแพ็กเกจนี้:</strong> <span style="color:#0369a1;font-weight:800;">2 ฐานหลัก (Starter)</span> • รองรับ ป.วิ.อ. ม.๒๒๖</div>
       <table class="court-table">
-        <thead><tr><th style="width:34%;">ฐานความผิด / มาตรา</th><th>พฤติการณ์แห่งคดีที่ปรับเข้าข้อกฎหมาย</th></tr></thead>
+        <thead><tr><th style="width:34%;">ฐานความผิด / มาตรา</th><th>พฤติการณ์ตัวอย่างที่ปรับเข้าข้อกฎหมาย</th></tr></thead>
         <tbody>
-          <tr><td><strong>๑. ป.อ. ม.๓๔๑ &amp; ม.๙๑ (เรียงกระทง)</strong></td><td>แสดงข้อความอันเป็นเท็จ (ค่าครีม / น้ำหอมแตก / ปัญหาเร่งด่วน) ให้หลงเชื่อโอนเงินต่างกรรมต่างวาระ</td></tr>
-          <tr><td><strong>๒. พ.ร.บ.คอมพิวเตอร์ฯ ม.๑๔(๑)</strong></td><td>นำเข้าสู่ระบบคอมพิวเตอร์ (LINE Chat) ซึ่งข้อมูลอันเป็นเท็จโดยทุจริต</td></tr>
-          <tr><td colspan="2" style="background:#fffbeb;color:#92400e;"><em>* ในแพ็กเกจ Starter แสดงฐานกฎหมายหลัก 2–3 มาตรา • หากต้องการวิเคราะห์ครบทั้ง 9 ฐานกฎหมาย (บัญชีม้า/ฟอกเงิน/ฉ้อโกงปกติธุระ) เลือกแพ็กเกจ Standard ขึ้นไป</em></td></tr>
+          <tr><td><strong>๑. ป.อ. ม.๓๔๑ &amp; ม.๙๑ (เรียงกระทง)</strong></td><td>หลอกลวงแสดงข้อความอันเป็นเท็จให้โอนเงินต่างกรรมต่างวาระ</td></tr>
+          <tr><td><strong>๒. พ.ร.บ.คอมพิวเตอร์ฯ ม.๑๔(๑)</strong></td><td>นำเข้าข้อมูลอันเป็นเท็จสู่ระบบสนทนาออนไลน์โดยทุจริต</td></tr>
+          <tr><td colspan="2" style="background:#fffbeb;color:#92400e;"><em>* ในแพ็กเกจ Starter แสดงฐานกฎหมายหลัก 2 มาตรา • หากต้องการวิเคราะห์ครบทั้ง 9 ฐานกฎหมาย เลือกแพ็กเกจ Standard ขึ้นไป</em></td></tr>
         </tbody>
       </table>
     </div>
     <div class="page-footer">
-      <span>ตัวอย่างหน้าตาเอกสารจริง: หมวด 3 (STARTER • PDPA Protected — ใช้ชื่อจำลอง 5 ราย)</span>
+      <span>ตัวอย่างหน้าตาเอกสาร (เคสจำลองสาธิต • STARTER)</span>
       <span>ข้อกฎหมายสำนวน • <a href="#toc-top" style="color:#0284c7;text-decoration:none;font-weight:700;">↑ กลับสารบัญ</a></span>
     </div>
   </section>
@@ -189,25 +166,25 @@
     
     <div class="ch-body-wrap ">
       
-      <div style="font-size:8.8pt;color:#334155;margin-bottom:6px;">แบบฟอร์มพิมพ์ <strong>2 หน้าคู่ (ซ้าย: ภาพหลักฐานสลิป+แชท 1:1 / ขวา: ประเด็นซักค้านคำต่อคำ)</strong> เพื่อให้ศาลและทนายเปิดอ่านเทียบกันได้ทันที:</div>
+      <div style="font-size:8.8pt;color:#334155;margin-bottom:6px;">แบบฟอร์มพิมพ์ <strong>2 หน้าคู่ (ซ้าย: ภาพหลักฐานสลิป+แชท 1:1 / ขวา: คำให้การและประเด็นนำสืบ)</strong>:</div>
       <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:10px;align-items:start;">
         <div style="border:1.5px solid #0f172a;border-radius:6px;padding:8px;background:#f8fafc;">
-          <div style="font-weight:800;font-size:8.8pt;border-bottom:1px solid #cbd5e1;padding-bottom:4px;margin-bottom:6px;">[หน้าซ้าย] หลักฐานภาพ จ.1 — น.ส.จิณห์ เขตการ (2,000 บ.)</div>
-          <img src="/showcase_demo/a4_canvas_sample.webp" alt="A4 Spread Left" style="width:100%;border-radius:4px;border:1px solid #94a3b8;" />
+          <div style="font-weight:800;font-size:8.8pt;border-bottom:1px solid #cbd5e1;padding-bottom:4px;margin-bottom:6px;">[หน้าซ้าย] ภาพหลักฐาน จ.1 — นาย ก. นามสมมติ (5,000 บ.)</div>
+          <img src="/showcase_demo/a4_canvas_sample.webp" alt="A4 Spread Left Demo" style="width:100%;border-radius:4px;border:1px solid #94a3b8;" />
         </div>
         <div style="border:1.5px solid #0f172a;border-radius:6px;padding:8px;background:#ffffff;font-size:8.6pt;line-height:1.45;">
           <div style="font-weight:800;font-size:8.8pt;border-bottom:1px solid #cbd5e1;padding-bottom:4px;margin-bottom:6px;">[หน้าขวา] คำให้การ &amp; ประเด็นซักค้าน กรรมที่ ๑ (จ.1)</div>
-          <div><strong>ผู้โอน:</strong> นายณัฐชัย รักษาวงษ์ ➔ <strong>ผู้รับ (จำลอง):</strong> น.ส.จิณห์ เขตการ</div>
-          <div><strong>วันที่/ยอดเงิน:</strong> 23 ม.ค. 68 เวลา 14:05 น. • <strong style="color:#b91c1c;">2,000.00 บาท</strong> (DEMO-REF-001)</div>
+          <div><strong>ผู้โอน:</strong> นายสมชาย ใจดี (นามสมมติ) ➔ <strong>ผู้รับ:</strong> นาย ก. นามสมมติ</div>
+          <div><strong>วันที่/ยอดเงิน:</strong> 12 พ.ค. 68 เวลา 10:15 น. • <strong style="color:#b91c1c;">5,000.00 บาท</strong> (DEMO-SLIP-001)</div>
           <div style="margin-top:6px;padding:6px;background:#fef2f2;border-left:3px solid #dc2626;">
-            <strong>คำพูดลวงคำต่อคำ:</strong> “เค้าสั่งครีมไปไง เงินมันขาด2000 แฟนเค้ามันไปในที่อัปสัญญานโอนให้ เค้าได้ก็ค่ำๆ แค่ทักไปยืมมัน ค่ำๆ คืนให้”
+            <strong>คำพูดตัวอย่าง:</strong> “รบกวนโอนมัดจำสินค้า 5,000 บาท เข้าบัญชีนาย ก. นามสมมติ ก่อนเที่ยงวันนี้นะครับ เดี๋ยวช่วงเย็นจัดส่งและแจ้งเลขพัสดุทันทีครับ”
           </div>
-          <div style="margin-top:6px;"><strong>ประเด็นนำสืบ:</strong> แสร้งสร้างความจำเป็นเฉพาะหน้าหลอกให้โอนทันที แต่เมื่อถึงค่ำกลับบ่ายเบี่ยงไม่คืนเงิน ส่อเจตนาทุจริตมาแต่แรก</div>
+          <div style="margin-top:6px;"><strong>ประเด็นนำสืบ:</strong> หลอกให้โอนมัดจำสินค้าโดยกำหนดเวลาส่งของชัดเจน แต่เมื่อได้รับเงินกลับไม่ส่งมอบ</div>
         </div>
       </div>
     </div>
     <div class="page-footer">
-      <span>ตัวอย่างหน้าตาเอกสารจริง: หมวด 4 (STARTER • PDPA Protected — ใช้ชื่อจำลอง 5 ราย)</span>
+      <span>ตัวอย่างหน้าตาเอกสาร (เคสจำลองสาธิต • STARTER)</span>
       <span>2 หน้าคู่ ซ้าย–ขวา • <a href="#toc-top" style="color:#0284c7;text-decoration:none;font-weight:700;">↑ กลับสารบัญ</a></span>
     </div>
   </section>
@@ -220,28 +197,28 @@
       <div class="lock-overlay-bar">
         <div>
           <strong>🔒 หมวดนี้สงวนสิทธิ์สำหรับแพ็กเกจ Standard (7,900 บ.) ขึ้นไป</strong>
-          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจริงที่ท่านจะได้รับทันทีเมื่ออัปเกรดเป็น Standard (7,900 บ.)</div>
+          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจำลองที่จะได้รับเมื่ออัปเกรดเป็น Standard (7,900 บ.)</div>
         </div>
         <a href="#toc-top" onclick="window.parent && window.parent.switchShowcasePackage && window.parent.switchShowcasePackage('standard'); return false;" class="btn-upgrade-mini">⚡ ลองสลับดูมุมมอง Standard (7,900 บ.)</a>
       </div>
     <div class="ch-body-wrap dimmed-preview">
       
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">
-        <div style="padding:8px;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:6px;text-align:center;"><div style="font-size:8.5pt;color:#065f46;font-weight:700;">ยอดความเสียหายสุทธิ</div><div style="font-size:13pt;font-weight:900;color:#047857;">฿577,653.00</div></div>
-        <div style="padding:8px;background:#f0f9ff;border:1px solid #7dd3fc;border-radius:6px;text-align:center;"><div style="font-size:8.5pt;color:#075985;font-weight:700;">สลิปยืนยันเข้าบัญชี</div><div style="font-size:13pt;font-weight:900;color:#0369a1;">114 รายการ</div></div>
-        <div style="padding:8px;background:#faf5ff;border:1px solid #d8b4fe;border-radius:6px;text-align:center;"><div style="font-size:8.5pt;color:#6b21a8;font-weight:700;">บัญชีผู้รับปลายทาง (จำลอง)</div><div style="font-size:13pt;font-weight:900;color:#7e22ce;">5 รายชื่อ</div></div>
+        <div style="padding:8px;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:6px;text-align:center;"><div style="font-size:8.5pt;color:#065f46;font-weight:700;">ยอดความเสียหายสุทธิ</div><div style="font-size:13pt;font-weight:900;color:#047857;">฿118,500.00</div></div>
+        <div style="padding:8px;background:#f0f9ff;border:1px solid #7dd3fc;border-radius:6px;text-align:center;"><div style="font-size:8.5pt;color:#075985;font-weight:700;">สลิปยืนยันเข้าบัญชี</div><div style="font-size:13pt;font-weight:900;color:#0369a1;">18 รายการ</div></div>
+        <div style="padding:8px;background:#faf5ff;border:1px solid #d8b4fe;border-radius:6px;text-align:center;"><div style="font-size:8.5pt;color:#6b21a8;font-weight:700;">บัญชีผู้รับปลายทาง</div><div style="font-size:13pt;font-weight:900;color:#7e22ce;">3 รายชื่อสมมติ</div></div>
       </div>
       <table class="court-table">
-        <thead><tr><th>ผู้รับโอน (จำลอง PDPA)</th><th style="text-align:center;">จำนวนสลิป</th><th style="text-align:right;">ยอดเงินรวม</th><th>กลุ่มหมายพยานหลักฐาน</th></tr></thead>
+        <thead><tr><th>ผู้รับโอน (นามสมมติ)</th><th style="text-align:center;">จำนวนสลิป</th><th style="text-align:right;">ยอดเงินรวม</th><th>กลุ่มหมายพยาน</th></tr></thead>
         <tbody>
-          <tr><td><strong>น.ส.จิณห์ เขตการ</strong> (ตัวการหลัก)</td><td style="text-align:center;">26+ รายการ</td><td style="text-align:right;font-weight:800;color:#047857;">183,300.00+ บ.</td><td>จ.1–จ.26, สลิป Mode 1</td></tr>
-          <tr><td><strong>นางสาวปรี พลี</strong> (บัญชีร่วม)</td><td style="text-align:center;">2 รายการ</td><td style="text-align:right;font-weight:800;color:#047857;">9,000.00 บ.</td><td>จ.55, จ.58</td></tr>
-          <tr><td><strong>น.ส.วัน เขตการ / น.ส.ทัศ เขตการ / ณัช กสิกรรม</strong></td><td style="text-align:center;">3 รายการ</td><td style="text-align:right;font-weight:800;color:#047857;">ตามสลิปจริง</td><td>จ.71, จ.89, จ.104</td></tr>
+          <tr><td><strong>นาย ก. นามสมมติ</strong> (ตัวการหลัก)</td><td style="text-align:center;">12 รายการ</td><td style="text-align:right;font-weight:800;color:#047857;">92,000.00 บ.</td><td>จ.1–จ.7, จ.10–จ.14</td></tr>
+          <tr><td><strong>น.ส. ข. นามสมมติ</strong> (บัญชีที่ 2)</td><td style="text-align:center;">4 รายการ</td><td style="text-align:right;font-weight:800;color:#047857;">21,500.00 บ.</td><td>จ.8–จ.9, จ.16–จ.17</td></tr>
+          <tr><td><strong>นาย ค. นามสมมติ</strong> (บัญชีที่ 3)</td><td style="text-align:center;">2 รายการ</td><td style="text-align:right;font-weight:800;color:#047857;">5,000.00 บ.</td><td>จ.15, จ.18</td></tr>
         </tbody>
       </table>
     </div>
     <div class="page-footer">
-      <span>ตัวอย่างหน้าตาเอกสารจริง: หมวด 5 (STARTER • PDPA Protected — ใช้ชื่อจำลอง 5 ราย)</span>
+      <span>ตัวอย่างหน้าตาเอกสาร (เคสจำลองสาธิต • STARTER)</span>
       <span>Executive Summary • <a href="#toc-top" style="color:#0284c7;text-decoration:none;font-weight:700;">↑ กลับสารบัญ</a></span>
     </div>
   </section>
@@ -254,25 +231,24 @@
       <div class="lock-overlay-bar">
         <div>
           <strong>🔒 หมวดนี้สงวนสิทธิ์สำหรับแพ็กเกจ Standard (7,900 บ.) ขึ้นไป</strong>
-          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจริงที่ท่านจะได้รับทันทีเมื่ออัปเกรดเป็น Standard (7,900 บ.)</div>
+          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจำลองที่จะได้รับเมื่ออัปเกรดเป็น Standard (7,900 บ.)</div>
         </div>
         <a href="#toc-top" onclick="window.parent && window.parent.switchShowcasePackage && window.parent.switchShowcasePackage('standard'); return false;" class="btn-upgrade-mini">⚡ ลองสลับดูมุมมอง Standard (7,900 บ.)</a>
       </div>
     <div class="ch-body-wrap dimmed-preview">
       
-      <div style="font-size:9pt;color:#334155;margin-bottom:6px;">ตารางตรึงลายนิ้วมือดิจิทัล (SHA-256 Checksum) ของไฟล์ต้นฉบับทุกไฟล์ เพื่อพิสูจน์ในชั้นศาลว่าไฟล์หลักฐานไม่เคยถูกแก้ไขหลังส่งเข้าระบบ</div>
+      <div style="font-size:9pt;color:#334155;margin-bottom:6px;">ตารางตรึงลายนิ้วมือดิจิทัล (SHA-256 Checksum) ของไฟล์ต้นฉบับทุกไฟล์ เพื่อพิสูจน์ว่าไม่มีการตัดต่อหรือแก้ไขไฟล์</div>
       <table class="court-table">
-        <thead><tr><th style="width:42px;text-align:center;">ลำดับ</th><th>ชื่อไฟล์พยานหลักฐาน (ตัวอย่าง PDPA)</th><th style="width:76px;text-align:center;">หมวดหมู่</th><th style="width:74px;text-align:right;">ขนาด</th><th>SHA-256 Digital Fingerprint</th></tr></thead>
+        <thead><tr><th style="width:42px;text-align:center;">ลำดับ</th><th>ชื่อไฟล์ตัวอย่าง (Demo)</th><th style="width:76px;text-align:center;">หมวดหมู่</th><th style="width:74px;text-align:right;">ขนาด</th><th>SHA-256 Digital Fingerprint</th></tr></thead>
         <tbody>
-          <tr><td style="text-align:center;">1</td><td><code>LINE_capture_demo_01.jpg</code></td><td style="text-align:center;">CHAT</td><td style="text-align:right;">412 KB</td><td style="font-family:monospace;font-size:8pt;">9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</td></tr>
-          <tr><td style="text-align:center;">2</td><td><code>SLIP_DEMO_01_2000THB.jpg</code></td><td style="text-align:center;">SLIP</td><td style="text-align:right;">186 KB</td><td style="font-family:monospace;font-size:8pt;">4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a</td></tr>
-          <tr><td style="text-align:center;">3</td><td><code>LINE_capture_demo_02.jpg</code></td><td style="text-align:center;">CHAT</td><td style="text-align:right;">388 KB</td><td style="font-family:monospace;font-size:8pt;">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</td></tr>
-          <tr><td style="text-align:center;">4</td><td><code>SLIP_DEMO_04_PERFUME_2000THB.jpg</code></td><td style="text-align:center;">SLIP</td><td style="text-align:right;">194 KB</td><td style="font-family:monospace;font-size:8pt;">ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d</td></tr>
+          <tr><td style="text-align:center;">1</td><td><code>DEMO_CHAT_SET_A_01.jpg</code></td><td style="text-align:center;">CHAT</td><td style="text-align:right;">340 KB</td><td style="font-family:monospace;font-size:8pt;">9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</td></tr>
+          <tr><td style="text-align:center;">2</td><td><code>DEMO_SLIP_01_5000THB.jpg</code></td><td style="text-align:center;">SLIP</td><td style="text-align:right;">162 KB</td><td style="font-family:monospace;font-size:8pt;">4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a</td></tr>
+          <tr><td style="text-align:center;">3</td><td><code>DEMO_CHAT_SET_B_01.jpg</code></td><td style="text-align:center;">CHAT</td><td style="text-align:right;">295 KB</td><td style="font-family:monospace;font-size:8pt;">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</td></tr>
         </tbody>
       </table>
     </div>
     <div class="page-footer">
-      <span>ตัวอย่างหน้าตาเอกสารจริง: หมวด 6 (STARTER • PDPA Protected — ใช้ชื่อจำลอง 5 ราย)</span>
+      <span>ตัวอย่างหน้าตาเอกสาร (เคสจำลองสาธิต • STARTER)</span>
       <span>SHA-256 Hash Table • <a href="#toc-top" style="color:#0284c7;text-decoration:none;font-weight:700;">↑ กลับสารบัญ</a></span>
     </div>
   </section>
@@ -285,26 +261,26 @@
       <div class="lock-overlay-bar">
         <div>
           <strong>🔒 หมวดนี้สงวนสิทธิ์สำหรับแพ็กเกจ Standard (7,900 บ.) ขึ้นไป</strong>
-          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจริงที่ท่านจะได้รับทันทีเมื่ออัปเกรดเป็น Standard (7,900 บ.)</div>
+          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจำลองที่จะได้รับเมื่ออัปเกรดเป็น Standard (7,900 บ.)</div>
         </div>
         <a href="#toc-top" onclick="window.parent && window.parent.switchShowcasePackage && window.parent.switchShowcasePackage('standard'); return false;" class="btn-upgrade-mini">⚡ ลองสลับดูมุมมอง Standard (7,900 บ.)</a>
       </div>
     <div class="ch-body-wrap dimmed-preview">
       
       <div style="padding:6px 8px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;font-size:8.8pt;margin-bottom:6px;">
-        <strong>สถานะสายพาน SSOT:</strong> LOCKED &amp; VERIFIED • หั่นภาพแชทด้วย <code>Dicut_Chat</code> ขนาด <code>807×1115 px</code> (ไม่ผ่ากลางบับเบิ้ล 100%) • ตรวจจับสลิปซ้ำข้ามชุดอัตโนมัติ
+        <strong>สถานะสายพาน SSOT:</strong> LOCKED &amp; VERIFIED • หั่นภาพแชทด้วย <code>Dicut_Chat</code> ขนาด <code>807×1115 px</code> • ตัดสลิปซ้ำอัตโนมัติ
       </div>
       <table class="court-table">
-        <thead><tr><th style="width:34px;text-align:center;">#</th><th>ไฟล์ต้นฉบับ (ตัวอย่าง)</th><th style="text-align:center;">ประเภทที่จำแนก</th><th>Dicut_Chat Quiet Zone</th><th style="text-align:center;">Sort Gate</th></tr></thead>
+        <thead><tr><th style="width:34px;text-align:center;">#</th><th>ไฟล์นำเข้า (ตัวอย่าง)</th><th style="text-align:center;">ประเภทที่จำแนก</th><th>Dicut_Chat Quiet Zone</th><th style="text-align:center;">Sort Gate</th></tr></thead>
         <tbody>
-          <tr><td style="text-align:center;">1</td><td><code>V1_Set1_001.jpg</code> (ยาว 6,274 px)</td><td style="text-align:center;">TYPE_CHAT</td><td>หั่นได้ 6 หน้า A4 (ไม่ตัดกลางประโยค)</td><td style="text-align:center;color:#047857;font-weight:800;">PASS</td></tr>
-          <tr><td style="text-align:center;">2</td><td><code>SLIP_DEMO_01.jpg</code></td><td style="text-align:center;">TYPE_SLIP_SOLO</td><td>จับคู่เวลา 14:05 น. เข้ากับแชท จ.1</td><td style="text-align:center;color:#047857;font-weight:800;">LOCKED</td></tr>
-          <tr><td style="text-align:center;">3</td><td><code>SLIP_DUP_CHECK_99.jpg</code></td><td style="text-align:center;">DUPLICATE_DROP</td><td>ตรวจพบ SHA-256 / Ref ซ้ำ ➔ ตัดทิ้งกันนับยอดเบิ้ล</td><td style="text-align:center;color:#b45309;font-weight:800;">DEDUPED</td></tr>
+          <tr><td style="text-align:center;">1</td><td><code>DEMO_CHAT_SET_A.jpg</code></td><td style="text-align:center;">TYPE_CHAT</td><td>หั่นได้ 4 หน้า A4 (ไม่ตัดกลางข้อความ)</td><td style="text-align:center;color:#047857;font-weight:800;">PASS</td></tr>
+          <tr><td style="text-align:center;">2</td><td><code>DEMO_SLIP_01.jpg</code></td><td style="text-align:center;">TYPE_SLIP_SOLO</td><td>จับคู่เวลา 10:15 น. เข้ากับแชท จ.1</td><td style="text-align:center;color:#047857;font-weight:800;">LOCKED</td></tr>
+          <tr><td style="text-align:center;">3</td><td><code>DEMO_SLIP_01_COPY.jpg</code></td><td style="text-align:center;">DUPLICATE_DROP</td><td>ตรวจพบ SHA-256 / Ref ซ้ำ ➔ ตัดทิ้งกันนับเบิ้ล</td><td style="text-align:center;color:#b45309;font-weight:800;">DEDUPED</td></tr>
         </tbody>
       </table>
     </div>
     <div class="page-footer">
-      <span>ตัวอย่างหน้าตาเอกสารจริง: หมวด 7 (STARTER • PDPA Protected — ใช้ชื่อจำลอง 5 ราย)</span>
+      <span>ตัวอย่างหน้าตาเอกสาร (เคสจำลองสาธิต • STARTER)</span>
       <span>SSOT + Dicut_Chat • <a href="#toc-top" style="color:#0284c7;text-decoration:none;font-weight:700;">↑ กลับสารบัญ</a></span>
     </div>
   </section>
@@ -317,7 +293,7 @@
       <div class="lock-overlay-bar">
         <div>
           <strong>🔒 หมวดนี้สงวนสิทธิ์สำหรับแพ็กเกจ Standard (7,900 บ.) ขึ้นไป</strong>
-          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจริงที่ท่านจะได้รับทันทีเมื่ออัปเกรดเป็น Standard (7,900 บ.)</div>
+          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจำลองที่จะได้รับเมื่ออัปเกรดเป็น Standard (7,900 บ.)</div>
         </div>
         <a href="#toc-top" onclick="window.parent && window.parent.switchShowcasePackage && window.parent.switchShowcasePackage('standard'); return false;" class="btn-upgrade-mini">⚡ ลองสลับดูมุมมอง Standard (7,900 บ.)</a>
       </div>
@@ -325,16 +301,15 @@
       
       <div style="font-size:8.8pt;margin-bottom:5px;"><strong>Agent 2 — ผังเส้นทางการเงิน 4 เลน (4-Lane Financial Flow):</strong></div>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;font-size:8.2pt;">
-        <div style="padding:6px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:5px;"><strong>Lane 1: ต้นทาง</strong><br>นายณัฐชัย รักษาวงษ์</div>
-        <div style="padding:6px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:5px;"><strong>Lane 2: พยานหลักฐาน</strong><br>2,630 หน้า A4 • 114 สลิป</div>
-        <div style="padding:6px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:5px;"><strong>Lane 3: บัญชีรับโอน</strong><br>5 รายชื่อจำลอง (เครือข่าย)</div>
-        <div style="padding:6px;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:5px;"><strong style="color:#065f46;">Lane 4: สุทธิ Net Loss</strong><br><strong style="color:#047857;font-size:10pt;">฿577,653.00</strong></div>
+        <div style="padding:6px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:5px;"><strong>Lane 1: ต้นทาง</strong><br>นายสมชาย ใจดี (นามสมมติ)</div>
+        <div style="padding:6px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:5px;"><strong>Lane 2: พยานหลักฐาน</strong><br>420 หน้า A4 • 18 สลิป</div>
+        <div style="padding:6px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:5px;"><strong>Lane 3: บัญชีรับโอน</strong><br>3 รายชื่อจำลอง</div>
+        <div style="padding:6px;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:5px;"><strong style="color:#065f46;">Lane 4: สุทธิ Net Loss</strong><br><strong style="color:#047857;font-size:10pt;">฿118,500.00</strong></div>
       </div>
-      <div style="font-size:8.8pt;margin-bottom:4px;"><strong>Agent 1 — ตารางคัดแยกบุคคลเป้าหมายและบัญชีเครือข่าย (จำลองชื่อกัน PDPA):</strong></div>
-      <table class="court-table"><thead><tr><th>ชื่อ–นามสกุล (จำลอง)</th><th>บทบาทในคดี</th><th style="text-align:center;">กรรม</th><th style="text-align:right;">ยอดเงิน</th><th>บัญชี (จำลอง)</th></tr></thead><tbody><tr><td style='font-weight:700;'>น.ส.จิณห์ เขตการ</td><td>ตัวการหลัก (ผู้ต้องหาที่ ๑)</td><td style='text-align:center;'>26 กรรม</td><td style='text-align:right;font-weight:700;'>183,300.00 บาท</td><td style='font-size:8.3pt;'>บัญชีหลัก: ธ.กรุงศรี (xxx-x-xx889-x) / ธ.ไทยพาณิชย์ (xxx-x-xx412-x)</td></tr><tr><td style='font-weight:700;'>นางสาวปรี พลี</td><td>ผู้ร่วมกระทำผิด / บัญชีรับโอน (พี่สาวคนสนิท)</td><td style='text-align:center;'>2 กรรม</td><td style='text-align:right;font-weight:700;'>9,000.00 บาท</td><td style='font-size:8.3pt;'>บัญชีรับโอน: ธ.กสิกรไทย (xxx-x-xx301-x)</td></tr><tr><td style='font-weight:700;'>น.ส.วัน เขตการ</td><td>ผู้ร่วมกระทำผิด / เครือข่ายพี่น้อง</td><td style='text-align:center;'>1 กรรม</td><td style='text-align:right;font-weight:700;'>ตามยอดสลิป</td><td style='font-size:8.3pt;'>บัญชีรับโอน: ธ.ออมสิน (xxx-x-xx514-x)</td></tr><tr><td style='font-weight:700;'>น.ส.ทัศ เขตการ</td><td>ผู้ร่วมกระทำผิด / เครือข่ายพี่น้อง</td><td style='text-align:center;'>1 กรรม</td><td style='text-align:right;font-weight:700;'>ตามยอดสลิป</td><td style='font-size:8.3pt;'>พร้อมเพย์: 08x-xxx-x772</td></tr><tr><td style='font-weight:700;'>ณัช กสิกรรม</td><td>ผู้มีส่วนร่วมในการรับ–โยกเงิน</td><td style='text-align:center;'>ตรวจเทียบเส้นทาง</td><td style='text-align:right;font-weight:700;'>ตามหลักฐานสลิป</td><td style='font-size:8.3pt;'>บัญชีปลายทางรอตรวจ Statement</td></tr></tbody></table>
+      <table class="court-table"><thead><tr><th>ชื่อ–นามสกุล (นามสมมติ)</th><th>บทบาทในคดี</th><th style="text-align:center;">กรรม</th><th style="text-align:right;">ยอดเงิน</th><th>บัญชี (จำลอง)</th></tr></thead><tbody><tr><td style='font-weight:700;'>นาย ก. นามสมมติ</td><td>ตัวการหลัก / ผู้หลอกลวง (จำลอง)</td><td style='text-align:center;'>12 กรรม</td><td style='text-align:right;font-weight:700;'>92,000.00 บาท</td><td style='font-size:8.3pt;'>ธ.ตัวอย่าง A (xxx-x-xx101-x)</td></tr><tr><td style='font-weight:700;'>น.ส. ข. นามสมมติ</td><td>ผู้ร่วมกระทำผิด / บัญชีรับโอนที่ 2 (จำลอง)</td><td style='text-align:center;'>4 กรรม</td><td style='text-align:right;font-weight:700;'>21,500.00 บาท</td><td style='font-size:8.3pt;'>ธ.ตัวอย่าง B (xxx-x-xx202-x)</td></tr><tr><td style='font-weight:700;'>นาย ค. นามสมมติ</td><td>ตัวกลาง / บัญชีรับโอนที่ 3 (จำลอง)</td><td style='text-align:center;'>2 กรรม</td><td style='text-align:right;font-weight:700;'>5,000.00 บาท</td><td style='font-size:8.3pt;'>พร้อมเพย์ (08x-xxx-x003)</td></tr></tbody></table>
     </div>
     <div class="page-footer">
-      <span>ตัวอย่างหน้าตาเอกสารจริง: หมวด 8 (STARTER • PDPA Protected — ใช้ชื่อจำลอง 5 ราย)</span>
+      <span>ตัวอย่างหน้าตาเอกสาร (เคสจำลองสาธิต • STARTER)</span>
       <span>Agent 1 & 2 (4 เลน) • <a href="#toc-top" style="color:#0284c7;text-decoration:none;font-weight:700;">↑ กลับสารบัญ</a></span>
     </div>
   </section>
@@ -347,64 +322,64 @@
       <div class="lock-overlay-bar">
         <div>
           <strong>🔒 หมวดนี้สงวนสิทธิ์สำหรับแพ็กเกจ Forensic Pro (14,900 บ.) ขึ้นไป</strong>
-          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจริงที่ท่านจะได้รับทันทีเมื่ออัปเกรดเป็น Forensic Pro (14,900 บ.)</div>
+          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจำลองที่จะได้รับเมื่ออัปเกรดเป็น Forensic Pro (14,900 บ.)</div>
         </div>
         <a href="#toc-top" onclick="window.parent && window.parent.switchShowcasePackage && window.parent.switchShowcasePackage('forensic_pro'); return false;" class="btn-upgrade-mini">⚡ ลองสลับดูมุมมอง Forensic Pro (14,900 บ.)</a>
       </div>
     <div class="ch-body-wrap dimmed-preview">
       
-      <div style="font-size:8.8pt;color:#334155;margin-bottom:6px;">[Agent 3] สกัดคำพูดลวงคำต่อคำ (Verbatim Quote) และชี้ “จุดตายหลักฐาน (Smoking Gun)” เพื่อมัดตัวผู้กระทำผิดทางอาญา:</div>
+      <div style="font-size:8.8pt;color:#334155;margin-bottom:6px;">[Agent 3] สกัดคำพูดลวงคำต่อคำ (Verbatim Quote) และชี้ “จุดตายหลักฐาน (Smoking Gun)”:</div>
       <div class="smoking-card">
-        <div style="font-weight:800;color:#991b1b;">[จ.1] ข้ออ้าง “ค่าครีม &amp; แฟนอับสัญญาณ” — 2,000.00 บาท (23 ม.ค. 68 • 14:05 น.)</div>
-        <div style="margin:3px 0;font-style:italic;color:#1e293b;">“@ เค้าสั่งครีมไปไง เงินมันขาด2000 แฟนเค้ามันไปในที่อัปสัญญานโอนให้ เค้าได้ก็ค่ำๆ แค่ทักไปยืมมัน ค่ำๆ คืนให้”</div>
-        <div><strong>จุดตาย Smoking Gun:</strong> อ้างข้อเท็จจริงเฉพาะหน้าที่ตรวจสอบไม่ได้ (แฟนอับสัญญาณ) + กำหนดเวลาคืนชัดเจน (“ค่ำๆ”) เพื่อจูงใจให้โอนทันที</div>
+        <div style="font-weight:800;color:#991b1b;">[จ.1] ข้ออ้าง “มัดจำสินค้าพร้อมส่งทันที” — 5,000.00 บาท (12 พ.ค. 68 • 10:15 น.)</div>
+        <div style="margin:3px 0;font-style:italic;color:#1e293b;">“รบกวนโอนมัดจำสินค้า 5,000 บาท เข้าบัญชีนาย ก. นามสมมติ ก่อนเที่ยงวันนี้นะครับ เดี๋ยวช่วงเย็นจัดส่งและแจ้งเลขพัสดุทันทีครับ”</div>
+        <div><strong>จุดตาย Smoking Gun:</strong> ระบุคำมั่นเวลาส่งมอบชัดเพื่อให้โอนทันที แต่ไม่ส่งสินค้าจริง</div>
       </div>
       <div class="smoking-card" style="margin-top:6px;">
-        <div style="font-weight:800;color:#991b1b;">[จ.4] ข้ออ้าง “เดินชนน้ำหอมแตกใน สนง.” — 2,000.00 บาท (23 ม.ค. 68 • 16:40 น.)</div>
-        <div style="margin:3px 0;font-style:italic;color:#1e293b;">“ค่าน้ำหอม 2000 ที่ไปเดินชนเค้าแตก แล้วเรื่องถึง สนง. เค้าต้องเอาไปจ่ายเค้า ไม่งั้นมีปัญหา”</div>
-        <div><strong>จุดตาย Smoking Gun:</strong> สร้างเรื่องวิกฤตฉับพลันภายในวันเดียวกับ จ.1 (ห่างเพียง 2 ชม.) เพื่อบีบให้ผู้เสียหายรีบโอนซ้ำ</div>
+        <div style="font-weight:800;color:#991b1b;">[จ.2] ข้ออ้าง “ค่าธรรมเนียมปลดล็อกล็อตสินค้า” — 12,000.00 บาท (13 พ.ค. 68 • 14:20 น.)</div>
+        <div style="margin:3px 0;font-style:italic;color:#1e293b;">“ต้องโอนค่าประกันล็อตเพิ่มอีก 12,000 บาท ถึงจะปล่อยยอดส่งของออกได้ครับ”</div>
+        <div><strong>จุดตาย Smoking Gun:</strong> อ้างเงื่อนไขซ้ำซ้อนบีบให้โอนเพิ่มทั้งที่ยังไม่ส่งของรอบแรก</div>
       </div>
     </div>
     <div class="page-footer">
-      <span>ตัวอย่างหน้าตาเอกสารจริง: หมวด 9 (STARTER • PDPA Protected — ใช้ชื่อจำลอง 5 ราย)</span>
+      <span>ตัวอย่างหน้าตาเอกสาร (เคสจำลองสาธิต • STARTER)</span>
       <span>Agent 3 (Smoking Gun) • <a href="#toc-top" style="color:#0284c7;text-decoration:none;font-weight:700;">↑ กลับสารบัญ</a></span>
     </div>
   </section>
   <section id="ch-10" class="a4-page ch-locked">
     <div class="page-header">
-      <div class="ph-left">หมวด 10 — [Agent 4] แฟ้มฟ้องแยกรายบุคคล (Individual Dossiers 5 เล่ม) + หมายเรียก Statement + ปปง.</div>
+      <div class="ph-left">หมวด 10 — [Agent 4] แฟ้มฟ้องแยกรายบุคคล (Individual Dossiers 3 เล่ม) + หมายเรียก Statement + ปปง.</div>
       <div class="ph-right"><span class='chip-lock'>🔒 ปลดล็อกใน Forensic Pro (14,900 บ.)</span></div>
     </div>
     
       <div class="lock-overlay-bar">
         <div>
           <strong>🔒 หมวดนี้สงวนสิทธิ์สำหรับแพ็กเกจ Forensic Pro (14,900 บ.) ขึ้นไป</strong>
-          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจริงที่ท่านจะได้รับทันทีเมื่ออัปเกรดเป็น Forensic Pro (14,900 บ.)</div>
+          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจำลองที่จะได้รับเมื่ออัปเกรดเป็น Forensic Pro (14,900 บ.)</div>
         </div>
         <a href="#toc-top" onclick="window.parent && window.parent.switchShowcasePackage && window.parent.switchShowcasePackage('forensic_pro'); return false;" class="btn-upgrade-mini">⚡ ลองสลับดูมุมมอง Forensic Pro (14,900 บ.)</a>
       </div>
     <div class="ch-body-wrap dimmed-preview">
       
-      <div style="font-size:8.8pt;color:#334155;margin-bottom:6px;">[Agent 4 — เฉพาะแพ็กเกจ Forensic Pro] สำนวนฟ้องร้องครบทั้ง ๔ แถบย่อย แยกเล่มรายบุคคลไม่ปะปนกัน:</div>
+      <div style="font-size:8.8pt;color:#334155;margin-bottom:6px;">[Agent 4 — เฉพาะแพ็กเกจ Forensic Pro] สำนวนฟ้องร้องแยกเล่มรายบุคคลไม่ปะปนกัน:</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:8.5pt;">
         <div style="border:1px solid #cbd5e1;border-radius:6px;padding:8px;background:#f8fafc;">
-          <div style="font-weight:800;color:#0f172a;margin-bottom:3px;">ก. แฟ้มฟ้องแยกบุคคล (5 เล่มจำลอง)</div>
-          <div>1) <strong>น.ส.จิณห์ เขตการ:</strong> 26 กรรม (183,300 บ.) + สลิปนอกแชท</div>
-          <div>2) <strong>นางสาวปรี พลี:</strong> 2 กรรม (9,000 บ.)</div>
-          <div>3) <strong>น.ส.วัน เขตการ / น.ส.ทัศ เขตการ / ณัช กสิกรรม:</strong> แยกเล่มรับ–โยกเงินรายบัญชี</div>
+          <div style="font-weight:800;color:#0f172a;margin-bottom:3px;">ก. แฟ้มฟ้องแยกบุคคล (3 เล่มจำลอง)</div>
+          <div>1) <strong>นาย ก. นามสมมติ:</strong> 12 กรรม (92,000 บ.)</div>
+          <div>2) <strong>น.ส. ข. นามสมมติ:</strong> 4 กรรม (21,500 บ.)</div>
+          <div>3) <strong>นาย ค. นามสมมติ:</strong> 2 กรรม (5,000 บ.)</div>
         </div>
         <div style="border:1px solid #cbd5e1;border-radius:6px;padding:8px;background:#f8fafc;">
           <div style="font-weight:800;color:#0f172a;margin-bottom:3px;">ข. ร่างหมายเรียกพยานเอกสาร (ป.วิ.อ. ม.๒๒๖)</div>
-          <div>ระบุชื่อ–เลขบัญชีธนาคารปลายทาง (กรุงศรี / กสิกรไทย / ออมสิน) ขอ Bank Statement ย้อนหลัง, KYC เปิดบัญชี, Audit Log/IP และกล้อง CCTV หน้าตู้ ATM</div>
+          <div>ระบุบัญชีธนาคารปลายทาง ขอ Bank Statement ย้อนหลัง, KYC เปิดบัญชี, Audit Log/IP และ CCTV หน้าตู้ ATM</div>
         </div>
       </div>
       <div style="border:1px solid #cbd5e1;border-radius:6px;padding:8px;background:#fef2f2;margin-top:8px;font-size:8.5pt;">
-        <div style="font-weight:800;color:#991b1b;">ค. ร่างหนังสือคำร้อง ปปง. ขอให้อายัดทรัพย์สินชั่วคราว (พ.ร.บ.ฟอกเงิน ม.๓(๑๘), ม.๔๘, ม.๔๙)</div>
-        <div>คำร้องส่งเลขาธิการ ปปง. และธนาคารแห่งประเทศไทย ชี้มูลความผิดฉ้อโกงเป็นปกติธุระ (ยอดสุทธิ 577,653.00 บาท) เพื่ออายัดเส้นทางเงินก่อนถูกยักย้ายถ่ายเท</div>
+        <div style="font-weight:800;color:#991b1b;">ค. ร่างหนังสือคำร้อง ปปง. ขอให้อายัดทรัพย์สินชั่วคราว (พ.ร.บ.ฟอกเงิน ม.๓(๑๘), ม.๔๘)</div>
+        <div>คำร้องส่ง ปปง. ชี้มูลความผิดฉ้อโกงเป็นปกติธุระ (ยอดสุทธิ 118,500.00 บาท) เพื่ออายัดเส้นทางเงินก่อนถูกยักย้าย</div>
       </div>
     </div>
     <div class="page-footer">
-      <span>ตัวอย่างหน้าตาเอกสารจริง: หมวด 10 (STARTER • PDPA Protected — ใช้ชื่อจำลอง 5 ราย)</span>
+      <span>ตัวอย่างหน้าตาเอกสาร (เคสจำลองสาธิต • STARTER)</span>
       <span>Agent 4 (แยกฟ้อง+ปปง.) • <a href="#toc-top" style="color:#0284c7;text-decoration:none;font-weight:700;">↑ กลับสารบัญ</a></span>
     </div>
   </section>
@@ -417,24 +392,21 @@
       <div class="lock-overlay-bar">
         <div>
           <strong>🔒 หมวดนี้สงวนสิทธิ์สำหรับแพ็กเกจ Forensic Pro (14,900 บ.) ขึ้นไป</strong>
-          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจริงที่ท่านจะได้รับทันทีเมื่ออัปเกรดเป็น Forensic Pro (14,900 บ.)</div>
+          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจำลองที่จะได้รับเมื่ออัปเกรดเป็น Forensic Pro (14,900 บ.)</div>
         </div>
         <a href="#toc-top" onclick="window.parent && window.parent.switchShowcasePackage && window.parent.switchShowcasePackage('forensic_pro'); return false;" class="btn-upgrade-mini">⚡ ลองสลับดูมุมมอง Forensic Pro (14,900 บ.)</a>
       </div>
     <div class="ch-body-wrap dimmed-preview">
       
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;font-size:8.5pt;">
-        <div style="padding:7px;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:6px;"><strong>การ์ด ๑: ยอดความเสียหายสุทธิจริง</strong><div style="font-size:12pt;font-weight:900;color:#047857;">฿577,653.00</div><div>ตัดยอดโอนคืน &amp; สลิปซ้ำออก 100%</div></div>
-        <div style="padding:7px;background:#f0f9ff;border:1px solid #7dd3fc;border-radius:6px;"><strong>การ์ด ๒: บัญชีปลายทางหลัก (Whale Index)</strong><div style="font-size:12pt;font-weight:900;color:#0369a1;">น.ส.จิณห์ เขตการ (~92%)</div><div>ตัวการหลักรับเงินสูงสุดของคดี</div></div>
-        <div style="padding:7px;background:#fff1f2;border:1px solid #fda4af;border-radius:6px;"><strong>การ์ด ๓: ดัชนีความถี่การโอน (Velocity)</strong><div style="font-size:12pt;font-weight:900;color:#be123c;">114 ธุรกรรม / 10 เดือน</div><div>โอนซ้ำวันละหลายครั้งในช่วงบีบบังคับ</div></div>
+        <div style="padding:7px;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:6px;"><strong>การ์ด ๑: ยอดความเสียหายสุทธิจริง</strong><div style="font-size:12pt;font-weight:900;color:#047857;">฿118,500.00</div><div>ตัดยอดโอนคืน &amp; สลิปซ้ำออก 100%</div></div>
+        <div style="padding:7px;background:#f0f9ff;border:1px solid #7dd3fc;border-radius:6px;"><strong>การ์ด ๒: บัญชีปลายทางหลัก (Whale Index)</strong><div style="font-size:12pt;font-weight:900;color:#0369a1;">นาย ก. นามสมมติ (77.6%)</div><div>ตัวการหลักรับเงินสูงสุดของคดี</div></div>
+        <div style="padding:7px;background:#fff1f2;border:1px solid #fda4af;border-radius:6px;"><strong>การ์ด ๓: ดัชนีความถี่การโอน (Velocity)</strong><div style="font-size:12pt;font-weight:900;color:#be123c;">18 ธุรกรรม / 14 วัน</div><div>โอนซ้ำถี่ในช่วงบีบบังคับ</div></div>
         <div style="padding:7px;background:#fffbeb;border:1px solid #fcd34d;border-radius:6px;"><strong>การ์ด ๔: Hash &amp; Tamper Guard</strong><div style="font-size:12pt;font-weight:900;color:#b45309;">SHA-256 Clean</div><div>สแกนตัด Ref ซ้ำข้ามไฟล์เรียบร้อย</div></div>
-      </div>
-      <div style="padding:7px 9px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;font-size:8.4pt;">
-        <strong>สรุปผลวิเคราะห์ ๖ มิติแห่งคดี (6-Dimensions Forensic Matrix):</strong> มิติที่ ๑ เจตนาทุจริตมาแต่แรก • มิติที่ ๒ พฤติกรรมเร่งรัดฉุกเฉินซ้ำซ้อน • มิติที่ ๓ เส้นทางเงินเข้าบัญชีเครือข่าย 5 ราย • มิติที่ ๔ หักล้างข้ออ้างกู้ยืมแพ่ง • มิติที่ ๕ ความเชื่อมโยงหลักฐานสลิป+แชท • มิติที่ ๖ ดัชนีความเสี่ยงยักย้ายทรัพย์
       </div>
     </div>
     <div class="page-footer">
-      <span>ตัวอย่างหน้าตาเอกสารจริง: หมวด 11 (STARTER • PDPA Protected — ใช้ชื่อจำลอง 5 ราย)</span>
+      <span>ตัวอย่างหน้าตาเอกสาร (เคสจำลองสาธิต • STARTER)</span>
       <span>Agent 5 (Pure Slip SOT) • <a href="#toc-top" style="color:#0284c7;text-decoration:none;font-weight:700;">↑ กลับสารบัญ</a></span>
     </div>
   </section>
@@ -447,7 +419,7 @@
       <div class="lock-overlay-bar">
         <div>
           <strong>🔒 หมวดนี้สงวนสิทธิ์สำหรับแพ็กเกจ Forensic Pro (14,900 บ.) ขึ้นไป</strong>
-          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจริงที่ท่านจะได้รับทันทีเมื่ออัปเกรดเป็น Forensic Pro (14,900 บ.)</div>
+          <div style="font-size:8.6pt;color:#78350f;margin-top:2px;">ตัวอย่างด้านล่างแสดงโครงสร้างเอกสารจำลองที่จะได้รับเมื่ออัปเกรดเป็น Forensic Pro (14,900 บ.)</div>
         </div>
         <a href="#toc-top" onclick="window.parent && window.parent.switchShowcasePackage && window.parent.switchShowcasePackage('forensic_pro'); return false;" class="btn-upgrade-mini">⚡ ลองสลับดูมุมมอง Forensic Pro (14,900 บ.)</a>
       </div>
@@ -456,23 +428,16 @@
       <div style="display:grid;grid-template-columns:1fr;gap:6px;font-size:8.5pt;line-height:1.4;">
         <div style="padding:7px;border:1px solid #cbd5e1;border-radius:6px;">
           <div style="font-weight:800;color:#0f172a;">แถบ ๑. Cross-Exam Simulator — คำถามซักค้านชี้นำ 4 จังหวะ (ตัวอย่าง จ.1)</div>
-          <div><strong>จังหวะ ๑ (ตรึงตัวตน):</strong> วันที่ 23 ม.ค. 68 เวลา 14:05 น. บัญชี น.ส.จิณห์ เขตการ ได้รับโอน 2,000 บ. จาก นายณัฐชัย รักษาวงษ์ จริงหรือไม่? [จริง]</div>
-          <div><strong>จังหวะ ๒–๔ (ต้อนจนมุม):</strong> มีใบเสร็จสั่งซื้อครีมจริงหรือไม่? / เหตุใดจึงไม่คืนเงินในตอนค่ำตามที่พิมพ์แชทไว้? ➔ มัดเจตนาทุจริต</div>
-        </div>
-        <div style="padding:7px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;">
-          <div style="font-weight:800;color:#0f172a;">แถบ ๒ &amp; ๔. Civil-to-Criminal Flip (พลิกข้อต่อสู้แพ่งเป็นคดีอาญา)</div>
-          <div><strong>ข้ออ้างจำเลย:</strong> อ้างเป็นการยืมเงินธรรมดา (คดีแพ่ง) • <strong>คำทำลายข้ออ้าง:</strong> ไม่เคยทำสัญญาเงินกู้ แต่ใช้อุบายหลอกลวงเหตุฉุกเฉินเท็จเป็นปกติธุระ (เข้า ป.อ. ม.341/343)</div>
+          <div><strong>จังหวะ ๑–๔:</strong> ตรึงบัญชีผู้รับโอน ➔ ยืนยันข้อความนัดส่งของในแชท ➔ ชี้ข้อพิรุธไม่ส่งสินค้าตามกำหนด ➔ มัดเจตนาทุจริต</div>
         </div>
         <div style="padding:7px;border:1px solid #6ee7b7;border-radius:6px;background:#ecfdf5;">
-          <div style="font-weight:800;color:#065f46;">แถบ ๖. Deep Forensic (จุดพิรุธข้ามไฟล์ + ดัชนีคำกฎหมาย .json/.md + สรุปหมายเรียก)</div>
-          <div>• <strong>จุดพิรุธวันเดียวกัน:</strong> 23 ม.ค. 68 เวลา 14:05 อ้างสั่งครีมขาดเงิน ➔ เวลา 16:40 อ้างเดินชนน้ำหอมแตก (ข้ออ้างซ้อนผิดวิสัย)</div>
-          <div style='color:#475569;'>• <em>(หมายเหตุ: ใน Standard ตรวจพิรุธภายในชุด 1,500 ไฟล์ • หากต้องการตรวจพิรุธข้ามหลายโปรไฟล์ V1–V4 สูงสุด 3,500 ไฟล์ ใช้แพ็กเกจ Forensic Pro)</em></div>
-          <div>• <strong>ดัชนีคำกฎหมายอัตโนมัติ:</strong> พบคำว่า <code>เงินมันขาด</code>, <code>ยืม</code>, <code>ค่ำๆ คืนให้</code>, <code>ค่าน้ำหอมแตก</code> ลงไฟล์ <code>.md</code> + <code>.json</code> พร้อมใช้งาน</div>
+          <div style="font-weight:800;color:#065f46;">แถบ ๖. Deep Forensic (จุดพิรุธข้ามชุดแชท + ดัชนี .json/.md)</div>
+          <div>• เทียบความขัดแย้งระหว่าง ชุดแชท A กับ ชุดแชท B และบันทึกลงไฟล์ <code>.md</code> + <code>.json</code> อัตโนมัติ</div>
         </div>
       </div>
     </div>
     <div class="page-footer">
-      <span>ตัวอย่างหน้าตาเอกสารจริง: หมวด 12 (STARTER • PDPA Protected — ใช้ชื่อจำลอง 5 ราย)</span>
+      <span>ตัวอย่างหน้าตาเอกสาร (เคสจำลองสาธิต • STARTER)</span>
       <span>Agent 6 (ซักค้าน+Deep Forensic) • <a href="#toc-top" style="color:#0284c7;text-decoration:none;font-weight:700;">↑ กลับสารบัญ</a></span>
     </div>
   </section>
