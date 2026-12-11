@@ -485,12 +485,21 @@
       border: 1px solid var(--border);
       background: #040811;
       cursor: zoom-in;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
     }
 
     .img-box img {
-      width: 100%;
-      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
       height: auto;
+      object-fit: contain;
+      display: block;
+      margin: auto;
     }
 
     .zoom-pill {
