@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: digital-evidence-contract
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: ADMIN_PIN
+        value: 1453
+      - key: GMAIL_USER
+        value: palaside@gmail.com
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
