@@ -10,9 +10,11 @@
   <style>
     :root {
       --bg: #070c16;
-      --surface: #0e1626;
-      --surface-2: #142036;
-      --border: rgba(148, 163, 184, 0.18);
+      --surface: rgba(14, 22, 38, 0.88);
+      --surface-solid: #0e1626;
+      --surface-2: rgba(20, 32, 54, 0.9);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-glass: rgba(255, 255, 255, 0.1);
       --border-strong: rgba(56, 189, 248, 0.38);
       --text: #f1f5f9;
       --muted: #94a3b8;
@@ -20,6 +22,7 @@
       --emerald: #10b981;
       --gold: #fbbf24;
       --danger: #ef4444;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -30,18 +33,24 @@
       color: var(--text);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
+    :focus-visible {
+      outline: 2px solid var(--sky);
+      outline-offset: 3px;
+    }
 
     /* Top Nav */
     .nav {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(7, 12, 22, 0.86);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(7, 12, 22, 0.78);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--border-glass);
     }
     .nav-inner {
-      max-width: 1180px; margin: 0 auto; padding: 14px 20px;
+      max-width: 1180px; margin: 0 auto; padding: 14px 24px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
     .brand {
@@ -93,7 +102,7 @@
     }
     .hero h1 {
       margin: 0 0 18px; font-size: clamp(30px, 4.2vw, 48px);
-      font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: #fff;
+      font-weight: 800; line-height: 1.28; letter-spacing: -0.015em; color: #fff;
     }
     .hero h1 .sky { color: var(--sky); }
     .hero h1 .gold { color: var(--gold); }
@@ -110,10 +119,12 @@
 
     .hero-card {
       background: var(--surface);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      backdrop-filter: blur(20px) saturate(160%);
       border: 1px solid var(--border-strong);
       border-radius: 18px;
       padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .hero-card img {
       width: 100%; border-radius: 12px; display: block; border: 1px solid var(--border);
@@ -124,13 +135,13 @@
     }
 
     /* Sections */
-    .section { max-width: 1180px; margin: 0 auto; padding: 72px 20px; }
+    .section { max-width: 1180px; margin: 0 auto; padding: 72px 24px; }
     .sec-head { margin-bottom: 36px; }
     .sec-kicker {
       font-size: 12.5px; font-weight: 700; color: var(--emerald);
       letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px;
     }
-    .sec-title { margin: 0 0 8px; font-size: clamp(24px, 3vw, 34px); font-weight: 800; color: #fff; }
+    .sec-title { margin: 0 0 8px; font-size: clamp(24px, 3vw, 34px); font-weight: 800; line-height: 1.3; color: #fff; }
     .sec-desc { margin: 0; color: var(--muted); font-size: 15.5px; max-width: 680px; }
 
     /* 3 Steps */
@@ -138,7 +149,10 @@
     .step-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
     }
+    .step-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
     .step-num {
       display: inline-block; font-size: 12px; font-weight: 800; color: var(--sky);
       background: rgba(56, 189, 248, 0.12); padding: 4px 10px; border-radius: 6px; margin-bottom: 12px;
@@ -169,10 +183,14 @@
     .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .cat-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
     }
-    .cat-card.unlocked { border-color: rgba(16, 185, 129, 0.4); }
-    .cat-card.locked { opacity: 0.58; border-color: rgba(251, 191, 36, 0.3); }
+    .cat-card.unlocked { border-color: rgba(16, 185, 129, 0.42); }
+    .cat-card.unlocked:hover { transform: translateY(-2px); border-color: rgba(16, 185, 129, 0.68); }
+    .cat-card.locked { border-color: rgba(251, 191, 36, 0.25); background: rgba(14, 22, 38, 0.62); }
+    .cat-card.locked .img-box img { filter: grayscale(0.35) opacity(0.72); }
     .cat-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
     .cat-top h3 { margin: 0; font-size: 16px; font-weight: 700; color: #fff; }
     .chip {
@@ -205,7 +223,7 @@
     }
     .price-name { font-size: 14px; font-weight: 800; color: var(--sky); letter-spacing: 0.5px; }
     .price-card.featured .price-name { color: var(--gold); }
-    .price-val { font-size: 34px; font-weight: 800; color: #fff; margin: 8px 0 4px; }
+    .price-val { font-size: 34px; font-weight: 800; color: #fff; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
     .price-meta { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
     .price-list { list-style: none; padding: 0; margin: 0 0 24px; font-size: 14px; color: #e2e8f0; }
     .price-list li { padding: 6px 0; border-bottom: 1px dashed rgba(148, 163, 184, 0.15); }
@@ -240,7 +258,16 @@
 
     @media (max-width: 920px) {
       .hero-inner, .steps-grid, .cat-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .hero-inner { padding: 44px 20px 52px; gap: 32px; }
       .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .nav-inner { padding: 12px 16px; }
+      .nav-inner .btn-primary { padding: 9px 14px; font-size: 13px; }
+      .section { padding: 52px 16px; }
+      .hero-proof { grid-template-columns: 1fr; gap: 12px; }
+      .hero-cta a { width: 100%; }
+      .tab-btn { flex: 1 1 100%; text-align: center; }
     }
   </style>
 </head>
@@ -294,10 +321,19 @@
       </div>
 
       <div class="hero-card">
-        <img src="showcase_demo/pages_jpg/05_หมวด_4_ธุรกรรม_2_หน้าคู่.jpg" alt="ตัวอย่างหน้าเอกสาร 2 หน้าคู่" />
+        <video
+          src="launch_video_9x16_remotion.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          poster="showcase_demo/pages_jpg/05_หมวด_4_ธุรกรรม_2_หน้าคู่.jpg"
+          style="width:100%;max-height:520px;border-radius:12px;display:block;border:1px solid var(--border);background:#040811;object-fit:contain;"
+        ></video>
         <div class="hero-card-foot">
-          <span>ตัวอย่างจริง: ขยายเต็ม A4 ไม่ตัดกลางประโยค + สลิป 1:1</span>
-          <a href="#showcase" style="color:var(--sky);font-weight:700;">ดูครบ 12 หมวด ↓</a>
+          <span>▶ วิดีโอแนะนำระบบ (คลิกเปิดเสียงได้)</span>
+          <a href="#showcase" style="color:var(--sky);font-weight:700;">ดูตัวอย่าง 12 หมวด ↓</a>
         </div>
       </div>
     </div>
@@ -335,10 +371,10 @@
       <p class="sec-desc">กดสลับแพ็กเกจด้านล่างเพื่อดูว่าแต่ละระดับได้เอกสารอะไรบ้าง และคลิกที่รูปเพื่อขยายดูรายละเอียด 1:1</p>
     </div>
 
-    <div class="pkg-tabs">
-      <button class="tab-btn active" data-pkg="starter" onclick="setPkg('starter')">Starter (3,900 บ.) • 5 หมวด (0–4)</button>
-      <button class="tab-btn" data-pkg="standard" onclick="setPkg('standard')">Standard (7,900 บ.) ⭐ แนะนำ • 9 หมวด (0–8)</button>
-      <button class="tab-btn" data-pkg="pro" onclick="setPkg('pro')">Forensic Pro (14,900 บ.) • ครบ 13 หมวด (0–12)</button>
+    <div class="pkg-tabs" role="tablist" aria-label="เลือกแพ็กเกจเพื่อดูตัวอย่างเอกสาร">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-pkg="starter" onclick="setPkg('starter')">Starter (3,900 บ.) • 5 หมวด (0–4)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-pkg="standard" onclick="setPkg('standard')">Standard (7,900 บ.) ⭐ แนะนำ • 9 หมวด (0–8)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-pkg="pro" onclick="setPkg('pro')">Forensic Pro (14,900 บ.) • ครบ 13 หมวด (0–12)</button>
     </div>
 
     <div class="summary-strip" id="summaryBar"></div>
@@ -412,10 +448,10 @@
     <div>DIGITAL EVIDENCE — ระบบจัดทำแฟ้มพยานหลักฐานดิจิทัลมาตรฐานศาล • 100% Offline &amp; PDPA Safe</div>
   </footer>
 
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <button class="lightbox-close" onclick="closeLightbox()">✕ ปิด</button>
-    <img id="lbImg" src="" alt="" />
-    <div class="lightbox-cap" id="lbCap"></div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="ตัวอย่างเอกสารขยาย" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="ปิดหน้าต่างขยาย" onclick="closeLightbox()">✕ ปิด</button>
+    <img id="lbImg" src="" alt="" onclick="event.stopPropagation()" />
+    <div class="lightbox-cap" id="lbCap" onclick="event.stopPropagation()"></div>
   </div>
 
   <script>
@@ -446,15 +482,25 @@
     let currentPkg = 'starter';
     function setPkg(pkg) {
       currentPkg = pkg;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.pkg === pkg));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const isActive = b.dataset.pkg === pkg;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
       render();
     }
     function openLightbox(src, cap) {
-      document.getElementById('lbImg').src = src;
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lbImg');
+      img.src = src;
+      img.alt = cap;
       document.getElementById('lbCap').textContent = cap;
-      document.getElementById('lightbox').classList.add('open');
+      lb.classList.add('open');
     }
     function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
 
     function render() {
       const info = PKG_INFO[currentPkg];
@@ -474,7 +520,7 @@
               <div class="cat-top"><h3>${it.title}</h3>${badge}</div>
               <div class="cat-desc">${it.desc}</div>
             </div>
-            <div class="img-box" onclick="openLightbox('${it.img}', '${it.title.replace(/'/g, "\\'")}')">
+            <div class="img-box" role="button" tabindex="0" aria-label="ขยายดู ${it.title}" onclick="openLightbox('${it.img}', '${it.title.replace(/'/g, "\\'")}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${it.img}', '${it.title.replace(/'/g, "\\'")}')}">
               <img src="${it.img}" alt="${it.title}" loading="lazy" />
               <span class="zoom-pill">🔍 ขยาย 1:1</span>
             </div>
