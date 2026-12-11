@@ -1,6 +1,8 @@
 # 🏛️ RAG-Eviden (ชวกม.2)
 ### Digital Forensics, AI OCR, Vector RAG & Court Dossier Intelligence Platform
 > **Repository:** [https://github.com/palaside/RAG-Eviden](https://github.com/palaside/RAG-Eviden)  
+> **Landing Page (GitHub Pages 24/7):** [https://palaside.github.io/RAG-Eviden/landing.html](https://palaside.github.io/RAG-Eviden/landing.html)  
+> **Contract & Intake (Render Cloud 24/7):** [https://digital-evidence-contract.onrender.com/contract.html](https://digital-evidence-contract.onrender.com/contract.html)  
 > **Standard:** Court Forensic Aligned (ISO/IEC 27037 & พ.ร.บ.ธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. ๒๕๔๔)  
 > **Status:** Production Ready (Immortal State)  
 > **Architecture Spec:** 🔒 [PROJECT_PIPELINE_AND_NAVIGATION_SPEC.md](PROJECT_PIPELINE_AND_NAVIGATION_SPEC.md) (กฎบัตรสถาปัตยกรรมสายพานนำทาง)
