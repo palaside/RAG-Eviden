@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,7 +16,11 @@
       --gold: #fbbf24;
       --sky: #38bdf8;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: 'Sarabun', 'Leelawadee UI', 'Tahoma', system-ui, sans-serif;
@@ -23,25 +28,47 @@
       color: var(--text);
       line-height: 1.6;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 80px; }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+    }
+
     .hero {
-      background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(15,23,42,0.92));
-      border: 1.5px solid rgba(16,185,129,0.45);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.92));
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
       border-radius: 20px;
       padding: 26px 24px;
       margin-bottom: 22px;
     }
-    .hero h1 { margin: 0 0 8px; font-size: 26px; color: #fff; }
-    .hero p { margin: 0; color: #cbd5e1; font-size: 15px; }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      color: #fff;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+
     .tabs {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      position: sticky; top: 0; z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
       background: rgba(6, 11, 22, 0.92);
       backdrop-filter: blur(10px);
       padding: 12px 0;
       margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
+
     .tab-btn {
       border: 1.5px solid var(--border);
       background: var(--card);
@@ -53,15 +80,44 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-    .tab-btn:hover { border-color: var(--emerald); color: #fff; }
-    .tab-btn.active[data-pkg="starter"] { background: rgba(56,189,248,0.18); border-color: var(--sky); color: #e0f2fe; }
-    .tab-btn.active[data-pkg="standard"] { background: rgba(251,191,36,0.18); border-color: var(--gold); color: #fef3c7; }
-    .tab-btn.active[data-pkg="pro"] { background: rgba(16,185,129,0.2); border-color: var(--emerald); color: #d1fae5; }
-    .summary-bar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px 18px; margin-bottom: 22px; font-size: 14px;
+
+    .tab-btn:hover {
+      border-color: var(--emerald);
+      color: #fff;
     }
+
+    .tab-btn.active[data-pkg="starter"] {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--sky);
+      color: #e0f2fe;
+    }
+
+    .tab-btn.active[data-pkg="standard"] {
+      background: rgba(251, 191, 36, 0.18);
+      border-color: var(--gold);
+      color: #fef3c7;
+    }
+
+    .tab-btn.active[data-pkg="pro"] {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--emerald);
+      color: #d1fae5;
+    }
+
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+
     .cat-card {
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -70,18 +126,51 @@
       margin-bottom: 22px;
       transition: opacity 0.2s, border-color 0.2s;
     }
-    .cat-card.unlocked { border-color: rgba(16,185,129,0.45); }
-    .cat-card.locked { opacity: 0.62; border-color: rgba(251,191,36,0.35); }
+
+    .cat-card.unlocked {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .cat-card.locked {
+      opacity: 0.62;
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
     .cat-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       margin-bottom: 10px;
     }
-    .cat-title { font-size: 19px; font-weight: 800; color: #fff; margin: 0; }
-    .badge {
-      padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+
+    .cat-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+      margin: 0;
     }
-    .badge-ok { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.5); }
-    .badge-lock { background: rgba(251,191,36,0.16); color: #fde68a; border: 1px solid rgba(251,191,36,0.5); }
+
+    .badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge-ok {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+    }
+
+    .badge-lock {
+      background: rgba(251, 191, 36, 0.16);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+    }
+
     .cat-desc {
       background: rgba(2, 6, 23, 0.55);
       border-left: 3px solid var(--emerald);
@@ -91,7 +180,11 @@
       font-size: 14.5px;
       color: #e2e8f0;
     }
-    .cat-card.locked .cat-desc { border-left-color: var(--gold); }
+
+    .cat-card.locked .cat-desc {
+      border-left-color: var(--gold);
+    }
+
     .demo-img-wrap {
       position: relative;
       border-radius: 12px;
@@ -100,42 +193,87 @@
       cursor: zoom-in;
       background: #020617;
     }
+
     .demo-img-wrap img {
-      width: 100%; display: block; height: auto;
+      width: 100%;
+      display: block;
+      height: auto;
     }
+
     .zoom-hint {
-      position: absolute; bottom: 10px; right: 12px;
-      background: rgba(2,6,23,0.85); color: #f8fafc;
-      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      border: 1px solid rgba(255,255,255,0.2);
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(2, 6, 23, 0.85);
+      color: #f8fafc;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
+
     /* Lightbox */
     .lightbox {
-      display: none; position: fixed; inset: 0; z-index: 100;
-      background: rgba(2, 6, 23, 0.94); padding: 20px;
-      align-items: center; justify-content: center; flex-direction: column;
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.94);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
     }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 96vw; max-height: 86vh; border-radius: 10px; border: 1px solid var(--border); }
-    .lightbox-cap { color: #e2e8f0; margin-top: 10px; font-size: 14px; font-weight: 700; }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 86vh;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .lightbox-cap {
+      color: #e2e8f0;
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
     .lightbox-close {
-      position: absolute; top: 16px; right: 20px;
-      background: #ef4444; color: #fff; border: none; border-radius: 999px;
-      padding: 8px 16px; font-weight: 800; cursor: pointer;
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 800;
+      cursor: pointer;
     }
   </style>
 </head>
+
 <body>
   <div class="wrap">
     <div class="hero">
       <h1>📁 ตัวอย่างเอกสารจำลองที่จะได้รับ (ครบ 12 หมวด • แยกตามแพ็กเกจ)</h1>
-      <p>ไฟล์ Standalone แสดงหน้าตาเอกสารจริง (ข้อมูลสมมติสาธิตตามมาตรฐาน PDPA 100%) พร้อมคำอธิบายว่าแต่ละหมวดเอาไปใช้ทำอะไรในชั้นพนักงานสอบสวน ทนายความ และศาล</p>
+      <p>ไฟล์ Standalone แสดงหน้าตาเอกสารจริง (ข้อมูลสมมติสาธิตตามมาตรฐาน PDPA 100%)
+        พร้อมคำอธิบายว่าแต่ละหมวดเอาไปใช้ทำอะไรในชั้นพนักงานสอบสวน ทนายความ และศาล</p>
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" data-pkg="starter" onclick="setPkg('starter')">Starter (3,900 บ.) • 5 หมวด (0–4)</button>
-      <button class="tab-btn" data-pkg="standard" onclick="setPkg('standard')">Standard (7,900 บ.) ⭐ แนะนำ • 9 หมวด (0–8)</button>
-      <button class="tab-btn" data-pkg="pro" onclick="setPkg('pro')">Forensic Pro (14,900 บ.) • ครบ 13 หมวด (0–12)</button>
+      <button class="tab-btn active" data-pkg="starter" onclick="setPkg('starter')">Starter (3,900 บ.) • 5 หมวด
+        (0–4)</button>
+      <button class="tab-btn" data-pkg="standard" onclick="setPkg('standard')">Standard (7,900 บ.) ⭐ แนะนำ • 9 หมวด
+        (0–8)</button>
+      <button class="tab-btn" data-pkg="pro" onclick="setPkg('pro')">Forensic Pro (14,900 บ.) • ครบ 13 หมวด
+        (0–12)</button>
     </div>
 
     <div class="summary-bar" id="summaryBar"></div>
@@ -297,4 +435,5 @@
     render();
   </script>
 </body>
+
 </html>
