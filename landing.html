@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DIGITAL EVIDENCE — ระบบจัดทำแฟ้มพยานหลักฐานดิจิทัลมาตรฐานศาล (100% Offline)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;600;700;800&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --bg: #070c16;
@@ -24,8 +27,15 @@
       --danger: #ef4444;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       font-family: 'IBM Plex Sans Thai', 'Sarabun', system-ui, sans-serif;
@@ -35,7 +45,12 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-    a { color: inherit; text-decoration: none; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
     :focus-visible {
       outline: 2px solid var(--sky);
       outline-offset: 3px;
@@ -43,79 +58,186 @@
 
     /* Top Nav */
     .nav {
-      position: sticky; top: 0; z-index: 50;
+      position: sticky;
+      top: 0;
+      z-index: 50;
       background: rgba(7, 12, 22, 0.78);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
       backdrop-filter: blur(24px) saturate(180%);
       border-bottom: 1px solid var(--border-glass);
     }
+
     .nav-inner {
-      max-width: 1180px; margin: 0 auto; padding: 14px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
+
     .brand {
-      display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 16px; letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.3px;
     }
+
     .brand-badge {
-      width: 36px; height: 36px; border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: linear-gradient(135deg, #0ea5e9, #10b981);
-      display: grid; place-items: center; font-weight: 800; color: #04101d; font-size: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #04101d;
+      font-size: 14px;
     }
-    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
-    .nav-links a:hover { color: #fff; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
     .btn-primary {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 22px; border-radius: 10px; font-weight: 700; font-size: 14.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14.5px;
       background: linear-gradient(135deg, #10b981, #059669);
-      color: #03150e; border: none; cursor: pointer;
+      color: #03150e;
+      border: none;
+      cursor: pointer;
       transition: transform 0.15s, box-shadow 0.15s;
       box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
     }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(16, 185, 129, 0.35); }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.35);
+    }
+
     .btn-outline {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 22px; border-radius: 10px; font-weight: 600; font-size: 14.5px;
-      background: rgba(14, 22, 38, 0.8); color: #e2e8f0;
-      border: 1px solid var(--border-strong); cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14.5px;
+      background: rgba(14, 22, 38, 0.8);
+      color: #e2e8f0;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
     }
-    .btn-outline:hover { background: var(--surface-2); border-color: var(--sky); }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+      border-color: var(--sky);
+    }
 
     /* Hero */
     .hero {
-      position: relative; overflow: hidden;
+      position: relative;
+      overflow: hidden;
       border-bottom: 1px solid var(--border);
       background:
         radial-gradient(ellipse 70% 60% at 80% 20%, rgba(56, 189, 248, 0.12), transparent 65%),
         radial-gradient(ellipse 50% 50% at 15% 80%, rgba(16, 185, 129, 0.08), transparent 60%),
         var(--bg);
     }
+
     .hero-inner {
-      max-width: 1180px; margin: 0 auto; padding: 68px 20px 76px;
-      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 44px; align-items: center;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 68px 20px 76px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 44px;
+      align-items: center;
     }
+
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc; letter-spacing: 0.6px; margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      letter-spacing: 0.6px;
+      margin-bottom: 18px;
     }
+
     .hero h1 {
-      margin: 0 0 18px; font-size: clamp(30px, 4.2vw, 48px);
-      font-weight: 800; line-height: 1.28; letter-spacing: -0.015em; color: #fff;
+      margin: 0 0 18px;
+      font-size: clamp(30px, 4.2vw, 48px);
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      color: #fff;
     }
-    .hero h1 .sky { color: var(--sky); }
-    .hero h1 .gold { color: var(--gold); }
+
+    .hero h1 .sky {
+      color: var(--sky);
+    }
+
+    .hero h1 .gold {
+      color: var(--gold);
+    }
+
     .hero-sub {
-      font-size: 17px; color: #cbd5e1; max-width: 600px; margin: 0 0 28px;
+      font-size: 17px;
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 0 0 28px;
     }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
     .hero-proof {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
-      padding-top: 22px; border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
     }
-    .proof-item strong { display: block; font-size: 20px; color: #fff; }
-    .proof-item span { font-size: 13px; color: var(--muted); }
+
+    .proof-item strong {
+      display: block;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    .proof-item span {
+      font-size: 13px;
+      color: var(--muted);
+    }
 
     .hero-card {
       background: var(--surface);
@@ -126,157 +248,447 @@
       padding: 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
+
     .hero-card img {
-      width: 100%; border-radius: 12px; display: block; border: 1px solid var(--border);
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      border: 1px solid var(--border);
     }
+
     .hero-card-foot {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-top: 14px; font-size: 13px; color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
     }
 
     /* Sections */
-    .section { max-width: 1180px; margin: 0 auto; padding: 72px 24px; }
-    .sec-head { margin-bottom: 36px; }
-    .sec-kicker {
-      font-size: 12.5px; font-weight: 700; color: var(--emerald);
-      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px;
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 72px 24px;
     }
-    .sec-title { margin: 0 0 8px; font-size: clamp(24px, 3vw, 34px); font-weight: 800; line-height: 1.3; color: #fff; }
-    .sec-desc { margin: 0; color: var(--muted); font-size: 15.5px; max-width: 680px; }
+
+    .sec-head {
+      margin-bottom: 36px;
+    }
+
+    .sec-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--emerald);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .sec-title {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      line-height: 1.3;
+      color: #fff;
+    }
+
+    .sec-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 680px;
+    }
 
     /* 3 Steps */
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
     .step-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 24px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
       transition: transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
     }
-    .step-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-    .step-num {
-      display: inline-block; font-size: 12px; font-weight: 800; color: var(--sky);
-      background: rgba(56, 189, 248, 0.12); padding: 4px 10px; border-radius: 6px; margin-bottom: 12px;
+
+    .step-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
     }
-    .step-card h3 { margin: 0 0 8px; font-size: 18px; color: #fff; }
-    .step-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+    .step-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--sky);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
 
     /* Showcase Tabs */
     .pkg-tabs {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
     }
+
     .tab-btn {
-      padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 700;
-      background: var(--surface); color: #cbd5e1; border: 1px solid var(--border);
-      cursor: pointer; transition: all 0.15s;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--surface);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s;
     }
-    .tab-btn:hover { border-color: var(--sky); color: #fff; }
-    .tab-btn.active[data-pkg="starter"] { background: rgba(56,189,248,0.16); border-color: var(--sky); color: #e0f2fe; }
-    .tab-btn.active[data-pkg="standard"] { background: rgba(251,191,36,0.16); border-color: var(--gold); color: #fef3c7; }
-    .tab-btn.active[data-pkg="pro"] { background: rgba(16,185,129,0.18); border-color: var(--emerald); color: #d1fae5; }
+
+    .tab-btn:hover {
+      border-color: var(--sky);
+      color: #fff;
+    }
+
+    .tab-btn.active[data-pkg="starter"] {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--sky);
+      color: #e0f2fe;
+    }
+
+    .tab-btn.active[data-pkg="standard"] {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: var(--gold);
+      color: #fef3c7;
+    }
+
+    .tab-btn.active[data-pkg="pro"] {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--emerald);
+      color: #d1fae5;
+    }
 
     .summary-strip {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 18px; margin-bottom: 24px; font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      font-size: 14px;
     }
 
-    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
     .cat-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.05);
       transition: transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
     }
-    .cat-card.unlocked { border-color: rgba(16, 185, 129, 0.42); }
-    .cat-card.unlocked:hover { transform: translateY(-2px); border-color: rgba(16, 185, 129, 0.68); }
-    .cat-card.locked { border-color: rgba(251, 191, 36, 0.25); background: rgba(14, 22, 38, 0.62); }
-    .cat-card.locked .img-box img { filter: grayscale(0.35) opacity(0.72); }
-    .cat-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
-    .cat-top h3 { margin: 0; font-size: 16px; font-weight: 700; color: #fff; }
+
+    .cat-card.unlocked {
+      border-color: rgba(16, 185, 129, 0.42);
+    }
+
+    .cat-card.unlocked:hover {
+      transform: translateY(-2px);
+      border-color: rgba(16, 185, 129, 0.68);
+    }
+
+    .cat-card.locked {
+      border-color: rgba(251, 191, 36, 0.25);
+      background: rgba(14, 22, 38, 0.62);
+    }
+
+    .cat-card.locked .img-box img {
+      filter: grayscale(0.35) opacity(0.72);
+    }
+
+    .cat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .cat-top h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+
     .chip {
-      flex-shrink: 0; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      flex-shrink: 0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
     }
-    .chip-ok { background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45); }
-    .chip-lock { background: rgba(251,191,36,0.14); color: #fde68a; border: 1px solid rgba(251,191,36,0.45); }
-    .cat-desc { font-size: 13.5px; color: #cbd5e1; margin-bottom: 12px; }
+
+    .chip-ok {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .chip-lock {
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .cat-desc {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
     .img-box {
-      position: relative; border-radius: 10px; overflow: hidden;
-      border: 1px solid var(--border); background: #040811; cursor: zoom-in;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #040811;
+      cursor: zoom-in;
     }
-    .img-box img { width: 100%; display: block; height: auto; }
+
+    .img-box img {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+
     .zoom-pill {
-      position: absolute; bottom: 8px; right: 8px;
-      background: rgba(4, 8, 17, 0.85); color: #f8fafc;
-      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-      border: 1px solid rgba(255,255,255,0.18);
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(4, 8, 17, 0.85);
+      color: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     /* Pricing */
-    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .price-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
     .price-card.featured {
       border-color: var(--gold);
       background: linear-gradient(180deg, rgba(251, 191, 36, 0.07), var(--surface) 45%);
     }
-    .price-name { font-size: 14px; font-weight: 800; color: var(--sky); letter-spacing: 0.5px; }
-    .price-card.featured .price-name { color: var(--gold); }
-    .price-val { font-size: 34px; font-weight: 800; color: #fff; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
-    .price-meta { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
-    .price-list { list-style: none; padding: 0; margin: 0 0 24px; font-size: 14px; color: #e2e8f0; }
-    .price-list li { padding: 6px 0; border-bottom: 1px dashed rgba(148, 163, 184, 0.15); }
+
+    .price-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--sky);
+      letter-spacing: 0.5px;
+    }
+
+    .price-card.featured .price-name {
+      color: var(--gold);
+    }
+
+    .price-val {
+      font-size: 34px;
+      font-weight: 800;
+      color: #fff;
+      margin: 8px 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-meta {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .price-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+
+    .price-list li {
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.15);
+    }
 
     /* Mindmap Banner */
     .mindmap-box {
       background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(16, 185, 129, 0.08));
-      border: 1px solid var(--border-strong); border-radius: 18px;
-      padding: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 36px 20px; text-align: center; color: var(--muted); font-size: 13.5px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
     }
 
     /* Lightbox */
     .lightbox {
-      display: none; position: fixed; inset: 0; z-index: 100;
-      background: rgba(4, 8, 17, 0.94); padding: 20px;
-      align-items: center; justify-content: center; flex-direction: column;
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 8, 17, 0.94);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
     }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 96vw; max-height: 86vh; border-radius: 10px; border: 1px solid var(--border); }
-    .lightbox-cap { color: #e2e8f0; margin-top: 10px; font-size: 14px; font-weight: 700; }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 86vh;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .lightbox-cap {
+      color: #e2e8f0;
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
     .lightbox-close {
-      position: absolute; top: 16px; right: 20px;
-      background: #ef4444; color: #fff; border: none; border-radius: 999px;
-      padding: 8px 16px; font-weight: 800; cursor: pointer;
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     @media (max-width: 920px) {
-      .hero-inner, .steps-grid, .cat-grid, .pricing-grid { grid-template-columns: 1fr; }
-      .hero-inner { padding: 44px 20px 52px; gap: 32px; }
-      .nav-links { display: none; }
+
+      .hero-inner,
+      .steps-grid,
+      .cat-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        padding: 44px 20px 52px;
+        gap: 32px;
+      }
+
+      .nav-links {
+        display: none;
+      }
     }
+
     @media (max-width: 560px) {
-      .nav-inner { padding: 12px 16px; }
-      .nav-inner .btn-primary { padding: 9px 14px; font-size: 13px; }
-      .section { padding: 52px 16px; }
-      .hero-proof { grid-template-columns: 1fr; gap: 12px; }
-      .hero-cta a { width: 100%; }
-      .tab-btn { flex: 1 1 100%; text-align: center; }
+      .nav-inner {
+        padding: 12px 16px;
+      }
+
+      .nav-inner .btn-primary {
+        padding: 9px 14px;
+        font-size: 13px;
+      }
+
+      .section {
+        padding: 52px 16px;
+      }
+
+      .hero-proof {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .hero-cta a {
+        width: 100%;
+      }
+
+      .tab-btn {
+        flex: 1 1 100%;
+        text-align: center;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <nav class="nav">
     <div class="nav-inner">
       <div class="brand">
-        <img src="showcase_demo/logo_shield.jpg" alt="DIGITAL EVIDENCE" style="width:40px;height:40px;border-radius:10px;object-fit:cover;border:1px solid rgba(56,189,248,0.45);" />
+        <img src="showcase_demo/logo_shield.jpg" alt="DIGITAL EVIDENCE"
+          style="width:40px;height:40px;border-radius:10px;object-fit:cover;border:1px solid rgba(56,189,248,0.45);" />
         <span>DIGITAL EVIDENCE</span>
       </div>
       <div class="nav-links">
@@ -321,16 +733,9 @@
       </div>
 
       <div class="hero-card">
-        <video
-          src="launch_video_9x16_remotion.mp4"
-          autoplay
-          muted
-          loop
-          playsinline
-          controls
+        <video src="launch_video_9x16_remotion.mp4" autoplay muted loop playsinline controls
           poster="showcase_demo/pages_jpg/05_หมวด_4_ธุรกรรม_2_หน้าคู่.jpg"
-          style="width:100%;max-height:520px;border-radius:12px;display:block;border:1px solid var(--border);background:#040811;object-fit:contain;"
-        ></video>
+          style="width:100%;max-height:520px;border-radius:12px;display:block;border:1px solid var(--border);background:#040811;object-fit:contain;"></video>
         <div class="hero-card-foot">
           <span>▶ วิดีโอแนะนำระบบ (คลิกเปิดเสียงได้)</span>
           <a href="#showcase" style="color:var(--sky);font-weight:700;">ดูตัวอย่าง 12 หมวด ↓</a>
@@ -368,47 +773,64 @@
     <div class="sec-head">
       <div class="sec-kicker">Real Output Preview (PDPA Safe)</div>
       <h2 class="sec-title">ตัวอย่างเอกสารจำลองที่จะได้รับ (ครบ 12 หมวด • แยกตามแพ็กเกจ)</h2>
-      <p class="sec-desc">ดูวิดีโออธิบายเส้นทางข้อมูลครบทั้ง 13 หมวดแบบ Full HD หรือกดสลับแพ็กเกจด้านล่างเพื่อดูรายละเอียดทีละหน้า</p>
+      <p class="sec-desc">ดูวิดีโออธิบายเส้นทางข้อมูลครบทั้ง 13 หมวดแบบ Full HD
+        หรือกดสลับแพ็กเกจด้านล่างเพื่อดูรายละเอียดทีละหน้า</p>
     </div>
 
-    <div style="background:var(--surface);border:1px solid var(--border-strong);border-radius:16px;padding:16px;margin-bottom:24px;">
-      <video
-        src="explainer_13cat_16x9.mp4"
-        controls
-        preload="metadata"
-        playsinline
-        style="width:100%;aspect-ratio:16/9;border-radius:12px;display:block;background:#040811;"
-      ></video>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--muted);">
+    <div
+      style="background:var(--surface);border:1px solid var(--border-strong);border-radius:16px;padding:16px;margin-bottom:24px;">
+      <video src="explainer_13cat_16x9.mp4" controls preload="metadata" playsinline
+        style="width:100%;aspect-ratio:16/9;border-radius:12px;display:block;background:#040811;"></video>
+      <div
+        style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--muted);">
         <span>🎬 คลิปอธิบายเส้นทางข้อมูลครบทั้ง 13 หมวด (Full HD 16:9 • กดขยายเต็มจอได้)</span>
         <span style="color:var(--emerald);font-weight:700;">ความยาว 03:36 นาที</span>
       </div>
     </div>
 
     <div class="pkg-tabs" role="tablist" aria-label="เลือกแพ็กเกจเพื่อดูตัวอย่างเอกสาร">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-pkg="starter" onclick="setPkg('starter')">Starter (3,900 บ.) • 5 หมวด (0–4)</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-pkg="standard" onclick="setPkg('standard')">Standard (7,900 บ.) ⭐ แนะนำ • 9 หมวด (0–8)</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-pkg="pro" onclick="setPkg('pro')">Forensic Pro (14,900 บ.) • ครบ 13 หมวด (0–12)</button>
+      <button class="tab-btn active" role="tab" aria-selected="true" data-pkg="starter"
+        onclick="setPkg('starter')">Starter (3,900 บ.) • 5 หมวด (0–4)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-pkg="standard" onclick="setPkg('standard')">Standard
+        (7,900 บ.) ⭐ แนะนำ • 9 หมวด (0–8)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-pkg="pro" onclick="setPkg('pro')">Forensic Pro
+        (14,900 บ.) • ครบ 13 หมวด (0–12)</button>
     </div>
 
     <div class="summary-strip" id="summaryBar"></div>
 
-    <details open style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 20px;margin-bottom:22px;">
-      <summary style="cursor:pointer;font-weight:700;font-size:15px;color:#fff;">📋 สรุปหน้าที่และสิ่งที่ลูกค้าจะได้รับครบทั้ง 13 หมวด (หมวด 0–12)</summary>
+    <details open
+      style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 20px;margin-bottom:22px;">
+      <summary style="cursor:pointer;font-weight:700;font-size:15px;color:#fff;">📋
+        สรุปหน้าที่และสิ่งที่ลูกค้าจะได้รับครบทั้ง 13 หมวด (หมวด 0–12)</summary>
       <ul style="margin:12px 0 0;padding-left:20px;color:#cbd5e1;font-size:13.5px;display:grid;gap:6px;">
-        <li><strong>หมวด 0 (แผนผังคดีสำหรับทนาย):</strong> ได้ไฟล์แผนผังคดีออฟไลน์ (เปิดบนคอมได้โดยไม่ต้องต่อเน็ต) เห็นภาพรวมเหตุการณ์ทั้งคดี และกดเปิดดูไฟล์หลักฐานได้ทันที</li>
-        <li><strong>หมวด 1 (รายงานสรุปแฟ้ม &amp; หน้าปกคดี):</strong> ได้หน้าปกคดีอย่างเป็นทางการพร้อมคำรับรองความสมบูรณ์ และสรุปยอดความเสียหายสุทธิจบในหน้าเดียว</li>
-        <li><strong>หมวด 2 (สารบัญสืบค้นเร็ว):</strong> ได้ตารางเลขหมายอ้างอิง (จ.1, จ.2...) ที่ช่วยให้ทนายหรือศาลพลิกหาสลิปและแชทตรงกันได้ภายใน 2 วินาที</li>
-        <li><strong>หมวด 3 (สรุปข้อกฎหมายประกอบสำนวน):</strong> ได้ชุดข้อกฎหมายที่เข้าข่ายความผิดจากพฤติการณ์ในแชท (เช่น ฉ้อโกง, พ.ร.บ.คอมพิวเตอร์ฯ) เพื่อใช้ตั้งรูปคดี</li>
-        <li><strong>หมวด 4 (รายการธุรกรรม 2 หน้าคู่ ซ้าย–ขวา):</strong> ได้หน้าเอกสารแบบเปิดคู่ — ฝั่งหนึ่งเป็นภาพแชทเรียง A4 ไม่ตัดกลางข้อความ คู่กับภาพสลิปโอนเงินและประเด็นคำให้การในอีกฝั่ง</li>
-        <li><strong>หมวด 5 (ใบสรุปเส้นทางการเงิน):</strong> ได้สรุปรายชื่อบัญชีปลายทางทุกธนาคาร ยอดรวมที่โอนเข้าแต่ละบัญชี เพื่อมองเห็นเส้นทางการเงินทั้งหมด</li>
-        <li><strong>หมวด 6 (บัญชีคุมพยานหลักฐาน SHA-256):</strong> ได้ตารางลายนิ้วมือดิจิทัล (Hash) ของทุกไฟล์ต้นฉบับ ใช้พิสูจน์ต่อศาลว่าไฟล์เป็นของแท้ ไม่มีการตัดต่อหรือดัดแปลง</li>
-        <li><strong>หมวด 7 (ระบบคัดกรองซ้ำ SSOT):</strong> ได้ชุดหลักฐานที่ตัดสลิปซ้ำและภาพแคปซ้ำออกแล้ว 100% ป้องกันความสับสนและป้องกันการถูกทนายจำเลยค้านเรื่องนับยอดซ้ำ</li>
-        <li><strong>หมวด 8 (ผังเงิน 4 เลน &amp; ยอดสุทธิ Net Loss):</strong> ได้แผนผังแยกบทบาทตัวการหลัก–บัญชีม้า–ตัวกลาง พร้อมหักยอดโอนคืนออกเหลือเฉพาะยอดความเสียหายสุทธิแท้จริง</li>
-        <li><strong>หมวด 9 (นิติวิทยาศาสตร์ภาษา &amp; จุดตาย):</strong> ได้คำพูดลวงคำต่อคำที่สกัดจากแชท (Smoking Gun) เพื่อใช้อ้างอิงพิสูจน์เจตนาทุจริตของอีกฝ่าย</li>
-        <li><strong>หมวด 10 (แฟ้มแยกฟ้องรายบุคคล + ปปง.):</strong> ได้แฟ้มหลักฐานที่แยกเฉพาะตัวผู้ต้องหา/บัญชีม้าแต่ละรายออกจากกัน พร้อมร่างคำขอหมายเรียก Statement และคำร้อง ปปง.</li>
-        <li><strong>หมวด 11 (วิเคราะห์พฤติกรรมสลิป 6 มิติ):</strong> ได้รายงานเชิงลึกความถี่การโอน ช่วงเวลากระจุกตัว ยอดโอนก้อนใหญ่ และจุดผิดปกติของสลิปเพื่อชี้พฤติการณ์ทำเป็นปกติธุระ</li>
-        <li><strong>หมวด 12 (สคริปต์ซักค้าน &amp; จุดพิรุธข้ามไฟล์):</strong> ได้ชุดคำถามซักค้าน 4 จังหวะสำหรับทนายใช้พลิกคดีแพ่งเป็นคดีอาญา พร้อมรายการจุดขัดแย้งหรือพิรุธข้ามไฟล์แชททั้งหมด</li>
+        <li><strong>หมวด 0 (แผนผังคดีสำหรับทนาย):</strong> ได้ไฟล์แผนผังคดีออฟไลน์ (เปิดบนคอมได้โดยไม่ต้องต่อเน็ต)
+          เห็นภาพรวมเหตุการณ์ทั้งคดี และกดเปิดดูไฟล์หลักฐานได้ทันที</li>
+        <li><strong>หมวด 1 (รายงานสรุปแฟ้ม &amp; หน้าปกคดี):</strong>
+          ได้หน้าปกคดีอย่างเป็นทางการพร้อมคำรับรองความสมบูรณ์ และสรุปยอดความเสียหายสุทธิจบในหน้าเดียว</li>
+        <li><strong>หมวด 2 (สารบัญสืบค้นเร็ว):</strong> ได้ตารางเลขหมายอ้างอิง (จ.1, จ.2...)
+          ที่ช่วยให้ทนายหรือศาลพลิกหาสลิปและแชทตรงกันได้ภายใน 2 วินาที</li>
+        <li><strong>หมวด 3 (สรุปข้อกฎหมายประกอบสำนวน):</strong> ได้ชุดข้อกฎหมายที่เข้าข่ายความผิดจากพฤติการณ์ในแชท (เช่น
+          ฉ้อโกง, พ.ร.บ.คอมพิวเตอร์ฯ) เพื่อใช้ตั้งรูปคดี</li>
+        <li><strong>หมวด 4 (รายการธุรกรรม 2 หน้าคู่ ซ้าย–ขวา):</strong> ได้หน้าเอกสารแบบเปิดคู่ —
+          ฝั่งหนึ่งเป็นภาพแชทเรียง A4 ไม่ตัดกลางข้อความ คู่กับภาพสลิปโอนเงินและประเด็นคำให้การในอีกฝั่ง</li>
+        <li><strong>หมวด 5 (ใบสรุปเส้นทางการเงิน):</strong> ได้สรุปรายชื่อบัญชีปลายทางทุกธนาคาร
+          ยอดรวมที่โอนเข้าแต่ละบัญชี เพื่อมองเห็นเส้นทางการเงินทั้งหมด</li>
+        <li><strong>หมวด 6 (บัญชีคุมพยานหลักฐาน SHA-256):</strong> ได้ตารางลายนิ้วมือดิจิทัล (Hash) ของทุกไฟล์ต้นฉบับ
+          ใช้พิสูจน์ต่อศาลว่าไฟล์เป็นของแท้ ไม่มีการตัดต่อหรือดัดแปลง</li>
+        <li><strong>หมวด 7 (ระบบคัดกรองซ้ำ SSOT):</strong> ได้ชุดหลักฐานที่ตัดสลิปซ้ำและภาพแคปซ้ำออกแล้ว 100%
+          ป้องกันความสับสนและป้องกันการถูกทนายจำเลยค้านเรื่องนับยอดซ้ำ</li>
+        <li><strong>หมวด 8 (ผังเงิน 4 เลน &amp; ยอดสุทธิ Net Loss):</strong>
+          ได้แผนผังแยกบทบาทตัวการหลัก–บัญชีม้า–ตัวกลาง พร้อมหักยอดโอนคืนออกเหลือเฉพาะยอดความเสียหายสุทธิแท้จริง</li>
+        <li><strong>หมวด 9 (นิติวิทยาศาสตร์ภาษา &amp; จุดตาย):</strong> ได้คำพูดลวงคำต่อคำที่สกัดจากแชท (Smoking Gun)
+          เพื่อใช้อ้างอิงพิสูจน์เจตนาทุจริตของอีกฝ่าย</li>
+        <li><strong>หมวด 10 (แฟ้มแยกฟ้องรายบุคคล + ปปง.):</strong>
+          ได้แฟ้มหลักฐานที่แยกเฉพาะตัวผู้ต้องหา/บัญชีม้าแต่ละรายออกจากกัน พร้อมร่างคำขอหมายเรียก Statement และคำร้อง
+          ปปง.</li>
+        <li><strong>หมวด 11 (วิเคราะห์พฤติกรรมสลิป 6 มิติ):</strong> ได้รายงานเชิงลึกความถี่การโอน ช่วงเวลากระจุกตัว
+          ยอดโอนก้อนใหญ่ และจุดผิดปกติของสลิปเพื่อชี้พฤติการณ์ทำเป็นปกติธุระ</li>
+        <li><strong>หมวด 12 (สคริปต์ซักค้าน &amp; จุดพิรุธข้ามไฟล์):</strong> ได้ชุดคำถามซักค้าน 4
+          จังหวะสำหรับทนายใช้พลิกคดีแพ่งเป็นคดีอาญา พร้อมรายการจุดขัดแย้งหรือพิรุธข้ามไฟล์แชททั้งหมด</li>
       </ul>
     </details>
 
@@ -416,9 +838,11 @@
 
     <div class="mindmap-box" style="margin-top:28px;">
       <div>
-        <div style="font-size:13px;font-weight:800;color:var(--sky);margin-bottom:4px;">INTERACTIVE DEMO • LAWYER CASE MIND MAP</div>
+        <div style="font-size:13px;font-weight:800;color:var(--sky);margin-bottom:4px;">INTERACTIVE DEMO • LAWYER CASE
+          MIND MAP</div>
         <h3 style="margin:0 0 6px;font-size:20px;color:#fff;">อยากลองกดดูแผนผังคดีแบบ Interactive ของจริงไหม?</h3>
-        <p style="margin:0;color:#cbd5e1;font-size:14px;">เปิดดูตัวอย่างหน้าแผนผังลำดับพยานหลักฐาน (แบ่งซ้าย 30% / ขวา 70%) แบบที่ทนายใช้เปิดในศาล</p>
+        <p style="margin:0;color:#cbd5e1;font-size:14px;">เปิดดูตัวอย่างหน้าแผนผังลำดับพยานหลักฐาน (แบ่งซ้าย 30% / ขวา
+          70%) แบบที่ทนายใช้เปิดในศาล</p>
       </div>
       <a href="showcase_demo/lawyer_mindmap_demo.html" target="_blank" class="btn-outline">เปิดดู Mind Map Demo ↗</a>
     </div>
@@ -473,7 +897,8 @@
             <li>✓ สคริปต์ซักค้าน 4 จังหวะ + ดัชนีพิรุธข้ามไฟล์</li>
           </ul>
         </div>
-        <a href="contract.html?pkg=pro" class="btn-outline" style="width:100%;border-color:var(--emerald);color:#6ee7b7;">เลือก Forensic Pro (14,900 บ.)</a>
+        <a href="contract.html?pkg=pro" class="btn-outline"
+          style="width:100%;border-color:var(--emerald);color:#6ee7b7;">เลือก Forensic Pro (14,900 บ.)</a>
       </div>
     </div>
   </section>
@@ -482,7 +907,8 @@
     <div>DIGITAL EVIDENCE — ระบบจัดทำแฟ้มพยานหลักฐานดิจิทัลมาตรฐานศาล • 100% Offline &amp; PDPA Safe</div>
   </footer>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="ตัวอย่างเอกสารขยาย" onclick="closeLightbox()">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="ตัวอย่างเอกสารขยาย"
+    onclick="closeLightbox()">
     <button class="lightbox-close" aria-label="ปิดหน้าต่างขยาย" onclick="closeLightbox()">✕ ปิด</button>
     <img id="lbImg" src="" alt="" onclick="event.stopPropagation()" />
     <div class="lightbox-cap" id="lbCap" onclick="event.stopPropagation()"></div>
@@ -565,4 +991,5 @@
     render();
   </script>
 </body>
+
 </html>
