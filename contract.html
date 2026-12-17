@@ -2656,6 +2656,11 @@
     (function checkUrlTrack() {
       try {
         const sp = new URLSearchParams(window.location.search);
+        const pkgParam = (sp.get('pkg') || '').toLowerCase();
+        const pkgMap = { starter: 'starter', standard: 'standard', pro: 'forensic_pro', forensic_pro: 'forensic_pro' };
+        if (pkgMap[pkgParam] && typeof selectPackage === 'function') {
+          selectPackage(pkgMap[pkgParam]);
+        }
         const tid = sp.get('track');
         if (tid) lookupQueueStatus(tid);
       } catch (_) { }

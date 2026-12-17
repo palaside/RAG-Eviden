@@ -16,3 +16,11 @@ services:
         sync: false
       - key: PUBLIC_BASE_URL
         sync: false
+      - key: EXPECTED_BANK_NAME
+        value: ธนาคารกรุงไทย
+      - key: EXPECTED_RECEIVER_NAME
+        value: นายณัฐชัย รักษาวงษ์
+      - key: EXPECTED_RECEIVER_ACCT
+        value: 6053004529
+      - key: CUSTOMER_KEY_SECRET
+        generateValue: true
