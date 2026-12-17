@@ -1055,9 +1055,36 @@ function runPythonFlow(action, caseDir, args = []) {
   });
 }
 
+// Zero-dependency Sliding-Window IP Rate Limiter (protects Render & Local from bot spam)
+const RATE_LIMIT_BUCKETS = new Map();
+function checkRateLimit(req, isStrictApi) {
+  const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const ip = fwd || req.socket?.remoteAddress || 'unknown';
+  const now = Date.now();
+  const windowMs = 60 * 1000;
+  const maxReqs = isStrictApi ? 20 : 150;
+  const key = `${ip}:${isStrictApi ? 'api' : 'gen'}`;
+  let hits = RATE_LIMIT_BUCKETS.get(key) || [];
+  hits = hits.filter((t) => now - t < windowMs);
+  if (hits.length >= maxReqs) {
+    RATE_LIMIT_BUCKETS.set(key, hits);
+    return false;
+  }
+  hits.push(now);
+  RATE_LIMIT_BUCKETS.set(key, hits);
+  if (RATE_LIMIT_BUCKETS.size > 5000) RATE_LIMIT_BUCKETS.clear();
+  return true;
+}
+
 const server = http.createServer((req, res) => {
   const urlParts = req.url.split('?');
   const reqPath = urlParts[0];
+  const isStrictApi = req.method === 'POST' || reqPath.startsWith('/api/') || reqPath.startsWith('/contract/approve/');
+  if (!checkRateLimit(req, isStrictApi)) {
+    res.writeHead(429, { 'Content-Type': 'application/json; charset=utf-8', 'Retry-After': '60' });
+    res.end(JSON.stringify({ ok: false, error: 'ส่งคำขอถี่เกินไป กรุณารอ 1 นาทีแล้วลองใหม่อีกครั้ง (Rate Limit 429)' }));
+    return;
+  }
 
   // =========================================================================
   // PUBLIC / ADMIN ISOLATION SHIELD
